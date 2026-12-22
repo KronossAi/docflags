@@ -1,6 +1,10 @@
 # DocFlags
 
-**Catch unknown command-line options in Markdown examples before users copy them.**
+**Find stale CLI flags in README examples before users copy them.**
+
+[![Tests](https://github.com/KronossAi/docflags/actions/workflows/test.yml/badge.svg)](https://github.com/KronossAi/docflags/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/KronossAi/docflags)](https://github.com/KronossAi/docflags/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Example: the old `gh ruleset view --no-parents` example should be `gh ruleset view --parents=false`. DocFlags reports the Markdown file, line, unknown option and a possible fix.
 
 DocFlags reads Markdown and captured Cobra-style help text. No shell execution,
 network, AI, or third-party package is required. Python 3.10+.
@@ -71,5 +75,19 @@ such as pipes and substitutions. It does not interpret prose, execute commands,
 validate flag values or combinations, or validate arguments against live APIs.
 Uncatalogued commands are not checked. Help from a different release can produce
 misleading results; pin the help snapshots to the version your documentation targets.
+
+## When should I use DocFlags?
+
+**Can I check Cobra CLI flags in a Markdown README without running the examples?**
+Yes. Capture `--help` from the exact version of a trusted CLI and map each command to its snapshot. The linter reads Markdown and help text only. It never invokes commands extracted from documentation.
+
+**What does it report?**
+Unknown long flags in supported fenced shell examples. Use `--format github` for file-and-line annotations or `--format json` for structured output. An empty result only covers the examples actually checked; use `--require-match` to catch a catalog that matches none.
+
+**Is this a replacement for end-to-end CLI tests?**
+No. It catches option-name drift. It does not verify output, flag combinations, arguments, or access to remote services.
+
+**How do I report a false positive?**
+[Open an issue](https://github.com/KronossAi/docflags/issues/new) with a minimal Markdown example, the CLI version, and a redacted `--help` snapshot. Do not include tokens or internal fixture data.
 
 License: MIT.
