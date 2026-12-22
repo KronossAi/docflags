@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kronossai/docflags",
+  "title": "DocFlags",
+  "description": "Check Markdown shell examples for stale CLI flags without running commands.",
+  "repository": {
+    "url": "https://github.com/KronossAi/docflags",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "docflags",
+      "version": "1.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "docflags[mcp]==1.1.0",
+          "isRequired": true
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}
