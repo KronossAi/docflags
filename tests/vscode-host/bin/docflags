@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+import json, os, subprocess, sys
+def event(phase, **data):
+    with open(os.environ['DOCFLAGS_TEST_LOG'], 'a', encoding='utf-8') as log:
+        print(json.dumps({'phase': phase, 'argv': sys.argv[1:], **data}), file=log)
+event('start')
+proc = subprocess.run([sys.executable, os.environ['DOCFLAGS_TEST_ENGINE'], *sys.argv[1:]], check=False)
+event('finish', exit=proc.returncode)
+raise SystemExit(proc.returncode)

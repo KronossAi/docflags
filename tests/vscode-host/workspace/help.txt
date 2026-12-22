@@ -1,0 +1,2 @@
+FLAGS
+  --parents    Include parents

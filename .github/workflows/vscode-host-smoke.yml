@@ -1,0 +1,32 @@
+name: VS Code installed VSIX smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vscode-host-smoke.yml"
+      - "tests/vscode-host/**"
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth
+      - name: Verify published extension and release source
+        run: |
+          git fetch origin tag v1.1.1
+          test "$(git rev-parse v1.1.1^{commit})" = 63ea23fdb67a0b483b5c90c180ceca9af885f2ea
+          git worktree add --detach "$RUNNER_TEMP/docflags" v1.1.1
+          curl -fLsS --retry 2 'https://github.com/KronossAi/docflags/releases/download/v1.1.0/docflags-0.1.0.vsix' -o "$RUNNER_TEMP/docflags-0.1.0.vsix"
+          echo "805ec835cdc14c1cfa5bb7c0296199c9c7b1db804b932fed2b3e0decf29ed823  $RUNNER_TEMP/docflags-0.1.0.vsix" | sha256sum --check
+      - name: Verify installed VSIX in VS Code
+        run: bash tests/vscode-host/run-ci.sh "$RUNNER_TEMP/docflags-0.1.0.vsix" "$RUNNER_TEMP/docflags/docflags.py"
