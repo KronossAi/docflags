@@ -35,6 +35,14 @@ is presented as an open issue or as evidence of adoption.
 From a checkout, run `python -m pip install .` to install the `docflags` entry
 point. The direct script or module invocation needs no installation.
 
+To install the released version directly from GitHub without cloning the repository (requires Git):
+
+~~~sh
+python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.0.0'
+~~~
+
+Use a virtual environment for installation. This installs the CLI, not the demo fixtures.
+
 ## Use it in your repository
 
 1. Save `--help` output from your trusted, pinned binary for each **leaf command** you want to check. Do not execute commands copied from untrusted documentation.
