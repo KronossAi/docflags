@@ -1,0 +1,47 @@
+{
+  "name": "docflags",
+  "displayName": "DocFlags",
+  "version": "0.1.0",
+  "publisher": "kronossai",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "docflags.check",
+        "title": "DocFlags: Check Active Markdown File"
+      }
+    ],
+    "configuration": {
+      "title": "DocFlags",
+      "properties": {
+        "docflags.catalog": {
+          "type": "string",
+          "default": "cli-help.json",
+          "scope": "resource",
+          "description": "Path to the DocFlags catalog relative to this workspace folder."
+        },
+        "docflags.checkOnSave": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Check Markdown documents when saved."
+        }
+      }
+    }
+  }
+}
