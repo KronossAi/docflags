@@ -51,7 +51,7 @@ overwrite an existing file.
 ~~~yaml
 - name: Audit CLI documentation
   id: docs
-  uses: KronossAi/docflags@main
+  uses: KronossAi/docflags@v1.2.0
   with:
     preset: |
       gh-2.108.0
@@ -70,8 +70,7 @@ overwrite an existing file.
     path: ${{ steps.docs.outputs.report-path }}
 ~~~
 
-The example targets development main for evaluation. Pin the reviewed commit
-SHA or an appropriate release tag in production. For SARIF ingestion, follow
+The example targets v1.2.0. Pin the reviewed full commit SHA for reproducibility in production. For SARIF ingestion, follow
 the requirements of your code-scanning provider. Artifact upload needs no
 extra code-scanning service or paid plan.
 

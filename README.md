@@ -10,7 +10,7 @@ DocFlags reads Markdown and captured versioned CLI help. The core CLI has no run
 
 **[Try the interactive demo in your browser](https://kronossai.github.io/docflags/)** — no installation; Markdown stays in your browser. The demo uses v1.1.1 and offers four versioned presets (five selected commands).
 
-## What's new in 1.1
+## Quick start
 
 - Version-scoped, offline presets for selected commands: `kubectl-1.35` (`run`), `gh-2.46.0` (`pr list`, `ruleset view`), `helm-3.17.3` (`list`), `docker-27.5.1` (`ps`).
 - Optional local MCP integration for AI clients, plus a pre-commit hook and an experimental VS Code extension.
@@ -25,7 +25,7 @@ docflags --preset gh-2.46.0 README.md
 For Claude, Codex or another stdio MCP client, see the [MCP guide](docs/mcp.md). For example:
 
 ~~~bash
-uvx --from 'docflags[mcp]==1.1.1' docflags --mcp
+uvx --from 'docflags[mcp]==1.2.0' docflags --mcp
 ~~~
 
 **[Download the experimental Claude Desktop extension (.mcpb)](https://github.com/KronossAi/docflags/releases/download/v1.1.1/DocFlags-1.1.1.mcpb)**. Official MCPB validation and a real stdio MCP session passed; installation in the Claude Desktop GUI has not been tested. [Release notes and checksum](https://github.com/KronossAi/docflags/releases/tag/v1.1.1).
@@ -34,11 +34,11 @@ DocFlags is also [listed in the official MCP Registry](https://registry.modelcon
 
 See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension passed an [installed-VSIX smoke test on Linux](https://github.com/KronossAi/docflags/actions/runs/51171256753) and is still experimental; it is not on the Marketplace.
 
-## Next release (development main)
+## Version 1.2.0
 
-The development version supports **112 versioned command entries** (30 kubectl, 40 modern gh, 2 older gh, 21 Helm 3.17.3, 1 Helm 3.17.2, 18 Docker), native kubectl help, GitHub CLI explicit booleans, and safe boundaries for Docker container commands. It also adds recursive Markdown/MDX discovery, combined non-overlapping presets, and catalog setup from local help files. Its MCP server can list the indexed commands and lint snippets against selected built-in presets without requiring help text to be copied into every request. [Preset provenance](fixtures/presets/README.md). These features are not in the v1.1.1 package yet.
+Version 1.2.0 supports **112 versioned command entries** (30 kubectl, 40 modern gh, 2 older gh, 21 Helm 3.17.3, 1 Helm 3.17.2, 18 Docker), native kubectl help, GitHub CLI explicit booleans, and safe boundaries for Docker container commands. It also adds recursive Markdown/MDX discovery, combined non-overlapping presets, and catalog setup from local help files. Its MCP server can list the indexed commands and lint snippets against selected built-in presets without requiring help text to be copied into every request. [Preset provenance](fixtures/presets/README.md). These features are not available in v1.1.1.
 
-From a checkout of main:
+From a checkout of this version:
 
 ~~~sh
 python -m docflags --preset gh-2.46.0 --preset kubectl-1.35 --recursive --exclude 'generated/**' docs/
@@ -56,9 +56,9 @@ This command validates the local help format and creates the catalog without run
 
 For a console fence containing only commands, add `docflags-commands` after the fence language (for example `console docflags-commands`). Ordinary console fences still require a shell prompt. Do not opt in for output transcripts.
 
-The development composite Action also accepts a directory under `files`, multiple presets (one per line), optional `exclude` patterns, and explicit `require-match: 'false'` when no-match should be acceptable. Use the default `true` for dedicated documentation checks.
+The v1.2.0 composite Action also accepts a directory under `files`, multiple presets (one per line), optional `exclude` patterns, and explicit `require-match: 'false'` when no-match should be acceptable. Use the default `true` for dedicated documentation checks.
 
-### Repository-wide audit (development main)
+### Repository-wide audit
 
 Run a version-pinned audit of Markdown and MDX in a checkout, with structured shell parsing enabled:
 
@@ -113,7 +113,7 @@ point. The direct script or module invocation needs no installation.
 To install the released version directly from GitHub without cloning the repository (requires Git):
 
 ~~~sh
-python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.1.1'
+python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.2.0'
 ~~~
 
 Use a virtual environment for installation. This installs the CLI, not the demo fixtures.
@@ -146,7 +146,7 @@ After checking out your repository, add a step like this. Pin the action
 reference to a reviewed commit SHA for repeatable CI.
 
 ~~~yaml
-- uses: KronossAi/docflags@v1.1.1
+- uses: KronossAi/docflags@v1.2.0
   with:
     catalog: cli-help.json
     files: |

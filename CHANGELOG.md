@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - Support representative plain-text argparse, Click/Typer, Clap and GNU help alongside Cobra and kubectl, plus an offline hash-verified version/provenance catalog importer.
 - Offer structured shell mode through the CLI, composite Action and read-only MCP tools.
