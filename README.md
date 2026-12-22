@@ -8,7 +8,7 @@ Example: the old `gh ruleset view --no-parents` example should be `gh ruleset vi
 
 DocFlags reads Markdown and captured Cobra-style help text. The core CLI has no runtime dependencies and does not execute examples or make network requests. Python 3.10+.
 
-**[Try the interactive demo in your browser](https://kronossai.github.io/docflags/)** — no installation; Markdown stays in your browser (two example commands supported).
+**[Try the interactive demo in your browser](https://kronossai.github.io/docflags/)** — no installation; Markdown stays in your browser. The demo uses v1.1.1 and offers four versioned presets (five selected commands).
 
 ## What's new in 1.1
 
