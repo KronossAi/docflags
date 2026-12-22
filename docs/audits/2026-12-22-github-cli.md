@@ -34,6 +34,8 @@ The official release source declares the enable-style boolean options and singul
 - [gh pr create](https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/create/create.go#L391-L412)
 - [gh pr list](https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/list/list.go#L115-L126)
 
+The CloudyPad skill explicitly targets GitHub CLI 2.85.0. The same seven corrections were also checked against that exact version's declarations: [repo edit](https://github.com/cli/cli/blob/v2.85.0/pkg/cmd/repo/edit/edit.go#L181-L183), [issue create](https://github.com/cli/cli/blob/v2.85.0/pkg/cmd/issue/create/create.go#L138), [issue list](https://github.com/cli/cli/blob/v2.85.0/pkg/cmd/issue/list/list.go#L108), [PR create](https://github.com/cli/cli/blob/v2.85.0/pkg/cmd/pr/create/create.go#L343), [PR list](https://github.com/cli/cli/blob/v2.85.0/pkg/cmd/pr/list/list.go#L117).
+
 The comma-separated label values are unchanged. The explicit `=false` on each enable-style option is important to preserve the intended disabling behavior.
 
 ### FastAPI Python Boilerplate
