@@ -135,15 +135,41 @@ def source_lint(text, specs):
 
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    argv = list(argv)
+    if argv == ["--mcp"]:
+        try:
+            from docflags_mcp import main as mcp_main
+        except ModuleNotFoundError as err:
+            if err.name != "mcp":
+                raise
+            print("docflags: MCP requires pip install 'docflags[mcp]'", file=sys.stderr)
+            return 2
+        return mcp_main()
+
+    from docflags_presets import PRESETS, load_preset
+
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--catalog", type=Path, required=True, help="command -> captured help file (JSON)")
+    catalog_choice = cli.add_mutually_exclusive_group(required=True)
+    catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")
+    catalog_choice.add_argument("--preset", choices=sorted(PRESETS), help="versioned built-in catalog")
+    catalog_choice.add_argument("--list-presets", action="store_true", help="show built-in command coverage")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
-    cli.add_argument("files", nargs="+", type=Path)
+    cli.add_argument("files", nargs="*", type=Path)
     args = cli.parse_args(argv)
+    if args.list_presets:
+        if args.files:
+            cli.error("--list-presets does not accept files")
+        for name, metadata in sorted(PRESETS.items()):
+            print(f"{name}: {', '.join(metadata['commands'])}")
+        return 0
+    if not args.files:
+        cli.error("the following arguments are required: files")
     findings, matched = [], 0
     try:
-        specs = normalize_catalog(args.catalog)
+        specs = load_preset(args.preset) if args.preset else normalize_catalog(args.catalog)
         for file in args.files:
             items, count = source_lint(file.read_text(encoding="utf-8"), specs)
             matched += count
