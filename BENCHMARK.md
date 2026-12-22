@@ -72,3 +72,20 @@ for _ in range(5):
     assert matched == 16000 and not findings
 print(len(specs), statistics.median(times))
 ~~~
+
+## Structured shell and repository-report acceptance checks (development)
+
+The 23 December 00:15 audit had 35 pinned public Markdown documents. On those
+same downloaded documents, with the same four selected catalogs (gh 2.108.0,
+kubectl 1.35, Helm 3.17.3, Docker 27.5.1), the default conservative scanner
+matched 182 commands and the structured mode matched 187. Both reported the
+same single candidate: a removed Helm `--name` option in an upgrade example.
+The structured audit reported 575 parsed but uncatalogued records and 170
+ignored records, showing the remaining coverage gap. Record denominators
+differ between shell modes (e.g. complex multi-line data is conservatively
+suppressed); this is not a comparative accuracy or recall percentage.
+
+Reusing the structured JSON report as a baseline returned exit 0 with one
+existing finding and zero new findings, while retaining the finding in the
+JSON inventory. No examples were executed and no upstream changes were made
+during this acceptance check.

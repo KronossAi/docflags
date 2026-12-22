@@ -29,6 +29,15 @@ jobs:
             kubectl-1.35
           files: fixtures
           exclude: known-bugs.md
+      - uses: ./
+        id: audit
+        with:
+          preset: gh-2.108.0
+          files: fixtures/valid.md
+          shell-mode: structured
+          report-format: sarif
+          report-path: ci-docflags.sarif
+      - run: python -c "import json; r=json.load(open('ci-docflags.sarif')); assert r['version']=='2.1.0' and r['runs'][0]['results']==[]"
   optional-integrations:
     runs-on: ubuntu-latest
     steps:

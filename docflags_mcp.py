@@ -38,8 +38,8 @@ def _validate_markdown(markdown):
         raise ValueError(f"markdown lines must not exceed {MAX_LINE} characters")
 
 
-def _lint(markdown, specs):
-    findings, matched = source_lint(markdown, dict(sorted(specs.items())))
+def _lint(markdown, specs, shell_mode="conservative"):
+    findings, matched = source_lint(markdown, dict(sorted(specs.items())), shell_mode=shell_mode)
     return Report(matched, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
                   len(findings) > MAX_RESULTS)
 
@@ -61,12 +61,13 @@ def list_presets() -> PresetCatalog:
                           for name, metadata in sorted(PRESETS.items())])
 
 
-def lint_markdown_with_presets(markdown: str, presets: list[str]) -> Report:
+def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: str = "conservative") -> Report:
     """Check fenced shell snippets against explicitly selected versioned presets.
 
     Use list_presets to discover names and coverage. Distinct selected presets
     must not cover the same command; versions are not detected automatically.
     Zero matched_examples means nothing was checked, not that examples are valid.
+    Set shell_mode to "structured" for the supported static command-list subset.
     This tool never executes examples, reads files, or sends network requests.
     """
     _validate_markdown(markdown)
@@ -74,15 +75,16 @@ def lint_markdown_with_presets(markdown: str, presets: list[str]) -> Report:
         raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
     if any(not isinstance(name, str) or name not in PRESETS for name in presets):
         raise ValueError("unknown preset; call list_presets to show available versions")
-    return _lint(markdown, merge_presets(presets, load_preset))
+    return _lint(markdown, merge_presets(presets, load_preset), shell_mode)
 
 
-def lint_markdown(markdown: str, help_snapshots: dict[str, str]) -> Report:
-    """Check fenced Markdown shell snippets against pasted Cobra-style CLI help.
+def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: str = "conservative") -> Report:
+    """Check fenced Markdown shell snippets against pasted supported CLI help formats.
 
     Map exact command prefixes (e.g. "gh ruleset view") to literal captured
     help text, not file paths or URLs. Returns line numbers and possible fixes.
     Zero matched_examples means nothing was checked, not that examples are valid.
+    Set shell_mode to "structured" for the supported static command-list subset.
     This tool never runs examples, reads files, or sends network requests.
     """
     _validate_markdown(markdown)
@@ -105,7 +107,7 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str]) -> Report:
         except ValueError as exc:
             raise ValueError(f"{command}: {exc}") from exc
         specs[tuple(command.split())] = flags
-    return _lint(markdown, specs)
+    return _lint(markdown, specs, shell_mode)
 
 
 def create_server():

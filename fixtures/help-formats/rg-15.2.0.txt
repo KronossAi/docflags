@@ -1,0 +1,9 @@
+USAGE:
+    rg [OPTIONS] PATTERN [PATH ...]
+
+INPUT OPTIONS:
+    -e PATTERN, --regexp=PATTERN
+    --pre=COMMAND
+OUTPUT OPTIONS:
+    --count-matches
+    --json

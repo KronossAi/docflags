@@ -1,0 +1,7 @@
+Usage: uv pip install [OPTIONS] <PACKAGE>
+Options:
+  -r, --requirements <REQUIREMENTS>
+      --no-deps
+  -p, --python <PYTHON>
+  -q, --quiet...
+      --offline

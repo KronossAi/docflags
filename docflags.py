@@ -23,8 +23,15 @@ DOCKER_PAYLOAD_BOUNDARIES = {
 }
 
 
-def parse_help(text):
+def parse_help(text, help_format="auto"):
     """Return flag spelling -> (canonical name, takes separate value)."""
+    from docflags_help import FORMATS, infer_format, parse_plain_help
+
+    if help_format not in FORMATS:
+        raise ValueError(f"unknown help format {help_format!r}")
+    family = infer_format(text) if help_format == "auto" else help_format
+    if family not in {"cobra", "kubectl"}:
+        return parse_plain_help(text, family)
     flags, section = {}, ""
     for line in text.splitlines():
         if line.strip() and not line[0].isspace():
@@ -53,7 +60,10 @@ def parse_help(text):
     return flags
 
 
-def shell_lines(text):
+def shell_lines(text, *, structured=False):
+    if structured:
+        from docflags_shell import may_open_multiline_data
+
     fence, active, console, pending, first = "", False, False, [], 0
     fence_depth = 0
     for lineno, line in enumerate(text.splitlines(), 1):
@@ -87,17 +97,28 @@ def shell_lines(text):
             continue
         if not active:
             continue
-        cmd = line.strip()
+        cmd = line if structured else line.strip()
         if not pending:
-            if console and not cmd.startswith("$ "):
+            prompt = cmd.lstrip(" \t")
+            if console and not prompt.startswith("$ "):
                 continue
-            if cmd.startswith("$ "):
-                cmd = cmd[2:]
+            if prompt.startswith("$ "):
+                cmd = prompt[2:]
             first = lineno
-        if cmd.endswith("\\") and not cmd.endswith("\\\\"):
-            pending.append(cmd[:-1])
-            continue
-        yield first, " ".join([*pending, cmd])
+        if structured:
+            backslashes = len(cmd) - len(cmd.rstrip("\\"))
+            if backslashes % 2:
+                pending.append(cmd + "\n")
+                continue
+            logical = "".join([*pending, cmd])
+            yield first, logical
+            if may_open_multiline_data(logical):
+                active = False
+        else:
+            if cmd.endswith("\\") and not cmd.endswith("\\\\"):
+                pending.append(cmd[:-1])
+                continue
+            yield first, " ".join([*pending, cmd])
         pending = []
 
 
@@ -116,6 +137,11 @@ def tokenize(line):
 
 def normalize_catalog(catalog_file):
     catalog = json.loads(catalog_file.read_text(encoding="utf-8"))
+    if isinstance(catalog, dict) and (catalog.get("schema") == "docflags-help-catalog/v1"
+            or isinstance(catalog.get("commands"), dict)):
+        from docflags_catalog import parse_manifest
+
+        return parse_manifest(catalog_file, catalog, parse_help)
     if not isinstance(catalog, dict) or not catalog:
         raise ValueError("catalog must be a non-empty JSON object")
     result = {}
@@ -136,14 +162,27 @@ def flag_polarity(name):
                  if name.startswith(prefix)), "")
 
 
-def source_lint(text, specs):
-    findings, matched = [], 0
-    # Match the most specific known prefix without iterating every command.
+def command_records(text, specs, *, shell_mode="conservative"):
+    """Yield (line, words, catalog key); empty words mark unsupported input."""
+    if shell_mode not in {"conservative", "structured"}:
+        raise ValueError(f"unknown shell mode: {shell_mode}")
+    if shell_mode == "structured":
+        from docflags_shell import command_segments
     prefix_lengths = sorted({len(key) for key in specs}, reverse=True)
-    for lineno, line in shell_lines(text):
-        tokens = tokenize(line)
-        key = next((prefix for length in prefix_lengths if length <= len(tokens)
-                    and (prefix := tuple(tokens[:length])) in specs), None)
+    for lineno, line in shell_lines(text, structured=shell_mode == "structured"):
+        segments = command_segments(line) if shell_mode == "structured" else [tokenize(line)]
+        for tokens in segments or [[]]:
+            key = next((prefix for length in prefix_lengths if length <= len(tokens)
+                        and (prefix := tuple(tokens[:length])) in specs), None)
+            yield lineno, tokens, key
+
+
+def source_lint(text, specs, *, shell_mode="conservative"):
+    if shell_mode == "structured":
+        from docflags_shell import short_cluster
+
+    findings, matched = [], 0
+    for lineno, tokens, key in command_records(text, specs, shell_mode=shell_mode):
         if key is None:
             continue
         flags = specs[key]
@@ -172,8 +211,12 @@ def source_lint(text, specs):
                 # The arity of an unknown option is unknown; don't guess about later tokens.
                 break
             elif token.startswith("-") and token != "-":
-                # Unknown short options/clusters could consume the next token.
-                break
+                # Unknown shorts may consume a following word; do not guess.
+                consume = short_cluster(token, flags) if shell_mode == "structured" else None
+                if consume is None:
+                    break
+                if consume:
+                    next(args, None)
             elif key in DOCKER_PAYLOAD_BOUNDARIES:
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
@@ -185,6 +228,15 @@ def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
     argv = list(argv)
+    if argv[:1] == ["import-catalog"]:
+        from docflags_catalog import import_catalog
+
+        return import_catalog(argv[1:], parse_help)
+    if argv[:1] == ["audit"]:
+        from docflags_report import audit_main
+
+        return audit_main(argv[1:], source_lint=source_lint, command_records=command_records,
+                          normalize_catalog=normalize_catalog)
     if argv[:1] == ["init-catalog"]:
         from docflags_onboarding import init_catalog
 
@@ -202,13 +254,15 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags init-catalog --help"
+        description=__doc__, epilog="Setup: docflags init-catalog --help; docflags import-catalog --help; docflags audit --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")
     catalog_choice.add_argument("--preset", choices=sorted(PRESETS), action="append",
                                 help="versioned built-in catalog; repeat for distinct commands")
     catalog_choice.add_argument("--list-presets", action="store_true", help="show built-in command coverage")
+    cli.add_argument("--shell-mode", choices=("conservative", "structured"), default="conservative",
+                     help="opt in to static parsing of simple shell command chains")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")
@@ -233,7 +287,7 @@ def main(argv=None):
         specs = merge_presets(args.preset, load_preset) if args.preset else normalize_catalog(args.catalog)
 
         for file in markdown_files(args.files, args.recursive, args.exclude):
-            items, count = source_lint(file.read_text(encoding="utf-8"), specs)
+            items, count = source_lint(file.read_text(encoding="utf-8"), specs, shell_mode=args.shell_mode)
             matched += count
             findings += [{"file": str(file), **item} for item in items]
         if args.require_match and not matched:

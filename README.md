@@ -58,6 +58,20 @@ For a console fence containing only commands, add `docflags-commands` after the 
 
 The development composite Action also accepts a directory under `files`, multiple presets (one per line), optional `exclude` patterns, and explicit `require-match: 'false'` when no-match should be acceptable. Use the default `true` for dedicated documentation checks.
 
+### Repository-wide audit (development main)
+
+Run a version-pinned audit of Markdown and MDX in a checkout, with structured shell parsing enabled:
+
+~~~bash
+python -m docflags audit --preset gh-2.108.0 --preset kubectl-1.35 --preset helm-3.17.3 --preset docker-27.5.1 --shell-mode structured --format markdown
+~~~
+
+The structured parser supports a safe subset of shell pipelines, command chains, assignments, simple wrappers and known short-option clusters. It rejects dynamic shell constructs rather than executing them. The default conservative mode remains available.
+
+The adaptable catalog importer handles representative plain-text help from Cobra, kubectl, argparse, Click/Typer, Clap and GNU-style tools. It records versions, provenance and SHA-256 snapshots, rejecting mismatched or conflicting catalogs. It never runs CLI commands on your behalf. See [adaptable catalogs](docs/adaptable-catalogs.md).
+
+The audit separates matched, uncatalogued and ignored shell records; produces JSON, Markdown or SARIF reports; supports a minimum coverage gate; and allows reviewed baselines for new-findings-only checks. Baselines are tied to the effective catalog and shell mode. See [repository audit](docs/audit.md) and [CI audit workflow](docs/repository-audit.md).
+
 ## Try it in 30 seconds
 
 ~~~sh

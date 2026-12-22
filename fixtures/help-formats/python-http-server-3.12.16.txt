@@ -1,0 +1,8 @@
+usage: server.py [-h] [--cgi] [-b ADDRESS] [-p VERSION] [port]
+
+options:
+  --cgi                CGI.
+  -b ADDRESS, --bind ADDRESS
+                       Bind address.
+  -p VERSION, --protocol VERSION
+                       Protocol.

@@ -16,14 +16,39 @@ inputs:
     description: Optional glob patterns for recursively discovered paths, one per line.
     required: false
     default: ''
+  shell-mode:
+    description: Shell parsing mode (conservative or structured).
+    required: false
+    default: conservative
+  report-format:
+    description: Optional repository audit output (json, markdown, or sarif). When set, the action writes the report instead of default GitHub annotations.
+    required: false
+    default: ''
+  report-path:
+    description: A new report file path inside the checked-out project; required with report-format.
+    required: false
+    default: ''
+  baseline:
+    description: Optional prior DocFlags audit JSON report path; requires report-format.
+    required: false
+    default: ''
+  min-coverage:
+    description: Optional percentage of recognized command candidates that must match the selected catalogs; requires report-format.
+    required: false
+    default: ''
   require-match:
     description: Fail when none of the selected examples match the catalog (true or false).
     required: false
     default: 'true'
+outputs:
+  report-path:
+    description: Repository-relative report path when audit mode wrote a report.
+    value: ${{ steps.check.outputs.report-path }}
 runs:
   using: composite
   steps:
     - name: Check CLI examples
+      id: check
       shell: bash
       env:
         DOCFLAGS_ACTION: ${{ github.action_path }}
@@ -31,5 +56,10 @@ runs:
         DOCFLAGS_PRESET: ${{ inputs.preset }}
         DOCFLAGS_FILES: ${{ inputs.files }}
         DOCFLAGS_EXCLUDE: ${{ inputs.exclude }}
+        DOCFLAGS_SHELL_MODE: ${{ inputs.shell-mode }}
+        DOCFLAGS_REPORT_FORMAT: ${{ inputs.report-format }}
+        DOCFLAGS_REPORT_PATH: ${{ inputs.report-path }}
+        DOCFLAGS_BASELINE: ${{ inputs.baseline }}
+        DOCFLAGS_MIN_COVERAGE: ${{ inputs.min-coverage }}
         DOCFLAGS_REQUIRE_MATCH: ${{ inputs.require-match }}
       run: bash "$DOCFLAGS_ACTION/action.sh"

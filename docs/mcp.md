@@ -1,6 +1,6 @@
 # DocFlags MCP: check Markdown CLI snippets from an AI client
 
-DocFlags can run as a **local stdio MCP server**. It finds stale long options in fenced shell examples by comparing them against captured Cobra-style CLI help. It does not execute the commands, read arbitrary paths, open URLs or transmit the inputs. Your MCP client controls what inputs it sends and may keep its own logs.
+DocFlags can run as a **local stdio MCP server**. It finds stale long options in fenced shell examples by comparing them against captured, versioned CLI help. It does not execute the commands, read arbitrary paths, open URLs or transmit the inputs. Your MCP client controls what inputs it sends and may keep its own logs.
 
 ## Install from a checkout
 
@@ -45,8 +45,7 @@ tool does not infer a version from example text. Example payload:
 This checks both catalogued commands and returns the same report schema and
 Markdown/result limits as `lint_markdown`. Unknown presets and command-prefix
 overlap between selected versions produce an error. For another version or an
-uncatalogued command, pass captured help to `lint_markdown` instead. Neither
-tool executes examples, opens files or makes network calls.
+uncatalogued command, pass captured help to `lint_markdown` instead. Either lint tool also accepts optional `shell_mode: "structured"` for supported simple command chains and pipelines. The default is conservative. Neither tool executes examples, opens files or makes network calls.
 
 ## Maintainers: registry listing is not automatic
 

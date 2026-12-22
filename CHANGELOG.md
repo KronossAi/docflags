@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Support representative plain-text argparse, Click/Typer, Clap and GNU help alongside Cobra and kubectl, plus an offline hash-verified version/provenance catalog importer.
+- Offer structured shell mode through the CLI, composite Action and read-only MCP tools.
+
+- Add opt-in structured shell parsing, including simple command lists, pipelines, literal prefixes, and known short clusters without execution.
+- Add repository-wide audits with per-file and command coverage, JSON/Markdown/SARIF, verified baselines, and optional coverage gating.
+- Expose audit reports and structured shell mode in the composite GitHub Action.
+
 - Expand to 112 explicitly versioned command entries with documented provenance and representative help fixtures.
 - Match the longest known command prefix using a bounded number of lookups rather than scanning the entire catalog for each line.
 - Add read-only MCP tools to enumerate presets and lint Markdown against explicit built-in versions.

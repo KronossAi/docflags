@@ -1,0 +1,7 @@
+Usage: ls [OPTION]... [FILE]...
+GNU coreutils 9.7
+Options:
+      --block-size=SIZE     Block size.
+      --color[=WHEN]         Color.
+      --indicator-style=WORD Style.
+  -p, --indicator-style=slash

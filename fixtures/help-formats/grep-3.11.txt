@@ -1,0 +1,6 @@
+Usage: grep [OPTION]... PATTERNS [FILE]...
+GNU grep 3.11
+Options:
+  -e, --regexp=PATTERNS     Pattern.
+  -q, --quiet, --silent     Quiet.
+      --color[=WHEN]       Color.

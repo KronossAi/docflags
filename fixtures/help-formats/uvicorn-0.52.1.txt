@@ -1,0 +1,7 @@
+Usage: uvicorn [OPTIONS] APP
+Options:
+  --host TEXT                     Host.
+  --port INTEGER                  Port.
+  --loop [auto|asyncio|uvloop]     Loop.
+  --ws-per-message-deflate BOOLEAN
+  --access-log / --no-access-log  Access log.

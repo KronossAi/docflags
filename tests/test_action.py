@@ -1,8 +1,10 @@
 """Exercise the actual composite Action shell entry point."""
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,11 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(shutil.which("bash") and shutil.which("python"),
                      "composite Action requires Bash and Python")
 class ActionTests(unittest.TestCase):
-    def run_action(self, *, files="fixtures/valid.md", preset="", catalog="", require="true", exclude=""):
+    def run_action(self, *, files="fixtures/valid.md", preset="", catalog="", require="true", exclude="", shell_mode="conservative", report_format="", report_path="", baseline="", min_coverage="", cwd=ROOT):
         env = dict(os.environ, DOCFLAGS_ACTION=str(ROOT), DOCFLAGS_FILES=files,
                    DOCFLAGS_PRESET=preset, DOCFLAGS_CATALOG=catalog,
-                   DOCFLAGS_REQUIRE_MATCH=require, DOCFLAGS_EXCLUDE=exclude)
-        return subprocess.run(["bash", str(ROOT / "action.sh")], cwd=ROOT, env=env,
+                   DOCFLAGS_REQUIRE_MATCH=require, DOCFLAGS_EXCLUDE=exclude, DOCFLAGS_SHELL_MODE=shell_mode,
+                   DOCFLAGS_REPORT_FORMAT=report_format, DOCFLAGS_REPORT_PATH=report_path,
+                   DOCFLAGS_BASELINE=baseline, DOCFLAGS_MIN_COVERAGE=min_coverage)
+        env.pop("GITHUB_OUTPUT", None)
+        return subprocess.run(["bash", str(ROOT / "action.sh")], cwd=cwd, env=env,
                               capture_output=True, text=True, timeout=15)
 
     def test_existing_catalog(self):
@@ -39,6 +44,54 @@ class ActionTests(unittest.TestCase):
         result = self.run_action(preset="gh-2.46.0", files="fixtures", exclude="known-bugs.md")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("0 finding(s)", result.stdout)
+
+    def test_structured_mode_reports_chain_without_running_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            flag = root / "not-created"
+            doc = root / "example.md"
+            doc.write_text(
+                "```bash\n"
+                "gh pr list --reviewer @me && docker ps --all\n"
+                f"touch '{flag}'\n"
+                "```\n",
+                encoding="utf-8"
+            )
+            result = self.run_action(preset="gh-2.108.0\ndocker-27.5.1",
+                                     files=str(doc), shell_mode="structured")
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("unknown flag --reviewer", result.stdout)
+            self.assertIn("2 example(s) checked", result.stdout)
+            self.assertFalse(flag.exists())
+
+    def test_audit_report_preserved_on_finding_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "doc.md").write_text("```bash\ngh pr list --reviewer @me\n```\n")
+            result = self.run_action(preset="gh-2.108.0", files="doc.md", report_format="sarif",
+                                     report_path="report.sarif", cwd=root)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            report = root / "report.sarif"
+            data = json.loads(report.read_text())
+            self.assertEqual(data["version"], "2.1.0")
+            self.assertEqual(len(data["runs"][0]["results"]), 1)
+            previous = report.read_bytes()
+            result = self.run_action(preset="gh-2.108.0", files="doc.md", report_format="sarif",
+                                     report_path="report.sarif", cwd=root)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(previous, report.read_bytes())
+
+    def test_report_path_escape_and_options_without_audit_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "doc.md").write_text("```bash\ngh pr list\n```\n")
+            for path in ("../outside.json", str(root / "abs.json")):
+                result = self.run_action(preset="gh-2.108.0", files="doc.md",
+                                         report_format="json", report_path=path, cwd=root)
+                self.assertEqual(result.returncode, 2)
+            result = self.run_action(preset="gh-2.108.0", files="doc.md",
+                                     baseline="prior.json", cwd=root)
+            self.assertEqual(result.returncode, 2)
 
     def test_ambiguous_selection_and_invalid_boolean(self):
         result = self.run_action(preset="gh-2.46.0", catalog="fixtures/catalog.json")

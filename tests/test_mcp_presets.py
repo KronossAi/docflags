@@ -22,6 +22,13 @@ class PresetToolsTests(unittest.TestCase):
         self.assertEqual([f.suggestion for f in a.findings], ["--parents=false", "--all-namespaces"])
         self.assertEqual(lint_markdown_with_presets(EXAMPLE, ["kubectl-1.35"]).matched_examples, 0)
 
+    def test_structured_mode_is_opt_in(self):
+        text = "```bash\ngh pr list --reviewer @me && docker ps --all\n```"
+        self.assertEqual(lint_markdown_with_presets(text, ["gh-2.108.0", "docker-27.5.1"]).matched_examples, 0)
+        report = lint_markdown_with_presets(text, ["gh-2.108.0", "docker-27.5.1"], shell_mode="structured")
+        self.assertEqual(report.matched_examples, 2)
+        self.assertEqual([x.flag for x in report.findings], ["--reviewer"])
+
     def test_validation_caps_and_conflict(self):
         for text, presets in [("", []), ("", ["unknown"]), ("", SELECTION * 10),
                               ("x" * (MAX_MARKDOWN + 1), SELECTION)]:
@@ -59,6 +66,12 @@ class PresetToolsTests(unittest.TestCase):
                     self.assertEqual(checked.structuredContent["matched_examples"], 2)
                     self.assertEqual(checked.structuredContent["finding_count"], 2)
                     self.assertFalse(checked.structuredContent["truncated"])
+                    structured = await session.call_tool("lint_markdown_with_presets", {
+                        "markdown": "```bash\ngh pr list --reviewer @me && docker ps --all\n```",
+                        "presets": ["gh-2.108.0", "docker-27.5.1"], "shell_mode": "structured"})
+                    self.assertFalse(structured.isError)
+                    self.assertEqual(structured.structuredContent["matched_examples"], 2)
+                    self.assertEqual(structured.structuredContent["findings"][0]["flag"], "--reviewer")
                     prior = await session.call_tool(
                         "lint_markdown",
                         {"markdown": EXAMPLE, "help_snapshots": {

@@ -28,4 +28,4 @@ docflags = "docflags:main"
 docflags-mcp = "docflags_mcp:main"
 
 [tool.setuptools]
-py-modules = ["docflags", "docflags_presets", "docflags_mcp", "docflags_onboarding"]
+py-modules = ["docflags", "docflags_presets", "docflags_mcp", "docflags_onboarding", "docflags_shell", "docflags_report", "docflags_catalog", "docflags_help"]
