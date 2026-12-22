@@ -1,0 +1,72 @@
+name: Publish DocFlags MCP Registry metadata
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing reviewed release tag (vX.Y.Z), already available on PyPI"
+        required: true
+        default: "v1.1.0"
+      publish:
+        description: "Publish after validation (otherwise dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docflags-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish-metadata:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      MCP_PUBLISHER_VERSION: v1.8.41
+      MCP_PUBLISHER_SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ad546faf9ab2b69d66955821
+    steps:
+      - name: Validate release tag
+        run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+      - name: Verify published release matches the server manifest
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          manifest = json.loads(Path("server.json").read_text())
+          version = os.environ["RELEASE_TAG"][1:]
+          assert manifest["version"] == version
+          assert manifest["name"] == "io.github.kronossai/docflags"
+          packages = manifest["packages"]
+          assert len(packages) == 1
+          assert packages[0]["registryType"] == "pypi"
+          assert packages[0]["identifier"] == "docflags"
+          assert packages[0]["version"] == version
+          with urllib.request.urlopen(f"https://pypi.org/pypi/docflags/{version}/json", timeout=30) as f:
+              info = json.load(f)["info"]
+          assert info["version"] == version
+          assert f'mcp-name: {manifest["name"]}' in info["description"]
+          PY
+      - name: Download pinned upstream publisher and verify checksum
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" \
+            --output "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          echo "$MCP_PUBLISHER_SHA256  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
+      - name: Publish to the official registry using GitHub OIDC
+        if: inputs.publish
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc --registry=https://registry.modelcontextprotocol.io
+          "$RUNNER_TEMP/mcp-publisher" publish server.json
+          "$RUNNER_TEMP/mcp-publisher" logout
