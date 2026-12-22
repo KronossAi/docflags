@@ -6,7 +6,7 @@ on:
       tag:
         description: "Existing reviewed release tag (vX.Y.Z), already available on PyPI"
         required: true
-        default: "v1.1.0"
+        default: "v1.1.1"
       publish:
         description: "Publish after validation (otherwise dry run)"
         type: boolean
@@ -45,7 +45,7 @@ jobs:
           manifest = json.loads(Path("server.json").read_text())
           version = os.environ["RELEASE_TAG"][1:]
           assert manifest["version"] == version
-          assert manifest["name"] == "io.github.kronossai/docflags"
+          assert manifest["name"] == "io.github.KronossAi/docflags"
           packages = manifest["packages"]
           assert len(packages) == 1
           assert packages[0]["registryType"] == "pypi"
