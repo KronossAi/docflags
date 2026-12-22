@@ -1,6 +1,6 @@
 # Targeted CLI documentation audit: Helm list and GitHub PR review filters
 
-**Result:** DocFlags v1.1.1 identified two flag corrections validated against actual CLI help and official documentation in public documentation. Neither patch was submitted upstream, and no adoption or maintainer endorsement is claimed.
+**Result:** DocFlags v1.1.1 identified two flag corrections validated against actual CLI help and official documentation in public documentation. Both corrections were reported upstream as documentation issues; no patch merge, adoption or maintainer endorsement is claimed.
 
 ## Scope and method
 
@@ -47,7 +47,7 @@ The skill attempts to list open PRs needing the logged-in user's review. The cap
 
 The document did not pin the GitHub CLI version. DocFlags reported two matched commands and one finding using actual 2.46.0 help, then two matched commands and no findings after the edit. The search service's results were not exercised. This validation is a spelling and documented-intent check, not an authenticated GitHub integration test.
 
-Both candidate documents were confirmed identical to their corresponding default-branch files at inspection time. Each project's public contribution guide welcomes documentation improvements ([awesome-kubernetes](https://github.com/bhagirath00/awesome-kubernetes/blob/main/CONTRIBUTING.md), [club-unison](https://github.com/chronista-club/club-unison/blob/main/CONTRIBUTING.md)). Issue and PR searches did not identify duplicate reports for these corrections. Neither correction was submitted.
+Both candidate documents were confirmed identical to their corresponding default-branch files at inspection time. Each project's public contribution guide welcomes documentation improvements ([awesome-kubernetes](https://github.com/bhagirath00/awesome-kubernetes/blob/main/CONTRIBUTING.md), [club-unison](https://github.com/chronista-club/club-unison/blob/main/CONTRIBUTING.md)). Issue and PR searches did not identify duplicate reports for these corrections. Both corrections were reported upstream: [awesome-kubernetes #3](https://github.com/bhagirath00/awesome-kubernetes/issues/3) and [club-unison #154](https://github.com/chronista-club/club-unison/issues/154), opened on December 22, 2026 after the audit.
 
 ## Reproduce the two focused results
 
@@ -104,6 +104,6 @@ The broader sample was an exploratory scan, not a fully reproducible benchmark; 
 - The presets are explicitly version-scoped and cover only selected commands. Version skew, intentionally historical examples, deprecated or hidden options and forwarded arguments can produce false positives. A zero result does not mean a file is correct.
 - Inline code, some indented fences, promptless console samples, command substitutions and control syntax are skipped by the current scanner; seven retrieved documents had no matching supported examples.
 - The lint checks only recognized flag names and approximate argument structure. Search-query semantics, cluster state, authentication, deployment behavior and end-to-end command execution were not tested.
-- All suggested edits were tested in copies. No third-party repository was modified or contacted.
+- All suggested edits were tested in copies. No third-party repository files were modified; the two documentation issues linked above were filed after testing.
 
 *Disclosure: AI assisted the audit and preparation of this report. The findings were checked with actual CLI help and official documentation/source, as described above.*
