@@ -3,6 +3,8 @@ import re
 from dataclasses import dataclass
 
 from docflags import parse_help, source_lint
+from docflags_onboarding import merge_presets
+from docflags_presets import PRESETS, load_preset
 
 MAX_MARKDOWN = 64_000
 MAX_HELP_TOTAL = 96_000
@@ -29,6 +31,52 @@ class Report:
     truncated: bool
 
 
+def _validate_markdown(markdown):
+    if not isinstance(markdown, str) or len(markdown) > MAX_MARKDOWN:
+        raise ValueError(f"markdown must be text of at most {MAX_MARKDOWN} characters")
+    if any(len(line) > MAX_LINE for line in markdown.splitlines()):
+        raise ValueError(f"markdown lines must not exceed {MAX_LINE} characters")
+
+
+def _lint(markdown, specs):
+    findings, matched = source_lint(markdown, dict(sorted(specs.items())))
+    return Report(matched, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
+                  len(findings) > MAX_RESULTS)
+
+
+@dataclass
+class Preset:
+    name: str
+    commands: list[str]
+
+
+@dataclass
+class PresetCatalog:
+    presets: list[Preset]
+
+
+def list_presets() -> PresetCatalog:
+    """List the available versioned presets and the exact command prefixes they cover."""
+    return PresetCatalog([Preset(name, sorted(metadata["commands"]))
+                          for name, metadata in sorted(PRESETS.items())])
+
+
+def lint_markdown_with_presets(markdown: str, presets: list[str]) -> Report:
+    """Check fenced shell snippets against explicitly selected versioned presets.
+
+    Use list_presets to discover names and coverage. Distinct selected presets
+    must not cover the same command; versions are not detected automatically.
+    Zero matched_examples means nothing was checked, not that examples are valid.
+    This tool never executes examples, reads files, or sends network requests.
+    """
+    _validate_markdown(markdown)
+    if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
+        raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
+    if any(not isinstance(name, str) or name not in PRESETS for name in presets):
+        raise ValueError("unknown preset; call list_presets to show available versions")
+    return _lint(markdown, merge_presets(presets, load_preset))
+
+
 def lint_markdown(markdown: str, help_snapshots: dict[str, str]) -> Report:
     """Check fenced Markdown shell snippets against pasted Cobra-style CLI help.
 
@@ -37,10 +85,7 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str]) -> Report:
     Zero matched_examples means nothing was checked, not that examples are valid.
     This tool never runs examples, reads files, or sends network requests.
     """
-    if not isinstance(markdown, str) or len(markdown) > MAX_MARKDOWN:
-        raise ValueError(f"markdown must be text of at most {MAX_MARKDOWN} characters")
-    if any(len(line) > MAX_LINE for line in markdown.splitlines()):
-        raise ValueError(f"markdown lines must not exceed {MAX_LINE} characters")
+    _validate_markdown(markdown)
     if not isinstance(help_snapshots, dict) or not 1 <= len(help_snapshots) <= MAX_SNAPSHOTS:
         raise ValueError(f"provide 1–{MAX_SNAPSHOTS} help snapshots")
     specs = {}
@@ -60,9 +105,7 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str]) -> Report:
         except ValueError as exc:
             raise ValueError(f"{command}: {exc}") from exc
         specs[tuple(command.split())] = flags
-    findings, matched = source_lint(markdown, dict(sorted(specs.items())))
-    return Report(matched, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
-                  len(findings) > MAX_RESULTS)
+    return _lint(markdown, specs)
 
 
 def create_server():
@@ -70,11 +113,12 @@ def create_server():
     from mcp.types import ToolAnnotations
 
     server = FastMCP("DocFlags")
-    server.add_tool(
-        lint_markdown,
-        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
-                                    idempotentHint=True, openWorldHint=False),
-    )
+    for tool in (lint_markdown, list_presets, lint_markdown_with_presets):
+        server.add_tool(
+            tool,
+            annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                        idempotentHint=True, openWorldHint=False),
+        )
     return server
 
 

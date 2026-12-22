@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Expand to 112 explicitly versioned command entries with documented provenance and representative help fixtures.
+- Match the longest known command prefix using a bounded number of lookups rather than scanning the entire catalog for each line.
+- Add read-only MCP tools to enumerate presets and lint Markdown against explicit built-in versions.
+
+- Parse native kubectl option declarations and inherited global option snapshots; support explicit command-only console fences.
+- Create custom catalogs from trusted local help files without command execution or overwrites.
+- Recursively discover Markdown and MDX files with exclusion patterns; combine non-overlapping versioned presets.
+- GitHub Action supports directory scans, multiple versioned presets, exclusions, and optional no-match behavior.
+
 - Recognize explicit boolean options such as `--name-only[=true|false]` in GitHub CLI help.
 - Stop linting Docker options at the image or container argument for `docker run` and `docker exec`, including their `docker container` aliases.
 - Add the Helm 3.17.2 install preset, checked against the official versioned executable.

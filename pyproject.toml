@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docflags"
-version = "1.1.1"
+version = "1.2.0"
 description = "Catch stale CLI flags in Markdown examples without running the examples."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,4 +28,4 @@ docflags = "docflags:main"
 docflags-mcp = "docflags_mcp:main"
 
 [tool.setuptools]
-py-modules = ["docflags", "docflags_presets", "docflags_mcp"]
+py-modules = ["docflags", "docflags_presets", "docflags_mcp", "docflags_onboarding"]

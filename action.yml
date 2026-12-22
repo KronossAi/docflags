@@ -6,12 +6,20 @@ inputs:
     required: false
     default: ''
   preset:
-    description: Explicit versioned built-in catalog (specify this or catalog).
+    description: One or more explicit versioned built-in catalogs, one per line (specify this or catalog).
     required: false
     default: ''
   files:
-    description: Markdown paths relative to the checked-out project, one per line.
+    description: Markdown files or directories relative to the checked-out project, one per line.
     required: true
+  exclude:
+    description: Optional glob patterns for recursively discovered paths, one per line.
+    required: false
+    default: ''
+  require-match:
+    description: Fail when none of the selected examples match the catalog (true or false).
+    required: false
+    default: 'true'
 runs:
   using: composite
   steps:
@@ -22,4 +30,6 @@ runs:
         DOCFLAGS_CATALOG: ${{ inputs.catalog }}
         DOCFLAGS_PRESET: ${{ inputs.preset }}
         DOCFLAGS_FILES: ${{ inputs.files }}
+        DOCFLAGS_EXCLUDE: ${{ inputs.exclude }}
+        DOCFLAGS_REQUIRE_MATCH: ${{ inputs.require-match }}
       run: bash "$DOCFLAGS_ACTION/action.sh"

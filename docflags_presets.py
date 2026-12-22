@@ -97,6 +97,1140 @@ PRESETS = {
 }
 
 
+# Extended catalogs; existing entries above are intentionally preserved.
+# See fixtures/presets/README.md for capture and reconstruction provenance.
+_EXTENDED_PRESETS = {
+    'gh-2.108.0': {
+        "sources": {
+            'gh pr list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr create': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr edit': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr diff': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr checks': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr merge': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr checkout': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr review': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr close': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr reopen': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh pr comment': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue create': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue edit': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue close': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue reopen': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh issue comment': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run watch': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run rerun': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run cancel': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh run download': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh workflow run': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh workflow view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh workflow list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh release list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh release view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh release create': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh release upload': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh release download': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh repo create': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh repo list': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh repo view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh repo edit': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh search prs': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh search issues': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+            'gh ruleset view': (
+                'https://github.com/cli/cli/releases/tag/v2.108.0',
+                'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+            ),
+        },
+        "commands": {
+            'gh pr list': """
+                app= a:assignee= A:author= B:base= d:draft H:head= q:jq= json= l:label= L:limit=
+                S:search= s:state= t:template= w:web help R:repo=
+            """,
+            'gh pr view': """
+                c:comments q:jq= json= t:template= w:web help R:repo=
+            """,
+            'gh pr create': """
+                a:assignee= attach= B:base= b:body= F:body-file= d:draft dry-run e:editor f:fill
+                fill-first fill-verbose H:head= l:label= m:milestone= no-maintainer-edit p:project=
+                recover= r:reviewer= T:template= t:title= w:web help R:repo=
+            """,
+            'gh pr edit': """
+                add-assignee= add-label= add-project= add-reviewer= attach= B:base= b:body=
+                F:body-file= m:milestone= remove-assignee= remove-label= remove-milestone
+                remove-project= remove-reviewer= t:title= help R:repo=
+            """,
+            'gh pr diff': """
+                allow-escape-sequences color= e:exclude= name-only patch w:web help R:repo=
+            """,
+            'gh pr checks': """
+                fail-fast i:interval= q:jq= json= required t:template= watch w:web help R:repo=
+            """,
+            'gh pr merge': """
+                admin A:author-email= auto b:body= F:body-file= d:delete-branch disable-auto
+                match-head-commit= m:merge r:rebase s:squash t:subject= help R:repo=
+            """,
+            'gh pr checkout': """
+                b:branch= detach f:force recurse-submodules worktree= help R:repo=
+            """,
+            'gh pr review': """
+                a:approve attach= b:body= F:body-file= c:comment r:request-changes help R:repo=
+            """,
+            'gh pr close': """
+                c:comment= d:delete-branch help R:repo=
+            """,
+            'gh pr reopen': """
+                c:comment= help R:repo=
+            """,
+            'gh pr comment': """
+                attach= b:body= F:body-file= create-if-none delete-last edit-last e:editor w:web yes
+                help R:repo=
+            """,
+            'gh issue list': """
+                app= a:assignee= A:author= q:jq= json= l:label= L:limit= mention= m:milestone=
+                S:search= s:state= t:template= type= w:web help R:repo=
+            """,
+            'gh issue view': """
+                c:comments q:jq= json= t:template= w:web help R:repo=
+            """,
+            'gh issue create': """
+                a:assignee= attach= blocked-by= blocking= b:body= F:body-file= e:editor l:label=
+                m:milestone= parent= p:project= recover= T:template= t:title= type= w:web help R:repo=
+            """,
+            'gh issue edit': """
+                add-assignee= add-blocked-by= add-blocking= add-label= add-project= add-sub-issue=
+                attach= b:body= F:body-file= m:milestone= parent= remove-assignee= remove-blocked-by=
+                remove-blocking= remove-label= remove-milestone remove-parent remove-project=
+                remove-sub-issue= remove-type t:title= type= help R:repo=
+            """,
+            'gh issue close': """
+                c:comment= duplicate-of= r:reason= help R:repo=
+            """,
+            'gh issue reopen': """
+                c:comment= help R:repo=
+            """,
+            'gh issue comment': """
+                attach= b:body= F:body-file= create-if-none delete-last edit-last e:editor w:web yes
+                help R:repo=
+            """,
+            'gh run list': """
+                a:all b:branch= c:commit= created= e:event= q:jq= json= L:limit= s:status= t:template=
+                u:user= w:workflow= help R:repo=
+            """,
+            'gh run view': """
+                a:attempt= exit-status j:job= q:jq= json= log log-failed t:template= v:verbose w:web
+                help R:repo=
+            """,
+            'gh run watch': """
+                compact exit-status i:interval= help R:repo=
+            """,
+            'gh run rerun': """
+                d:debug failed j:job= help R:repo=
+            """,
+            'gh run cancel': """
+                force help R:repo=
+            """,
+            'gh run download': """
+                D:dir= n:name= p:pattern= help R:repo=
+            """,
+            'gh workflow run': """
+                F:field= json f:raw-field= r:ref= help R:repo=
+            """,
+            'gh workflow view': """
+                r:ref= w:web y:yaml help R:repo=
+            """,
+            'gh workflow list': """
+                a:all q:jq= json= L:limit= t:template= help R:repo=
+            """,
+            'gh release list': """
+                exclude-drafts exclude-pre-releases q:jq= json= L:limit= O:order= t:template= help
+                R:repo=
+            """,
+            'gh release view': """
+                q:jq= json= t:template= w:web help R:repo=
+            """,
+            'gh release create': """
+                discussion-category= d:draft fail-on-no-commits generate-notes latest n:notes=
+                F:notes-file= notes-from-tag notes-start-tag= p:prerelease target= t:title= verify-tag
+                help R:repo=
+            """,
+            'gh release upload': """
+                clobber help R:repo=
+            """,
+            'gh release download': """
+                allow-escape-sequences A:archive= clobber D:dir= O:output= p:pattern= skip-existing
+                help R:repo=
+            """,
+            'gh repo create': """
+                add-readme c:clone d:description= disable-issues disable-wiki g:gitignore=
+                hash-algorithm= h:homepage= include-all-branches internal l:license= private public
+                push r:remote= s:source= t:team= p:template= help
+            """,
+            'gh repo list': """
+                archived fork q:jq= json= l:language= L:limit= no-archived source t:template= topic=
+                visibility= help
+            """,
+            'gh repo view': """
+                b:branch= q:jq= json= t:template= w:web help
+            """,
+            'gh repo edit': """
+                accept-visibility-change-consequences add-topic= allow-forking allow-update-branch
+                default-branch= delete-branch-on-merge d:description= enable-advanced-security
+                enable-auto-merge enable-discussions enable-issues enable-merge-commit enable-projects
+                enable-rebase-merge enable-secret-scanning enable-secret-scanning-push-protection
+                enable-squash-merge enable-wiki h:homepage= remove-topic= squash-merge-commit-message=
+                template visibility= help
+            """,
+            'gh search prs': """
+                app= archived assignee= author= B:base= checks= closed= commenter= comments= created=
+                draft H:head= interactions= involves= q:jq= json= label= language= L:limit= locked
+                match= mentions= merged merged-at= milestone= no-assignee no-label no-milestone
+                no-project order= owner= project= reactions= R:repo= review= review-requested=
+                reviewed-by= sort= state= team-mentions= t:template= updated= visibility= w:web help
+            """,
+            'gh search issues': """
+                app= archived assignee= author= closed= commenter= comments= created= include-prs
+                interactions= involves= q:jq= json= label= language= L:limit= locked match= mentions=
+                milestone= no-assignee no-label no-milestone no-project order= owner= project=
+                reactions= R:repo= search-type= sort= state= team-mentions= t:template= updated=
+                visibility= w:web help
+            """,
+            'gh ruleset view': """
+                o:org= p:parents w:web help R:repo=
+            """,
+        },
+    },
+    'helm-3.17.3': {
+        "sources": {
+            'helm install': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm upgrade': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm template': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm lint': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm status': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm history': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm rollback': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm uninstall': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm show values': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm repo add': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm repo list': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm repo update': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm search repo': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm dependency update': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm dependency build': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm pull': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm package': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm test': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm get values': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+            'helm get manifest': (
+                'https://github.com/helm/helm/releases/tag/v3.17.3',
+                'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+            ),
+        },
+        "commands": {
+            'helm install': """
+                atomic ca-file= cert-file= create-namespace dependency-update description= devel
+                disable-openapi-validation dry-run enable-dns force g:generate-name h:help hide-notes
+                hide-secret insecure-skip-tls-verify key-file= keyring= l:labels= name-template=
+                no-hooks o:output= pass-credentials password= plain-http post-renderer=
+                post-renderer-args= render-subchart-notes replace repo= set= set-file= set-json=
+                set-literal= set-string= skip-crds skip-schema-validation take-ownership timeout=
+                username= f:values= verify version= wait wait-for-jobs burst-limit= debug
+                kube-apiserver= kube-as-group= kube-as-user= kube-ca-file= kube-context=
+                kube-insecure-skip-tls-verify kube-tls-server-name= kube-token= kubeconfig=
+                n:namespace= qps= registry-config= repository-cache= repository-config=
+            """,
+            'helm upgrade': """
+                atomic ca-file= cert-file= cleanup-on-fail create-namespace dependency-update
+                description= devel disable-openapi-validation dry-run enable-dns force h:help
+                hide-notes hide-secret history-max= insecure-skip-tls-verify i:install key-file=
+                keyring= l:labels= no-hooks o:output= pass-credentials password= plain-http
+                post-renderer= post-renderer-args= render-subchart-notes repo= reset-then-reuse-values
+                reset-values reuse-values set= set-file= set-json= set-literal= set-string= skip-crds
+                skip-schema-validation take-ownership timeout= username= f:values= verify version=
+                wait wait-for-jobs burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm template': """
+                a:api-versions= atomic ca-file= cert-file= create-namespace dependency-update
+                description= devel disable-openapi-validation dry-run enable-dns force g:generate-name
+                h:help hide-notes include-crds insecure-skip-tls-verify is-upgrade key-file= keyring=
+                kube-version= l:labels= name-template= no-hooks output-dir= pass-credentials password=
+                plain-http post-renderer= post-renderer-args= release-name render-subchart-notes
+                replace repo= set= set-file= set-json= set-literal= set-string= s:show-only= skip-crds
+                skip-schema-validation skip-tests take-ownership timeout= username= validate f:values=
+                verify version= wait wait-for-jobs burst-limit= debug kube-apiserver= kube-as-group=
+                kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm lint': """
+                h:help kube-version= quiet set= set-file= set-json= set-literal= set-string=
+                skip-schema-validation strict f:values= with-subcharts burst-limit= debug
+                kube-apiserver= kube-as-group= kube-as-user= kube-ca-file= kube-context=
+                kube-insecure-skip-tls-verify kube-tls-server-name= kube-token= kubeconfig=
+                n:namespace= qps= registry-config= repository-cache= repository-config=
+            """,
+            'helm status': """
+                h:help o:output= revision= show-desc show-resources burst-limit= debug kube-apiserver=
+                kube-as-group= kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm history': """
+                h:help max= o:output= burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm rollback': """
+                cleanup-on-fail dry-run force h:help history-max= no-hooks recreate-pods timeout= wait
+                wait-for-jobs burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm uninstall': """
+                cascade= description= dry-run h:help ignore-not-found keep-history no-hooks timeout=
+                wait burst-limit= debug kube-apiserver= kube-as-group= kube-as-user= kube-ca-file=
+                kube-context= kube-insecure-skip-tls-verify kube-tls-server-name= kube-token=
+                kubeconfig= n:namespace= qps= registry-config= repository-cache= repository-config=
+            """,
+            'helm show values': """
+                ca-file= cert-file= devel h:help insecure-skip-tls-verify jsonpath= key-file= keyring=
+                pass-credentials password= plain-http repo= username= verify version= burst-limit=
+                debug kube-apiserver= kube-as-group= kube-as-user= kube-ca-file= kube-context=
+                kube-insecure-skip-tls-verify kube-tls-server-name= kube-token= kubeconfig=
+                n:namespace= qps= registry-config= repository-cache= repository-config=
+            """,
+            'helm repo add': """
+                allow-deprecated-repos ca-file= cert-file= force-update h:help
+                insecure-skip-tls-verify key-file= no-update pass-credentials password= password-stdin
+                username= burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm repo list': """
+                h:help o:output= burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm repo update': """
+                fail-on-repo-update-fail h:help burst-limit= debug kube-apiserver= kube-as-group=
+                kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm search repo': """
+                devel fail-on-no-result h:help max-col-width= o:output= r:regexp version= l:versions
+                burst-limit= debug kube-apiserver= kube-as-group= kube-as-user= kube-ca-file=
+                kube-context= kube-insecure-skip-tls-verify kube-tls-server-name= kube-token=
+                kubeconfig= n:namespace= qps= registry-config= repository-cache= repository-config=
+            """,
+            'helm dependency update': """
+                ca-file= cert-file= h:help insecure-skip-tls-verify key-file= keyring= password=
+                plain-http skip-refresh username= verify burst-limit= debug kube-apiserver=
+                kube-as-group= kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm dependency build': """
+                ca-file= cert-file= h:help insecure-skip-tls-verify key-file= keyring= password=
+                plain-http skip-refresh username= verify burst-limit= debug kube-apiserver=
+                kube-as-group= kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm pull': """
+                ca-file= cert-file= d:destination= devel h:help insecure-skip-tls-verify key-file=
+                keyring= pass-credentials password= plain-http prov repo= untar untardir= username=
+                verify version= burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+            'helm package': """
+                app-version= ca-file= cert-file= u:dependency-update d:destination= h:help
+                insecure-skip-tls-verify key= key-file= keyring= passphrase-file= password= plain-http
+                sign username= version= burst-limit= debug kube-apiserver= kube-as-group=
+                kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm test': """
+                filter= h:help hide-notes logs timeout= burst-limit= debug kube-apiserver=
+                kube-as-group= kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm get values': """
+                a:all h:help o:output= revision= burst-limit= debug kube-apiserver= kube-as-group=
+                kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps= registry-config=
+                repository-cache= repository-config=
+            """,
+            'helm get manifest': """
+                h:help revision= burst-limit= debug kube-apiserver= kube-as-group= kube-as-user=
+                kube-ca-file= kube-context= kube-insecure-skip-tls-verify kube-tls-server-name=
+                kube-token= kubeconfig= n:namespace= qps= registry-config= repository-cache=
+                repository-config=
+            """,
+        },
+    },
+    'kubectl-1.35': {
+        "sources": {
+            'kubectl get': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_get/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl describe': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_describe/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl logs': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl exec': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl port-forward': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl apply': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl replace': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_replace/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl delete': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl patch': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_patch/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl scale': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl annotate': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_annotate/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl label': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_label/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl wait': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl rollout status': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout_status/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl rollout restart': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout_restart/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl rollout history': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout_history/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl rollout undo': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout_undo/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl create deployment': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create_deployment/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl create namespace': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create_namespace/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl create secret generic': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create_secret_generic/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl create configmap': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create_configmap/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl config use-context': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config_use-context/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl config get-contexts': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config_get-contexts/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl config current-context': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config_current-context/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl top pod': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top_pod/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl top node': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top_node/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl cordon': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_cordon/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl uncordon': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_uncordon/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+            'kubectl drain': (
+                'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+                'https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+                'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+            ),
+        },
+        "commands": {
+            'kubectl get': """
+                A:all-namespaces allow-missing-template-keys chunk-size= field-selector= f:filename=
+                ignore-not-found k:kustomize= L:label-columns= no-headers o:output=
+                output-watch-events raw= R:recursive l:selector= server-print show-kind show-labels
+                show-managed-fields sort-by= subresource= template= w:watch watch-only as= as-group=
+                as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl describe': """
+                A:all-namespaces chunk-size= f:filename= k:kustomize= R:recursive l:selector=
+                show-events as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl logs': """
+                all-containers all-pods c:container= f:follow ignore-errors
+                insecure-skip-tls-verify-backend limit-bytes= max-log-requests= pod-running-timeout=
+                prefix p:previous l:selector= since= since-time= tail= timestamps as= as-group=
+                as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl exec': """
+                c:container= f:filename= pod-running-timeout= q:quiet i:stdin t:tty as= as-group=
+                as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl port-forward': """
+                address= pod-running-timeout= as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl apply': """
+                all allow-missing-template-keys cascade dry-run field-manager= f:filename= force
+                force-conflicts grace-period= k:kustomize= openapi-patch o:output= overwrite prune
+                prune-allowlist= R:recursive l:selector= server-side show-managed-fields subresource=
+                template= timeout= validate wait as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl replace': """
+                allow-missing-template-keys cascade dry-run field-manager= f:filename= force
+                grace-period= k:kustomize= o:output= raw= R:recursive save-config show-managed-fields
+                subresource= template= timeout= validate wait as= as-group= as-uid= as-user-extra=
+                cache-dir= certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl delete': """
+                all A:all-namespaces cascade dry-run field-selector= f:filename= force grace-period=
+                ignore-not-found i:interactive k:kustomize= now o:output= raw= R:recursive l:selector=
+                timeout= wait as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl patch': """
+                allow-missing-template-keys dry-run field-manager= f:filename= k:kustomize= local
+                o:output= p:patch= patch-file= R:recursive show-managed-fields subresource= template=
+                type= as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl scale': """
+                all allow-missing-template-keys current-replicas= dry-run f:filename= k:kustomize=
+                o:output= R:recursive replicas= resource-version= l:selector= show-managed-fields
+                template= timeout= as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl annotate': """
+                all A:all-namespaces allow-missing-template-keys dry-run field-manager=
+                field-selector= f:filename= k:kustomize= list local o:output= overwrite R:recursive
+                resource-version= l:selector= show-managed-fields template= as= as-group= as-uid=
+                as-user-extra= cache-dir= certificate-authority= client-certificate= client-key=
+                cluster= context= disable-compression insecure-skip-tls-verify kubeconfig= kuberc=
+                log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl label': """
+                all A:all-namespaces allow-missing-template-keys dry-run field-manager=
+                field-selector= f:filename= k:kustomize= list local o:output= overwrite R:recursive
+                resource-version= l:selector= show-managed-fields template= as= as-group= as-uid=
+                as-user-extra= cache-dir= certificate-authority= client-certificate= client-key=
+                cluster= context= disable-compression insecure-skip-tls-verify kubeconfig= kuberc=
+                log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl wait': """
+                all A:all-namespaces allow-missing-template-keys field-selector= f:filename= for=
+                local o:output= R:recursive l:selector= show-managed-fields template= timeout= as=
+                as-group= as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl rollout status': """
+                f:filename= k:kustomize= R:recursive revision= l:selector= timeout= w:watch as=
+                as-group= as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl rollout restart': """
+                allow-missing-template-keys field-manager= f:filename= k:kustomize= o:output=
+                R:recursive l:selector= show-managed-fields template= as= as-group= as-uid=
+                as-user-extra= cache-dir= certificate-authority= client-certificate= client-key=
+                cluster= context= disable-compression insecure-skip-tls-verify kubeconfig= kuberc=
+                log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl rollout history': """
+                allow-missing-template-keys f:filename= k:kustomize= o:output= R:recursive revision=
+                l:selector= show-managed-fields template= as= as-group= as-uid= as-user-extra=
+                cache-dir= certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl rollout undo': """
+                allow-missing-template-keys dry-run f:filename= k:kustomize= o:output= R:recursive
+                l:selector= show-managed-fields template= to-revision= as= as-group= as-uid=
+                as-user-extra= cache-dir= certificate-authority= client-certificate= client-key=
+                cluster= context= disable-compression insecure-skip-tls-verify kubeconfig= kuberc=
+                log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl create deployment': """
+                allow-missing-template-keys dry-run field-manager= image= o:output= port= r:replicas=
+                save-config show-managed-fields template= validate as= as-group= as-uid=
+                as-user-extra= cache-dir= certificate-authority= client-certificate= client-key=
+                cluster= context= disable-compression insecure-skip-tls-verify kubeconfig= kuberc=
+                log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl create namespace': """
+                allow-missing-template-keys dry-run field-manager= o:output= save-config
+                show-managed-fields template= validate as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl create secret generic': """
+                allow-missing-template-keys append-hash dry-run field-manager= from-env-file=
+                from-file= from-literal= o:output= save-config show-managed-fields template= type=
+                validate as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl create configmap': """
+                allow-missing-template-keys append-hash dry-run field-manager= from-env-file=
+                from-file= from-literal= o:output= save-config show-managed-fields template= validate
+                as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl config use-context': """
+                as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl config get-contexts': """
+                no-headers o:output= as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl config current-context': """
+                as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+                client-certificate= client-key= cluster= context= disable-compression
+                insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency= match-server-version
+                n:namespace= password= profile= profile-output= request-timeout= s:server=
+                tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl top pod': """
+                A:all-namespaces containers field-selector= no-headers l:selector= show-swap sort-by=
+                sum use-protocol-buffers as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl top node': """
+                no-headers l:selector= show-capacity show-swap sort-by= use-protocol-buffers as=
+                as-group= as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+            'kubectl cordon': """
+                dry-run l:selector= as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl uncordon': """
+                dry-run l:selector= as= as-group= as-uid= as-user-extra= cache-dir=
+                certificate-authority= client-certificate= client-key= cluster= context=
+                disable-compression insecure-skip-tls-verify kubeconfig= kuberc= log-flush-frequency=
+                match-server-version n:namespace= password= profile= profile-output= request-timeout=
+                s:server= tls-server-name= token= user= username= v:v= vmodule= warnings-as-errors
+                h:help
+            """,
+            'kubectl drain': """
+                chunk-size= delete-emptydir-data disable-eviction dry-run force grace-period=
+                ignore-daemonsets pod-selector= l:selector= skip-wait-for-delete-timeout= timeout= as=
+                as-group= as-uid= as-user-extra= cache-dir= certificate-authority= client-certificate=
+                client-key= cluster= context= disable-compression insecure-skip-tls-verify kubeconfig=
+                kuberc= log-flush-frequency= match-server-version n:namespace= password= profile=
+                profile-output= request-timeout= s:server= tls-server-name= token= user= username=
+                v:v= vmodule= warnings-as-errors h:help
+            """,
+        },
+    },
+    'docker-27.5.1': {
+        "sources": {
+            'docker pull': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/pull.md',
+            ),
+            'docker push': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/push.md',
+            ),
+            'docker images': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/images.md',
+            ),
+            'docker login': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/login.md',
+            ),
+            'docker logs': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/logs.md',
+            ),
+            'docker inspect': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/inspect.md',
+            ),
+            'docker rm': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/rm.md',
+            ),
+            'docker rmi': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/rmi.md',
+            ),
+            'docker stop': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/stop.md',
+            ),
+            'docker start': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/start.md',
+            ),
+            'docker restart': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/restart.md',
+            ),
+            'docker run': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/run.md',
+            ),
+            'docker exec': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/exec.md',
+            ),
+            'docker network create': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/network_create.md',
+            ),
+            'docker network ls': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/network_ls.md',
+            ),
+            'docker volume create': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/volume_create.md',
+            ),
+            'docker volume ls': (
+                'https://github.com/docker/cli/blob/v27.5.1/docs/reference/commandline/volume_ls.md',
+            ),
+        },
+        "commands": {
+            'docker pull': """
+                a:all-tags disable-content-trust platform= q:quiet help
+            """,
+            'docker push': """
+                a:all-tags disable-content-trust platform= q:quiet help
+            """,
+            'docker images': """
+                a:all digests f:filter= format= no-trunc q:quiet tree help
+            """,
+            'docker login': """
+                p:password= password-stdin u:username= help
+            """,
+            'docker logs': """
+                details f:follow since= n:tail= t:timestamps until= help
+            """,
+            'docker inspect': """
+                f:format= s:size type= help
+            """,
+            'docker rm': """
+                f:force l:link v:volumes help
+            """,
+            'docker rmi': """
+                f:force no-prune help
+            """,
+            'docker stop': """
+                s:signal= t:time= help
+            """,
+            'docker start': """
+                a:attach checkpoint= checkpoint-dir= detach-keys= i:interactive help
+            """,
+            'docker restart': """
+                s:signal= t:time= help
+            """,
+            'docker run': """
+                add-host= annotation= a:attach= blkio-weight= blkio-weight-device= cap-add= cap-drop=
+                cgroup-parent= cgroupns= cidfile= cpu-count= cpu-percent= cpu-period= cpu-quota=
+                cpu-rt-period= cpu-rt-runtime= c:cpu-shares= cpus= cpuset-cpus= cpuset-mems= d:detach
+                detach-keys= device= device-cgroup-rule= device-read-bps= device-read-iops=
+                device-write-bps= device-write-iops= disable-content-trust dns= dns-option=
+                dns-search= domainname= entrypoint= e:env= env-file= expose= gpus= group-add=
+                health-cmd= health-interval= health-retries= health-start-interval=
+                health-start-period= health-timeout= help h:hostname= init i:interactive
+                io-maxbandwidth= io-maxiops= ip= ip6= ipc= isolation= kernel-memory= l:label=
+                label-file= link= link-local-ip= log-driver= log-opt= mac-address= m:memory=
+                memory-reservation= memory-swap= memory-swappiness= mount= name= network=
+                network-alias= no-healthcheck oom-kill-disable oom-score-adj= pid= pids-limit=
+                platform= privileged p:publish= P:publish-all pull= q:quiet read-only restart= rm
+                runtime= security-opt= shm-size= sig-proxy stop-signal= stop-timeout= storage-opt=
+                sysctl= tmpfs= t:tty ulimit= u:user= userns= uts= v:volume= volume-driver=
+                volumes-from= w:workdir= help
+            """,
+            'docker exec': """
+                d:detach detach-keys= e:env= env-file= i:interactive privileged t:tty u:user=
+                w:workdir= help
+            """,
+            'docker network create': """
+                attachable aux-address= config-from= config-only d:driver= gateway= ingress internal
+                ip-range= ipam-driver= ipam-opt= ipv6 label= o:opt= scope= subnet= gateway= ip-range=
+                internal= ipv6= subnet= help
+            """,
+            'docker network ls': """
+                f:filter= format= no-trunc q:quiet help
+            """,
+            'docker volume create': """
+                availability= d:driver= group= label= limit-bytes= o:opt= required-bytes= scope=
+                secret= sharing= topology-preferred= topology-required= type= help
+            """,
+            'docker volume ls': """
+                cluster f:filter= format= q:quiet help
+            """,
+        },
+    },
+}
+
+for _preset, _extension in _EXTENDED_PRESETS.items():
+    _target = PRESETS.setdefault(_preset, {"sources": {}, "commands": {}})
+    for _field in ("sources", "commands"):
+        _target[_field].update(_extension[_field])
+
+
 def load_preset(name):
     """Return fresh flag dictionaries for the explicitly selected preset."""
     try:

@@ -28,6 +28,26 @@ Expected finding: line 2, unknown flag `--no-parents`, suggested fix `--parents=
 
 Use snapshots captured from a trusted CLI at the version your documentation targets. Complex shell syntax and commands outside the catalog are skipped. The result reports `matched_examples`, `finding_count`, `findings`, and `truncated`. **Zero matches does not mean the docs are valid.** Input limits: Markdown 64,000 characters, 1–8 snapshots, 24,000 characters per snapshot and 96,000 combined, 2,000 characters per line. The report returns at most the first 100 findings.
 
+## Use built-in presets
+
+Call `list_presets` with no arguments to get a structured object of the form
+`{"presets":[{"name":"helm-3.17.3","commands":["helm list"]}]}`. The actual result
+lists all bundled versions and their exact command prefixes.
+
+Pass an explicit list of versioned names to `lint_markdown_with_presets` instead
+of pasting help. Choose the versions your documentation actually targets; the
+tool does not infer a version from example text. Example payload:
+
+```json
+{"markdown":"~~~bash\ngh ruleset view --no-parents\nhelm list --all-namespace\n~~~","presets":["gh-2.46.0","helm-3.17.3"]}
+```
+
+This checks both catalogued commands and returns the same report schema and
+Markdown/result limits as `lint_markdown`. Unknown presets and command-prefix
+overlap between selected versions produce an error. For another version or an
+uncatalogued command, pass captured help to `lint_markdown` instead. Neither
+tool executes examples, opens files or makes network calls.
+
 ## Maintainers: registry listing is not automatic
 
 The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.KronossAi/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.

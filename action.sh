@@ -13,12 +13,28 @@ if [ "${#files[@]}" -eq 0 ]; then
 fi
 catalog="${DOCFLAGS_CATALOG:-}"
 preset="${DOCFLAGS_PRESET:-}"
-if [[ -n "$catalog" && -z "$preset" ]]; then
+presets=()
+while IFS= read -r line; do
+  line="${line%$'\r'}"
+  [[ -n "${line//[[:space:]]/}" ]] && presets+=(--preset="$line")
+done <<< "$preset"
+if [[ -n "$catalog" && "${#presets[@]}" -eq 0 ]]; then
   selection=(--catalog="$catalog")
-elif [[ -z "$catalog" && -n "$preset" ]]; then
-  selection=(--preset="$preset")
+elif [[ -z "$catalog" && "${#presets[@]}" -gt 0 ]]; then
+  selection=("${presets[@]}")
 else
-  echo "docflags: specify exactly one of catalog or preset" >&2
+  echo "docflags: specify catalog or one or more presets, not both" >&2
   exit 2
 fi
-python "$DOCFLAGS_ACTION/docflags.py" "${selection[@]}" --require-match --format github -- "${files[@]}"
+matching=()
+case "${DOCFLAGS_REQUIRE_MATCH:-true}" in
+  true) matching=(--require-match) ;;
+  false) ;;
+  *) echo "docflags: require-match must be true or false" >&2; exit 2 ;;
+esac
+exclusions=()
+while IFS= read -r line; do
+  line="${line%$'\r'}"
+  [[ -n "${line//[[:space:]]/}" ]] && exclusions+=(--exclude="$line")
+done <<< "${DOCFLAGS_EXCLUDE:-}"
+python "$DOCFLAGS_ACTION/docflags.py" "${selection[@]}" "${matching[@]}" --recursive "${exclusions[@]}" --format github -- "${files[@]}"

@@ -6,7 +6,7 @@
 
 Example: the old `gh ruleset view --no-parents` example should be `gh ruleset view --parents=false`. DocFlags reports the Markdown file, line, unknown option and a possible fix.
 
-DocFlags reads Markdown and captured Cobra-style help text. The core CLI has no runtime dependencies and does not execute examples or make network requests. Python 3.10+.
+DocFlags reads Markdown and captured versioned CLI help. The core CLI has no runtime dependencies and does not execute examples or make network requests. Python 3.10+.
 
 **[Try the interactive demo in your browser](https://kronossai.github.io/docflags/)** — no installation; Markdown stays in your browser. The demo uses v1.1.1 and offers four versioned presets (five selected commands).
 
@@ -34,7 +34,29 @@ DocFlags is also [listed in the official MCP Registry](https://registry.modelcon
 
 See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension passed an [installed-VSIX smoke test on Linux](https://github.com/KronossAi/docflags/actions/runs/51171256753) and is still experimental; it is not on the Marketplace.
 
-Development main also adds a version-scoped `helm-3.17.2` preset for `helm install`; it is not yet in the v1.1.1 package.
+## Next release (development main)
+
+The development version supports **112 versioned command entries** (30 kubectl, 40 modern gh, 2 older gh, 21 Helm 3.17.3, 1 Helm 3.17.2, 18 Docker), native kubectl help, GitHub CLI explicit booleans, and safe boundaries for Docker container commands. It also adds recursive Markdown/MDX discovery, combined non-overlapping presets, and catalog setup from local help files. Its MCP server can list the indexed commands and lint snippets against selected built-in presets without requiring help text to be copied into every request. [Preset provenance](fixtures/presets/README.md). These features are not in the v1.1.1 package yet.
+
+From a checkout of main:
+
+~~~sh
+python -m docflags --preset gh-2.46.0 --preset kubectl-1.35 --recursive --exclude 'generated/**' docs/
+~~~
+
+The explicit presets must not overlap on an exact command prefix. Recursive discovery skips hidden directories, common dependency/build directories and discovered symlinks. Excludes are root-relative path or basename patterns, and only filter discovered entries. Fences in MDX are checked like Markdown; JSX is not interpreted.
+
+To prepare a custom catalog from trusted, already captured help:
+
+~~~sh
+python -m docflags init-catalog --output cli-help.json --entry "mycli deploy" help/deploy.txt
+~~~
+
+This command validates the local help format and creates the catalog without running the CLI or overwriting an existing file. For kubectl, collect the pinned leaf command help and `kubectl options` from the same trusted version into one snapshot file.
+
+For a console fence containing only commands, add `docflags-commands` after the fence language (for example `console docflags-commands`). Ordinary console fences still require a shell prompt. Do not opt in for output transcripts.
+
+The development composite Action also accepts a directory under `files`, multiple presets (one per line), optional `exclude` patterns, and explicit `require-match: 'false'` when no-match should be acceptable. Use the default `true` for dedicated documentation checks.
 
 ## Try it in 30 seconds
 
@@ -59,7 +81,7 @@ is presented as an open issue or as evidence of adoption.
 
 ## Real-world audit
 
-The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). The [GitHub CLI audit](docs/audits/2026-12-22-github-cli.md) verifies eight further suggested corrections in two public repositories, while also documenting false positives and why suggestions require review. The seven CloudyPad corrections were [reported upstream](https://github.com/PierreBeucher/cloudypad/issues/401). A [Helm installation audit](docs/audits/2026-12-22-helm-install.md) verifies three additional obsolete options against real help from the project's pinned Helm v3.17.2 executable. The [targeted follow-up audit](docs/audits/2026-12-22-targeted-followup.md) screened 20 further documents and validates two distinct corrections against actual Helm and GitHub CLI help. Both follow-up corrections were reported as documentation issues; neither has been merged. No downstream adoption is claimed.
+The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). The [GitHub CLI audit](docs/audits/2026-12-22-github-cli.md) verifies eight further suggested corrections in two public repositories, while also documenting false positives and why suggestions require review. The seven CloudyPad corrections were [reported upstream](https://github.com/PierreBeucher/cloudypad/issues/401). A [Helm installation audit](docs/audits/2026-12-22-helm-install.md) verifies three additional obsolete options against real help from the project's pinned Helm v3.17.2 executable. The [targeted follow-up audit](docs/audits/2026-12-22-targeted-followup.md) screened 20 further documents and validates two distinct corrections against actual Helm and GitHub CLI help. Both follow-up corrections were reported as documentation issues; neither has been merged. The [expanded cross-project audit](docs/audits/2026-12-23-expanded.md) documents four more upstream reports for seven examples, plus improvements prompted by false positives in modern CLI help. No downstream adoption is claimed.
 
 ## Install locally (optional)
 

@@ -11,6 +11,9 @@ FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
 QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?")
 FLAG_SECTIONS = {"FLAGS", "GLOBAL FLAGS", "INHERITED FLAGS", "OPTIONS"}
 FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(\[=true\|false\])?(?:([ \t]+)(.*))?$")
+# kubectl renders defaults on their own row and describes them on the next line.
+KUBECTL_FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)=(.*):[ \t]*$")
+KUBECTL_GLOBAL_SECTION = "THE FOLLOWING OPTIONS CAN BE PASSED TO ANY COMMAND"
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session"}
 # Docker stops its option parser at IMAGE/CONTAINER for these commands.
@@ -26,15 +29,22 @@ def parse_help(text):
     for line in text.splitlines():
         if line.strip() and not line[0].isspace():
             section = line.strip().rstrip(":").upper()
-        if section not in FLAG_SECTIONS:
+        if section not in FLAG_SECTIONS and section != KUBECTL_GLOBAL_SECTION:
             continue
         row = FLAG_ROW.match(line)
-        if not row:
+        native = KUBECTL_FLAG_ROW.match(line)
+        if native:
+            short, long, default = native.groups()
+            # Unquoted true/false is the native boolean display. A string
+            # default such as 'false' must still consume its separate value.
+            takes_value = default not in {"true", "false"}
+        elif row:
+            short, long, explicit_bool, gap, tail = row.groups()
+            # Cobra pads descriptions. Its optional boolean suffix only
+            # accepts an attached value.
+            takes_value = bool(not explicit_bool and tail and gap == " ")
+        else:
             continue
-        short, long, explicit_bool, gap, tail = row.groups()
-        # Cobra pads description columns with two or more spaces. An explicit
-        # [=true|false] suffix accepts only an attached optional value.
-        takes_value = bool(not explicit_bool and tail and gap == " ")
         flags[long] = (long, takes_value)
         if short:
             flags[short] = (long, takes_value)
@@ -70,7 +80,8 @@ def shell_lines(text):
             fence_depth = quote_depth
             info = m[2].strip().lower().split()
             kind = info[0] if info else ""
-            active, console = kind in SHELL, kind in {"console", "shell-session"}
+            active = kind in SHELL
+            console = kind in {"console", "shell-session"} and "docflags-commands" not in info[1:]
             continue
         else:
             continue
@@ -127,12 +138,14 @@ def flag_polarity(name):
 
 def source_lint(text, specs):
     findings, matched = [], 0
+    # Match the most specific known prefix without iterating every command.
+    prefix_lengths = sorted({len(key) for key in specs}, reverse=True)
     for lineno, line in shell_lines(text):
         tokens = tokenize(line)
-        keys = [k for k in specs if tuple(tokens[:len(k)]) == k]
-        if not keys:
+        key = next((prefix for length in prefix_lengths if length <= len(tokens)
+                    and (prefix := tuple(tokens[:length])) in specs), None)
+        if key is None:
             continue
-        key = max(keys, key=len)
         flags = specs[key]
         matched += 1
         args = iter(tokens[len(key):])
@@ -172,6 +185,10 @@ def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
     argv = list(argv)
+    if argv[:1] == ["init-catalog"]:
+        from docflags_onboarding import init_catalog
+
+        return init_catalog(argv[1:], parse_help)
     if argv == ["--mcp"]:
         try:
             from docflags_mcp import main as mcp_main
@@ -184,17 +201,25 @@ def main(argv=None):
 
     from docflags_presets import PRESETS, load_preset
 
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(
+        description=__doc__, epilog="Setup: docflags init-catalog --help"
+    )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")
-    catalog_choice.add_argument("--preset", choices=sorted(PRESETS), help="versioned built-in catalog")
+    catalog_choice.add_argument("--preset", choices=sorted(PRESETS), action="append",
+                                help="versioned built-in catalog; repeat for distinct commands")
     catalog_choice.add_argument("--list-presets", action="store_true", help="show built-in command coverage")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
+    cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")
+    cli.add_argument("--exclude", action="append", default=[], metavar="GLOB",
+                     help="exclude discovered entries by root-relative path or basename; repeatable")
     cli.add_argument("files", nargs="*", type=Path)
     args = cli.parse_args(argv)
+    if args.exclude and not args.recursive:
+        cli.error("--exclude requires --recursive")
     if args.list_presets:
-        if args.files:
+        if args.files or args.recursive:
             cli.error("--list-presets does not accept files")
         for name, metadata in sorted(PRESETS.items()):
             print(f"{name}: {', '.join(metadata['commands'])}")
@@ -203,8 +228,11 @@ def main(argv=None):
         cli.error("the following arguments are required: files")
     findings, matched = [], 0
     try:
-        specs = load_preset(args.preset) if args.preset else normalize_catalog(args.catalog)
-        for file in args.files:
+        from docflags_onboarding import markdown_files, merge_presets
+
+        specs = merge_presets(args.preset, load_preset) if args.preset else normalize_catalog(args.catalog)
+
+        for file in markdown_files(args.files, args.recursive, args.exclude):
             items, count = source_lint(file.read_text(encoding="utf-8"), specs)
             matched += count
             findings += [{"file": str(file), **item} for item in items]

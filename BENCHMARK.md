@@ -32,3 +32,43 @@ accuracy across all Cobra tools. The corresponding
 [current GitHub CLI manual](https://cli.github.com/manual/gh_ruleset_view)
 uses the corrected flag. There is no newly confirmed upstream bug in this
 initial sample.
+
+
+## Expanded catalog prefix-matching benchmark (development)
+
+A synthetic fenced block of 20,000 command lines, consisting of 4,000 copies of
+five lines (valid gh, kubectl, Helm, Docker commands and one unmatched command), was
+checked against 109 selected versioned command entries. Both versions matched
+16,000 commands, with zero findings. Median of five runs in the same Linux
+Python environment: 0.7931 seconds before indexed prefix lookup, 0.5340 seconds
+after (about 33% less elapsed time). This measures static parsing of this
+synthetic input, not general end-to-end performance. Actual results vary by
+content and environment.
+
+Reproduce on a checkout of the expanded version with:
+
+~~~python
+import statistics
+import time
+from docflags import source_lint
+from docflags_onboarding import merge_presets
+from docflags_presets import load_preset
+
+specs = merge_presets(
+    ["gh-2.108.0", "kubectl-1.35", "helm-3.17.3", "docker-27.5.1"], load_preset
+)
+text = "```bash\n" + (
+    "gh pr list --state open\n"
+    "kubectl get pods --all-namespaces\n"
+    "helm list --all\n"
+    "docker ps --all\n"
+    "other command\n"
+) * 4000 + "```\n"
+times = []
+for _ in range(5):
+    start = time.perf_counter()
+    findings, matched = source_lint(text, specs)
+    times.append(time.perf_counter() - start)
+    assert matched == 16000 and not findings
+print(len(specs), statistics.median(times))
+~~~

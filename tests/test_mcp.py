@@ -46,8 +46,9 @@ class LintTests(unittest.TestCase):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     tools = (await session.list_tools()).tools
-                    self.assertEqual([tool.name for tool in tools], ["lint_markdown"])
-                    self.assertTrue(tools[0].annotations.readOnlyHint)
+                    self.assertIn("lint_markdown", {tool.name for tool in tools})
+                    self.assertTrue(next(tool for tool in tools if tool.name == "lint_markdown")
+                                    .annotations.readOnlyHint)
                     response = await session.call_tool(
                         "lint_markdown", {"markdown": TEXT, "help_snapshots": HELP}
                     )
