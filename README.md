@@ -2,7 +2,7 @@
 
 **Find stale CLI flags in README examples before users copy them.**
 
-[![Tests](https://github.com/KronossAi/docflags/actions/workflows/test.yml/badge.svg)](https://github.com/KronossAi/docflags/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/KronossAi/docflags)](https://github.com/KronossAi/docflags/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Tests](https://github.com/KronossAi/docflags/actions/workflows/test.yml/badge.svg)](https://github.com/KronossAi/docflags/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/KronossAi/docflags)](https://github.com/KronossAi/docflags/releases/latest) [![PyPI](https://img.shields.io/pypi/v/docflags)](https://pypi.org/project/docflags/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Example: the old `gh ruleset view --no-parents` example should be `gh ruleset view --parents=false`. DocFlags reports the Markdown file, line, unknown option and a possible fix.
 
@@ -37,6 +37,14 @@ is presented as an open issue or as evidence of adoption.
 The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). No downstream adoption is claimed.
 
 ## Install locally (optional)
+
+DocFlags is available on [PyPI](https://pypi.org/project/docflags/). In a virtual environment:
+
+~~~sh
+python -m pip install docflags
+~~~
+
+Run `docflags --help` to see the CLI options.
 
 From a checkout, run `python -m pip install .` to install the `docflags` entry
 point. The direct script or module invocation needs no installation.
