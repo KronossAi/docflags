@@ -57,6 +57,8 @@ fails when no supported examples matched, rather than silently passing.
 
 ### GitHub Actions
 
+[Follow the complete GitHub Actions walkthrough](docs/tutorials/check-cli-flags-in-github-actions.md) for a version-pinned workflow, reproducible examples, and troubleshooting.
+
 After checking out your repository, add a step like this. Pin the action
 reference to a reviewed commit SHA for repeatable CI.
 
