@@ -43,5 +43,14 @@
         }
       }
     }
-  }
+  },
+  "description": "Report unknown CLI options in Markdown with the installed DocFlags CLI.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KronossAi/docflags.git",
+    "directory": "integrations/vscode"
+  },
+  "categories": [
+    "Linters"
+  ]
 }
