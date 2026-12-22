@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Explicit version-scoped presets for five supported commands across kubectl, GitHub CLI, Helm and Docker.
+- Built-in preset selection in the CLI and composite GitHub Action.
+- Optional local stdio MCP server with bounded inputs and structured findings.
+- Pre-commit hook and experimental VS Code integration.
+- Suppress fuzzy flag suggestions that reverse enable/disable or negation polarity; suggestions remain hints.
+- Reproducible public-documentation audits, installation via PyPI and interactive demo.
+
 ## 1.0.0
 
 - Offline linter for fenced shell examples and Cobra-style help snapshots.
