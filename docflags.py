@@ -98,6 +98,12 @@ def normalize_catalog(catalog_file):
     return result
 
 
+def flag_polarity(name):
+    """Distinguish common semantic prefixes before offering typo suggestions."""
+    return next((prefix for prefix in ("no-", "enable-", "disable-")
+                 if name.startswith(prefix)), "")
+
+
 def source_lint(text, specs):
     findings, matched = [], 0
     for lineno, line in shell_lines(text):
@@ -117,12 +123,15 @@ def source_lint(text, specs):
                 if flags[name][1] and not sep:
                     next(args, None)
             elif LONG.fullmatch(name):
-                positives = [name[2:] for name in flags if name.startswith("--")]
                 positive = name.removeprefix("--no-")
                 if name.startswith("--no-") and "--" + positive in flags and not flags["--" + positive][1]:
                     suggestion = "--" + positive + "=false"
                 else:
-                    close = difflib.get_close_matches(name[2:], positives, n=1, cutoff=.77)
+                    # Spelling similarity alone must not invert the requested behavior.
+                    polarity = flag_polarity(name[2:])
+                    candidates = [flag[2:] for flag in flags if flag.startswith("--")
+                                  and flag_polarity(flag[2:]) == polarity]
+                    close = difflib.get_close_matches(name[2:], candidates, n=1, cutoff=.77)
                     suggestion = "--" + close[0] if close else None
                 findings.append({"line": lineno, "command": " ".join(key),
                                  "flag": name, "suggestion": suggestion})
