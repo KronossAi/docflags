@@ -13,7 +13,7 @@ Set your MCP client's local command to the **absolute path** of the installed `d
 After the matching release is published on PyPI, the equivalent portable launch command is:
 
 ```bash
-uvx --from 'docflags[mcp]==1.1.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.1.1' docflags --mcp
 ```
 
 ## Tool: lint_markdown
@@ -30,4 +30,4 @@ Use snapshots captured from a trusted CLI at the version your documentation targ
 
 ## Maintainers: registry listing is not automatic
 
-The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.kronossai/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
+The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.KronossAi/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
