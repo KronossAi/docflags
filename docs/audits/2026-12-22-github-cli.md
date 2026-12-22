@@ -14,6 +14,8 @@ No third-party Markdown examples were executed. The only CLI invocations were th
 
 ### CloudyPad
 
+Upstream report: [CloudyPad #401](https://github.com/PierreBeucher/cloudypad/issues/401) (filed December 22, 2026; no acceptance implied).
+
 Source: [PierreBeucher/cloudypad, pinned skill](https://github.com/PierreBeucher/cloudypad/blob/b5925952099a968610f0abafcc5ac038cf4c1573/.opencode/skills/gh-cli/SKILL.md)
 
 | Lines | Command | Existing option | Proposed replacement |
