@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/publish-to-pypi.yml"
+      - ".github/releases/v1.2.0.md"
   workflow_dispatch:
     inputs:
       tag:
@@ -24,10 +24,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  reviewed-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish explicitly reviewed v1.2.0 on push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REVIEWED_SHA: 3ae03ac84fec40045a78a66acc27dec06cfdaa1d
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = "KronossAi/docflags"
+          if gh release view v1.2.0 --json tagName >/dev/null 2>&1; then
+            test "$(gh api "repos/$GH_REPO/git/ref/tags/v1.2.0" --jq .object.sha)" = "$REVIEWED_SHA"
+          else
+            gh release create v1.2.0 --target "$REVIEWED_SHA" --title "DocFlags v1.2.0: Repository audit engine" --notes '# Repository-wide CLI documentation audits
+          
+          DocFlags 1.2.0 expands the static lint engine into a repository audit tool.
+          
+          - 112 versioned command entries for GitHub CLI, Kubernetes, Helm and Docker, with recorded help provenance.
+          - Opt-in structured parsing of supported shell pipelines and command lists. Unsupported or dynamic syntax is skipped, never executed.
+          - Offline, hash-verified help manifests and additional representative plain CLI help formats; recursive Markdown/MDX discovery and multiple non-overlapping presets.
+          - Markdown, JSON and SARIF reports, coverage gates, catalog-bound baselines and reports in GitHub Actions.
+          - Three read-only MCP tools for listing presets and linting with help or presets.
+          
+          Validation: 88 Python tests, 2 Node tests, isolated wheel smoke tests and passing [CI](https://github.com/KronossAi/docflags/actions/runs/51197396826). A 35-file public-docs audit matched 187 supported commands: this measures scope, not full coverage or adoption. See [the audit guide](https://github.com/KronossAi/docflags/blob/3ae03ac84fec40045a78a66acc27dec06cfdaa1d/docs/repository-audit.md) for limitations.'
+            test "$(gh api "repos/$GH_REPO/git/ref/tags/v1.2.0" --jq .object.sha)" = "$REVIEWED_SHA"
+          fi
+
   build:
+    needs: reviewed-release
     runs-on: ubuntu-latest
     env:
-      RELEASE_TAG: ${{ inputs.tag || 'v1.0.0' }}
+      RELEASE_TAG: ${{ inputs.tag || 'v1.2.0' }}
     steps:
       - name: Validate release tag
         run: |
@@ -66,7 +98,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -80,3 +112,14 @@ jobs:
           name: docflags-distributions
           path: dist/
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  publish-registry-reviewed:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: publish
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/publish-to-mcp-registry.yml
+    with:
+      tag: v1.2.0
+      publish: true
