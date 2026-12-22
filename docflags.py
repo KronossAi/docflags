@@ -1,0 +1,179 @@
+"""Lint Markdown shell examples against captured CLI help, without running them."""
+import argparse
+import difflib
+import json
+import re
+import shlex
+import sys
+from pathlib import Path
+
+FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
+FLAG_SECTIONS = {"FLAGS", "GLOBAL FLAGS", "INHERITED FLAGS", "OPTIONS"}
+FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(?:[ \t]+(.*))?$")
+LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
+SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session"}
+
+
+def parse_help(text):
+    """Return flag spelling -> (canonical name, takes separate value)."""
+    flags, section = {}, ""
+    for line in text.splitlines():
+        if line.strip() and not line[0].isspace():
+            section = line.strip().rstrip(":").upper()
+        if section not in FLAG_SECTIONS:
+            continue
+        row = FLAG_ROW.match(line)
+        if not row:
+            continue
+        short, long, tail = row.groups()
+        # Cobra pads the option/value column with two or more spaces.
+        gap = re.search(re.escape(long) + r"([ \t]+)", line)
+        takes_value = bool(tail and gap and gap.group(1) == " ")
+        flags[long] = (long, takes_value)
+        if short:
+            flags[short] = (long, takes_value)
+    if not flags:
+        raise ValueError("no option rows found in a recognized help section")
+    return flags
+
+
+def shell_lines(text):
+    fence, active, console, pending, first = "", False, False, [], 0
+    for lineno, line in enumerate(text.splitlines(), 1):
+        m = FENCE.match(line)
+        if fence:
+            if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
+                fence, pending = "", []
+                continue
+        elif m:
+            fence = m[1]
+            info = m[2].strip().lower().split()
+            kind = info[0] if info else ""
+            active, console = kind in SHELL, kind in {"console", "shell-session"}
+            continue
+        else:
+            continue
+        if not active:
+            continue
+        cmd = line.strip()
+        if not pending:
+            if console and not cmd.startswith("$ "):
+                continue
+            if cmd.startswith("$ "):
+                cmd = cmd[2:]
+            first = lineno
+        if cmd.endswith("\\") and not cmd.endswith("\\\\"):
+            pending.append(cmd[:-1])
+            continue
+        yield first, " ".join([*pending, cmd])
+        pending = []
+
+
+def tokenize(line):
+    # Skip expansions and shell control syntax rather than guessing their meaning.
+    if any(marker in line for marker in ("$", chr(96))):
+        return []
+    parser = shlex.shlex(line, posix=True, punctuation_chars=True)
+    parser.whitespace_split = True
+    try:
+        tokens = list(parser)
+    except ValueError:
+        return []
+    return [] if any(re.fullmatch(r"[();<>|&]+", t) for t in tokens) else tokens
+
+
+def normalize_catalog(catalog_file):
+    catalog = json.loads(catalog_file.read_text(encoding="utf-8"))
+    if not isinstance(catalog, dict) or not catalog:
+        raise ValueError("catalog must be a non-empty JSON object")
+    result = {}
+    for command, path in catalog.items():
+        key = tuple(command.split())
+        if not key or not isinstance(path, str):
+            raise ValueError("catalog values must be help file paths")
+        try:
+            result[key] = parse_help((catalog_file.parent / path).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as err:
+            raise ValueError(f"{command}: {err}") from err
+    return result
+
+
+def source_lint(text, specs):
+    findings, matched = [], 0
+    for lineno, line in shell_lines(text):
+        tokens = tokenize(line)
+        keys = [k for k in specs if tuple(tokens[:len(k)]) == k]
+        if not keys:
+            continue
+        key = max(keys, key=len)
+        flags = specs[key]
+        matched += 1
+        args = iter(tokens[len(key):])
+        for token in args:
+            if token == "--":
+                break
+            name, sep, _ = token.partition("=")
+            if name in flags:
+                if flags[name][1] and not sep:
+                    next(args, None)
+            elif LONG.fullmatch(name):
+                positives = [name[2:] for name in flags if name.startswith("--")]
+                positive = name.removeprefix("--no-")
+                if name.startswith("--no-") and "--" + positive in flags and not flags["--" + positive][1]:
+                    suggestion = "--" + positive + "=false"
+                else:
+                    close = difflib.get_close_matches(name[2:], positives, n=1, cutoff=.77)
+                    suggestion = "--" + close[0] if close else None
+                findings.append({"line": lineno, "command": " ".join(key),
+                                 "flag": name, "suggestion": suggestion})
+                # The arity of an unknown option is unknown; don't guess about later tokens.
+                break
+            elif token.startswith("-") and token != "-":
+                # Unknown short options/clusters could consume the next token.
+                break
+    return findings, matched
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--catalog", type=Path, required=True, help="command -> captured help file (JSON)")
+    cli.add_argument("--format", choices=("text", "json", "github"), default="text")
+    cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
+    cli.add_argument("files", nargs="+", type=Path)
+    args = cli.parse_args(argv)
+    findings, matched = [], 0
+    try:
+        specs = normalize_catalog(args.catalog)
+        for file in args.files:
+            items, count = source_lint(file.read_text(encoding="utf-8"), specs)
+            matched += count
+            findings += [{"file": str(file), **item} for item in items]
+        if args.require_match and not matched:
+            raise ValueError("no supported example matched the catalog")
+    except (OSError, ValueError) as err:
+        print(f"docflags: {err}", file=sys.stderr)
+        return 2
+    if args.format == "json":
+        print(json.dumps({"matched_examples": matched, "findings": findings}, indent=2))
+    elif args.format == "github":
+        def escape(value, prop=False):
+            value = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            return value.replace(":", "%3A").replace(",", "%2C") if prop else value
+
+        for i in findings:
+            location = escape(i["file"], prop=True)
+            message = f"{i['command']}: unknown flag {i['flag']}"
+            if i["suggestion"]:
+                message += f" (possible fix: {i['suggestion']})"
+            print(f"::error file={location},line={i['line']}::{escape(message)}")
+        print(f"DocFlags: {matched} example(s) checked; {len(findings)} finding(s).")
+    else:
+        for i in findings:
+            hint = f" (possible fix: {i['suggestion']})" if i["suggestion"] else ""
+            print(f"{i['file']}:{i['line']}: {i['command']}: unknown flag {i['flag']}{hint}")
+        print(f"DocFlags: {matched} example(s) checked; {len(findings)} finding(s).")
+    return int(bool(findings))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

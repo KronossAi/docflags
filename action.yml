@@ -1,0 +1,19 @@
+name: DocFlags
+description: Detect CLI options in Markdown that are missing from versioned help snapshots.
+inputs:
+  catalog:
+    description: Path to the JSON catalog relative to the checked-out project.
+    required: true
+  files:
+    description: Markdown paths relative to the checked-out project, one per line.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Check CLI examples
+      shell: bash
+      env:
+        DOCFLAGS_ACTION: ${{ github.action_path }}
+        DOCFLAGS_CATALOG: ${{ inputs.catalog }}
+        DOCFLAGS_FILES: ${{ inputs.files }}
+      run: bash "$DOCFLAGS_ACTION/action.sh"
