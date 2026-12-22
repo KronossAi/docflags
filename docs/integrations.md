@@ -8,7 +8,7 @@ Add under the `repos:` key of `.pre-commit-config.yaml`:
 
 ```yaml
 - repo: https://github.com/KronossAi/docflags
-  rev: v1.1.0 # Pin to the reviewed full commit SHA for reproducible CI.
+  rev: v1.1.1 # Pin to the reviewed full commit SHA for reproducible CI.
   hooks:
     - id: docflags
 ```
