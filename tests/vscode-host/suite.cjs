@@ -19,8 +19,9 @@ async function until(fn, msg) {
 async function run() {
   const root = vscode.workspace.workspaceFolders[0].uri;
   const extension = vscode.extensions.getExtension(extensionId);
-  assert(extension, 'installed VSIX not found');
-  assert.equal(extension.packageJSON.version, '0.1.0');
+  // VS Code can omit disabled extensions from the restricted host's API.
+  if (mode === 'trusted') assert(extension, 'installed VSIX not found');
+  if (extension) assert.equal(extension.packageJSON.version, '0.1.0');
   assert.equal(vscode.workspace.isTrusted, mode === 'trusted');
   const flagFile = 'known;touch MARKDOWN_INJECTION_SENTINEL;.md';
   const uri = vscode.Uri.joinPath(root, flagFile);
@@ -28,7 +29,7 @@ async function run() {
 
   if (mode === 'untrusted') {
     await sleep(800);
-    assert(!extension.isActive);
+    assert(!extension || !extension.isActive);
     await assert.rejects(fs.access(logfile), {code: 'ENOENT'});
     await fs.writeFile(process.env.DOCFLAGS_TEST_RESULT, 'PASS restricted workspace: no activation or subprocess\n');
     return;
