@@ -28,7 +28,11 @@ For Claude, Codex or another stdio MCP client, see the [MCP guide](docs/mcp.md).
 uvx --from 'docflags[mcp]==1.1.1' docflags --mcp
 ~~~
 
-**[Download the experimental Claude Desktop extension (.mcpb)](https://github.com/KronossAi/docflags/releases/download/v1.1.1/DocFlags-1.1.1.mcpb)**. Official MCPB validation and a real stdio MCP session passed; installation in the Claude Desktop GUI has not been tested. [Release notes and checksum](https://github.com/KronossAi/docflags/releases/tag/v1.1.1).\n\nDocFlags is also [listed in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags). Registry listing enables discovery, not automatic installation.\n\nSee [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension is a prototype and is not on the Marketplace.
+**[Download the experimental Claude Desktop extension (.mcpb)](https://github.com/KronossAi/docflags/releases/download/v1.1.1/DocFlags-1.1.1.mcpb)**. Official MCPB validation and a real stdio MCP session passed; installation in the Claude Desktop GUI has not been tested. [Release notes and checksum](https://github.com/KronossAi/docflags/releases/tag/v1.1.1).
+
+DocFlags is also [listed in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags). Registry listing enables discovery, not automatic installation.
+
+See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension is a prototype and is not on the Marketplace.
 
 ## Try it in 30 seconds
 
