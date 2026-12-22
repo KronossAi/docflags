@@ -29,7 +29,7 @@ jobs:
     env:
       RELEASE_TAG: ${{ inputs.tag }}
       MCP_PUBLISHER_VERSION: v1.8.41
-      MCP_PUBLISHER_SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ad546faf9ab2b69d66955821
+      MCP_PUBLISHER_SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821
     steps:
       - name: Validate release tag
         run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
