@@ -25,7 +25,7 @@ docflags --preset gh-2.46.0 README.md
 For Claude, Codex or another stdio MCP client, see the [MCP guide](docs/mcp.md). For example:
 
 ~~~bash
-uvx --from 'docflags[mcp]==1.1.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.1.1' docflags --mcp
 ~~~
 
 See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension is a prototype and is not on the Marketplace.
@@ -53,7 +53,7 @@ is presented as an open issue or as evidence of adoption.
 
 ## Real-world audit
 
-The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). The [GitHub CLI audit](docs/audits/2026-12-22-github-cli.md) verifies eight further suggested corrections in two public repositories, while also documenting false positives and why suggestions require review. No downstream adoption is claimed.
+The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). The [GitHub CLI audit](docs/audits/2026-12-22-github-cli.md) verifies eight further suggested corrections in two public repositories, while also documenting false positives and why suggestions require review. The seven CloudyPad corrections were [reported upstream](https://github.com/PierreBeucher/cloudypad/issues/401). No downstream adoption is claimed.
 
 ## Install locally (optional)
 
@@ -71,7 +71,7 @@ point. The direct script or module invocation needs no installation.
 To install the released version directly from GitHub without cloning the repository (requires Git):
 
 ~~~sh
-python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.1.0'
+python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.1.1'
 ~~~
 
 Use a virtual environment for installation. This installs the CLI, not the demo fixtures.
@@ -104,7 +104,7 @@ After checking out your repository, add a step like this. Pin the action
 reference to a reviewed commit SHA for repeatable CI.
 
 ~~~yaml
-- uses: KronossAi/docflags@v1.1.0
+- uses: KronossAi/docflags@v1.1.1
   with:
     catalog: cli-help.json
     files: |
@@ -135,4 +135,4 @@ No. It catches option-name drift. It does not verify output, flag combinations, 
 
 License: MIT.
 
-<!-- mcp-name: io.github.kronossai/docflags -->
+<!-- mcp-name: io.github.KronossAi/docflags -->
