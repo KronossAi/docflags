@@ -1,0 +1,7 @@
+- id: docflags
+  name: DocFlags
+  description: Check long CLI options in Markdown against a local help catalog.
+  entry: docflags --catalog=cli-help.json --
+  language: python
+  types: [markdown]
+  require_serial: true
