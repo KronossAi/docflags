@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Correct MCP Registry namespace to match the case-sensitive GitHub account name. No runtime changes.
+
 ## 1.1.0
 
 - Explicit version-scoped presets for five supported commands across kubectl, GitHub CLI, Helm and Docker.
