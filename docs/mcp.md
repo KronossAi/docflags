@@ -1,0 +1,33 @@
+# DocFlags MCP: check Markdown CLI snippets from an AI client
+
+DocFlags can run as a **local stdio MCP server**. It finds stale long options in fenced shell examples by comparing them against captured Cobra-style CLI help. It does not execute the commands, read arbitrary paths, open URLs or transmit the inputs. Your MCP client controls what inputs it sends and may keep its own logs.
+
+## Install from a checkout
+
+```bash
+python -m pip install '.[mcp]'
+```
+
+Set your MCP client's local command to the **absolute path** of the installed `docflags-mcp` executable (e.g. `.venv/bin/docflags-mcp` or `.venv\Scripts\docflags-mcp.exe`). No arguments or environment secrets. Alternatively, use the venv's Python executable and args `["-m", "docflags_mcp"]`. The process waits for MCP protocol messages on stdin; launch with an MCP client instead of pasting Markdown into the terminal.
+
+After the matching release is published on PyPI, the equivalent portable launch command is:
+
+```bash
+uvx --from 'docflags[mcp]==1.1.0' docflags --mcp
+```
+
+## Tool: lint_markdown
+
+The tool accepts two arguments: `markdown` (the complete text containing fenced examples) and `help_snapshots` (literal command prefix → captured help text). Here's a minimal tool payload:
+
+```json
+{"markdown":"~~~bash\ngh ruleset view --no-parents\n~~~","help_snapshots":{"gh ruleset view":"FLAGS\n  --parents    Include parent rulesets"}}
+```
+
+Expected finding: line 2, unknown flag `--no-parents`, suggested fix `--parents=false`. A suggestion is not proof of semantic correctness. Check the actual release docs before editing.
+
+Use snapshots captured from a trusted CLI at the version your documentation targets. Complex shell syntax and commands outside the catalog are skipped. The result reports `matched_examples`, `finding_count`, `findings`, and `truncated`. **Zero matches does not mean the docs are valid.** Input limits: Markdown 64,000 characters, 1–8 snapshots, 24,000 characters per snapshot and 96,000 combined, 2,000 characters per line. The report returns at most the first 100 findings.
+
+## Maintainers: registry listing is not automatic
+
+The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.kronossai/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
