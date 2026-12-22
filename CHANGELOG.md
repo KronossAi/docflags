@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Check fenced shell examples in Markdown blockquotes, including nested quotes, while preserving source line numbers.
+- Document contribution and security reporting procedures.
+
 ## 1.1.1
 
 - Correct MCP Registry namespace to match the case-sensitive GitHub account name. No runtime changes.

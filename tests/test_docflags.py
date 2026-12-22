@@ -53,6 +53,26 @@ class DocFlagsTests(unittest.TestCase):
         result, matched = source_lint("~~~console\ngh ruleset view --no-parents\n$ gh ruleset view --help\n~~~", self.specs)
         self.assertEqual((result, matched), ([], 1))
 
+    def test_blockquoted_fenced_examples(self):
+        text = "> > ~~~bash\n> > gh ruleset view --no-parents\n> > ~~~\n"
+        result, matched = source_lint(text, self.specs)
+        self.assertEqual(matched, 1)
+        self.assertEqual([(i["line"], i["flag"]) for i in result], [(2, "--no-parents")])
+
+    def test_leaving_quote_ends_its_unclosed_fence(self):
+        text = "> ~~~bash\n> gh ruleset view --help\ngh ruleset view --no-parents\n"
+        self.assertEqual(source_lint(text, self.specs), ([], 1))
+
+    def test_inside_fence_quote_prefix_is_literal(self):
+        text = "~~~bash\n> gh ruleset view --no-parents\n~~~\n"
+        self.assertEqual(source_lint(text, self.specs), ([], 0))
+
+    def test_adjacent_quote_and_top_level_fences(self):
+        text = "> ~~~bash\n> gh ruleset view --help\n~~~bash\ngh ruleset view --no-parents\n~~~"
+        findings, matched = source_lint(text, self.specs)
+        self.assertEqual(matched, 2)
+        self.assertEqual([(i["line"], i["flag"]) for i in findings], [(4, "--no-parents")])
+
     def test_invalid_help(self):
         with self.assertRaises(ValueError):
             parse_help("Examples:\n  --fake     not a flags section")

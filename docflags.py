@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
+QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?")
 FLAG_SECTIONS = {"FLAGS", "GLOBAL FLAGS", "INHERITED FLAGS", "OPTIONS"}
 FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(?:[ \t]+(.*))?$")
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
@@ -39,7 +40,21 @@ def parse_help(text):
 
 def shell_lines(text):
     fence, active, console, pending, first = "", False, False, [], 0
+    fence_depth = 0
     for lineno, line in enumerate(text.splitlines(), 1):
+        original = line
+        quote_depth = 0
+        while prefix := QUOTE_PREFIX.match(line):
+            quote_depth += 1
+            line = line[prefix.end():]
+        if fence and quote_depth < fence_depth:
+            # Leaving a blockquote also ends its fence; process this line anew.
+            fence, pending = "", []
+        if fence and quote_depth > fence_depth:
+            # Additional > characters inside a fence are literal code.
+            line = original
+            for _ in range(fence_depth):
+                line = line[QUOTE_PREFIX.match(line).end():]
         m = FENCE.match(line)
         if fence:
             if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
@@ -47,6 +62,7 @@ def shell_lines(text):
                 continue
         elif m:
             fence = m[1]
+            fence_depth = quote_depth
             info = m[2].strip().lower().split()
             kind = info[0] if info else ""
             active, console = kind in SHELL, kind in {"console", "shell-session"}

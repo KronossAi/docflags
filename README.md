@@ -137,6 +137,10 @@ No. It catches option-name drift. It does not verify output, flag combinations, 
 **How do I report a false positive?**
 [Open an issue](https://github.com/KronossAi/docflags/issues/new) with a minimal Markdown example, the CLI version, and a redacted `--help` snapshot. Do not include tokens or internal fixture data.
 
+## Contributing
+
+See [contribution guidelines](CONTRIBUTING.md) to report bugs or propose changes, and [the security policy](SECURITY.md) to report vulnerabilities.
+
 License: MIT.
 
 <!-- mcp-name: io.github.KronossAi/docflags -->
