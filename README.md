@@ -30,6 +30,10 @@ is a **reduced, reconstructed** help snapshot for the reported v0.299.2 case,
 not a new live validation. See the upstream reports for context. Neither case
 is presented as an open issue or as evidence of adoption.
 
+## Real-world audit
+
+The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). No downstream adoption is claimed.
+
 ## Install locally (optional)
 
 From a checkout, run `python -m pip install .` to install the `docflags` entry
