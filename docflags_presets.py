@@ -43,6 +43,31 @@ PRESETS = {
             "gh ruleset view": "o:org= p:parents w:web help R:repo=",
         },
     },
+    "helm-3.17.2": {
+        # Verified official Linux amd64 release, helm install --help;
+        # --dry-run has an optional value and must not consume the next flag.
+        "sources": {
+            "helm install": (
+                "https://github.com/helm/helm/releases/tag/v3.17.2",
+                "https://get.helm.sh/helm-v3.17.2-linux-amd64.tar.gz.sha256sum",
+            ),
+        },
+        "commands": {
+            "helm install": """
+                atomic ca-file= cert-file= create-namespace dependency-update description=
+                devel disable-openapi-validation dry-run enable-dns force g:generate-name
+                h:help hide-notes hide-secret insecure-skip-tls-verify key-file= keyring=
+                l:labels= name-template= no-hooks o:output= pass-credentials password=
+                plain-http post-renderer= post-renderer-args= render-subchart-notes replace
+                repo= set= set-file= set-json= set-literal= set-string= skip-crds
+                skip-schema-validation take-ownership timeout= username= f:values= verify
+                version= wait wait-for-jobs burst-limit= debug kube-apiserver= kube-as-group=
+                kube-as-user= kube-ca-file= kube-context= kube-insecure-skip-tls-verify
+                kube-tls-server-name= kube-token= kubeconfig= n:namespace= qps=
+                registry-config= repository-cache= repository-config=
+            """,
+        },
+    },
     "helm-3.17.3": {
         "sources": {
             "helm list": (

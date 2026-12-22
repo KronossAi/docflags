@@ -32,7 +32,9 @@ uvx --from 'docflags[mcp]==1.1.1' docflags --mcp
 
 DocFlags is also [listed in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags). Registry listing enables discovery, not automatic installation.
 
-See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension is a prototype and is not on the Marketplace.
+See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension passed an [installed-VSIX smoke test on Linux](https://github.com/KronossAi/docflags/actions/runs/51171256753) and is still experimental; it is not on the Marketplace.
+
+Development main also adds a version-scoped `helm-3.17.2` preset for `helm install`; it is not yet in the v1.1.1 package.
 
 ## Try it in 30 seconds
 

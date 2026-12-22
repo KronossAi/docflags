@@ -56,5 +56,5 @@ same check on the corrected copies: expect exit 0 with four matches.
 
 Limits: this checks supported simple fenced command examples against an exact
 help snapshot, not the validity of Helm values or deployments. The documentation
-corrections were validated locally, not merged by the upstream project.
+corrections were validated locally and [proposed upstream in PR #301](https://github.com/itzg/minecraft-server-charts/pull/301); no merge or adoption was confirmed at publication.
 AI assistance was used to identify and verify this case.

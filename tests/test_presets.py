@@ -36,10 +36,11 @@ class PresetTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(result["findings"][0]["flag"], "--not-real")
 
-    def test_known_options_all_four_presets(self):
+    def test_known_options_all_five_presets(self):
         cases = {
             "kubectl-1.35": "kubectl run demo --image example --dry-run=client -n sandbox",
             "gh-2.46.0": "gh pr list -L 5 --state open --json number",
+            "helm-3.17.2": "helm install demo ./chart -f values.yaml --set image.tag=1 --dry-run=client -n local",
             "helm-3.17.3": "helm list -A --output json --namespace example",
             "docker-27.5.1": "docker ps -a -n 2 --format json",
         }
@@ -48,6 +49,26 @@ class PresetTests(unittest.TestCase):
                 code, result = self.run_lint(preset, "```bash\n" + example + "\n```\n")
                 self.assertEqual(code, 0)
                 self.assertEqual(result, {"matched_examples": 1, "findings": []})
+
+    def test_helm_install_legacy_name(self):
+        code, result = self.run_lint(
+            "helm-3.17.2",
+            "~~~bash\nhelm install ./chart --dry-run --name old\n~~~\n",
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(result["matched_examples"], 1)
+        self.assertEqual([(i["line"], i["flag"]) for i in result["findings"]], [(2, "--name")])
+
+    def test_helm_install_catalog_scope_and_arity(self):
+        flags = load_preset("helm-3.17.2")[("helm", "install")]
+        self.assertEqual(sum(name.startswith("--") for name in flags), 61)
+        self.assertEqual(sum(not name.startswith("--") for name in flags), 6)
+        self.assertNotIn("--name", flags)
+        self.assertTrue(flags["-f"][1])
+        self.assertTrue(flags["--set"][1])
+        self.assertFalse(flags["--dry-run"][1])
+        self.assertEqual(docflags.source_lint("~~~bash\nhelm list --name old\n~~~",
+                                             load_preset("helm-3.17.2")), ([], 0))
 
     def test_explicit_and_mutually_exclusive(self):
         for argv in (["doc.md"], ["--preset", "kubectl", "doc.md"],

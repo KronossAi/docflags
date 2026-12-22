@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add the Helm 3.17.2 install preset, checked against the official versioned executable.
+- Add a real installed VS Code extension smoke test in CI for trusted and restricted workspaces.
+
 - Check fenced shell examples in Markdown blockquotes, including nested quotes, while preserving source line numbers.
 - Document contribution and security reporting procedures.
 
