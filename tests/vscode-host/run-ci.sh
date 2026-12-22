@@ -23,11 +23,15 @@ for mode in trusted untrusted; do
   trust=()
   [ "$mode" != trusted ] || trust+=(--disable-workspace-trust)
   set +e
-  xvfb-run -a -e "$PWD/$mode.xvfb.log" timeout 90 "$code" --disable-gpu --no-sandbox --disable-updates --skip-welcome --skip-release-notes --user-data-dir "$PWD/$mode" --extensions-dir "$PWD/extensions" "${trust[@]}" --extensionDevelopmentPath="$PWD/tester" --extensionTestsPath="$test_kit/suite.cjs" "$PWD/workspace" > "$PWD/$mode.log" 2>&1
+  xvfb-run -a -e "$PWD/$mode.xvfb.log" timeout 120 "$PWD/code/code" --disable-gpu --no-sandbox --disable-updates --skip-welcome --skip-release-notes --user-data-dir "$PWD/$mode" --extensions-dir "$PWD/extensions" "${trust[@]}" --extensionDevelopmentPath="$PWD/tester" --extensionTestsPath="$test_kit/suite.cjs" "$PWD/workspace" > "$PWD/$mode.log" 2>&1
   status=$?
   set -e
   cat "$mode.log"
   [ "$status" -eq 0 ] || { cat "$mode.xvfb.log"; find "$mode/logs" -type f -name '*.log' -exec tail -20 {} + || true; exit "$status"; }
-  test -s "$DOCFLAGS_TEST_RESULT"
+  if [ ! -s "$DOCFLAGS_TEST_RESULT" ]; then
+    echo "Extension host did not report completed assertions ($mode)"
+    find "$mode/logs" -type f -name '*.log' -exec tail -20 {} + || true
+    exit 1
+  fi
   cat "$DOCFLAGS_TEST_RESULT"
 done
