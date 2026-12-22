@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recognize explicit boolean options such as `--name-only[=true|false]` in GitHub CLI help.
+- Stop linting Docker options at the image or container argument for `docker run` and `docker exec`, including their `docker container` aliases.
 - Add the Helm 3.17.2 install preset, checked against the official versioned executable.
 - Add a real installed VS Code extension smoke test in CI for trusted and restricted workspaces.
 

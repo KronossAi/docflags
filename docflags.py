@@ -10,9 +10,14 @@ from pathlib import Path
 FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
 QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?")
 FLAG_SECTIONS = {"FLAGS", "GLOBAL FLAGS", "INHERITED FLAGS", "OPTIONS"}
-FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(?:[ \t]+(.*))?$")
+FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(\[=true\|false\])?(?:([ \t]+)(.*))?$")
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session"}
+# Docker stops its option parser at IMAGE/CONTAINER for these commands.
+DOCKER_PAYLOAD_BOUNDARIES = {
+    ("docker", "run"), ("docker", "container", "run"),
+    ("docker", "exec"), ("docker", "container", "exec"),
+}
 
 
 def parse_help(text):
@@ -26,10 +31,10 @@ def parse_help(text):
         row = FLAG_ROW.match(line)
         if not row:
             continue
-        short, long, tail = row.groups()
-        # Cobra pads the option/value column with two or more spaces.
-        gap = re.search(re.escape(long) + r"([ \t]+)", line)
-        takes_value = bool(tail and gap and gap.group(1) == " ")
+        short, long, explicit_bool, gap, tail = row.groups()
+        # Cobra pads description columns with two or more spaces. An explicit
+        # [=true|false] suffix accepts only an attached optional value.
+        takes_value = bool(not explicit_bool and tail and gap == " ")
         flags[long] = (long, takes_value)
         if short:
             flags[short] = (long, takes_value)
@@ -155,6 +160,10 @@ def source_lint(text, specs):
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown short options/clusters could consume the next token.
+                break
+            elif key in DOCKER_PAYLOAD_BOUNDARIES:
+                # The first positional token is IMAGE/CONTAINER. All subsequent
+                # tokens are part of the command inside the container.
                 break
     return findings, matched
 
