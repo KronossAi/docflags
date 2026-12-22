@@ -1,14 +1,6 @@
 name: Publish DocFlags MCP Registry metadata
 
 on:
-  workflow_call:
-    inputs:
-      tag:
-        type: string
-        required: true
-      publish:
-        type: boolean
-        default: false
   workflow_dispatch:
     inputs:
       tag:
