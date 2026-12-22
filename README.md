@@ -6,10 +6,29 @@
 
 Example: the old `gh ruleset view --no-parents` example should be `gh ruleset view --parents=false`. DocFlags reports the Markdown file, line, unknown option and a possible fix.
 
-DocFlags reads Markdown and captured Cobra-style help text. No shell execution,
-network, AI, or third-party package is required. Python 3.10+.
+DocFlags reads Markdown and captured Cobra-style help text. The core CLI has no runtime dependencies and does not execute examples or make network requests. Python 3.10+.
 
 **[Try the interactive demo in your browser](https://kronossai.github.io/docflags/)** — no installation; Markdown stays in your browser (two example commands supported).
+
+## What's new in 1.1
+
+- Version-scoped, offline presets for selected commands: `kubectl-1.35` (`run`), `gh-2.46.0` (`pr list`, `ruleset view`), `helm-3.17.3` (`list`), `docker-27.5.1` (`ps`).
+- Optional local MCP integration for AI clients, plus a pre-commit hook and an experimental VS Code extension.
+- The GitHub Action accepts either a custom catalog or a built-in preset. No installed CLI version is auto-detected; choose the preset matching your docs.
+
+~~~bash
+python -m pip install docflags
+docflags --list-presets
+docflags --preset gh-2.46.0 README.md
+~~~
+
+For Claude, Codex or another stdio MCP client, see the [MCP guide](docs/mcp.md). For example:
+
+~~~bash
+uvx --from 'docflags[mcp]==1.1.0' docflags --mcp
+~~~
+
+See [pre-commit and VS Code integration instructions](docs/integrations.md). The editor extension is a prototype and is not on the Marketplace.
 
 ## Try it in 30 seconds
 
@@ -52,7 +71,7 @@ point. The direct script or module invocation needs no installation.
 To install the released version directly from GitHub without cloning the repository (requires Git):
 
 ~~~sh
-python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.0.0'
+python -m pip install 'git+https://github.com/KronossAi/docflags.git@v1.1.0'
 ~~~
 
 Use a virtual environment for installation. This installs the CLI, not the demo fixtures.
@@ -85,7 +104,7 @@ After checking out your repository, add a step like this. Pin the action
 reference to a reviewed commit SHA for repeatable CI.
 
 ~~~yaml
-- uses: KronossAi/docflags@v1.0.0
+- uses: KronossAi/docflags@v1.1.0
   with:
     catalog: cli-help.json
     files: |
@@ -93,11 +112,11 @@ reference to a reviewed commit SHA for repeatable CI.
       docs/quickstart.md
 ~~~
 
-Version 1.0 checks simple commands in fenced shell blocks. It recognizes long flags,
+DocFlags checks simple commands in fenced shell blocks. It recognizes long flags,
 inherited options, and continuation lines. It skips common shell constructs
 such as pipes and substitutions. It does not interpret prose, execute commands,
 validate flag values or combinations, or validate arguments against live APIs.
-Uncatalogued commands are not checked. Help from a different release can produce
+Uncatalogued commands are not checked. Suggestions are hints, not verified semantic corrections. Help from a different release can produce
 misleading results; pin the help snapshots to the version your documentation targets.
 
 ## When should I use DocFlags?
@@ -115,3 +134,5 @@ No. It catches option-name drift. It does not verify output, flag combinations, 
 [Open an issue](https://github.com/KronossAi/docflags/issues/new) with a minimal Markdown example, the CLI version, and a redacted `--help` snapshot. Do not include tokens or internal fixture data.
 
 License: MIT.
+
+<!-- mcp-name: io.github.kronossai/docflags -->
