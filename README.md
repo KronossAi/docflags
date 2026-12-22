@@ -53,7 +53,7 @@ is presented as an open issue or as evidence of adoption.
 
 ## Real-world audit
 
-The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). No downstream adoption is claimed.
+The [December 22 audit](docs/audits/2026-12-22.md) documents three stale `kubectl run` flags detected in two public repositories when checked against the modern v1.35 reference, as well as a coverage gap. It includes a reproducible procedure and an [upstream report](https://github.com/yokawasa/kubectl-tips/issues/3). The [GitHub CLI audit](docs/audits/2026-12-22-github-cli.md) verifies eight further suggested corrections in two public repositories, while also documenting false positives and why suggestions require review. No downstream adoption is claimed.
 
 ## Install locally (optional)
 
