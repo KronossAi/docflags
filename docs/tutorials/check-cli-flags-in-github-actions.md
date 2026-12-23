@@ -80,6 +80,6 @@ The conservative mode checks supported simple shell fences. Structured mode hand
 
 ## Maintainers: try a pilot
 
-Do you own or maintain a public open-source repository with CLI examples? We are looking for five independent pilot maintainers. Try the workflow on a branch, or [open an issue](https://github.com/KronossAi/docflags/issues/new) with your repository link, target CLI/version and one documentation path (public information only). We can help prepare a minimal configuration, review coverage and investigate false positives. A link to a successful workflow run is welcome, but not required to ask for help. No stars, paid plans or adoption claims are expected.
+Do you own or maintain a public open-source repository with CLI examples? We are looking for five independent pilot maintainers. Try the workflow on a branch, or [open a pilot request](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml) with your repository link, target CLI/version and one documentation path (public information only). We can help prepare a minimal configuration, review coverage and investigate false positives. A link to a successful workflow run is welcome, but not required to ask for help. No stars, paid plans or adoption claims are expected.
 
 [Interactive demo](https://kronossai.github.io/docflags/) · [PyPI](https://pypi.org/project/docflags/1.3.0/) · [GitHub Marketplace](https://github.com/marketplace/actions/docflags)

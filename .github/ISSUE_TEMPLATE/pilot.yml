@@ -1,0 +1,54 @@
+name: Documentation CI pilot
+description: Try DocFlags in one public repository and ask for setup help.
+title: "[Pilot]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is an opt-in pilot for maintainers of public open-source repositories. We can help you pin CLI versions, check one documentation path and evaluate coverage before enabling a required check.
+        Please share public repository information only. Do not paste credentials, private files or logs with sensitive content. Trying DocFlags does not require endorsing it, starring this project or adopting it permanently.
+  - type: input
+    id: repository-url
+    attributes:
+      label: Public repository URL
+      placeholder: https://github.com/example/project
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: Documented CLI and version
+      description: Which CLI version should the documentation describe? An exact version or tag is ideal.
+      placeholder: e.g. gh 2.108.0 or a custom CLI release tag
+    validations:
+      required: true
+  - type: input
+    id: doc-path
+    attributes:
+      label: Documentation path to start with
+      placeholder: README.md or docs/quickstart.md
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where are you in the pilot?
+      options:
+        - I want help creating the configuration
+        - I tried a local check and have a question
+        - I tried it in CI and have feedback
+        - I use it regularly in CI
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Questions or feedback (optional)
+      description: Add a public workflow or redacted finding link if useful. Please report any coverage gaps or false positives.
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Participation
+      options:
+        - label: I maintain the linked repository or have authorization to propose a pilot there.
+          required: true

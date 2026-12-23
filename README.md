@@ -10,7 +10,7 @@ For example, `kubectl run --generator=run-pod/v1` belongs to older kubectl versi
 
 [Try the browser playground](https://kronossai.github.io/docflags/) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags)
 
-**Maintain a repository with CLI examples?** [Try a failing and passing check in about a minute, then opt in to a pilot](docs/tutorials/check-cli-flags-in-github-actions.md).
+**Maintain a repository with CLI examples?** [Try a failing and passing check in about a minute](docs/tutorials/check-cli-flags-in-github-actions.md), then [join the opt-in pilot](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml).
 
 > The browser playground reports the engine version actually loaded. Check that the selected version matches your local CLI and documentation.
 
