@@ -2,8 +2,9 @@
 
 The [Agent Skills](https://agentskills.io/specification) directory
 [`skills/docflags`](../skills/docflags) supplies a portable workflow for
-documentation review. It contains instructions only: no hooks, executable
-bundles, automatic installation or model-specific plugin. Review the
+documentation review. It contains instructions only: no hooks or executable
+bundles or automatic installation. The same skill is available in the separately
+opt-in [agent plugin](agent-plugin.md). Review the
 `SKILL.md` before enabling it in any agent. It does not install the DocFlags
 CLI or grant access to additional files or tools.
 
