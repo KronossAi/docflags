@@ -1,7 +1,15 @@
 - id: docflags
   name: DocFlags
   description: Check long CLI options in Markdown against a local help catalog.
-  entry: docflags --catalog=cli-help.json --
+  entry: docflags --workspace-root=. --catalog=cli-help.json --
   language: python
   types: [markdown]
+  require_serial: true
+- id: docflags-project
+  name: DocFlags (project configuration)
+  description: Check staged documentation through the repository's .docflags.json policy.
+  entry: docflags check --workspace-root=. --format markdown --
+  language: python
+  types: [text]
+  files: '\.(md|markdown|mdx|mdown|mkd|rst|rest|adoc|asciidoc)$'
   require_serial: true

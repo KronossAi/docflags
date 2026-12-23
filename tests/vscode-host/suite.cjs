@@ -6,6 +6,7 @@ const vscode = require('vscode');
 const mode = process.env.DOCFLAGS_TEST_MODE;
 const logfile = process.env.DOCFLAGS_TEST_LOG;
 const extensionId = 'kronossai.docflags';
+const development = process.env.DOCFLAGS_TEST_DEVELOPMENT === '1';
 const sleep = n => new Promise(resolve => setTimeout(resolve, n));
 
 async function until(fn, msg) {
@@ -54,8 +55,18 @@ async function run() {
   }, 'clean run never completed');
   await sleep(300);
   assert.equal(vscode.languages.getDiagnostics(clean).filter(x=>x.source==='DocFlags').length,0);
-  assert.deepEqual(lines.find(row=>row.phase==='start' && row.argv.at(-1)===uri.fsPath).argv,
-    ['--catalog',path.join(root.fsPath,'cli-help.json'),'--format','json','--',uri.fsPath]);
+  const expected=development?['--workspace-root',root.fsPath,'--format','json','--catalog',path.join(root.fsPath,'cli-help.json'),'--shell-mode','structured','--',uri.fsPath]:
+    ['--catalog',path.join(root.fsPath,'cli-help.json'),'--format','json','--',uri.fsPath];
+  assert.deepEqual(lines.find(row=>row.phase==='start' && row.argv.at(-1)===uri.fsPath).argv,expected);
+  if(development){
+    await vscode.workspace.getConfiguration('docflags',uri).update('presets',['gh-2.108.0'],vscode.ConfigurationTarget.Workspace);
+    const precise=vscode.Uri.joinPath(root,'precise.md');
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(precise));
+    await vscode.commands.executeCommand('docflags.check');
+    const found=await until(()=>{const results=vscode.languages.getDiagnostics(precise).filter(x=>x.source==='DocFlags');return results.length && results;},'no precise diagnostic');
+    assert.equal(found.length,1);assert.equal(found[0].range.start.line,2);assert.equal(found[0].range.start.character,2);
+    assert.equal(found[0].range.end.character,13);
+  }
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===uri.fsPath).exit,1);
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===clean.fsPath).exit,0);
   await assert.rejects(fs.access(path.join(root.fsPath,'MARKDOWN_INJECTION_SENTINEL')), {code:'ENOENT'});

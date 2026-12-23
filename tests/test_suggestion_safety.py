@@ -25,6 +25,24 @@ class FlagSuggestionSafetyTests(unittest.TestCase):
         self.assertEqual(self.suggestion("--no-parents", "--parents  Include parents"),
                          "--parents=false")
 
+    def test_no_invented_cobra_boolean_for_non_cobra_or_untyped_catalog(self):
+        samples=[('argparse','usage: demo [options]\noptions:\n  --parents  Include parents'),
+                 ('click','Usage: demo [OPTIONS]\nOptions:\n  --parents  Include parents'),
+                 ('gnu','Usage: demo [OPTION]\nOptions:\n  --parents  Include parents')]
+        for family,help_text in samples:
+            flags=parse_help(help_text,family)
+            rows,n=source_lint('```bash\ndemo --no-parents\n```',{('demo',):flags})
+            self.assertEqual(n,1);self.assertIsNone(rows[0]['suggestion'],family)
+        rows,_=source_lint('```bash\ndemo --no-parents\n```',{('demo',):{'--parents':('--parents',False)}})
+        self.assertIsNone(rows[0]['suggestion'])
+    def test_count_and_optional_attached_value_do_not_consume_following_option(self):
+        flags=parse_help('Flags:\n  -v, --verbose count  Increase verbosity\n  --dry-run string[="client"]  Mode\n  --parents  Include parents','cobra')
+        self.assertEqual(flags['--verbose'],('--verbose',False));self.assertEqual(flags['--dry-run'],('--dry-run',False))
+        doc='```bash\ndemo --verbose --unknown\ndemo --dry-run --unknown\ndemo --no-dry-run\ndemo --no-parents\n```'
+        rows,n=source_lint(doc,{('demo',):flags},shell_mode='structured');self.assertEqual(n,4)
+        self.assertEqual([x['flag'] for x in rows],['--unknown','--unknown','--no-dry-run','--no-parents'])
+        self.assertIsNone(rows[2]['suggestion']);self.assertEqual(rows[3]['suggestion'],'--parents=false')
+
     def test_typo_within_same_polarity_still_suggested(self):
         self.assertEqual(self.suggestion("--enable-isues", "--enable-issues  Toggle issues"),
                          "--enable-issues")

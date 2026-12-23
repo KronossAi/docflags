@@ -1,0 +1,1901 @@
+{
+  "schema_version": 1,
+  "description": "Manually labeled synthetic cases plus reconstructed patterns from verified public audits. No examples are executed. This is a fixed regression corpus, not representative field accuracy.",
+  "cases": [
+    {
+      "id": "helm3-obsolete-name",
+      "preset": "helm-3.17.3",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nhelm install chart --name release\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--name",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: douban/helpdesk pinned README"
+    },
+    {
+      "id": "helm3-name-corrected",
+      "preset": "helm-3.17.3",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nhelm install release chart\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "kubectl-old-generator-new",
+      "preset": "kubectl-1.35",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nkubectl run test --image=example --generator=run-pod/v1\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--generator",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: kubectl-tips issue #3"
+    },
+    {
+      "id": "kubectl-old-generator-old",
+      "preset": "kubectl-1.17.17",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nkubectl run test --image=example --generator=run-pod/v1\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "kubectl-old-service-account",
+      "preset": "kubectl-1.35",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nkubectl run test --serviceaccount=default --image=example\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--serviceaccount",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "gh-reviewer",
+      "preset": "gh-2.108.0",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --reviewer example\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--reviewer",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: Tillandsias #2755"
+    },
+    {
+      "id": "gh-run-id",
+      "preset": "gh-2.108.0",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh run watch --workflow build.yml\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--workflow",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: Babsy SSH #1627"
+    },
+    {
+      "id": "gh-run-list-workflow",
+      "preset": "gh-2.108.0",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh run list --workflow build.yml\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "gh-hidden-visibility",
+      "preset": "gh-2.108.0",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh repo list --private --limit 5\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "gh-hidden-create",
+      "preset": "gh-2.108.0",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh repo create sample --private -y --enable-wiki=false\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "pip-hidden-download-alias",
+      "preset": "pip-26.3",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npy -m pip download --destination-directory DIR -r requirements.txt\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "real-pattern: pypa/pip tag 26.3 user guide"
+    },
+    {
+      "id": "pip-new-only-deps-old",
+      "preset": "pip-25.3",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npip install --only-deps package\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--only-deps",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "pip-new-only-deps-new",
+      "preset": "pip-26.3",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npip install --only-deps package\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "pip-inherited",
+      "preset": "pip-26.3",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npython -m pip --quiet install --no-deps package\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "pip-python-switch",
+      "preset": "pip-26.3",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npython -m pip --python another install --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "pip-unknown-subcommand-global",
+      "preset": "pip-26.3",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\npip --unknown install package\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "rg-null-files",
+      "preset": "ripgrep-15.2.0",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nrg --null needle .\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "rg-wrong-print0",
+      "preset": "ripgrep-15.2.0",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nrg --print0 needle .\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--print0",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "rg-hidden-short",
+      "preset": "ripgrep-15.2.0",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nrg -. --no-context-separator --maxdepth 2 needle .\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "uv-payload",
+      "preset": "uv-0.13.15",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuv run ruff --fix --tool-specific-flag\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "uvx-payload",
+      "preset": "uv-0.13.15",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuvx ruff --fix --tool-specific-flag\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "uv-pip-typo",
+      "preset": "uv-0.13.15",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuv pip install --no-dependency package\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--no-dependency",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-payload",
+      "preset": "docker-27.5.1",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker run --rm image command --application-flag\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-exec-payload",
+      "preset": "docker-27.5.1",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker exec container command --application-flag\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-unknown-before-image",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker run --not-real image\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--not-real",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-missing-volume",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": true,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker run -v\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "-v",
+          "kind": "missing-option-value"
+        }
+      ],
+      "origin": "real-pattern: Sunbird-Lern/userorg-service unescaped multiline"
+    },
+    {
+      "id": "kubectl-inherited-namespace",
+      "preset": "kubectl-1.35",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nkubectl -n default get pods --output json\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "kubectl-unknown-global",
+      "preset": "kubectl-1.35",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nkubectl --unknown get pods\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "gh-inherited-repo",
+      "preset": "gh-2.108.0",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr --repo owner/repo list --state open\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-chdir",
+      "preset": "terraform-1.11.4",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform -chdir=infra plan -var-file=settings.tfvars\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-typo",
+      "preset": "terraform-1.11.4",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform plan -var-fiel settings.tfvars\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "-var-fiel",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-post-command-chdir",
+      "preset": "terraform-1.11.4",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform plan -chdir=infra\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "-chdir",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-unsupported-chdir",
+      "preset": "terraform-1.11.4",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform -chdir infra plan -unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-source-hidden",
+      "preset": "terraform-1.11.4",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform init -plugin-dir /example -upgrade\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-bool",
+      "preset": "terraform-1.11.4",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform plan -refresh=false -lock=false -detailed-exitcode\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-double-alias",
+      "preset": "terraform-1.11.4",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform plan --out saved.tfplan\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "terraform-positional-boundary",
+      "preset": "terraform-1.11.4",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nterraform apply saved.tfplan -after-positional\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "structured-chain",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --state open && gh pr view --unknown\n```\n",
+      "expected_matched": 2,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "conservative-chain",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "conservative",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --state open && gh pr view --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-quoted-separator",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --search \"a | b\" --state open\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-env-wrapper",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nenv TEST=1 gh pr list --state open\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-sudo-wrapper",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nsudo -n gh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-variable-off",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --search \"$QUERY\" --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-variable-on",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": true,
+      "document": "```bash\ngh pr list --search \"$QUERY\" --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-unquoted-variable",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": true,
+      "document": "```bash\ngh pr list --search $QUERY --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-complex-variable",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": true,
+      "document": "```bash\ngh pr list --search \"${QUERY:-value}\" --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-command-substitution",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --search \"$(foo)\" --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-redirection",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --unknown > output.txt\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-heredoc-recovery",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ncat <<EOF\ngh pr list --body-not-command\nEOF\ngh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 5,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-double-dash",
+      "preset": "gh-2.108.0",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list -- --not-a-flag\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-unknown-first-arity",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --first-unknown --second-unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--first-unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "strict-short",
+      "preset": "gh-2.108.0",
+      "category": "strict",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": true,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list -Z\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "-Z",
+          "kind": "unknown-short-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "strict-missing-terminal",
+      "preset": "gh-2.108.0",
+      "category": "strict",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": true,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --state\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--state",
+          "kind": "missing-option-value"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "strict-known-short-cluster",
+      "preset": "gh-2.108.0",
+      "category": "strict",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": true,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list -L5 --state open\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-prose",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "The option `gh pr list --unknown` is discussed in prose.\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-json-fence",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```json\n\"gh pr list --unknown\"\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-terminal-prompt",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```console\n$ gh pr list --unknown\ngh pr list --fake-output\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-unlabelled-off",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```\n$ gh pr list --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-unlabelled-on",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": true,
+      "variables": false,
+      "document": "```\n$ gh pr list --unknown\ngh pr list --output-only\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-rst",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "rst",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": ".. code-block:: bash\n\n   gh pr list --unknown\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-asciidoc",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "asciidoc",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "[source,bash]\n----\ngh pr list --unknown\n----\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-quoted-block",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "> ```bash\n> gh pr list --unknown\n> ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-multiline",
+      "preset": "gh-2.108.0",
+      "category": "format",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list \\\n  --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "unsupported-short-cluster",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": true,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list -ZZ\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "unsupported-other-cli",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nanother-cli --unknown-option\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-html-comment-hidden",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "<!--\n```bash\ngh pr list --fictitious\n```\n-->\n```bash\ngh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 7,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-mdx-comment-hidden",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "{/*\n```bash\ngh pr list --fictitious\n```\n*/}\n```bash\ngh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 7,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-raw-html-pre",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "<pre>\n```bash\ngh pr list --not-fence\n```\n</pre>\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-nested-list",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "- Step 1\n  - Step 2\n    ```bash\n    gh pr list --unknown\n    ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 4,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-embedded-list-fence",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "- ```bash\n  gh pr list --unknown\n  ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-indented-literal",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "    ```bash\n    gh pr list --not-fence\n    ```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-list-indented-literal",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "- item\n\n      ```bash\n      gh pr list --not-fence\n      ```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-quoted-list",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "> - item\n>   ```bash\n>   gh pr list --unknown\n>   ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-list-exit",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "- item\n  ```bash\n  gh pr list --unknown\nnot part of list\n```bash\ngh pr list --second\n```\n",
+      "expected_matched": 2,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        },
+        {
+          "line": 6,
+          "flag": "--second",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "doc-list-large-padding",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "-     ```bash\n      gh pr list --not-fence\n      ```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-root-prefix",
+      "preset": "compose-2.39.4",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose -f compose.yml -p project --dry-run up -d --wait\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-root-option-after-subcommand",
+      "preset": "compose-2.39.4",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose up --file compose.yml\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--file",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-standalone-prefix",
+      "preset": "compose-2.39.4",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker-compose --profile dev config --quiet\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-unknown-root",
+      "preset": "compose-2.39.4",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose --unknown up -d\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-exec-payload",
+      "preset": "compose-2.39.4",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose exec -T service app --payload\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-run-dual-short-meaning",
+      "preset": "compose-2.39.4",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose -p project run -p 1234:1234 service app --payload\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-hidden-build",
+      "preset": "compose-2.39.4",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose build --compress\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-legacy-volume",
+      "preset": "compose-2.39.4",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose down --volume\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-case-sensitive-tty",
+      "preset": "compose-2.39.4",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose run --no-tty service app\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--no-tty",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "compose-legacy-exec-tty",
+      "preset": "compose-2.39.4",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker compose exec --no-TTY service app\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-native-windows-path",
+      "preset": "pip-26.3",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\npy -m pip install --target \"C:\\Program Files\\Demo\" --no-deps package\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-unquoted-native-path",
+      "preset": "pip-26.3",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```pwsh\npy -m pip download --destination-directory C:\\Temp -r requirements.txt\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-backtick-continuation",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\ngh pr list `\n  --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-single-quote-doubled",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\ngh pr list --search 'alice''s review'\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-variable-dynamic",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\ngh pr list --search \"$QUERY\" --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-stop-parsing",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\ngh pr list --% --unknown\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-here-string-hidden",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\n$x = @\"\ngh pr list --fake-body\n  \"@\n\"@\ngh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 6,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-transcript",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```pwsh-session\nPS> gh pr list `\n>> --unknown\ngh pr list --fake-output\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-scriptblock-hidden",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\nif ($true) {\ngh pr list --fake\n}\n```\n",
+      "expected_matched": 0,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "mkdocs-tab-powershell",
+      "preset": "uv-0.13.15",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "=== \"Windows\"\n\n    ```pwsh-session\n    PS> uv sync --unknown\n    ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 4,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: uv guides projects uses Windows pwsh-session tab"
+    },
+    {
+      "id": "mkdocs-admonition-shell",
+      "preset": "gh-2.108.0",
+      "category": "container",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "!!! note\n\n    ```bash\n    gh pr list --unknown\n    ```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 4,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-rst",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "rst",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": ".. code-block:: powershell\n\n   gh pr list --unknown\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "bash-comment-trailing-slash",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --state open # comment \\\ngh pr list --unknown\n```\n",
+      "expected_matched": 2,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "bash-literal-token-splice",
+      "preset": "gh-2.108.0",
+      "category": "shell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --un\\\nknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "ps-comment-trailing-backtick",
+      "preset": "gh-2.108.0",
+      "category": "powershell",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```powershell\ngh pr list --state open # comment `\ngh pr list --unknown\n```\n",
+      "expected_matched": 2,
+      "expected_findings": [
+        {
+          "line": 3,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "oversized-continuation-safe-recovery",
+      "preset": "gh-2.108.0",
+      "category": "resource",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list \\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n\\\n--not-a-separate-command\n```\n```bash\ngh pr list --unknown\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 706,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "uv-hidden-dev-sync",
+      "preset": "uv-0.13.15",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuv sync --dev\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "real-pattern: YAIB PAPER.md; verified valid hidden Clap dev switch"
+    },
+    {
+      "id": "uv-venv-python-version",
+      "preset": "uv-0.13.15",
+      "category": "version",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuv venv --python-version 3.13\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--python-version",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: intellifire4py dev.md"
+    },
+    {
+      "id": "uv-pip-install-dev",
+      "preset": "uv-0.13.15",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\nuv pip install --dev package_name\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--dev",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: intellifire4py dev.md"
+    },
+    {
+      "id": "docker-root-context-container-list",
+      "preset": "docker-27.5.1",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker --context prod container ls -a\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-root-context-after-leaf",
+      "preset": "docker-27.5.1",
+      "category": "routing",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker ps --context prod\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--context",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-network-boolean-arity",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker network create --internal --ipv6 --unknown network\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-container-run-hidden-net",
+      "preset": "docker-27.5.1",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker container run --net bridge image app --payload\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-create-shared-payload",
+      "preset": "docker-27.5.1",
+      "category": "payload",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker create --dns-opt option image app --payload\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-image-inspect-distinct",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker image inspect --type image ID\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--type",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-volume-hidden-name",
+      "preset": "docker-27.5.1",
+      "category": "hidden",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker volume create --name data\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-image-list-alias",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker image ls --all --quiet\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    },
+    {
+      "id": "docker-start-restart-policy",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker start sample --restart=always\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--restart",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "real-pattern: jaywcjlove/docker-tutorial README"
+    },
+    {
+      "id": "docker-update-restart-policy",
+      "preset": "docker-27.5.1",
+      "category": "literal",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ndocker update --restart always sample\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [],
+      "origin": "synthetic"
+    }
+  ]
+}

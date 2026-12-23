@@ -1,7 +1,7 @@
 {
   "name": "docflags",
   "displayName": "DocFlags",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "kronossai",
   "license": "MIT",
   "engines": {
@@ -17,13 +17,15 @@
     }
   },
   "activationEvents": [
-    "onLanguage:markdown"
+    "onLanguage:markdown",
+    "onLanguage:restructuredtext",
+    "onLanguage:asciidoc"
   ],
   "contributes": {
     "commands": [
       {
         "command": "docflags.check",
-        "title": "DocFlags: Check Active Markdown File"
+        "title": "DocFlags: Check Active Documentation File"
       }
     ],
     "configuration": {
@@ -33,18 +35,55 @@
           "type": "string",
           "default": "cli-help.json",
           "scope": "resource",
-          "description": "Path to the DocFlags catalog relative to this workspace folder."
+          "description": "Workspace-relative help catalog (used when presets is empty)."
         },
         "docflags.checkOnSave": {
           "type": "boolean",
           "default": false,
           "scope": "resource",
-          "description": "Check Markdown documents when saved."
+          "description": "Check saved Markdown, reStructuredText and AsciiDoc documents."
+        },
+        "docflags.presets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Versioned built-in DocFlags presets; nonempty list overrides catalog."
+        },
+        "docflags.shellMode": {
+          "type": "string",
+          "enum": [
+            "conservative",
+            "structured"
+          ],
+          "default": "structured",
+          "scope": "resource",
+          "description": "Structured mode checks supported command chains and precise locations."
+        },
+        "docflags.strictOptions": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Report missing terminal option values and isolated unknown short options."
+        },
+        "docflags.promptedFences": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Check literal shell prompts in unlabelled/plaintext Markdown fences."
+        },
+        "docflags.quotedVariables": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Treat simple double-quoted variables as opaque values (structured only)."
         }
       }
     }
   },
-  "description": "Report unknown CLI options in Markdown with the installed DocFlags CLI.",
+  "description": "Report CLI documentation problems in Markdown, reStructuredText and AsciiDoc using DocFlags.",
   "repository": {
     "type": "git",
     "url": "https://github.com/KronossAi/docflags.git",

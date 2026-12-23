@@ -56,6 +56,17 @@ class HelpFormatsTests(unittest.TestCase):
         self.assertEqual(flags["--regexp"], ("--regexp", True))
         self.assertEqual(flags["--silent"], ("--quiet", False))
 
+    def test_gnu_unsectioned_and_complex_declarations(self):
+        head=parse_help('Usage: head [OPTION]... [FILE]...\nPrint first lines.\n  -c, --bytes=[-]NUM  Bytes\n  -n, --lines=[-]NUM  Lines\n      --help  Help\n','gnu')
+        self.assertEqual(head['-c'],('--bytes',True));self.assertEqual(head['--lines'],('--lines',True))
+        sort=parse_help('Usage: sort [OPTION]...\n  -c, --check, --check=diagnose-first  Check\n  -C, --check=quiet, --check=silent  Quiet\n','gnu')
+        self.assertEqual(sort['-c'],('--check',False));self.assertEqual(sort['-C'],('-C',False));self.assertEqual(sort['--check'],('--check',False))
+        du=parse_help('Usage: du [OPTION]...\n      --time  Show time\n      --time=WORD  Choose time\n','gnu');self.assertEqual(du['--time'],('--time',False))
+        sed=parse_help('Usage: sed [OPTION]...\n  -n, --quiet, --silent\n      --debug\n  -e script, --expression=script\n  -i[SUFFIX], --in-place[=SUFFIX]\n  --follow-symlinks\n      --help  Help\n','gnu')
+        self.assertEqual(sed['-e'],('--expression',True));self.assertEqual(sed['-i'],('--in-place',False));self.assertIn('--debug',sed);self.assertIn('--help',sed)
+        tar=parse_help('Usage: tar [OPTION...] [FILE]...\nExamples:\n  tar -cf archive.tar foo\n Main operation mode:\n  -c, --create  Create\n      --exclude-tag-all=FILE exclude directories\n      --pax-option=keyword[[:]=value][,keyword[[:]=value]]...\n','gnu')
+        self.assertEqual(tar['--exclude-tag-all'],('--exclude-tag-all',True));self.assertEqual(tar['--pax-option'],('--pax-option',True));self.assertIn('-c',tar)
+
     def test_description_examples_not_options(self):
         text = """Usage: tool [OPTIONS]
 

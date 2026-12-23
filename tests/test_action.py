@@ -58,7 +58,7 @@ class ActionTests(unittest.TestCase):
                 encoding="utf-8"
             )
             result = self.run_action(preset="gh-2.108.0\ndocker-27.5.1",
-                                     files=str(doc), shell_mode="structured")
+                                     files=str(doc), shell_mode="structured", cwd=root)
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn("unknown flag --reviewer", result.stdout)
             self.assertIn("2 example(s) checked", result.stdout)

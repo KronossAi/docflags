@@ -1,0 +1,95 @@
+{
+  "commands": [
+    {
+      "binary_sha256": "833d6f9cf3ede2225d80eaa159ef78a141c92842a691179aec37d182cc808a5c",
+      "command": "ls",
+      "help_sha256": "1e2a664dcee065dcb75fa5d03c2a69561aaefe878aa829dec750dcafb86e7287",
+      "independently_listed_spellings": 84,
+      "not_parsed": [],
+      "parsed_spellings": 84,
+      "version": "ls (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "bd6686bf7a650a9717fd7e73fdb07dc63b70547a1da41bce093c56df937a66eb",
+      "command": "grep",
+      "help_sha256": "e5ab81dfe2b3bd7cd6369f5876289b4cc41f0b12fca9e6afb87026d787a483a4",
+      "independently_listed_spellings": 83,
+      "not_parsed": [],
+      "parsed_spellings": 83,
+      "version": "grep (GNU grep) 3.11"
+    },
+    {
+      "binary_sha256": "d75b123e441ed3bd503eb3dc45b716c861fcbf5c2228ac302a50bc45f6346f6b",
+      "command": "head",
+      "help_sha256": "528d6a76721aea1ca20fcb984fd15c2de459cc9b72e33e4f403d9a802821b526",
+      "independently_listed_spellings": 13,
+      "not_parsed": [],
+      "parsed_spellings": 13,
+      "version": "head (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "4bf4f14424fa481b1f40d28534b0c5c7a7d07affcb82c805b07255cc4c2034be",
+      "command": "sort",
+      "help_sha256": "bdcaa1b00961817ce0bebf6ddb963e61f2415a0744a79dd24f117322c16c047b",
+      "independently_listed_spellings": 52,
+      "not_parsed": [],
+      "parsed_spellings": 52,
+      "version": "sort (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "f7f5511ede2187fbb7646581470c84647d087fb87cb74836c0237b0943d3dbc2",
+      "command": "cut",
+      "help_sha256": "f7c675f4d63ced50e627d6eb724521c41561c588caa76cca86c150bafa574fcf",
+      "independently_listed_spellings": 18,
+      "not_parsed": [],
+      "parsed_spellings": 18,
+      "version": "cut (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "69ff7292c0d081bdf5866bc84dde96d5a14f4a7deafeb9483739be68c48ac2b3",
+      "command": "sed",
+      "help_sha256": "11b17ca50e4a77140974aa85723cea014d65fb765ed8b1fbecbb51c2b3a3b387",
+      "independently_listed_spellings": 26,
+      "not_parsed": [],
+      "parsed_spellings": 26,
+      "version": "sed (GNU sed) 4.9"
+    },
+    {
+      "binary_sha256": "38adf50825f773d353d6bda1a7cd70c22f8877823e44821c1d2bd0a52ddc3871",
+      "command": "tar",
+      "help_sha256": "8f059f7ebc89167f0c36732831081e6b67fed7dd4218ac55ad046f281049cb60",
+      "independently_listed_spellings": 216,
+      "not_parsed": [],
+      "parsed_spellings": 216,
+      "version": "tar (GNU tar) 1.35"
+    },
+    {
+      "binary_sha256": "e8fe45a85ebdb0dade6dabf96f21dfd686c6414ff2a4a8980727076a5981d2af",
+      "command": "wc",
+      "help_sha256": "dd8d2137202021bf4b74187a3b0be75df0570956fb73470ac172381ea2fa3f40",
+      "independently_listed_spellings": 14,
+      "not_parsed": [],
+      "parsed_spellings": 14,
+      "version": "wc (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "3c0b05db84b02f20521c548adbe76fe05012a24effa6116e0752a81dd0faa9ba",
+      "command": "du",
+      "help_sha256": "e5e55fc546904cd7de057dcbd75cdc4e9ea4695796c1ffa9647a87a4fb262300",
+      "independently_listed_spellings": 44,
+      "not_parsed": [],
+      "parsed_spellings": 44,
+      "version": "du (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "b0151157177079180b1e104c8c13962cf60dee40f8a415102aca57ac61998a69",
+      "command": "df",
+      "help_sha256": "a4fbf214459b8fe173ba5f3a260ee65a207d909528d1b5dcec968bb9a6c1e97b",
+      "independently_listed_spellings": 28,
+      "not_parsed": [],
+      "parsed_spellings": 28,
+      "version": "df (GNU coreutils) 9.7"
+    }
+  ],
+  "method": "Local installed GNU binaries version/help-only; compared visible option declaration spelling extraction against parsed names. No claims about hidden flags or all value semantics; no example execution. GNU find expression grammar excluded."
+}

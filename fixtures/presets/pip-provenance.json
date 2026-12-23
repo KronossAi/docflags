@@ -1,0 +1,524 @@
+{
+  "25.3": {
+    "commands": {
+      "cache": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 30,
+        "help_sha256": "fc68dadaffa1d0923846fede87cac5a604f9428d17ed388d9f679934770626bb",
+        "option_spellings": 35,
+        "parser_options_sha256": "23dbf240300f7b7a89f994957b1d12cf7b605d562eec78f4d066bf847be6a9a4"
+      },
+      "check": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 29,
+        "help_sha256": "aff5f76cfaa8f081cab546953a15706cec849dfc6ec1957f7cc1a1b8eb81d5ec",
+        "option_spellings": 34,
+        "parser_options_sha256": "10c290948387ce994c58154cd1ce6c0b5c5af65088d25f17f7e4575d8be51456"
+      },
+      "completion": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 37,
+        "help_sha256": "35d7cff274a0f2ebac853ff8371431536624a002dc5d7732f99fb96677ae49a8",
+        "option_spellings": 42,
+        "parser_options_sha256": "3e48cc840f3bd0ee3b94950d8f61237e391f53d6df0ec247385412881940cbf8"
+      },
+      "config": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 33,
+        "help_sha256": "12ec12c7e0c88a47745986ac1ef58ec7062fb81f5f019b8b0aff5af5b8baa2b3",
+        "option_spellings": 38,
+        "parser_options_sha256": "f65a68fc94f46215ec60afb4183d6b09de2f0eb278f0217ed208124b3fb88fea"
+      },
+      "debug": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 33,
+        "help_sha256": "485ad7ca66e28e1e9a26aabc6e66032f7ed57c7c0a012ba82e9d8ffac982f0ce",
+        "option_spellings": 38,
+        "parser_options_sha256": "97478d216a1405ac5154ddc64ddceb9d96e62c99dc526ce0e4927f05c9e9990c"
+      },
+      "download": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--destination-dir",
+          "--destination-directory",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 59,
+        "help_sha256": "811ce6a402c58ef2187e4bf9417ca5d8d496d4f881364f95faa72459e019d590",
+        "option_spellings": 72,
+        "parser_options_sha256": "ffdc24bd4d288d332d3494b797236c695f16e06a7e70b59451be095b5396039e"
+      },
+      "freeze": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 38,
+        "help_sha256": "00de378e1823d42618d1fccb5e3a3b205644f53d128f99dd6d1ecf3e057599dc",
+        "option_spellings": 43,
+        "parser_options_sha256": "a9d8111a55345a26fd67cb90dcbce8324aaaf902c9c7f50177da77787a5f418c"
+      },
+      "hash": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 31,
+        "help_sha256": "76bf5bba894d74bd3df95bb81cde22dc98258b76c4f62895ef5bb8ea5e3ac3c4",
+        "option_spellings": 36,
+        "parser_options_sha256": "1f8be6baf036dfa3277fa3b5e91945887ca2a8e446340c2b60e610d6c77fa014"
+      },
+      "index": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv"
+        ],
+        "help_option_spellings": 44,
+        "help_sha256": "d011e96a48506848e6455dd4c5397c0902ac0e4aca96b9df9b7fb07803a9a7bf",
+        "option_spellings": 50,
+        "parser_options_sha256": "7ae793081360c3bd1291baab946d4514fa94190ec4e398df5a6dad11f1234343"
+      },
+      "inspect": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 32,
+        "help_sha256": "499e51bc22e4a1f3d96f0765390a070ae69df4fbef577b19f16ec6cb2ea83171",
+        "option_spellings": 37,
+        "parser_options_sha256": "d832edd1060728dd1a44295fa36c0db6979047e4ed95a79f375cf224cae120fa"
+      },
+      "install": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--no-user",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 80,
+        "help_sha256": "3ef84d94071d7a05c6ca26f3ae2a15ac5f724dca8220768db90de193112ceaf6",
+        "option_spellings": 92,
+        "parser_options_sha256": "271149c080160485e59db7ba9f29572c46b19c1202cf5fab8a789272717e1dc5"
+      },
+      "list": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv"
+        ],
+        "help_option_spellings": 51,
+        "help_sha256": "af0f5d1bb16aba671e5acb31112774cec6f3b8f9b3ee982caf277873dbb91fe9",
+        "option_spellings": 57,
+        "parser_options_sha256": "a35cef0a61e04ce9befaa043b3dc0482c6b6abda3183bc6d36083f310bc60835"
+      },
+      "lock": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 59,
+        "help_sha256": "c3acb3d3885f01f21970c9ed13780b3b3503b60216e99e1a7ebefb20a9c2fca8",
+        "option_spellings": 70,
+        "parser_options_sha256": "f609399f210d52895b6a8ed7c839e837136d66ab545a51ddb70a5fc69df79f43"
+      },
+      "search": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 31,
+        "help_sha256": "eb934a4cd13ff4a602e0b1cbaafd4fe413e16fdf5cc30e335ecd09c57d5e9031",
+        "option_spellings": 36,
+        "parser_options_sha256": "23023b1774aacc97c35179581985ad40dd82f76730179d1a29e6d8c37c2e0c57"
+      },
+      "show": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 31,
+        "help_sha256": "f4a4174ba46fd77936932bb288151dffdc66a06a9542019dfa61ce0ba317729f",
+        "option_spellings": 36,
+        "parser_options_sha256": "920c246216baec7ff82d60d13fbe35cf382a486ef953bca4d2ed4efd2c36bd23"
+      },
+      "uninstall": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 35,
+        "help_sha256": "a6d769c3dadd53e595776c5b5e312025caa3de710ab4e8366a33ed52a11b4069",
+        "option_spellings": 40,
+        "parser_options_sha256": "7cf2ce4667dcfa2651f8b59d5a70fae140feb532b5a49347775e1c912fa9f11d"
+      },
+      "wheel": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 60,
+        "help_sha256": "33a5f3090694b2e5a00e3a6667617a7095ce972bf0f069e1d1a5c1cd2208e50d",
+        "option_spellings": 71,
+        "parser_options_sha256": "c4f7b6ee87e57e1a9fdfddb600018be1a93f92814cbd0a2ff3306cc6b1fd7b75"
+      }
+    },
+    "filename": "pip-25.3-py3-none-any.whl",
+    "metadata_url": "https://pypi.org/pypi/pip/25.3/json",
+    "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd",
+    "url": "https://files.pythonhosted.org/packages/44/3c/d717024885424591d5376220b5e836c2d5293ce2011523c9de23ff7bf068/pip-25.3-py3-none-any.whl",
+    "version": "25.3"
+  },
+  "26.3": {
+    "commands": {
+      "cache": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 29,
+        "help_sha256": "baf282208693f7b957bbde40608419eaa3f4c277aa49c9f94d8c4430b75eaf0c",
+        "option_spellings": 34,
+        "parser_options_sha256": "e78f3ab3038f5b094dfdc17181e3103b6888a1860d54e1b552f34f49afabed42"
+      },
+      "check": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 28,
+        "help_sha256": "d34fc905f592bf81f290fc1f08494664bd58f9af84f2d5b4fba56aae7f4163dd",
+        "option_spellings": 33,
+        "parser_options_sha256": "655bec9d209489fe5b9330402459cb7a3525370f6b3746d2a204935fefa2d82b"
+      },
+      "completion": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 36,
+        "help_sha256": "d71af69799c992e7742bfbaccff868a37bd9bd08e3357feaa975ed27eabba155",
+        "option_spellings": 41,
+        "parser_options_sha256": "a4443ac2f2293c531edf18e41c20a19c07055389a0ad762517cd0736d9db1caf"
+      },
+      "config": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 32,
+        "help_sha256": "778ba0c9960bb4243b02d45314ee7805ffb4e77c664e049b8b4337beb86f7cef",
+        "option_spellings": 37,
+        "parser_options_sha256": "8835cbd6317ec59f507989f7b00b74206cff481a29045cc631de2f39dd1049bd"
+      },
+      "debug": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 32,
+        "help_sha256": "8d6571e0ee466041c43a742ca70c7fc2a8e40c42d6dfab4d7e117b1615058da4",
+        "option_spellings": 37,
+        "parser_options_sha256": "f2a5f0a2bc66e5d8f807a8df24c420b04bf0be065bacd232634eba96002e60d1"
+      },
+      "download": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--destination-dir",
+          "--destination-directory",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--only-dependencies",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 65,
+        "help_sha256": "4867accfef08302f24ebf797107833ddb840dadf2c4e21a5f8fb731c2a48e221",
+        "option_spellings": 79,
+        "parser_options_sha256": "0bffd56ff378199a578ed6cd01cdf39af9fe467ac41681659a78f8c1145a542e"
+      },
+      "freeze": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 37,
+        "help_sha256": "6ec0c83aec6425fadf35ca8b6b9526552e63465127bb4ab7cd56a5792c42e732",
+        "option_spellings": 42,
+        "parser_options_sha256": "68b5cbb5467ebb44b176c0afdb0d11a921f319f7adb96109817c694749588350"
+      },
+      "hash": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 30,
+        "help_sha256": "935a9b1dabda4c5bdd59ad8bbae241bcaf0372bd1869e817b90a99c97fd8ede6",
+        "option_spellings": 35,
+        "parser_options_sha256": "3d448cce48494d00b62de273e3ca021ec6bcc872a8d3d053bba16901bd65fb03"
+      },
+      "index": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv"
+        ],
+        "help_option_spellings": 48,
+        "help_sha256": "45bf06b9aeb5e8199bdef206f9ded92217e24c9bec251d939b2eeab9720707d9",
+        "option_spellings": 54,
+        "parser_options_sha256": "1f6a95dfd563bb8d0919051c5691886f9630d949dcf299734e255de4eee606fa"
+      },
+      "inspect": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 31,
+        "help_sha256": "523395df0d0a0e61773c2124c8f7ba8aa43af38dabdb3938ee18b1733c5303b7",
+        "option_spellings": 36,
+        "parser_options_sha256": "ef895b4779446526ee59b919666d35b52ac1d40cc1ffee5e3955def99e080bfa"
+      },
+      "install": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--no-user",
+          "--only-dependencies",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 86,
+        "help_sha256": "e407281b35d2b5f91b467b55fe2ee96bf2ca5423aa97b08587e7ea66759f20af",
+        "option_spellings": 99,
+        "parser_options_sha256": "3af0bfb5da19b6ed67cc1afe798067ee5cf2ef43b9b8d6808dfe162151f026d5"
+      },
+      "list": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--pypi-url",
+          "--require-venv"
+        ],
+        "help_option_spellings": 57,
+        "help_sha256": "2b06099eaf423004afa4265eb7f0d06cf443b3081769ab130f3657678f0cac43",
+        "option_spellings": 63,
+        "parser_options_sha256": "1daa210829823f8e046e332f53588c68df54a894954847b62304c8560c996da8"
+      },
+      "lock": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--only-dependencies",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 65,
+        "help_sha256": "a8cbf78a886603218df9695093205a9e394dd974fbc16195c81426aa57b51d86",
+        "option_spellings": 77,
+        "parser_options_sha256": "694b3efafcf6dd72b0a37bb6de5c60d559dcede51c22d2822c86946bdccdda22"
+      },
+      "search": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 30,
+        "help_sha256": "d916d6e54facaf5a48cdb4ddf387266b7acc61630bcd17fba5432c471e96f3c5",
+        "option_spellings": 35,
+        "parser_options_sha256": "175111a1f8738e9958aa16448c52f670413525a41cb94746e210b3ebc689cff8"
+      },
+      "show": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 30,
+        "help_sha256": "029e212ab11031181bb1d772fdb2153f051a1a37a2671caf40a65168d413429d",
+        "option_spellings": 35,
+        "parser_options_sha256": "4c24b87a202a46e7667e93d7cb1c7e6ea704c263cedc8cc9a3bea47048088a22"
+      },
+      "uninstall": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-python-version-warning",
+          "--require-venv"
+        ],
+        "help_option_spellings": 34,
+        "help_sha256": "0c308a9c8e415f3a104e18a16962f335c879e889b1300bb65f1f39c19721e85d",
+        "option_spellings": 39,
+        "parser_options_sha256": "1019767a0b33d9344ee3d540b877cab83b3ec9cde24f06ed6c60d6ca3632b1c5"
+      },
+      "wheel": {
+        "additional_parser_spellings": [
+          "--default-timeout",
+          "--local-log",
+          "--log-file",
+          "--no-dependencies",
+          "--no-python-version-warning",
+          "--only-dependencies",
+          "--pypi-url",
+          "--require-venv",
+          "--source",
+          "--source-dir",
+          "--source-directory",
+          "--use-pep517"
+        ],
+        "help_option_spellings": 66,
+        "help_sha256": "35fcd469988d15a386e80d89d6ab8aa03e8e8fffa27b14a70f641dfb48eb13c3",
+        "option_spellings": 78,
+        "parser_options_sha256": "95dd25af2837341d7368c977342b594150f350fb15c2482575814a81a835b017"
+      }
+    },
+    "filename": "pip-26.3-py3-none-any.whl",
+    "metadata_url": "https://pypi.org/pypi/pip/26.3/json",
+    "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+    "version": "26.3"
+  }
+}

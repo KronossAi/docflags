@@ -39,7 +39,7 @@ class PresetToolsTests(unittest.TestCase):
                 lint_markdown_with_presets("", SELECTION)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
-    def test_actual_mcp_stdio_all_three_tools(self):
+    def test_actual_mcp_stdio_all_six_tools(self):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
 
@@ -50,7 +50,7 @@ class PresetToolsTests(unittest.TestCase):
                     await session.initialize()
                     tools = {tool.name: tool for tool in (await session.list_tools()).tools}
                     self.assertEqual(set(tools), {"lint_markdown", "list_presets",
-                                                 "lint_markdown_with_presets"})
+                                                 "lint_markdown_with_presets", "compare_cli_versions", "lint_document_with_presets", "review_deprecated_options"})
                     for tool in tools.values():
                         self.assertTrue(tool.annotations.readOnlyHint)
                         self.assertFalse(tool.annotations.openWorldHint)
@@ -72,6 +72,22 @@ class PresetToolsTests(unittest.TestCase):
                     self.assertFalse(structured.isError)
                     self.assertEqual(structured.structuredContent["matched_examples"], 2)
                     self.assertEqual(structured.structuredContent["findings"][0]["flag"], "--reviewer")
+                    rst = await session.call_tool("lint_document_with_presets", {
+                        "document": ".. code-block:: bash\n\n   gh pr list --reviewers\n", "document_format": "rst", "presets": ["gh-2.108.0"]})
+                    self.assertFalse(rst.isError)
+                    self.assertEqual(rst.structuredContent["finding_count"], 1)
+                    self.assertEqual(rst.structuredContent["findings"][0]["line"], 3)
+                    migration = await session.call_tool("compare_cli_versions", {
+                        "source_preset": "kubectl-1.17.17", "target_preset": "kubectl-1.35",
+                        "markdown": "```bash\nkubectl run example --image=busybox --generator=run-pod/v1 --serviceaccount=default\n```"})
+                    self.assertFalse(migration.isError)
+                    self.assertEqual(migration.structuredContent["result_count"], 2)
+                    self.assertEqual(migration.structuredContent["findings"][0]["option"], "--generator")
+                    review = await session.call_tool("review_deprecated_options", {
+                        "document": "```bash\ngh repo list --private\n```", "document_format": "markdown", "presets": ["gh-2.108.0"]})
+                    self.assertFalse(review.isError)
+                    self.assertEqual(review.structuredContent["preview_edits"],1)
+                    self.assertEqual(review.structuredContent["findings"][0]["preview_replacement"],"--visibility=private")
                     prior = await session.call_tool(
                         "lint_markdown",
                         {"markdown": EXAMPLE, "help_snapshots": {

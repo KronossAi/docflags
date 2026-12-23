@@ -50,3 +50,7 @@ box-rendered help, undocumented options and positional semantics remain
 limited. Test the actual version before treating a warning as a confirmed
 defect. No automatic installation, inference from untrusted documentation,
 or executable capture is provided.
+
+Cobra/pflag count options and optional attached-value declarations do not consume the next option. Boolean `--no-…` to `--…=false` hints are offered only when a Cobra/Go boolean is attested by the captured help (or a narrow verified built-in case); generic argparse, Click, GNU, pip and untyped catalogs do not inherit that assumption. Suggestions remain review hints rather than a runtime guarantee.
+
+GNU help support includes common unsectioned prose headers, indented GNU tar headings, optional short attached values (`-i[SUFFIX]`), optional bare/attached forms (`--time` and `--time=WORD`) and grouped fixed-value aliases. The parser extracted every visibly declared long/short spelling in ten actual local GNU help outputs in a regression check; see [help evidence](../fixtures/benchmark/gnu-help-evidence.json). This does not establish hidden flags, every arity, or GNU find's separate expression grammar.

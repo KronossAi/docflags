@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docflags"
-version = "1.2.0"
-description = "Catch stale CLI flags in Markdown examples without running the examples."
+version = "1.3.0"
+description = "Audit static CLI documentation, option compatibility and version migrations without running examples."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
-keywords = ["cli", "markdown", "linter", "documentation", "cobra", "mcp"]
+keywords = ["cli", "markdown", "linter", "documentation", "cobra", "mcp", "sarif", "ci", "migration", "asciidoc", "restructuredtext"]
 
 [project.urls]
 Homepage = "https://kronossai.github.io/docflags/"
@@ -28,4 +28,4 @@ docflags = "docflags:main"
 docflags-mcp = "docflags_mcp:main"
 
 [tool.setuptools]
-py-modules = ["docflags", "docflags_presets", "docflags_mcp", "docflags_onboarding", "docflags_shell", "docflags_report", "docflags_catalog", "docflags_help"]
+py-modules = ["docflags", "docflags_presets", "docflags_mcp", "docflags_onboarding", "docflags_shell", "docflags_report", "docflags_catalog", "docflags_help", "docflags_routes", "docflags_migration", "docflags_legacy_presets", "docflags_documents", "docflags_uv_presets", "docflags_rg_presets", "docflags_config", "docflags_io", "docflags_git", "docflags_pip_presets", "docflags_guidance", "docflags_review", "docflags_terraform_presets", "docflags_compose_presets", "docflags_powershell", "docflags_uv_source_presets", "docflags_docker_source_presets"]

@@ -1,0 +1,47 @@
+{
+  "gh-pr-list": {
+    "sha256": "aab64a879085fa39972afbee765d4d2d35378ba7f9e91f6ecd129c88129bc324",
+    "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/list/list.go"
+  },
+  "gh-pr-list-old": {
+    "sha256": "3a64ef178a95d3ac542623586d212f9ef12ae4caf161956e2e7de85c764960cd",
+    "source": "https://github.com/cli/cli/blob/v2.46.0/pkg/cmd/pr/list/list.go"
+  },
+  "gh-repo-list": {
+    "note": "Source explicitly registers --public and --private, both MarkDeprecated, hidden from help but accepted. Neither is unknown.",
+    "sha256": "3370f1dbad6251f2110d138cc9b038b4c65e366dfa55868f664f346ef33f7d13",
+    "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/list/list.go"
+  },
+  "gh-run-list": {
+    "sha256": "0d6039a741319755d4e5db01fd75002ab7d4bf5edb2b70dce1642a2a313af342",
+    "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/list/list.go"
+  },
+  "gh-run-view": {
+    "sha256": "7802c35551cee1b69754f1d0f1fd36b1cac6c99db547468ae5f2e60cd901afc8",
+    "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/view/view.go"
+  },
+  "gh-run-watch": {
+    "sha256": "e3cb17d3c1ad098e3cc04193ac4ba6b6daf50bb8a32c78b21ce1de6eb4c29bb6",
+    "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/watch/watch.go"
+  },
+  "helm-install": {
+    "sha256": "4092605865edda119b13b3e4edb38d741bb674d028506aa162966e8a6b777fb3",
+    "source": "https://github.com/helm/helm/blob/v3.17.3/cmd/helm/install.go"
+  },
+  "helm-install-old": {
+    "sha256": "4092605865edda119b13b3e4edb38d741bb674d028506aa162966e8a6b777fb3",
+    "source": "https://github.com/helm/helm/blob/v3.17.2/cmd/helm/install.go"
+  },
+  "helm-upgrade": {
+    "sha256": "e4e73e8debabb8519c7cfe4debbdb70a58cc9b20f65114dea59afb3c99a18bb0",
+    "source": "https://github.com/helm/helm/blob/v3.17.3/cmd/helm/upgrade.go"
+  },
+  "helm-upgrade-old": {
+    "sha256": "e4e73e8debabb8519c7cfe4debbdb70a58cc9b20f65114dea59afb3c99a18bb0",
+    "source": "https://github.com/helm/helm/blob/v3.17.2/cmd/helm/upgrade.go"
+  },
+  "rg-defs": {
+    "sha256": "6f63d96fcb519a8d2ea80c43362e5a1e453a383094e2258be4fe8400d54ed63e",
+    "source": "https://github.com/BurntSushi/ripgrep/blob/15.2.0/crates/core/flags/defs.rs"
+  }
+}

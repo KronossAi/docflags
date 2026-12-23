@@ -1,6 +1,10 @@
 name: DocFlags
 description: Detect CLI options in Markdown that are missing from versioned help snapshots.
 inputs:
+  config:
+    description: Optional repository project config (.docflags.json); mutually exclusive with catalog, preset, files and scan overrides.
+    required: false
+    default: ''
   catalog:
     description: Path to the JSON catalog relative to the checked-out project (specify this or preset).
     required: false
@@ -11,15 +15,36 @@ inputs:
     default: ''
   files:
     description: Markdown files or directories relative to the checked-out project, one per line.
-    required: true
+    required: false
+    default: ''
+  changed-since:
+    description: Optional existing Git base ref/SHA; check only changed documentation files (checkout full history).
+    required: false
+    default: ''
   exclude:
     description: Optional glob patterns for recursively discovered paths, one per line.
+    required: false
+    default: ''
+  include-formats:
+    description: Optional additional documentation formats, one per line (rst, asciidoc).
     required: false
     default: ''
   shell-mode:
     description: Shell parsing mode (conservative or structured).
     required: false
     default: conservative
+  quoted-variables:
+    description: Structured mode only; treat simple quoted variables as opaque without expanding them (true or false).
+    required: false
+    default: 'false'
+  prompted-fences:
+    description: Also inspect literal $ prompts in unlabelled/text Markdown fences (true or false).
+    required: false
+    default: 'false'
+  strict-options:
+    description: Also report missing terminal values and unknown single-letter short options (true or false).
+    required: false
+    default: 'false'
   report-format:
     description: Optional repository audit output (json, markdown, or sarif). When set, the action writes the report instead of default GitHub annotations.
     required: false
@@ -51,11 +76,17 @@ runs:
       id: check
       shell: bash
       env:
+        DOCFLAGS_CONFIG: ${{ inputs.config }}
         DOCFLAGS_ACTION: ${{ github.action_path }}
         DOCFLAGS_CATALOG: ${{ inputs.catalog }}
         DOCFLAGS_PRESET: ${{ inputs.preset }}
         DOCFLAGS_FILES: ${{ inputs.files }}
+        DOCFLAGS_INCLUDE_FORMATS: ${{ inputs.include-formats }}
+        DOCFLAGS_CHANGED_SINCE: ${{ inputs.changed-since }}
         DOCFLAGS_EXCLUDE: ${{ inputs.exclude }}
+        DOCFLAGS_QUOTED_VARIABLES: ${{ inputs.quoted-variables }}
+        DOCFLAGS_PROMPTED_FENCES: ${{ inputs.prompted-fences }}
+        DOCFLAGS_STRICT_OPTIONS: ${{ inputs.strict-options }}
         DOCFLAGS_SHELL_MODE: ${{ inputs.shell-mode }}
         DOCFLAGS_REPORT_FORMAT: ${{ inputs.report-format }}
         DOCFLAGS_REPORT_PATH: ${{ inputs.report-path }}

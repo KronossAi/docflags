@@ -5,35 +5,59 @@ import json
 import re
 import shlex
 import sys
+
+__version__ = "1.3.0"
+
 from pathlib import Path
 
 FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
 QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?")
+LIST_MARKER = re.compile(r"^ {0,3}(?:[-+*]|[0-9]{1,9}[.)]) {1,4}(?! )")
+HTML_RAW = re.compile(r"^<(pre|script|style|textarea)(?:[ \t>]|$)",re.I)
+MAX_CONTAINER_DEPTH = 32
+MAX_LOGICAL_LINE = 16384
+MAX_CONTINUATIONS = 512
+MKDOCS_CONTAINER = re.compile(r"^ {0,3}(?:=== [\"\'][^\"\']+[\"\']|(?:!!!|\?\?\?\+?) [A-Za-z0-9_-]+(?: [\"\'][^\"\']*[\"\'])?) *$")
 FLAG_SECTIONS = {"FLAGS", "GLOBAL FLAGS", "INHERITED FLAGS", "OPTIONS"}
 FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)(\[=true\|false\])?(?:([ \t]+)(.*))?$")
 # kubectl renders defaults on their own row and describes them on the next line.
-KUBECTL_FLAG_ROW = re.compile(r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)=(.*):[ \t]*$")
+# Older kubectl prints the description on the same row. The default may
+# be quoted (and contain colons/spaces); never consume the description as arity.
+KUBECTL_FLAG_ROW = re.compile(
+    r"^\s+(?:(-[A-Za-z0-9]),\s+)?(--[a-zA-Z0-9][\w-]*)="
+    r"('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|[^ \t]*?):(?:[ \t].*)?$")
 KUBECTL_GLOBAL_SECTION = "THE FOLLOWING OPTIONS CAN BE PASSED TO ANY COMMAND"
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
+SINGLE_LONG = re.compile(r"-[a-zA-Z][a-zA-Z0-9-]+\Z")
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session"}
-# Docker stops its option parser at IMAGE/CONTAINER for these commands.
-DOCKER_PAYLOAD_BOUNDARIES = {
+from docflags_powershell import LANGUAGES as POWERSHELL_LANGUAGES
+# These commands stop their option parser at the first payload/positional token.
+PAYLOAD_BOUNDARIES = {
     ("docker", "run"), ("docker", "container", "run"),
     ("docker", "exec"), ("docker", "container", "exec"),
+    ("docker","create"), ("docker","container","create"),
+    ("uv", "run"), ("uv", "tool", "run"), ("uvx",),
+    ("docker","compose","run"), ("docker","compose","exec"),
+    ("docker-compose","run"), ("docker-compose","exec"),
 }
 
 
 def parse_help(text, help_format="auto"):
     """Return flag spelling -> (canonical name, takes separate value)."""
-    from docflags_help import FORMATS, infer_format, parse_plain_help
+    from docflags_help import FORMATS, infer_format, parse_plain_help, FlagSpecs
 
     if help_format not in FORMATS:
         raise ValueError(f"unknown help format {help_format!r}")
     family = infer_format(text) if help_format == "auto" else help_format
+    if family == "terraform":
+        from docflags_help import parse_terraform_help
+        return parse_terraform_help(text)
     if family not in {"cobra", "kubectl"}:
         return parse_plain_help(text, family)
-    flags, section = {}, ""
+    flags, booleans, section = {}, set(), ""
     for line in text.splitlines():
+        if len(line)>16_384:
+            raise ValueError("help contains a line longer than 16384 characters")
         if line.strip() and not line[0].isspace():
             section = line.strip().rstrip(":").upper()
         if section not in FLAG_SECTIONS and section != KUBECTL_GLOBAL_SECTION:
@@ -45,86 +69,215 @@ def parse_help(text, help_format="auto"):
             # Unquoted true/false is the native boolean display. A string
             # default such as 'false' must still consume its separate value.
             takes_value = default not in {"true", "false"}
+            is_boolean = not takes_value
         elif row:
             short, long, explicit_bool, gap, tail = row.groups()
             # Cobra pads descriptions. Its optional boolean suffix only
             # accepts an attached value.
-            takes_value = bool(not explicit_bool and tail and gap == " ")
+            field=tail.split(maxsplit=1)[0] if tail and gap==" " else ""
+            optional=bool(re.fullmatch(r"[^\s]+\[=[^\]]+\]",field))
+            is_boolean=bool(explicit_bool or (not field and gap!=" ") or field=="bool")
+            takes_value=bool(field and field not in {"bool","count"} and not explicit_bool and not optional)
         else:
             continue
         flags[long] = (long, takes_value)
+        if is_boolean:booleans.add(long)
+        else:booleans.discard(long)
         if short:
             flags[short] = (long, takes_value)
+            if is_boolean:booleans.add(short)
+            else:booleans.discard(short)
     if not flags:
         raise ValueError("no option rows found in a recognized help section")
-    return flags
+    return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False):
-    if structured:
-        from docflags_shell import may_open_multiline_data
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False):
+    from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues
 
     fence, active, console, pending, first = "", False, False, [], 0
     fence_depth = 0
+    fence_list_indent = 0
+    list_indents = []
+    list_quote_depth = 0
+    opaque_end = None
+    opaque_depth = opaque_indent = 0
+    heredoc = None
+    ps_end=None
+    powershell=False
+    kind=""
+    origins, pending_size = [], 0
     for lineno, line in enumerate(text.splitlines(), 1):
         original = line
         quote_depth = 0
-        while prefix := QUOTE_PREFIX.match(line):
+        while quote_depth<MAX_CONTAINER_DEPTH and (prefix := QUOTE_PREFIX.match(line)):
             quote_depth += 1
             line = line[prefix.end():]
-        if fence and quote_depth < fence_depth:
-            # Leaving a blockquote also ends its fence; process this line anew.
-            fence, pending = "", []
+        if quote_depth==MAX_CONTAINER_DEPTH and QUOTE_PREFIX.match(line):
+            if fence:active=False;pending=[];origins=[];pending_size=0
+            continue
         if fence and quote_depth > fence_depth:
             # Additional > characters inside a fence are literal code.
             line = original
             for _ in range(fence_depth):
                 line = line[QUOTE_PREFIX.match(line).end():]
+        if fence and (quote_depth < fence_depth or (fence_list_indent and line.strip() and len(line)-len(line.lstrip(" "))<fence_list_indent)):
+            # Leaving a blockquote or list item also ends its fence.
+            fence, pending = "", []
+            origins,pending_size = [],0
+            heredoc = None
+            ps_end=None
+        if fence and fence_list_indent:
+            line=line[fence_list_indent:] if line.strip() else ''
+        if not fence:
+            if quote_depth!=list_quote_depth:
+                list_indents=[];list_quote_depth=quote_depth
+            # Most non-code document lines are plain unindented prose.
+            if opaque_end is None and line and line[0] not in " \t`~<{=!? -+*0123456789":
+                list_indents.clear()
+                continue
+            leading=len(line)-len(line.lstrip(' '))
+            if opaque_end is not None:
+                if quote_depth<opaque_depth or (opaque_indent and line.strip() and leading<opaque_indent):
+                    opaque_end=None
+                else:
+                    if opaque_end.search(line):opaque_end=None
+                    continue
+            if line.strip():
+                while list_indents and leading<list_indents[-1]:list_indents.pop()
+            # Ordinary prose outside a list cannot open any supported
+            # explicit container. Avoid further regex work on that hot path.
+            if not list_indents and (leading>3 or line[leading:leading+1] not in {'`','~','<','{','=','!','?','-','+','*','0','1','2','3','4','5','6','7','8','9'}):
+                continue
+            container=list_indents[-1] if list_indents else 0
+            relative=line[container:] if list_indents and leading>=container else line
+            line=relative
+            while len(list_indents)<MAX_CONTAINER_DEPTH and (marker:=LIST_MARKER.match(line)):
+                container+=marker.end();list_indents.append(container)
+                line=line[marker.end():]
+            if len(list_indents)==MAX_CONTAINER_DEPTH and LIST_MARKER.match(line):
+                continue
+            if MKDOCS_CONTAINER.fullmatch(line):
+                if len(list_indents)<MAX_CONTAINER_DEPTH:list_indents.append(container+len(line)-len(line.lstrip(' '))+4)
+                continue
+            # Explicit block comments and raw HTML/MDX regions are not shell
+            # examples. Do not treat syntax inside active code fences as HTML.
+            stripped=line.lstrip(' ')
+            if len(line)-len(stripped)<=3:
+                end=None
+                if stripped.startswith('<!--'):end=re.compile(r'-->')
+                elif stripped.startswith('{/*'):end=re.compile(r'\*/\}')
+                elif (raw:=HTML_RAW.match(stripped)):
+                    end=re.compile(r'</'+raw.group(1)+r'\s*>',re.I)
+                if end is not None:
+                    if not end.search(stripped):opaque_end=end;opaque_depth=quote_depth;opaque_indent=container
+                    continue
         m = FENCE.match(line)
         if fence:
             if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
                 fence, pending = "", []
+                origins,pending_size = [],0
+                heredoc = None
+                ps_end=None
                 continue
         elif m:
+            if m[1][0]==chr(96) and chr(96) in m[2]:
+                continue
             fence = m[1]
+            heredoc = None
+            ps_end=None
             fence_depth = quote_depth
+            fence_list_indent = list_indents[-1] if list_indents else 0
             info = m[2].strip().lower().split()
             kind = info[0] if info else ""
-            active = kind in SHELL
-            console = kind in {"console", "shell-session"} and "docflags-commands" not in info[1:]
+            prompt_only = prompted_fences and kind in {"", "text", "plaintext"}
+            powershell=kind in POWERSHELL_LANGUAGES
+            active = kind in SHELL or powershell or prompt_only
+            console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
             continue
         else:
             continue
         if not active:
             continue
-        cmd = line if structured else line.strip()
+        if powershell and ps_end is not None:
+            if (ps_end=="#>" and "#>" in line) or (ps_end!="#>" and line.rstrip()==ps_end):
+                ps_end=None
+            continue
+        if heredoc is not None:
+            delimiter, strip_tabs = heredoc
+            if (line.lstrip("\t") if strip_tabs else line) == delimiter:
+                heredoc = None
+            continue
+        base_col = len(original)-len(line)+1
+        cmd = line
         if not pending:
             prompt = cmd.lstrip(" \t")
-            if console and not prompt.startswith("$ "):
-                continue
-            if prompt.startswith("$ "):
-                cmd = prompt[2:]
+            if powershell:
+                from docflags_powershell import PROMPT
+                match=PROMPT.match(prompt)
+                if console and not match:continue
+                if match:
+                    base_col+=len(cmd)-len(prompt)+match.end();cmd=prompt[match.end():]
+            else:
+                if console and not prompt.startswith("$ "):continue
+                if prompt.startswith("$ "):
+                    base_col += len(cmd)-len(prompt)+2
+                    cmd = prompt[2:]
             first = lineno
-        if structured:
-            backslashes = len(cmd) - len(cmd.rstrip("\\"))
-            if backslashes % 2:
+        # Bound both content and physical-location accumulators before the
+        # lexer runs; an overlong input cannot create millions of pending rows.
+        if pending_size+len(cmd)>MAX_LOGICAL_LINE or len(pending)>=MAX_CONTINUATIONS:
+            record=(first,'',[]) if with_origins else (first,'')
+            yield (*record,kind) if with_language else record
+            active=False;pending=[];origins=[];pending_size=0
+            continue
+        if powershell:
+            if pending and console and (continuation:=re.match(r"^ *>>[ \t]+",cmd)):
+                base_col+=continuation.end();cmd=cmd[continuation.end():]
+            from docflags_powershell import HERE_HEADER,may_open_multiline_data as ps_multiline,continues as ps_continues
+            if not pending and cmd.lstrip().startswith('<#'):
+                if '#>' not in cmd:ps_end='#>'
+                continue
+            if match:=HERE_HEADER.search(cmd):
+                ps_end=match.group(1)+'@';pending=[];origins=[];pending_size=0;continue
+            if with_origins:origins.append((pending_size,lineno,base_col))
+            if cmd.endswith("`") and ps_continues(''.join([*pending,cmd])):
+                pending.append(cmd+'\n');pending_size+=len(cmd)+1;continue
+            logical=''.join([*pending,cmd])
+            record=(first,logical,origins) if with_origins else (first,logical)
+            yield (*record,kind) if with_language else record
+            if ps_multiline(logical):active=False
+        elif structured:
+            if with_origins:
+                origins.append((pending_size,lineno,base_col))
+            if cmd.endswith(chr(92)) and bash_continues("".join([*pending,cmd])):
                 pending.append(cmd + "\n")
+                pending_size += len(cmd)+1
                 continue
             logical = "".join([*pending, cmd])
-            yield first, logical
-            if may_open_multiline_data(logical):
+            record=(first,logical,origins) if with_origins else (first,logical)
+            yield (*record,kind) if with_language else record
+            heredoc = literal_heredoc(logical)
+            if heredoc is None and may_open_multiline_data(logical):
                 active = False
         else:
-            if cmd.endswith("\\") and not cmd.endswith("\\\\"):
-                pending.append(cmd[:-1])
+            if cmd.endswith(chr(92)) and bash_continues("".join([*pending,cmd])):
+                pending.append(cmd[:-1]);pending_size+=len(cmd)
                 continue
-            yield first, " ".join([*pending, cmd])
+            logical = "".join([*pending, cmd])
+            yield (first,logical,kind) if with_language else (first,logical)
+            # The conservative tokenizer also must not mistake heredoc bodies
+            # or multiline quoted text for independent shell examples.
+            heredoc = literal_heredoc(logical)
+            if heredoc is None and may_open_multiline_data(logical):
+                active = False
         pending = []
+        origins,pending_size=[],0
 
 
 def tokenize(line):
     # Skip expansions and shell control syntax rather than guessing their meaning.
-    if any(marker in line for marker in ("$", chr(96))):
+    if len(line)>16_384 or any(marker in line for marker in ("$", chr(96), "\0")) or "\r" in line:
         return []
     parser = shlex.shlex(line, posix=True, punctuation_chars=True)
     parser.whitespace_split = True
@@ -136,7 +289,8 @@ def tokenize(line):
 
 
 def normalize_catalog(catalog_file):
-    catalog = json.loads(catalog_file.read_text(encoding="utf-8"))
+    from docflags_io import read_text, MAX_CATALOG_BYTES, MAX_HELP_BYTES, reject_duplicate_keys
+    catalog = json.loads(read_text(catalog_file, MAX_CATALOG_BYTES), object_pairs_hook=reject_duplicate_keys)
     if isinstance(catalog, dict) and (catalog.get("schema") == "docflags-help-catalog/v1"
             or isinstance(catalog.get("commands"), dict)):
         from docflags_catalog import parse_manifest
@@ -150,7 +304,7 @@ def normalize_catalog(catalog_file):
         if not key or not isinstance(path, str):
             raise ValueError("catalog values must be help file paths")
         try:
-            result[key] = parse_help((catalog_file.parent / path).read_text(encoding="utf-8"))
+            result[key] = parse_help(read_text(catalog_file.parent / path, MAX_HELP_BYTES))
         except (OSError, ValueError) as err:
             raise ValueError(f"{command}: {err}") from err
     return result
@@ -162,72 +316,193 @@ def flag_polarity(name):
                  if name.startswith(prefix)), "")
 
 
-def command_records(text, specs, *, shell_mode="conservative"):
+class ScanPlan:
+    """Derived immutable-for-the-scan catalog metadata, built once per audit."""
+    def __init__(self,specs,shell_mode):
+        if shell_mode not in {'conservative','structured'}:
+            raise ValueError(f'unknown shell mode: {shell_mode}')
+        self.specs=specs;self.shell_mode=shell_mode
+        self.owners=getattr(specs,'owners',{})
+        lengths={}
+        for key in specs:
+            if key:lengths.setdefault(key[0],set()).add(len(key))
+        self.lengths={root:sorted(ns,reverse=True) for root,ns in lengths.items()}
+        self.single_long={key for key,flags in specs.items() if self.owners.get(key,'').startswith('terraform-')
+                          or (key not in self.owners and any(SINGLE_LONG.fullmatch(f) for f in flags))}
+        self.terraform_prefix=shell_mode=='structured' and any(v.startswith('terraform-') for v in self.owners.values())
+        if shell_mode=='structured':
+            from docflags_routes import route_index
+            self.routing=route_index(specs)
+        else:self.routing={}
+    def lookup(self,tokens):
+        if not tokens:return None
+        for length in self.lengths.get(tokens[0],()):
+            if length<=len(tokens) and (key:=tuple(tokens[:length])) in self.specs:return key
+        return None
+
+
+def compile_scan(specs,shell_mode):
+    return ScanPlan(specs,shell_mode)
+
+
+def _scan_plan(specs,shell_mode,scan_plan):
+    if scan_plan is None:return compile_scan(specs,shell_mode)
+    if scan_plan.specs is not specs or scan_plan.shell_mode!=shell_mode:
+        raise ValueError('scan plan must match the current catalog and parser mode')
+    return scan_plan
+
+
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None):
     """Yield (line, words, catalog key); empty words mark unsupported input."""
-    if shell_mode not in {"conservative", "structured"}:
-        raise ValueError(f"unknown shell mode: {shell_mode}")
+    from docflags_io import validate_document_shape
+    validate_document_shape(text)
+    plan=_scan_plan(specs,shell_mode,scan_plan)
+    if quoted_variables and shell_mode != "structured":
+        raise ValueError("quoted variables require structured shell mode")
     if shell_mode == "structured":
         from docflags_shell import command_segments
-    prefix_lengths = sorted({len(key) for key in specs}, reverse=True)
-    for lineno, line in shell_lines(text, structured=shell_mode == "structured"):
-        segments = command_segments(line) if shell_mode == "structured" else [tokenize(line)]
+        from docflags_routes import route_words
+    from docflags_documents import document_shell_lines
+    structured = shell_mode == "structured"
+    for record in document_shell_lines(text, document_format, structured, shell_lines, prompted_fences, structured, with_language=True):
+        lineno, line = record[:2]
+        if record[-1] in POWERSHELL_LANGUAGES:
+            from docflags_powershell import tokens as ps_tokens
+            segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None)]
+        else:
+            segments = command_segments(line, quoted_variables=quoted_variables, positions=True, origins=record[2]) if structured else [tokenize(line)]
         for tokens in segments or [[]]:
-            key = next((prefix for length in prefix_lengths if length <= len(tokens)
-                        and (prefix := tuple(tokens[:length])) in specs), None)
+            # Terraform consumes one literal attached working-directory option
+            # before its subcommand; never treat it as a leaf flag.
+            if (plan.terraform_prefix and len(tokens)>2 and tokens[0]=="terraform"
+                    and tokens[1].startswith("-chdir=") and len(tokens[1])>7):
+                candidate = tokens[:1]+tokens[2:]
+                routed = plan.lookup(candidate)
+                if routed is not None and plan.owners.get(routed, "").startswith("terraform-"):
+                    tokens = candidate
+            key=plan.lookup(tokens)
+            if structured and tokens and tokens[0] in plan.lengths:
+                tokens, key = route_words(tokens, plan.routing, key)
             yield lineno, tokens, key
 
 
-def source_lint(text, specs, *, shell_mode="conservative"):
+def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None):
     if shell_mode == "structured":
         from docflags_shell import short_cluster
+    from docflags_shell import OPAQUE
+    from docflags_guidance import lookup as get_guidance
+    plan = _scan_plan(specs,shell_mode,scan_plan)
+    owners = plan.owners
+    single_long = plan.single_long
 
     findings, matched = [], 0
-    for lineno, tokens, key in command_records(text, specs, shell_mode=shell_mode):
+    if records is None:
+        records = command_records(text, specs, shell_mode=shell_mode, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables, scan_plan=plan)
+    for lineno, tokens, key in records:
         if key is None:
             continue
         flags = specs[key]
         matched += 1
         args = iter(tokens[len(key):])
+        def strict_finding(name, kind, token):
+            location = dict(getattr(token,"location",{}))
+            if name != token.partition("=")[0]:location.pop("end_column",None)
+            findings.append({"line": lineno, "command": " ".join(key),
+                             "flag": name, "suggestion": None, "kind": kind, **location})
         for token in args:
             if token == "--":
                 break
             name, sep, _ = token.partition("=")
+            # Opaque quoted variables can be consumed as a known option value,
+            # but an unknown option name or positional word can change arity.
+            if OPAQUE in name:
+                break
             if name in flags:
                 if flags[name][1] and not sep:
-                    next(args, None)
-            elif LONG.fullmatch(name):
+                    value = next(args, None)
+                    if strict_options and value is None:
+                        strict_finding(name, "missing-option-value",token)
+            elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
+                    and not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags) is not None))):
                 positive = name.removeprefix("--no-")
-                if name.startswith("--no-") and "--" + positive in flags and not flags["--" + positive][1]:
+                case_matches=[f for f in flags if f.casefold()==name.casefold()]
+                if len(case_matches)==1:
+                    suggestion=case_matches[0]
+                elif (name.startswith("--no-") and "--"+positive in flags and not flags["--"+positive][1]
+                      and ("--"+positive in getattr(flags,"booleans",())
+                           or (owners.get(key,"").startswith("gh-") and key==("gh","ruleset","view") and positive=="parents"))):
                     suggestion = "--" + positive + "=false"
                 else:
                     # Spelling similarity alone must not invert the requested behavior.
-                    polarity = flag_polarity(name[2:])
-                    candidates = [flag[2:] for flag in flags if flag.startswith("--")
-                                  and flag_polarity(flag[2:]) == polarity]
-                    close = difflib.get_close_matches(name[2:], candidates, n=1, cutoff=.77)
-                    suggestion = "--" + close[0] if close else None
+                    prefix = "--" if name.startswith("--") else "-"
+                    polarity = flag_polarity(name[len(prefix):])
+                    candidates = [flag[len(prefix):] for flag in flags if (LONG if prefix == "--" else SINGLE_LONG).fullmatch(flag)
+                                  and flag_polarity(flag[len(prefix):]) == polarity]
+                    close = difflib.get_close_matches(name[len(prefix):], candidates, n=1, cutoff=.77)
+                    suggestion = prefix + close[0] if close else None
+                guidance = get_guidance(owners.get(key), key, name)
+                if guidance:
+                    suggestion = None  # semantic change needs human review
                 findings.append({"line": lineno, "command": " ".join(key),
-                                 "flag": name, "suggestion": suggestion})
+                                 "flag": name, "suggestion": suggestion, **getattr(token,"location",{}), **guidance})
                 # The arity of an unknown option is unknown; don't guess about later tokens.
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
                 consume = short_cluster(token, flags) if shell_mode == "structured" else None
                 if consume is None:
+                    # In strict mode only a literal single alphabetic short
+                    # spelling is certain enough to report. Negative numbers,
+                    # clusters of unknown arity and positional payloads aren't.
+                    if strict_options and re.fullmatch(r"-[A-Za-z]", token):
+                        strict_finding(str(token), "unknown-short-option",token)
                     break
                 if consume:
-                    next(args, None)
-            elif key in DOCKER_PAYLOAD_BOUNDARIES:
+                    value = next(args, None)
+                    if strict_options and value is None:
+                        strict_finding("-" + token[-1], "missing-option-value",token)
+            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform":
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 break
     return findings, matched
 
 
+def finding_message(item, *, short_label="flag"):
+    kind = item.get("kind")
+    if kind == "missing-option-value":
+        text = f"{item['command']}: missing value for {item['flag']}"
+    elif kind == "unknown-short-option":
+        text = f"{item['command']}: short option {item['flag']} absent from captured help"
+    else:
+        text = f"{item['command']}: unknown {short_label} {item['flag']}"
+    if item["suggestion"]:
+        text += f" (possible fix: {item['suggestion']})"
+    if item.get("guidance"):
+        text += " — " + item["guidance"] + " Reference: " + item["reference"]
+    return text
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
     argv = list(argv)
+    if argv == ["--version"]:
+        print(f"docflags {__version__}")
+        return 0
+    if argv[:1] == ["review"]:
+        from docflags_review import main as review_main
+        return review_main(argv[1:])
+    if argv[:1] == ["check"]:
+        from docflags_config import check_main
+        return check_main(argv[1:],main)
+    if argv[:1] == ["init-config"]:
+        from docflags_config import init_main
+        return init_main(argv[1:])
+    if argv[:1] in (["compare-catalogs"], ["migrate"]):
+        from docflags_migration import main as migration_main
+
+        return migration_main(argv[1:], migration=argv[0] == "migrate")
     if argv[:1] == ["import-catalog"]:
         from docflags_catalog import import_catalog
 
@@ -254,7 +529,7 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags init-catalog --help; docflags import-catalog --help; docflags audit --help"
+        description=__doc__, epilog="Setup: docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")
@@ -264,30 +539,53 @@ def main(argv=None):
     cli.add_argument("--shell-mode", choices=("conservative", "structured"), default="conservative",
                      help="opt in to static parsing of simple shell command chains")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
+    cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
+    cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")
+    cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
+    cli.add_argument("--strict-options", action="store_true", help="also flag a missing required value at command end and unknown single-letter short options")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
+    cli.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[], help="also discover this documentation format recursively")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")
     cli.add_argument("--exclude", action="append", default=[], metavar="GLOB",
                      help="exclude discovered entries by root-relative path or basename; repeatable")
     cli.add_argument("files", nargs="*", type=Path)
     args = cli.parse_args(argv)
+    if args.quoted_variables and args.shell_mode != "structured":
+        cli.error("--quoted-variables requires --shell-mode structured")
+    if args.include_format and not args.recursive:
+        cli.error("--include-format requires --recursive")
     if args.exclude and not args.recursive:
         cli.error("--exclude requires --recursive")
     if args.list_presets:
         if args.files or args.recursive:
             cli.error("--list-presets does not accept files")
-        for name, metadata in sorted(PRESETS.items()):
-            print(f"{name}: {', '.join(metadata['commands'])}")
+        if args.format == "json":
+            print(json.dumps({"version":__version__,"presets":[{
+                "name": name, "commands": sorted(metadata["commands"]),
+                "command_count": len(metadata["commands"]),
+                "option_spelling_count": sum(len(v) for v in load_preset(name).values()),
+                "sources": metadata["sources"],
+            } for name,metadata in sorted(PRESETS.items())]},indent=2))
+        else:
+            for name, metadata in sorted(PRESETS.items()):
+                print(f"{name}: {', '.join(metadata['commands'])}")
         return 0
     if not args.files:
         cli.error("the following arguments are required: files")
     findings, matched = [], 0
     try:
         from docflags_onboarding import markdown_files, merge_presets
+        from docflags_documents import format_for_path
+        from docflags_io import read_text, validate_workspace, workspace_path
+        workspace = validate_workspace(args.workspace_root, args.files, catalog=args.catalog) if args.workspace_root else None
 
         specs = merge_presets(args.preset, load_preset) if args.preset else normalize_catalog(args.catalog)
+        scan_plan = compile_scan(specs,args.shell_mode)
 
-        for file in markdown_files(args.files, args.recursive, args.exclude):
-            items, count = source_lint(file.read_text(encoding="utf-8"), specs, shell_mode=args.shell_mode)
+        for file in markdown_files(args.files, args.recursive, args.exclude, args.include_format):
+            if workspace is not None:
+                workspace_path(workspace,file,file=True)
+            items, count = source_lint(read_text(file), specs, shell_mode=args.shell_mode, strict_options=args.strict_options, document_format=format_for_path(file), prompted_fences=args.prompted_fences, quoted_variables=args.quoted_variables,scan_plan=scan_plan)
             matched += count
             findings += [{"file": str(file), **item} for item in items]
         if args.require_match and not matched:
@@ -304,15 +602,14 @@ def main(argv=None):
 
         for i in findings:
             location = escape(i["file"], prop=True)
-            message = f"{i['command']}: unknown flag {i['flag']}"
-            if i["suggestion"]:
-                message += f" (possible fix: {i['suggestion']})"
-            print(f"::error file={location},line={i['line']}::{escape(message)}")
+            message = finding_message(i)
+            pos = f"line={i.get('flag_line',i['line'])}"
+            if i.get("column") is not None:pos += f",col={i['column']}"
+            print(f"::error file={location},{pos}::{escape(message)}")
         print(f"DocFlags: {matched} example(s) checked; {len(findings)} finding(s).")
     else:
         for i in findings:
-            hint = f" (possible fix: {i['suggestion']})" if i["suggestion"] else ""
-            print(f"{i['file']}:{i['line']}: {i['command']}: unknown flag {i['flag']}{hint}")
+            print(f"{i['file']}:{i.get('flag_line',i['line'])}: {finding_message(i)}")
         print(f"DocFlags: {matched} example(s) checked; {len(findings)} finding(s).")
     return int(bool(findings))
 

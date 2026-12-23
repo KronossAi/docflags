@@ -1,0 +1,23 @@
+# Playground build
+
+The web playground loads the exact, SHA-256 verified DocFlags wheel using Pyodide 0.27.7. It passes literal input to the Python engine as data; no shell commands, network uploads of input, or document persistence. It displays the installed version, all versioned presets, precise positions, optional parser policies, document format and version migration results.
+
+## Build a local preview
+
+```sh
+python -m build --wheel --outdir /tmp/docflags-wheel
+python tools/build_playground.py --wheel /tmp/docflags-wheel/docflags-1.3.0-py3-none-any.whl --output-dir /tmp/docflags-preview
+```
+
+Serve the preview directory over a suitable local development server. HTML, JS, local wheel and checksum config must all be present. The source `docs/` intentionally does not commit development wheels or a version-specific config. For release, generate reviewed `docs/playground-config.json` and the matching wheel under `docs/assets/`, or specify the exact verified PyPI file URL with `--wheel-url`. Confirm the engine version and checksum match the reviewed release before publishing the Pages build. Do not copy an old wheel into a new release. Optional real WebAssembly smoke test (requires npm and the local wheel):
+
+```sh
+npm install --prefix /tmp/docflags-pyodide --no-audit --no-fund --save-exact pyodide@0.27.7
+node tests/playground/smoke.mjs /tmp/docflags-preview /tmp/docflags-pyodide/node_modules/pyodide
+```
+
+The smoke test checks invalid and valid flags, no match, original source positions, reStructuredText, payload boundaries, migration and tampered package rejection using the actual Python wheel in WebAssembly. A visual browser check against the published HTTPS Pages site remains part of release verification.
+
+The playground also supports source-attested deprecation review, precise review coverage (distinct from generic catalog matches), and a bounded copyable static patch preview. Configuration changes preserve pasted content and invalidate old results. Run `node --test tests/playground/ui.test.mjs` for control-wiring regressions; this is a DOM fixture, not a visual browser test. The actual engine is separately exercised using Pyodide WASM.
+
+The release Pages directory includes a small factual `llms.txt`, canonical/social metadata and a one-page sitemap for discoverability. These are ordinary documentation/indexing aids; they cannot guarantee search ranking or model adoption. The browser independently checks wheel name, version, member set and decompression bounds before importing the SHA-256 verified engine. A valid checksum alone does not permit unsafe archive paths. The actual WASM smoke tests reject a crafted unsafe zip even if its supplied checksum matches.

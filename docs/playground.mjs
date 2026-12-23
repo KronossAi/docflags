@@ -1,0 +1,130 @@
+const PYODIDE_BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+export const MAX_INPUT=50000;
+export const hex = bytes => Array.from(new Uint8Array(bytes), x=>x.toString(16).padStart(2,'0')).join('');
+export function validateConfig(config) {
+  if(!config || config.schema!==1 || typeof config.version!=='string' || !/^\d+\.\d+\.\d+(?:\.dev\d+)?$/.test(config.version) || !/^[a-f0-9]{64}$/.test(config.sha256 || '') || typeof config.wheel!=='string') throw Error('Invalid playground engine metadata.');
+  if(!/^\.\/assets\/docflags-[a-zA-Z0-9_.-]+\.whl$/.test(config.wheel) && !/^https:\/\/files\.pythonhosted\.org\/packages\/[a-zA-Z0-9/_.-]+\.whl$/.test(config.wheel)) throw Error('Unsafe wheel URL.');
+  return config;
+}
+export async function initializeEngine(py,config,bytes){
+  validateConfig(config);
+  if(!bytes || bytes.byteLength>5*1024*1024)throw Error('Package exceeds size limit');
+  const actual=hex(await crypto.subtle.digest('SHA-256',bytes));
+  if(actual!==config.sha256)throw Error('Engine checksum mismatch.');
+  // Verify wheel structure before extraction, in addition to the release hash.
+  py.globals.set('_df_wheel_bytes',new Uint8Array(bytes));py.globals.set('_df_expected_version',config.version);
+  try {py.runPython(`
+import io, zipfile, re
+from email.parser import BytesParser
+with zipfile.ZipFile(io.BytesIO(bytes(_df_wheel_bytes.to_py()))) as _df_zip:
+    _df_names=_df_zip.namelist()
+    _df_dist='docflags-'+_df_expected_version+'.dist-info/'
+    _df_allowed={n for n in _df_names if re.fullmatch(r'docflags(?:_[a-z0-9_]+)?\\.py',n)} | {_df_dist+n for n in ('METADATA','WHEEL','entry_points.txt','top_level.txt','RECORD','licenses/LICENSE')}
+    if len(_df_names)>128 or len(set(_df_names))!=len(_df_names) or set(_df_names)!=_df_allowed or not {'docflags.py','docflags_presets.py','docflags_review.py'}<=set(_df_names) or sum(x.file_size for x in _df_zip.infolist())>4*1024*1024:
+        raise ValueError('Unsafe or incomplete wheel member set')
+    _df_meta=BytesParser().parsebytes(_df_zip.read(_df_dist+'METADATA'))
+    if _df_meta['Name']!='docflags' or _df_meta['Version']!=_df_expected_version: raise ValueError('Wheel metadata mismatch')`);
+  } finally {for(const key of ['_df_wheel_bytes','_df_expected_version','_df_zip','_df_names','_df_dist','_df_allowed','_df_meta'])try{py.globals.delete(key);}catch{}}
+  const purelib=py.runPython('import sysconfig\nsysconfig.get_paths()["purelib"]');
+  py.unpackArchive(bytes,'zip',{extractDir:purelib});
+  const metadata=JSON.parse(py.runPython('import json, docflags\nfrom docflags_presets import PRESETS, load_preset\nfrom docflags_review import review_scope\njson.dumps({"version":docflags.__version__,"presets":[{"name":name,"commands":sorted(data["commands"]),"review_commands":review_scope(load_preset(name))} for name,data in sorted(PRESETS.items())]})'));
+  if(metadata.version!==config.version)throw Error('Engine version mismatch.');
+  return metadata;
+}
+export function runCheck(py, params){
+  if(typeof params.document!=='string'||params.document.length>MAX_INPUT)throw Error('Please use at most 50,000 characters.');
+  if(!['lint','migration','review'].includes(params.mode)||!['markdown','rst','asciidoc'].includes(params.format))throw Error('Invalid check mode.');
+  py.globals.set('_df_text',params.document);py.globals.set('_df_settings',JSON.stringify({...params,document:undefined}));
+  try {
+    return JSON.parse(py.runPython(`
+import json
+from docflags import source_lint
+from docflags_presets import load_preset
+from docflags_migration import migration_lint
+from docflags_review import review_document, unified_patch
+
+def _df_check(text,cfg):
+    source=load_preset(cfg['source'])
+    args={'shell_mode':'structured','document_format':cfg['format'],'prompted_fences':bool(cfg.get('prompts')),'quoted_variables':bool(cfg.get('variables'))}
+    if cfg['mode']=='migration':
+        target=load_preset(cfg['target'])
+        common=set(source)&set(target)
+        if not common: raise ValueError('Selected catalogs have no shared command prefixes')
+        out=migration_lint(text,source,target,**args)
+        out['matched']=out['summary']['shared_matched']
+        out['scope']=len(common)
+    elif cfg['mode']=='review':
+        args.pop('shell_mode')
+        out,candidate=review_document(text,source,**args)
+        out['matched']=out['reviewed_examples']
+        out['scope']=len(out['review_rule_prefixes'])
+        patch=''.join(unified_patch(text,candidate,'documentation')) if candidate!=text else ''
+        out['patch_truncated']=len(patch)>20000
+        out['patch']=patch[:20000]
+    else:
+        rows,count=source_lint(text,source,strict_options=bool(cfg.get('strict')),**args)
+        out={'matched':count,'scope':len(source),'findings':rows}
+    out['finding_count']=len(out['findings'])
+    out['findings']=out['findings'][:100]
+    return out
+json.dumps(_df_check(_df_text,json.loads(_df_settings)))`));
+  } finally {for(const key of ['_df_text','_df_settings','_df_cfg','_df_out','_df_rows','_df_check'])try{py.globals.delete(key);}catch{}}
+}
+const SAMPLES={
+ 'gh-2.46.0':['gh ruleset view --no-parents','gh ruleset view --parents=false'],
+ 'gh-2.108.0':['gh pr list --reviewers @me','gh pr list --search "review-requested:@me"'],
+ 'kubectl-1.35':['kubectl run sample --images=nginx','kubectl run sample --image=nginx'],
+ 'kubectl-1.29.0':['kubectl get pods --all-namespace','kubectl get pods --all-namespaces'],
+ 'kubectl-1.17.17':['kubectl run sample --images=nginx','kubectl run sample --image=nginx'],
+ 'helm-3.17.3':['helm list --all-namespace','helm list --all-namespaces'],
+ 'helm-3.17.2':['helm install name ./chart --name name','helm install name ./chart'],
+ 'docker-27.5.1':['docker ps --filters status=running','docker ps --filter status=running'],
+ 'uv-0.13.15':['uv pip install --no-dependency requests','uv pip install --no-deps requests'],
+ 'ripgrep-15.2.0':['rg --print0 needle .','rg --null needle .'],
+ 'pip-25.3':['python -m pip install --only-deps package','python -m pip install --no-deps package'],
+ 'pip-26.3':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
+ 'terraform-1.11.4':['terraform -chdir=infra plan -var-fiel settings.tfvars','terraform -chdir=infra plan -var-file=settings.tfvars'],
+ 'compose-2.39.4':['docker compose up --file compose.yml','docker compose -f compose.yml up -d']
+};
+function wrap(command,format){if(format==='rst')return '.. code-block:: bash\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,bash]\n----\n'+command+'\n----\n';return '```bash\n'+command+'\n```\n';}
+function renderFinding(f){return `Line ${f.flag_line||f.line}${f.column?':'+f.column:''} · ${f.command} · ${f.flag||f.option}${f.kind?': '+f.kind.replaceAll('-',' '):''}${f.suggestion?' (possible fix: '+f.suggestion+')':''}${f.guidance?' · '+f.guidance+' Reference: '+f.reference:''}${f.preview_replacement?' · Preview replacement: '+f.preview_replacement:''}`;}
+
+async function loadBrowserEngine(){
+ const config=validateConfig(await(await fetch('./playground-config.json',{cache:'no-store'})).json());
+ const response=await fetch(config.wheel);if(!response.ok)throw Error('Package unavailable');const bytes=await response.arrayBuffer();
+ if(bytes.byteLength>5*1024*1024)throw Error('Package exceeds size limit');
+ const {loadPyodide}=await import(PYODIDE_BASE+'pyodide.mjs');const engine=await loadPyodide({indexURL:PYODIDE_BASE});
+ return {engine,metadata:await initializeEngine(engine,config,bytes)};
+}
+export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard}={}){
+ const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run'].map(el);
+ const result=el('result');let engine,metadata,patch='';
+ const stale=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';};
+ const active=()=>{
+  const mode=el('mode').value,migration=mode==='migration',review=mode==='review';el('target-panel').hidden=!migration;el('strict').disabled=mode!=='lint';el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Load deprecated example':'Load invalid example';
+  const s=metadata.presets.find(p=>p.name===el('source').value);const set=new Set(s?.commands||[]);
+  for(const option of el('target').options){const target=metadata.presets.find(p=>p.name===option.value);option.disabled=!!migration&&!target?.commands.some(command=>set.has(command));}
+  if(migration&&(el('target').selectedOptions[0]?.disabled||el('target').value===el('source').value)){const options=Array.from(el('target').options).filter(o=>!o.disabled);const available=options.find(o=>o.value!==el('source').value)||options[0];if(available)el('target').value=available.value;}
+  el('coverage').textContent=s?(review?`${s.name}: ${s.review_commands.length} command prefixes with attested deprecation rules${s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'}`:`${s.name}: ${s.commands.length} exact command prefixes. Example: ${s.commands.slice(0,4).join(', ')}.`):'';
+ };
+ const sample=good=>{const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=SAMPLES[source];if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];if(mode==='review'&&source==='docker-27.5.1')examples=['docker update --kernel-memory 32m sample','docker update --memory 128m sample'];if(mode==='migration'&&source==='kubectl-1.17.17'&&target==='kubectl-1.35')examples=['kubectl run sample --image=nginx --generator=run-pod/v1','kubectl run sample --image=nginx'];if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];const command=examples?.[good?1:0]||`${metadata.presets.find(p=>p.name===source)?.commands[0]||''}${good?'':' --example-invalid-option'}`;el('document').value=wrap(command,el('format').value);active();stale();};
+ try{
+  ({engine,metadata}=await loadEngine());
+  for(const id of ['source','target']){const select=el(id);select.replaceChildren();for(const p of metadata.presets){const option=document.createElement('option');option.value=p.name;option.textContent=`${p.name} (${p.commands.length})`;select.append(option);}}
+  el('source').value=metadata.presets.some(p=>p.name==='gh-2.108.0')?'gh-2.108.0':metadata.presets[0].name;
+  el('target').value=metadata.presets.some(p=>p.name==='kubectl-1.35')?'kubectl-1.35':metadata.presets[0].name;
+  controls.forEach(c=>c.disabled=false);el('engine-version').textContent=`Engine v${metadata.version} · ${metadata.presets.length} presets`;result.textContent='Ready. Choose Check documentation.';sample(false);
+ }catch{result.textContent='The verified engine could not load. Use the local CLI or try again with network access.';el('engine-version').textContent='Engine unavailable';return;}
+ const changed=()=>{active();stale();};
+ el('mode').onchange=()=>{if(el('mode').value==='review' && !metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
+ for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
+ el('document').oninput=stale;el('bad').onclick=()=>sample(false);el('good').onclick=()=>sample(true);
+ el('copy-patch').onclick=async()=>{if(!patch)return;try{await clipboard.writeText(patch);el('copy-patch').textContent='Copied';}catch{el('copy-patch').textContent='Select the preview to copy';}};
+ el('run').onclick=()=>{stale();try{
+  const p={mode:el('mode').value,format:el('format').value,source:el('source').value,target:el('target').value,document:el('document').value,strict:el('strict').checked,prompts:el('prompts').checked,variables:el('variables').checked};
+  const r=check(engine,p);el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
+  result.textContent=!r.matched?(p.mode==='review'?`No examples with attested deprecation rules were reviewed (${r.matched_examples} catalog matches). This is not a clean review.`:'No examples matched the selected scope. This does not establish validity.'):r.finding_count?`${r.finding_count} finding(s)${r.findings.length<r.finding_count?' (first 100 shown)':''}\n\n${r.findings.map(renderFinding).join('\n')}`:'No findings in the matched scope.';
+  if(p.mode==='review'&&r.patch){result.textContent+=`\n\nStatic patch preview (${r.preview_edits} edits; no files changed)${r.patch_truncated?' — truncated, use the local CLI':''}:\n${r.patch}`;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
+ }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';}};
+}
+if(typeof document!=='undefined')wirePlayground(document);

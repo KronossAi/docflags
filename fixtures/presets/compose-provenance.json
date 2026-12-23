@@ -1,0 +1,407 @@
+{
+  "commands": {
+    "build": {
+      "additional_spellings": [
+        "--compress",
+        "--force-rm",
+        "--help",
+        "--no-rm",
+        "--parallel",
+        "--progress",
+        "-h"
+      ],
+      "help_option_spellings": 16,
+      "help_sha256": "4cdfb1144972686335f2a57a8a74f8f5d649f5fb4e2f75f440b28df0c53852bf",
+      "registered_option_spellings": 23,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/build.go",
+      "source_sha256": "98f6a734049e72218e46d1ec94f8f4f390ac51393cee70bdcd1261d242f53865"
+    },
+    "config": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 22,
+      "help_sha256": "d0abdd248bd949ddad6703b937881154660cb9f28518d941ce5493b2de73204c",
+      "registered_option_spellings": 24,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/config.go",
+      "source_sha256": "f7897ee163f00dce5cae9d9368e22bbf3efa9ef4f0d42f4426e302fa8c1d4e88"
+    },
+    "cp": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 7,
+      "help_sha256": "713e6eb6098d1b61eafcca937e8e69248cc15a9bef038507a826ea46ccbb84be",
+      "registered_option_spellings": 9,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/cp.go",
+      "source_sha256": "6a7e7916090b71d76880db85efba9c42ff17e23df349c5d30d94e5ef87d79d1a"
+    },
+    "create": {
+      "additional_spellings": [
+        "--help",
+        "--y",
+        "-h"
+      ],
+      "help_option_spellings": 11,
+      "help_sha256": "57d3560abff941b39aab351c681c843f783a2b04a48ea606cfcb65cb188d9897",
+      "registered_option_spellings": 14,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/create.go",
+      "source_sha256": "f1df7b74c3d24269be858052029bc7aeff3b33c1ceb7b6b2ba17fa55c63e894b"
+    },
+    "down": {
+      "additional_spellings": [
+        "--help",
+        "--volume",
+        "-h"
+      ],
+      "help_option_spellings": 7,
+      "help_sha256": "58d4bf00e47c40c36fc45b485804178cfd0eda67bd72a5be7972482f113ad139",
+      "registered_option_spellings": 10,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/down.go",
+      "source_sha256": "a28a21e5eb82f16e26492721a0969ea82581ec7c01f1b0db1de3ab6b8e6bc452"
+    },
+    "events": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "4a5f0220f3b72da376272352b0dea504eb7bdd34f0e86ab3086778eb710404b3",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/events.go",
+      "source_sha256": "ffc81e56a4e0d59270932089b1b5ab9116b0a271b930d2642b5bc50e928b7b65"
+    },
+    "exec": {
+      "additional_spellings": [
+        "--help",
+        "--interactive",
+        "--no-TTY",
+        "--tty",
+        "-h",
+        "-i",
+        "-t"
+      ],
+      "help_option_spellings": 13,
+      "help_sha256": "e2f647a4a72c5aa70adca330c87a466a02cdd4e286b3d178b12a20bd49c24e5e",
+      "registered_option_spellings": 20,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/exec.go",
+      "source_sha256": "a0ed7aa33b1cac08467468738eb0a133a76f0f2fe6d5329e85c95e40d4c747ff"
+    },
+    "export": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "bb19edc739910dea4321b1689582f951dc6a72a731d7ddefe5dfec40f61b4e97",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/export.go",
+      "source_sha256": "5e8b6c230b004bf84ef497c6f4f82f10bdc94600dc83c8e3b32f07c91f77a65b"
+    },
+    "images": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "8adce7f27cb5932529e0210a1211eca52e8375d34c2230e472d390648b667073",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/images.go",
+      "source_sha256": "91cf7b2dac67cedcb2cb4e005370e53240a1d686c77e31508797101091c40181"
+    },
+    "kill": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "ad8be725f1c3b746b3198cf015fb06603e4c1a0355255393454c3c5bcece4ea5",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/kill.go",
+      "source_sha256": "532409e67a9bfc80d12ff820b9320e2db36b23923ad51f379dfa92c5f095748b"
+    },
+    "logs": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 12,
+      "help_sha256": "47bcc3bd18b4396da40ab23906514a35f70bcb997ed60f4089489aac2b37ebef",
+      "registered_option_spellings": 14,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/logs.go",
+      "source_sha256": "9ad781bf3dee997f78f1924d9273ce0a4975c9c558bff7815a49c888e843ea66"
+    },
+    "ls": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 7,
+      "help_sha256": "2ebaa6141c9afa4c91452cb1f74af320725d82ea1752585a812f012e3423e10f",
+      "registered_option_spellings": 9,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/list.go",
+      "source_sha256": "33524c55a5773eabc16ac4833b26cd90a869ff77c5298a750337f4bc36bceb90"
+    },
+    "pause": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 1,
+      "help_sha256": "05402c6aad86be286d78ef53d9bd0e5cf99ad4a6f54c3f78b9997b22d42017d5",
+      "registered_option_spellings": 3,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/pause.go",
+      "source_sha256": "37060bfd51e06cc70a6efc8438e83a039070e12973630b9f01264f269e934785"
+    },
+    "port": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 3,
+      "help_sha256": "4f16bdbea7130453adb1166700ec9a6e7fac33a9bb368291ba7bdf64bfde4c26",
+      "registered_option_spellings": 5,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/port.go",
+      "source_sha256": "fd0539db9f7b7705c988f9b1c8eb2bf8ae46f1218a2c4cdf22272a5b463f66d3"
+    },
+    "ps": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 11,
+      "help_sha256": "6d4c48be9a6fb6492b46f35913174598ee4a35c8a956f8b74504f96a78b15fab",
+      "registered_option_spellings": 13,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/ps.go",
+      "source_sha256": "c935a2fc2090046bdd12c3ac0a0a89f89243fc2f7621c21a00c10c97c7495fbd"
+    },
+    "publish": {
+      "additional_spellings": [
+        "--help",
+        "--y",
+        "-h"
+      ],
+      "help_option_spellings": 6,
+      "help_sha256": "751bedc535883a8bcd10704b5c6c6854a415d7666dcc07409243b37463c33001",
+      "registered_option_spellings": 9,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/publish.go",
+      "source_sha256": "c8b7fc57ed5773b685c91affb75f6c7569e65dc1b28856f08dfe6cd440e24793"
+    },
+    "pull": {
+      "additional_spellings": [
+        "--help",
+        "--no-parallel",
+        "--parallel",
+        "-h"
+      ],
+      "help_option_spellings": 7,
+      "help_sha256": "c19625aaa46d187aff5a1dd2f16f53b03e3d396b38cdf246f05f4c259ce8638f",
+      "registered_option_spellings": 11,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/pull.go",
+      "source_sha256": "c01b69c89c766905407f84c41f758d6a23c8eeb996835abd315ae30b8816dab5"
+    },
+    "push": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 5,
+      "help_sha256": "00ed88d79f0b5050e3e6f6475ea188c1c8ff016f8ce2f53e810f81c3d4a4c00d",
+      "registered_option_spellings": 7,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/push.go",
+      "source_sha256": "4c3a7c091295ba3734674c4f2e7158a16a786087b630b2fcbffd24d4ee1df91a"
+    },
+    "restart": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "462d00a54b9a9318b40c5370d8acfcb54926c490d358d3c373152b23bb90e6e1",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/restart.go",
+      "source_sha256": "6354fa8c1c82e7fcfa09ef7859719242491a4e552cc9bae6a3def69f36c550f5"
+    },
+    "rm": {
+      "additional_spellings": [
+        "--all",
+        "--help",
+        "-a",
+        "-h"
+      ],
+      "help_option_spellings": 7,
+      "help_sha256": "0a6cc17c67f567f726ed6528abc984a2ca0cd36f999c1845d4dc32a5e5789315",
+      "registered_option_spellings": 11,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/remove.go",
+      "source_sha256": "2acfbcf79e3f97cd9c88a8ec095acd0b455bc69c38f13772549bb4c1ecc4f380"
+    },
+    "run": {
+      "additional_spellings": [
+        "--help",
+        "--labels",
+        "--tty",
+        "--volumes",
+        "-h",
+        "-t"
+      ],
+      "help_option_spellings": 36,
+      "help_sha256": "27c6c97736a068f43661ae7f10253339433083618f0a072b50f8d2b9653d8a01",
+      "registered_option_spellings": 42,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/run.go",
+      "source_sha256": "4707ba5c12a44b35ef4941bea482363bca0c7c7be84fcbf0f244094d9062dabc"
+    },
+    "scale": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 2,
+      "help_sha256": "b415f28fef5f5adc57a8f7fc2ee0d03029a7c239ea33b5f6d13b59041de03775",
+      "registered_option_spellings": 4,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/scale.go",
+      "source_sha256": "d63ad91a5ad1674c671e969da15f76b34b8b2dab7a82b46f7b00da30731bb2fb"
+    },
+    "start": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 1,
+      "help_sha256": "19f7092bce122fb4e79bef459ce5497faa61981b7b7d9425775747b0cf74f896",
+      "registered_option_spellings": 3,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/start.go",
+      "source_sha256": "86d699ea1112a46e8f5b3f298aec4dd561c355a09cfa5e5344e686ad101e09e5"
+    },
+    "stats": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 6,
+      "help_sha256": "e22cb214c10cf20e9b5a1a93ae012aba810c85474955903440ed48f22767ade6",
+      "registered_option_spellings": 8,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/stats.go",
+      "source_sha256": "5008c2e8a8403f79a277a7ee554868a71d7b21a474337886699a5ef889ad0878"
+    },
+    "stop": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 3,
+      "help_sha256": "5615cefea11cb2e5cc9bf3b736dfdb851fe1d70be3d1240f6d4c9a3d42f98b34",
+      "registered_option_spellings": 5,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/stop.go",
+      "source_sha256": "84b62bfa805199b39428f353fda39ea932743299fe3b134674885e20b34fdb39"
+    },
+    "top": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 1,
+      "help_sha256": "9af777d917905e9d662086f09f7274937e0527b62755e9e6d0b07d37befc5c74",
+      "registered_option_spellings": 3,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/top.go",
+      "source_sha256": "c7b5d1f7c102b14de885475ba5043946e2bd3709c767623d614405361a286e63"
+    },
+    "unpause": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 1,
+      "help_sha256": "80ea398bc5b13e23a6d18d4cdb0374c4c578651eaf6d54d196a667eb4b5e9648",
+      "registered_option_spellings": 3,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/pause.go",
+      "source_sha256": "37060bfd51e06cc70a6efc8438e83a039070e12973630b9f01264f269e934785"
+    },
+    "up": {
+      "additional_spellings": [
+        "--help",
+        "--y",
+        "-h"
+      ],
+      "help_option_spellings": 35,
+      "help_sha256": "9ebc2d849803149e1810a046a3b6bd40ff3c5a2edc741cfd06a39c34e382f841",
+      "registered_option_spellings": 38,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/up.go",
+      "source_sha256": "c4c83adabd1a805fada9c3042c108c4a40227488337fbd7e87a5384e48797ef1"
+    },
+    "version": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "5e5da0fb1b43215f38998c1c14ba123bb962d763abff6c251651827919b6195a",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/version.go",
+      "source_sha256": "db76b91036351e54f233c40bcf48cfd5575fc2e3fc930ba4a2d975791e1cd338"
+    },
+    "volumes": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "1ad4346e4fb18cb4d3cb3ce46de219a37d9845d00b913746ff65578f11b1bef7",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/volumes.go",
+      "source_sha256": "b9ee32407aa78cb3fe58da9bfeda07177c8f537547ea369cad9cc10546a3869f"
+    },
+    "wait": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 2,
+      "help_sha256": "50b34a6a3f70cf33f18e22da672b129602621e8a428479a5d22f0335109d367c",
+      "registered_option_spellings": 4,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/wait.go",
+      "source_sha256": "9226a2ea700ee303bf572b3823a821f371142a9e9744eab6869d51032422a778"
+    },
+    "watch": {
+      "additional_spellings": [
+        "--help",
+        "-h"
+      ],
+      "help_option_spellings": 4,
+      "help_sha256": "8d9615a80c4a8a5223c30cc8eb7f6e9575bd5295c7d97d8e029f8e2f87893aa7",
+      "registered_option_spellings": 6,
+      "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/watch.go",
+      "source_sha256": "05683688518d1a341dc22edcf1bf4a012ce7288a2edac5834ca7f03c6a25810f"
+    }
+  },
+  "root": {
+    "help_sha256": "32ec52e75e3be1b4c7c93f079093b3737fff933e1123c8ef6977090495914a61",
+    "persistent": [
+      "--dry-run"
+    ],
+    "prefix_only": [
+      "--all-resources",
+      "--ansi",
+      "--compatibility",
+      "--env-file",
+      "--file",
+      "--no-ansi",
+      "--parallel",
+      "--profile",
+      "--progress",
+      "--project-directory",
+      "--project-name",
+      "--verbose",
+      "--workdir",
+      "-f",
+      "-p"
+    ],
+    "source": "https://github.com/docker/compose/blob/v2.39.4/cmd/compose/compose.go",
+    "source_sha256": "a3846a70cb94f87c28e1391a6e6890012c6ee97aa779b6d9b03078e85e6a6638"
+  },
+  "sha256": "7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114ddb7d4",
+  "sha256_url": "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64.sha256",
+  "url": "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64",
+  "version": "v2.39.4"
+}

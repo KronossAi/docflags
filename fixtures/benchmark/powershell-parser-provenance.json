@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "id": "windows_path",
+      "parser_elements": [
+        "py",
+        "-m",
+        "pip",
+        "install",
+        "--target",
+        "C:\\Program Files\\Demo",
+        "--no-deps",
+        "package"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "py -m pip install --target \"C:\\Program Files\\Demo\" --no-deps package"
+    },
+    {
+      "id": "unquoted_path",
+      "parser_elements": [
+        "py",
+        "-m",
+        "pip",
+        "download",
+        "--destination-directory",
+        "C:\\Temp",
+        "-r",
+        "requirements.txt"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "py -m pip download --destination-directory C:\\Temp -r requirements.txt"
+    },
+    {
+      "id": "continuation",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--state",
+        "open"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "gh pr list `\n  --state open"
+    },
+    {
+      "id": "escaped_single",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--search",
+        "alice's review"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "gh pr list --search 'alice''s review'"
+    },
+    {
+      "id": "compose",
+      "parser_elements": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\demo\\compose.yml",
+        "up",
+        "-d"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "docker compose -f C:\\demo\\compose.yml up -d"
+    },
+    {
+      "id": "terraform",
+      "parser_elements": [
+        "terraform",
+        "plan",
+        "-var-file=C:\\Demo files\\vars.tfvars"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "terraform plan -var-file=\"C:\\Demo files\\vars.tfvars\""
+    },
+    {
+      "id": "comment",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--state",
+        "open"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "gh pr list --state open # comment"
+    },
+    {
+      "id": "quoted_at",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--search",
+        "review-requested:@me"
+      ],
+      "parser_errors": 0,
+      "policy": "literal",
+      "text": "gh pr list --search 'review-requested:@me'"
+    },
+    {
+      "id": "dynamic",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--search",
+        "\"$QUERY\"",
+        "--unknown"
+      ],
+      "parser_errors": 0,
+      "policy": "skip",
+      "text": "gh pr list --search \"$QUERY\" --unknown"
+    },
+    {
+      "id": "stop",
+      "parser_elements": [
+        "gh",
+        "pr",
+        "list",
+        "--%",
+        "--unknown"
+      ],
+      "parser_errors": 0,
+      "policy": "skip",
+      "text": "gh pr list --% --unknown"
+    }
+  ],
+  "method": "Official PowerShell parser AST only; the native sample commands were never executed.",
+  "parser_script_sha256": "d475e707eadcc2d1ca78286cc33e7d6ea3003e27e378c2c87a80496c6fb4d7bf",
+  "sha256": "8fa9584f6f95d29ca1466c4397ac39c371373d6581c12dfae9ebd53c06d77664",
+  "sha256_url": "https://github.com/PowerShell/PowerShell/releases/download/v7.5.2/hashes.sha256",
+  "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.5.2/powershell-7.5.2-linux-x64.tar.gz",
+  "version": "v7.5.2"
+}

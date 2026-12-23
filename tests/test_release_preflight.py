@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+import zipfile
+from docflags import __version__
+from tools.release_preflight import preflight, expected_sdist_paths
+
+ROOT=Path(__file__).resolve().parents[1]
+class ReleasePreflightTests(unittest.TestCase):
+    def test_current_source_metadata_and_required_artifacts(self):
+        dev='.dev' in __version__;r=preflight(ROOT,__version__,development=dev)
+        self.assertEqual(r['metadata'],'verified')
+        with self.assertRaisesRegex(ValueError,'five artifacts'):
+            preflight(ROOT,__version__,development=dev,complete=True)
+        self.assertIn('tools/release_preflight.py',expected_sdist_paths(ROOT))
+    def test_registry_runtime_pin_mismatch(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            for name in ('docflags.py','pyproject.toml','README.md','CHANGELOG.md','server.json'):shutil.copyfile(ROOT/name,root/name)
+            p=root/'server.json';m=json.loads(p.read_text());m['packages'][0]['runtimeArguments'][0]['value']='docflags[mcp]==999.999.999';p.write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'runtime pin mismatch'):
+                preflight(root,__version__,development='.dev' in __version__)
+    def test_missing_wheel_source_rejected_and_generated_site_wheel_excluded(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work);wheel=root/f'docflags-{__version__}-py3-none-any.whl'
+            with zipfile.ZipFile(wheel,'w') as archive:
+                archive.writestr(f'docflags-{__version__}.dist-info/METADATA',f'Name: docflags\nVersion: {__version__}\n\nmcp-name: io.github.KronossAi/docflags\n')
+            with self.assertRaisesRegex(ValueError,'wheel source mismatch'):
+                preflight(ROOT,__version__,development='.dev' in __version__,wheel=wheel)
+            (root/'docs/assets').mkdir(parents=True);(root/'docs/assets/example.md').write_text('generated');(root/'docs/guide.md').write_text('source')
+            self.assertIn('docs/guide.md',expected_sdist_paths(root));self.assertNotIn('docs/assets/example.md',expected_sdist_paths(root))

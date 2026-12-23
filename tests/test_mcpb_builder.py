@@ -1,0 +1,26 @@
+import json, tempfile, unittest, zipfile, hashlib
+from pathlib import Path
+from tools.build_mcpb import stage_bundle,TOOLS
+
+class MCPBBuilderTests(unittest.TestCase):
+    def wheel(self,root,name='docflags-1.3.0.dev0-py3-none-any.whl'):
+        wheel=root/name;prefix='docflags-1.3.0.dev0.dist-info/'
+        with zipfile.ZipFile(wheel,'w') as archive:
+            archive.writestr(prefix+'METADATA','Name: docflags\nVersion: 1.3.0.dev0\n')
+            archive.writestr(prefix+'licenses/LICENSE','MIT license')
+            for module in ('docflags.py','docflags_mcp.py','docflags_presets.py'):archive.writestr(module,'# test source\n')
+            archive.writestr('../outside','never extract this')
+        return wheel
+    def test_exact_source_bundle_and_semver_mapping(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work);wheel=self.wheel(root);out=root/'bundle';data=stage_bundle(wheel,out)
+            self.assertEqual(data['wheel_sha256'],hashlib.sha256(wheel.read_bytes()).hexdigest());self.assertEqual(len(data['modules']),3)
+            manifest=json.loads((out/'manifest.json').read_text());self.assertEqual(manifest['version'],'1.3.0-dev.0');self.assertEqual(manifest['server']['type'],'uv')
+            self.assertEqual({x['name'] for x in manifest['tools']},set(TOOLS))
+            self.assertFalse((root/'outside').exists());self.assertFalse((out/'outside').exists())
+            self.assertIn('mcp==1.30.0',(out/'pyproject.toml').read_text())
+            with self.assertRaisesRegex(ValueError,'empty'):stage_bundle(wheel,out)
+    def test_wheel_name_must_match_metadata(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work);wheel=self.wheel(root,'unrelated.whl')
+            with self.assertRaisesRegex(ValueError,'filename'):stage_bundle(wheel,root/'bundle')

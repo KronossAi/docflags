@@ -9,8 +9,10 @@ jobs:
       matrix:
         python: ['3.10', '3.12', '3.14']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
@@ -47,7 +49,13 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
-      - run: python -m pip install '.[mcp]' pre-commit
+      - run: python -m pip install '.[mcp]' pre-commit build==1.6.1 setuptools==80.9.0 wheel==0.45.1
       - run: python -m unittest discover -s tests -v
       - run: docflags --list-presets
-      - run: node --test integrations/vscode/extension.test.js
+      - run: node --test integrations/vscode/extension*.test.js tests/playground/ui.test.mjs
+      - name: Test real browser Python engine in WebAssembly
+        run: |
+          python tools/build_reproducible.py --output-dir "$RUNNER_TEMP/docflags-wheel" --epoch "$(git show -s --format=%ct HEAD)"
+          python tools/build_playground.py --wheel "$RUNNER_TEMP"/docflags-wheel/*.whl --output-dir "$RUNNER_TEMP/playground-preview"
+          npm install --prefix "$RUNNER_TEMP/pyodide" --no-audit --no-fund --save-exact pyodide@0.27.7
+          node tests/playground/smoke.mjs "$RUNNER_TEMP/playground-preview" "$RUNNER_TEMP/pyodide/node_modules/pyodide"

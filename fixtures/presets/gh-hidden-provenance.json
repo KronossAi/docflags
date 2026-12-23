@@ -1,0 +1,178 @@
+{
+  "commands": {
+    "gh issue close": {
+      "sha256": "2338205ae555ea24507692b07b8f0a65a9e8b801490b738102b3fad8bf2a70e8",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/close/close.go"
+    },
+    "gh issue comment": {
+      "sha256": "8da222bae6cacb24c283206c8aa0843b7f96faea84b992d2080253693ee86899",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/comment/comment.go"
+    },
+    "gh issue create": {
+      "sha256": "1b7d5d082a04d9ea389043f3f04ea8e3d79b0f6911b946a3b466d1a141d3ce92",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/create/create.go"
+    },
+    "gh issue edit": {
+      "sha256": "1820ac1590d05d85a885b455e55aa3a09f1b0ac5d2042c7e85cfee6473933d2c",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/edit/edit.go"
+    },
+    "gh issue list": {
+      "sha256": "de3468b4c0f21e77e4cfa4f821bfa5408ca6a8694b42574acd0b99bf70496817",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/list/list.go"
+    },
+    "gh issue reopen": {
+      "sha256": "6445ad8799db99fe7d5fe7ecfbe8c4b7ea3b753ddc3d9a144b70a17f4f7ebabf",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/reopen/reopen.go"
+    },
+    "gh issue view": {
+      "sha256": "48a87bf231634de1e21f8db964a03d690780ebc66198cd464aece98367cf128d",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/issue/view/view.go"
+    },
+    "gh pr checkout": {
+      "sha256": "9e007801828b13724a1d38c003749549437c2a33e2a79792a7745fd73a405a51",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/checkout/checkout.go"
+    },
+    "gh pr checks": {
+      "sha256": "381fc8f18885c5912a78825ae1d709eed1df806b1602af32e13bbd1660f1ede1",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/checks/checks.go"
+    },
+    "gh pr close": {
+      "sha256": "bcfd3c90438616944f21697d6422fda9673266ddccba3330655d60ebbcbf8957",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/close/close.go"
+    },
+    "gh pr comment": {
+      "sha256": "b5bdc200550d88447ff084ebfdb5a6594870512541f079a5caf2d3a894ebadde",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/comment/comment.go"
+    },
+    "gh pr create": {
+      "sha256": "c1f486ffe660bc8c4084060d65b946e81af9f11bef292529d123f418b4f6a6b5",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/create/create.go"
+    },
+    "gh pr diff": {
+      "sha256": "d8cb60cacc6e0bc8ef81a9d937b036a8bb65cfbe5441ff6ae7ee5fb946c6a6f1",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/diff/diff.go"
+    },
+    "gh pr edit": {
+      "sha256": "31d76cf2006d41609fd38867f9ff232b76c324c515314bbddc04ab1f1fcd3fda",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/edit/edit.go"
+    },
+    "gh pr list": {
+      "sha256": "aab64a879085fa39972afbee765d4d2d35378ba7f9e91f6ecd129c88129bc324",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/list/list.go"
+    },
+    "gh pr merge": {
+      "sha256": "ca3849b4d224ac0384bcc90102f77bd0612e2c0ba67fc1ee44bb48abe87c5942",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/merge/merge.go"
+    },
+    "gh pr reopen": {
+      "sha256": "408fdb85c27d27aa628cc2937c926ffeaa0fdb0d2c2278eb51308cadc9e65ecc",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/reopen/reopen.go"
+    },
+    "gh pr review": {
+      "sha256": "da225e07ec2c70de7de12eeadc5b92d5dfdab0356dc16d17843d6ddf5df63297",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/review/review.go"
+    },
+    "gh pr view": {
+      "sha256": "a266b4f17f159e9001a242cd9d55cf6ef9966386d70f556e13adedc6d6ad1502",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/view/view.go"
+    },
+    "gh release create": {
+      "sha256": "d18e9145ef9ebf06457773f1a3befe30777a30e4645d82b4d741616e6cdea257",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/release/create/create.go"
+    },
+    "gh release download": {
+      "sha256": "2e9540e802d9398e74d9585941d2a6d5cdd7e9dcd91bca655ec51a0efe158260",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/release/download/download.go"
+    },
+    "gh release list": {
+      "sha256": "292ae9221cec9522ed0a1c26eed9487bf863473b478073b2408cba02307288f5",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/release/list/list.go"
+    },
+    "gh release upload": {
+      "sha256": "8a276af9cba13142c6481b68f82f245b489137fe11a2281108d0849b0d41e15e",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/release/upload/upload.go"
+    },
+    "gh release view": {
+      "sha256": "01e7f9d16879f5842d923bc210024b4e3fe9d603c77a6616a2ef205f224231be",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/release/view/view.go"
+    },
+    "gh repo create": {
+      "sha256": "54bffc72659b06cf9d5c473e52a4668bdd5ea84c5e81536a3844bbd8329a97c5",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/create/create.go"
+    },
+    "gh repo edit": {
+      "sha256": "3989db37288869ef76b1894db359e7152019cdc089230718c3fadf8d4d1cb0ac",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/edit/edit.go"
+    },
+    "gh repo list": {
+      "sha256": "3370f1dbad6251f2110d138cc9b038b4c65e366dfa55868f664f346ef33f7d13",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/list/list.go"
+    },
+    "gh repo view": {
+      "sha256": "8e719e28748bd5531e11756ae6c948a0080622aa85cece988f0489719b3cd029",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/view/view.go"
+    },
+    "gh ruleset view": {
+      "sha256": "f9f9cecb0e22d2702aaa070989583bad8e02c3adf9e52af5c85dfdef60320a1c",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/ruleset/view/view.go"
+    },
+    "gh run cancel": {
+      "sha256": "4ef3412d55b27244ede0dcf8e15916a709102b6d2923ab53e1080be2a84358e3",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/cancel/cancel.go"
+    },
+    "gh run download": {
+      "sha256": "b0952b62bb638f4e36a230f7e05108ac92df94875106539ef9dddf49c1b6350c",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/download/download.go"
+    },
+    "gh run list": {
+      "sha256": "0d6039a741319755d4e5db01fd75002ab7d4bf5edb2b70dce1642a2a313af342",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/list/list.go"
+    },
+    "gh run rerun": {
+      "sha256": "bd2aff59d52d1e56171b17b7fbbc6a800bc227ee36082d36d38bacaf196dfa71",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/rerun/rerun.go"
+    },
+    "gh run view": {
+      "sha256": "7802c35551cee1b69754f1d0f1fd36b1cac6c99db547468ae5f2e60cd901afc8",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/view/view.go"
+    },
+    "gh run watch": {
+      "sha256": "e3cb17d3c1ad098e3cc04193ac4ba6b6daf50bb8a32c78b21ce1de6eb4c29bb6",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/watch/watch.go"
+    },
+    "gh search issues": {
+      "sha256": "d81461b940916878c1dde6077c0093b16242aec90e59a3dee3ddefd9c313e57e",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/search/issues/issues.go"
+    },
+    "gh search prs": {
+      "sha256": "f06a787c229e860d1436c5e921fae25f0a0d774127bc1a451f5788aefe078bd3",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/search/prs/prs.go"
+    },
+    "gh workflow list": {
+      "sha256": "4aec964c6aa88db6b6b5af877310484c083f4830620fcef5de7a80682b86bf20",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/workflow/list/list.go"
+    },
+    "gh workflow run": {
+      "sha256": "73a41dbaf0a77302c460cff2d8c66247ceb2022b61318eca1aadc159f17679b4",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/workflow/run/run.go"
+    },
+    "gh workflow view": {
+      "sha256": "6a734b30396784999a814be713941e69ae4f877900be218a0cad2179b9d46039",
+      "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/workflow/view/view.go"
+    }
+  },
+  "deprecated": {
+    "gh repo create": [
+      "--confirm",
+      "-y",
+      "--enable-issues",
+      "--enable-wiki"
+    ],
+    "gh repo list": [
+      "--public",
+      "--private"
+    ]
+  },
+  "scope": "40 exact tagged command source files; reviewed explicit literal deprecation registrations, not a guarantee of all indirect/hidden options",
+  "version": "2.108.0"
+}

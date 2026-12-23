@@ -1,0 +1,11 @@
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md BENCHMARK.md
+include action.sh action.yml .pre-commit-hooks.yaml server.json
+include integrations/vscode/LICENSE integrations/vscode/.vscodeignore
+recursive-include .github/workflows *.yml *.yaml
+recursive-include fixtures *.md *.mdx *.rst *.adoc *.asciidoc *.txt *.json
+recursive-include docs *.md *.mdx *.rst *.adoc *.html *.mjs *.css *.txt *.xml
+recursive-include integrations *.js *.json *.md *.yml *.yaml
+recursive-include tests *.py *.mjs *.cjs *.js *.md *.mdx *.rst *.adoc *.json
+recursive-include tools *.py
+global-exclude *.pyc *.pyo *.whl *.vsix
+prune docs/assets

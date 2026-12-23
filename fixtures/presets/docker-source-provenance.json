@@ -1,0 +1,263 @@
+{
+  "aliases": {
+    "docker container create": "docker create",
+    "docker container exec": "docker exec",
+    "docker container list": "docker ps",
+    "docker container logs": "docker logs",
+    "docker container ls": "docker ps",
+    "docker container ps": "docker ps",
+    "docker container remove": "docker rm",
+    "docker container restart": "docker restart",
+    "docker container rm": "docker rm",
+    "docker container run": "docker run",
+    "docker container start": "docker start",
+    "docker container stop": "docker stop",
+    "docker container update": "docker update",
+    "docker image list": "docker images",
+    "docker image ls": "docker images",
+    "docker image pull": "docker pull",
+    "docker image push": "docker push",
+    "docker image remove": "docker rmi",
+    "docker image rm": "docker rmi",
+    "docker image rmi": "docker rmi",
+    "docker network list": "docker network ls",
+    "docker remove": "docker rm",
+    "docker volume list": "docker volume ls"
+  },
+  "method": "Tagged Docker CLI registration, shared container argument source and root command setup; supplemental factual option names/arity and exact command aliases, not daemon validation. Generated reference tables are retained for existing flags not explicitly declared in the inspected source.",
+  "new_commands": {
+    "docker container inspect": "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/inspect.go",
+    "docker create": "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/create.go",
+    "docker image inspect": "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/inspect.go",
+    "docker update": "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/update.go"
+  },
+  "overrides": {
+    "docker create": {
+      "--dns-opt": [
+        "--dns-option",
+        true
+      ],
+      "--net": [
+        "--network",
+        true
+      ],
+      "--net-alias": [
+        "--network-alias",
+        true
+      ]
+    },
+    "docker exec": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker images": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker inspect": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker login": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker logs": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker network create": {
+      "--internal": [
+        "--internal",
+        false
+      ],
+      "--ipv6": [
+        "--ipv6",
+        false
+      ],
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker network ls": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker pull": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker push": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker restart": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker rm": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker rmi": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker run": {
+      "--dns-opt": [
+        "--dns-option",
+        true
+      ],
+      "--net": [
+        "--network",
+        true
+      ],
+      "--net-alias": [
+        "--network-alias",
+        true
+      ]
+    },
+    "docker start": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker stop": {
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker volume create": {
+      "--name": [
+        "--name",
+        true
+      ],
+      "-h": [
+        "--help",
+        false
+      ]
+    },
+    "docker volume ls": {
+      "-h": [
+        "--help",
+        false
+      ]
+    }
+  },
+  "root_prefix_only": {
+    "--config": [
+      "--config",
+      true
+    ],
+    "--context": [
+      "--context",
+      true
+    ],
+    "--debug": [
+      "--debug",
+      false
+    ],
+    "--host": [
+      "--host",
+      true
+    ],
+    "--log-level": [
+      "--log-level",
+      true
+    ],
+    "--tls": [
+      "--tls",
+      false
+    ],
+    "--tlscacert": [
+      "--tlscacert",
+      true
+    ],
+    "--tlscert": [
+      "--tlscert",
+      true
+    ],
+    "--tlskey": [
+      "--tlskey",
+      true
+    ],
+    "--tlsverify": [
+      "--tlsverify",
+      false
+    ],
+    "-D": [
+      "--debug",
+      false
+    ],
+    "-H": [
+      "--host",
+      true
+    ],
+    "-c": [
+      "--context",
+      true
+    ],
+    "-l": [
+      "--log-level",
+      true
+    ]
+  },
+  "sources": {
+    "https://github.com/docker/cli/blob/v27.5.1/cli/cobra.go": "60ef9a430aaaa1b8a75d80fcb08e3c8cb5aa4cfb44db5eb0aae535c1162228cb",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/cli.go": "eb54c08aafaa6eb303bd4e6203f45608fd7aeb4dfaefb9fd5ae3bd245e9c8d7e",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/commands/commands.go": "55ac4347e4f9756cf6ed61bf170d8dbc776d1d1f54b809fdb369729439e83550",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/cmd.go": "838a549845798cdd62fc936a29921a10339cb0e718f1b830659e8a5698d78a89",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/create.go": "5834fc428c8e566c9ed981ff457f22d184633f2aa3a26b394ab194b3e0cd400d",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/exec.go": "a104db1620f60989fd500b346db2ebe07b94b9226b84f2879448a6b23f83c479",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/inspect.go": "105d9f739673a3dafa1a9d9d28202d9fc7a715d125f43db06cc0ae8278735a7f",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/list.go": "bd8f847f53e8175d7bfafbdc37355ea16b494a4530af3343ef7640e68acb312c",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/logs.go": "a48300845a07b2f28e8f33f17235768b180a98bdbe2ec08144d0eff28cb717eb",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/opts.go": "7a1980ce2782160a5bc85517619e4c6bf365bbdc6f2d78af04e14538ce5b2896",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/restart.go": "e1801c24c11350b1c51c2bf1266aacee2a38b21684f4e48a5f28140fa728fabd",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/rm.go": "1e38023efc3214efabfdfb74471c59d140eb08aac172c3000e2e31b2f4f8b594",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/run.go": "48da04530d6d58d4f3b34f28365ec804165e523803f5129c0f7c61b7979e3275",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/start.go": "93d58ea8bcc3ddf2b9f58de76e89b8e4b416779a0f7941e1953e1783842b548e",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/stop.go": "5e4e239e98539dc608a47991dc74fac1c147d69e9612abbf6edf2c0689a4a0af",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/container/update.go": "97bb2ab4d977ba4f24fef40159b07af68029a636ea8b5c495a9ee413e2b82957",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/cmd.go": "343e28292832521dacfbee664fb7fe7d6c71e9855e1f14c5ce6c35073fd13ca4",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/inspect.go": "7465a11b1f14dfd1787e34b975217b942dbe64c6a36c4c5d6d98c9a256df46e8",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/list.go": "000b08b8e098e51ac752dead1a74128a9f07329980b603db580b0ec4744c24a3",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/pull.go": "37bb3df0372d3c5559191867262eced1db837b776d215f0a4a1892a367017bda",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/push.go": "5565c44cdf8add62fa8d863e8882872b83bb1afa44d1b73649e71fd8858da67e",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/image/remove.go": "6ef9ff10b063d4d951b89f466904165aa982a4cd293786cc780c7e3b769fe0ed",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/network/create.go": "e7701c9e77f0541d9bf7a90a1fe71e25cb2bd9f8e8b749822c06f81b613ab005",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/network/list.go": "a6c312054480d3b70f078c5cb9de300423bb9d79f0f5d0e19e175410e1e6bc88",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/registry/login.go": "3071a63738f8ab36e7eb8d6dbdb81623fd0435838f4a54987675483939b7ef6b",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/system/inspect.go": "daa26af24fb89d12edc33a8e52d1dcfa49d7e1c8cee13630698860ce4a3c48e3",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/volume/create.go": "02f1f12c827a3ce226399de8bad2143ae11a4975e10b29bf415dbce7d5a81233",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/command/volume/list.go": "f252f0739043890e8eae2465a409fe05a48802c2c3f53f82cf1ad5e150c14a43",
+    "https://github.com/docker/cli/blob/v27.5.1/cli/flags/options.go": "bb034fa246d83c3862723f6c32d3d381fb089df4c0a10c336f93bcc5d0bdd06a",
+    "https://github.com/docker/cli/blob/v27.5.1/cmd/docker/docker.go": "e6ad8e5c593503ca2bdf66c098797dbbfcd63c16dd91ce14c8df74a8cff46fc2"
+  },
+  "version": "27.5.1"
+}

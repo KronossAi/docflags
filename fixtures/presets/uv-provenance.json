@@ -1,0 +1,147 @@
+{
+  "archive_sha256": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+  "commands": {
+    "uv add": {
+      "help_sha256": "d2dd0c6d91f8048d70e70c96de181673d07fdefceeb935ee5f78c4ce498ec846",
+      "option_spellings": 92
+    },
+    "uv audit": {
+      "help_sha256": "66c9f6502a866db4b933b466948664fc8a8c5f1c1148525a61765cfe8f7e1a81",
+      "option_spellings": 71
+    },
+    "uv build": {
+      "help_sha256": "5e5adfeb035b2e393f3d8e73373556c37362c4c15c7fe7b857561d5739f05f16",
+      "option_spellings": 74
+    },
+    "uv cache clean": {
+      "help_sha256": "9d37bb581db0d9138ee47cc1f8eb009fde4434510d335cbe7db03e4b99754828",
+      "option_spellings": 22
+    },
+    "uv cache dir": {
+      "help_sha256": "d3d7befdd636adfade1af6c96986ae0af5357c371ea61b5b99b10d7f8dd63ff2",
+      "option_spellings": 21
+    },
+    "uv cache prune": {
+      "help_sha256": "8aca105dfa4c8a3b8c4e7b0bb7c83497e277cad54f4a61c9c801fb9c6b5ddff5",
+      "option_spellings": 23
+    },
+    "uv check": {
+      "help_sha256": "2974f77a202a012bf20f48e9a811f8088c9664cd93858775201d5f6cb61410c6",
+      "option_spellings": 84
+    },
+    "uv export": {
+      "help_sha256": "f1354bea2639e988840cb3b8b9f4ffa4a5592dde21d813ae9ba16c040aa2ddcd",
+      "option_spellings": 90
+    },
+    "uv format": {
+      "help_sha256": "44bf21e6a8b2249858ac328ed9717aa7dc7895f888603c1ac0ce681106771fdc",
+      "option_spellings": 26
+    },
+    "uv init": {
+      "help_sha256": "332bae8749e988af39ab7fb0e76eea1dd27e10f99889b853d87298811c103e09",
+      "option_spellings": 38
+    },
+    "uv lock": {
+      "help_sha256": "74dabd063ec109cf1fc4e41abaa916c85bb87a1adb3ad97bffee5e906797dad3",
+      "option_spellings": 64
+    },
+    "uv pip check": {
+      "help_sha256": "5f0aaf44e1dc7916d589104a5c939aab07dbf1ab152b321418f29e24bc5989e7",
+      "option_spellings": 27
+    },
+    "uv pip compile": {
+      "help_sha256": "93fb27f12122f05d937f6697f079cfc1c72a17133f41b16717fab80d0e8db85d",
+      "option_spellings": 88
+    },
+    "uv pip freeze": {
+      "help_sha256": "e899abbc597dbe259d3335c9226f71a9770e4acf601dc4dc58fd05fe35bbd8ca",
+      "option_spellings": 32
+    },
+    "uv pip install": {
+      "help_sha256": "63f713e0e6a1a059eee4f0193043faf366b7566f8b22a26b3d9a7fd96c5d5bf5",
+      "option_spellings": 95
+    },
+    "uv pip list": {
+      "help_sha256": "003bf1bd11e09a5de5dabff4ebde0004c7a09ffde61246f467c6d836fd9d9ebe",
+      "option_spellings": 47
+    },
+    "uv pip show": {
+      "help_sha256": "633fee2f6e600b3a068747801b9ef301be29dd6cb9e8d99ba893f3faa55834f3",
+      "option_spellings": 31
+    },
+    "uv pip sync": {
+      "help_sha256": "ed2b2b8c7b6073167a29864f6bb62047fcdac963ea82df09dd89beb691d71c40",
+      "option_spellings": 75
+    },
+    "uv pip tree": {
+      "help_sha256": "a18505f7d63e97cf2808fa1e7e6e5cb104001e4ed10fb4b3c4ec9bacc07d4e0b",
+      "option_spellings": 47
+    },
+    "uv pip uninstall": {
+      "help_sha256": "9806a610bac5bdf62ce53d2ea39426662cd9295050de9e6f8ba45807316d11fa",
+      "option_spellings": 34
+    },
+    "uv python find": {
+      "help_sha256": "5b0127923ac12eae7b1a8cfa8ae25e7aacc8e4bd592d662f85d42f62c091a076",
+      "option_spellings": 27
+    },
+    "uv python install": {
+      "help_sha256": "a331daf1d0c455dbefeac12224114f6cf883dfe8037e9fd230dbd5cc0da4a607",
+      "option_spellings": 38
+    },
+    "uv python list": {
+      "help_sha256": "35604eddf37cd4172c0ed4a172c1b15f3df8a69a211fd6eb398933df75d1439e",
+      "option_spellings": 29
+    },
+    "uv python pin": {
+      "help_sha256": "b6e70dd54aef31591b9f45a112a998d1e4c0540b68a7983b8426586e8e9d673e",
+      "option_spellings": 26
+    },
+    "uv remove": {
+      "help_sha256": "61cf794cc7d8615d86ab0ce5141256c292bb4264925a52b085566fb280cfbfe0",
+      "option_spellings": 72
+    },
+    "uv run": {
+      "help_sha256": "e076d8d6342e00457bda7393dee8a541766d545f1de8f229818f93542eeeb356",
+      "option_spellings": 96
+    },
+    "uv sync": {
+      "help_sha256": "4b9b60f2c27df98eaa1ca8b33ac819b06dd5e7faf54d7dcdc2dc4d14d7b38ae2",
+      "option_spellings": 90
+    },
+    "uv tool install": {
+      "help_sha256": "2ccddea9dd1b411f4800e685b962c2a0befcc236d30e699ebd8162718f9b76d6",
+      "option_spellings": 80
+    },
+    "uv tool list": {
+      "help_sha256": "d296c456486714d480391c62f8bd0e02ef3c1c2cde788cc00f22a4bb0646b3ba",
+      "option_spellings": 28
+    },
+    "uv tool run": {
+      "help_sha256": "33c1eefaab4dec175eae79c4ad8e091608f1e48c72eeff3bb378800a531f20a8",
+      "option_spellings": 79
+    },
+    "uv tool uninstall": {
+      "help_sha256": "e4ed829c388737d15e87b3313194c1908033f361653613f1d11374dc97404d0e",
+      "option_spellings": 22
+    },
+    "uv tool upgrade": {
+      "help_sha256": "eb5230cbf5c32dbed94cc165144ffdf6010ce15bb530593e08c9c9198824f191",
+      "option_spellings": 58
+    },
+    "uv tree": {
+      "help_sha256": "dc40284a736f23e3098a01445120315a942318f017e27be9e1bd3954fa0fe954",
+      "option_spellings": 80
+    },
+    "uv venv": {
+      "help_sha256": "87aadf8fa047e90e3eefa9482d7ef91795b9b864faadb8dac24981f0a1abe4d6",
+      "option_spellings": 47
+    },
+    "uvx": {
+      "help_sha256": "e0a2cd79246ed4498525dcc75d045f48463d424a1bf55776314bef8eedc85d8a",
+      "option_spellings": 81
+    }
+  },
+  "source": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz",
+  "version": "0.13.15"
+}

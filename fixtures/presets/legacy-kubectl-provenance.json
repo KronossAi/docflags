@@ -1,0 +1,254 @@
+{
+  "kubectl-1.17.17": {
+    "commands": {
+      "kubectl annotate": {
+        "help_sha256": "1a7909c9095d899d7dd900827ba3ba09a5f68f131552de7404b7e297e45c46d0",
+        "options": 57
+      },
+      "kubectl apply": {
+        "help_sha256": "732b2ed95698d81fa6400c1ec646c410896ef4dbabffec40ccef250f55ccbca1",
+        "options": 67
+      },
+      "kubectl config current-context": {
+        "help_sha256": "d53570bcebb2237123944827ca85181b6d8df955fd34873c151ed340fafcc13a",
+        "options": 38
+      },
+      "kubectl config get-contexts": {
+        "help_sha256": "51849ddfa4d8db30a9c8496e17e22c3aa6bd977dcee55bcb69fa765e0e867d50",
+        "options": 41
+      },
+      "kubectl config use-context": {
+        "help_sha256": "ca72084a7c046ed206e25af8fc1e70f51666747b1b697f58e7d19a6d34c1b7a6",
+        "options": 38
+      },
+      "kubectl cordon": {
+        "help_sha256": "23c97c711b83c17f4ab7ee7114dae89a9bbff8ed4d819979a409ab16465a78a1",
+        "options": 41
+      },
+      "kubectl create configmap": {
+        "help_sha256": "e924902d95e7dde05917150f586e85fdfe50e95d220c1d6e2d682fb7edcdbb0c",
+        "options": 50
+      },
+      "kubectl create deployment": {
+        "help_sha256": "2e3ddcc9e21d06774e5210a02c892b2aaf8914c40ab1966c5718e6a5cd03b4ac",
+        "options": 47
+      },
+      "kubectl create namespace": {
+        "help_sha256": "33748359c1e5bfc46d7d202f00f4c888c0a5040918f7ad76f7e7202b81f85989",
+        "options": 46
+      },
+      "kubectl create secret generic": {
+        "help_sha256": "f190f66367b7238c11503bb11754946a1ce1de86f24d09f3e93706cf6bcdcbf5",
+        "options": 51
+      },
+      "kubectl delete": {
+        "help_sha256": "348fc5b773ad6a8a5b9df7070cfa90eea6e4e5575859a6d364379222d0260a00",
+        "options": 60
+      },
+      "kubectl describe": {
+        "help_sha256": "873ddbd5f11fc9dc9501332633c7b731d6fcf3f35206f77bb4805f7ad40485f9",
+        "options": 49
+      },
+      "kubectl drain": {
+        "help_sha256": "63443e022b581e075869c6e8c90d4a028c12a8af71ed8084398d7c5b87e342bc",
+        "options": 47
+      },
+      "kubectl exec": {
+        "help_sha256": "20027de8d18fa7a8c03fa8c70941f6561bcb85726c805b7f2a728990ec8c43ba",
+        "options": 45
+      },
+      "kubectl get": {
+        "help_sha256": "a6ac31a384789cf48ff89f3308b9876226ba4ee21a9e86c57a460ac658371982",
+        "options": 67
+      },
+      "kubectl label": {
+        "help_sha256": "3155f766a26dfb4dfee35d57ce7313bf3f5743c98e96f30493d75f7473072421",
+        "options": 58
+      },
+      "kubectl logs": {
+        "help_sha256": "f5aad744f1c5e436e9341d38dd56fceb482b0f959a575444e75fdb52c715abdc",
+        "options": 57
+      },
+      "kubectl patch": {
+        "help_sha256": "e17989aa10e696896fe1076c2a8076d873694d5811710d9a370c08b9e0d2f82f",
+        "options": 54
+      },
+      "kubectl port-forward": {
+        "help_sha256": "9c4e266e7f834fdec4734a3b4789641c0238fb5f761fcfc7714e49239c83b3d1",
+        "options": 40
+      },
+      "kubectl replace": {
+        "help_sha256": "098e4054cb3d3f607207530481e467a12e303532088b4ecf30dd36eac25c929a",
+        "options": 56
+      },
+      "kubectl rollout history": {
+        "help_sha256": "b9f75dec9f1bd1f8b85e573c2ab2a325fc775f8ca8ad09468a80c7d7784abe56",
+        "options": 49
+      },
+      "kubectl rollout restart": {
+        "help_sha256": "15cf60420aa5d79ded211c1fa5794ff5e57795fe24b380f2d3413f6a25e0ab57",
+        "options": 48
+      },
+      "kubectl rollout status": {
+        "help_sha256": "35a5ff74dc5e35fe26db0e62df412657313bbe4202c223617dd239d512b05be9",
+        "options": 48
+      },
+      "kubectl rollout undo": {
+        "help_sha256": "675fbafcb10072dd7df5003823774d1602e8e1b516acd114fe306dd7fd08cedf",
+        "options": 50
+      },
+      "kubectl run": {
+        "help_sha256": "d604367af5574c6e76d30426669f735f1ccf939f9fe578e24a2bff56623e1e9d",
+        "options": 85
+      },
+      "kubectl scale": {
+        "help_sha256": "0345941ba04a1f110038d71fb0112e11cafd57e1e59148b38ea341d9cb380a6c",
+        "options": 56
+      },
+      "kubectl top node": {
+        "help_sha256": "3cb878f9bc5299f4cc26122c49ba6b6bd45d4667ca01a8c7be9e2506a96dfbe3",
+        "options": 46
+      },
+      "kubectl top pod": {
+        "help_sha256": "e536ef8dd39801edafaa9c51dcf03331d376375cd7142bc0db79362ccd737b5c",
+        "options": 49
+      },
+      "kubectl uncordon": {
+        "help_sha256": "9196bb8e02d4bc9eed9ab32d178b6bfb03a2d802deb42c709159c0b03c370bc6",
+        "options": 41
+      },
+      "kubectl wait": {
+        "help_sha256": "f01cadefd2113090a551e67f9f83f9361496447f7f894bcfb002b60d4678a6d0",
+        "options": 55
+      }
+    },
+    "sha256": "8329fac94c66bf7a475b630972a8c0b036bab1f28a5584115e8dd26483de8349",
+    "source": "https://dl.k8s.io/release/v1.17.17/bin/linux/amd64/kubectl"
+  },
+  "kubectl-1.29.0": {
+    "commands": {
+      "kubectl annotate": {
+        "help_sha256": "ac45d603d11528bca6e411ec4bb8422f15979a8aecab075e93372e49ffb446eb",
+        "options": 55
+      },
+      "kubectl apply": {
+        "help_sha256": "93e57f60abd3f5480d2d2c1a452800ea2f36d85177b3f2ce5f7d393a0753810f",
+        "options": 60
+      },
+      "kubectl config current-context": {
+        "help_sha256": "2950305b769457161f4dfe14f975b74708c7b600daa36c550d1eabca684993f3",
+        "options": 32
+      },
+      "kubectl config get-contexts": {
+        "help_sha256": "6ed2601709316d0e1e04f6f35c3cdca2da760421c6c335b3f3bd93e2d95d64cb",
+        "options": 35
+      },
+      "kubectl config use-context": {
+        "help_sha256": "22316ea3734004094cb500bdfbce55a2b086fe26a2374a564f41d7ba8d58f092",
+        "options": 32
+      },
+      "kubectl cordon": {
+        "help_sha256": "568a44e272ffac76108b004a290436066c43c428a082918ed9a25cf77fa7b06f",
+        "options": 35
+      },
+      "kubectl create configmap": {
+        "help_sha256": "8244931967c7f6add3608a5045035515be767eef66021f8b282e4b1583809ea9",
+        "options": 45
+      },
+      "kubectl create deployment": {
+        "help_sha256": "510e9540a0d731c3887f27ef606c3e22c1dc1e16c1e78c082691125be64bf713",
+        "options": 45
+      },
+      "kubectl create namespace": {
+        "help_sha256": "450f51bd0bac1b43407540ede8b34ded195e24456e0b283012556494c0226202",
+        "options": 41
+      },
+      "kubectl create secret generic": {
+        "help_sha256": "896f61b52d48ce0a5bc5876e4a6a0d8726a95c5e2e863ce73efcde9a0417defd",
+        "options": 46
+      },
+      "kubectl delete": {
+        "help_sha256": "bfc437b18c6c6ec4d0216596b5d2febd9ea6d91120ba2500919c9eef65002031",
+        "options": 57
+      },
+      "kubectl describe": {
+        "help_sha256": "24fc55bffeb466aa45948ad4fab32cbd2190900f0b6192aa67f9b0a7b96c254f",
+        "options": 44
+      },
+      "kubectl drain": {
+        "help_sha256": "852c8d69b13b834cdfebd6af2b99cfb456758d0eb3c5835c41f5bc1863e39eae",
+        "options": 44
+      },
+      "kubectl exec": {
+        "help_sha256": "65a9334cc9f6670137a752329aa4ef609b464065e954302a16509c06249e29ee",
+        "options": 43
+      },
+      "kubectl get": {
+        "help_sha256": "5cf60a8c649b8469babf82b5e55a5f9e317c5609c2052d1707a4c162f63e2589",
+        "options": 63
+      },
+      "kubectl label": {
+        "help_sha256": "bd8707b70d4e671064776726cff86bba603dfe6fb915de45a8a1e296efc181a9",
+        "options": 55
+      },
+      "kubectl logs": {
+        "help_sha256": "fa1ec62a380a4feb3c3639efdd3701ef2d8bcecc6c892f942fa3fc6a19918e46",
+        "options": 51
+      },
+      "kubectl patch": {
+        "help_sha256": "ace2b7aa9e318ad3c662cbf947311921c8807969d044f4f0698886b2bef578db",
+        "options": 51
+      },
+      "kubectl port-forward": {
+        "help_sha256": "36a50febfe33832a46f9d3f294fbdf64041d70bddfed7db3009b368bb70f793e",
+        "options": 34
+      },
+      "kubectl replace": {
+        "help_sha256": "c16aa89a7e9c546b3a29f89f99b0d6686fb8787347c0e1b6ea6f9f81b47e1ae5",
+        "options": 54
+      },
+      "kubectl rollout history": {
+        "help_sha256": "e53c4a239f13e796fa8aa5f43c26fa18f24a2fdfc096625427b3686b88c87e0b",
+        "options": 46
+      },
+      "kubectl rollout restart": {
+        "help_sha256": "c4ab3109abfa39bce70adac67c1d8c3942c30bdbc13bcc1d1a1f8eedeba9087d",
+        "options": 46
+      },
+      "kubectl rollout status": {
+        "help_sha256": "4e8ec99fe1da0cd67341fb8a7756af37da217605b696b27477e4f9e968ed63ed",
+        "options": 44
+      },
+      "kubectl rollout undo": {
+        "help_sha256": "0072d32d0a9dffa3b6101e3ef48af8b1aa3a12886bbcf14b69663b02c408b3fd",
+        "options": 47
+      },
+      "kubectl run": {
+        "help_sha256": "aa2aaf258b45c414beacb2547787f6eb711f7694ec42a92090dfbd0b60398b8e",
+        "options": 63
+      },
+      "kubectl scale": {
+        "help_sha256": "4d1a7881e226ba84ff52e26fd67f80770c29b7384c2b3ac3cc60154b2d8eed98",
+        "options": 51
+      },
+      "kubectl top node": {
+        "help_sha256": "07267bdfd329c665705bbd98b2c31fe399bcd9edf5126a029647a5bf39ee7bea",
+        "options": 38
+      },
+      "kubectl top pod": {
+        "help_sha256": "4bd522935cfca0680241a0e758b051d30d7188f940fb6cec23565c7f48d01626",
+        "options": 42
+      },
+      "kubectl uncordon": {
+        "help_sha256": "172801e3f4eaaee5a7e94aa004045f9f685348f1b2bc0df23ff6c85dc1a5abc3",
+        "options": 35
+      },
+      "kubectl wait": {
+        "help_sha256": "092e9c02e2f9af0685e741551ec960c054af6316ea84d0014a691e91be3efd4f",
+        "options": 50
+      }
+    },
+    "sha256": "0e03ab096163f61ab610b33f37f55709d3af8e16e4dcc1eb682882ef80f96fd5",
+    "source": "https://dl.k8s.io/release/v1.29.0/bin/linux/amd64/kubectl"
+  }
+}

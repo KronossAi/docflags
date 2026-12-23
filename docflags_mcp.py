@@ -21,6 +21,12 @@ class Finding:
     command: str
     flag: str
     suggestion: str | None
+    kind: str | None = None
+    flag_line: int | None = None
+    column: int | None = None
+    end_column: int | None = None
+    guidance: str | None = None
+    reference: str | None = None
 
 
 @dataclass
@@ -38,8 +44,8 @@ def _validate_markdown(markdown):
         raise ValueError(f"markdown lines must not exceed {MAX_LINE} characters")
 
 
-def _lint(markdown, specs, shell_mode="conservative"):
-    findings, matched = source_lint(markdown, dict(sorted(specs.items())), shell_mode=shell_mode)
+def _lint(markdown, specs, shell_mode="conservative", strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False):
+    findings, matched = source_lint(markdown, specs, shell_mode=shell_mode, strict_options=strict_options, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
     return Report(matched, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
                   len(findings) > MAX_RESULTS)
 
@@ -61,13 +67,16 @@ def list_presets() -> PresetCatalog:
                           for name, metadata in sorted(PRESETS.items())])
 
 
-def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: str = "conservative") -> Report:
+def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check fenced shell snippets against explicitly selected versioned presets.
 
     Use list_presets to discover names and coverage. Distinct selected presets
     must not cover the same command; versions are not detected automatically.
     Zero matched_examples means nothing was checked, not that examples are valid.
     Set shell_mode to "structured" for the supported static command-list subset.
+    Enable strict_options for missing terminal values and unknown single-letter shorts.
+    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences.
+    quoted_variables (structured mode) treats simple double-quoted variables as opaque values.
     This tool never executes examples, reads files, or sends network requests.
     """
     _validate_markdown(markdown)
@@ -75,16 +84,37 @@ def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: st
         raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
     if any(not isinstance(name, str) or name not in PRESETS for name in presets):
         raise ValueError("unknown preset; call list_presets to show available versions")
-    return _lint(markdown, merge_presets(presets, load_preset), shell_mode)
+    return _lint(markdown, merge_presets(presets, load_preset), shell_mode, strict_options, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
 
 
-def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: str = "conservative") -> Report:
+def lint_document_with_presets(document: str, document_format: str, presets: list[str],
+                               shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
+    """Check literal Markdown, reStructuredText or AsciiDoc using explicit preset versions.
+
+    document_format is markdown, rst or asciidoc. Only explicitly labeled shell
+    blocks are interpreted; console output and unlabelled literals are skipped.
+    No file, network, or command execution access. Returns original line numbers.
+    """
+    _validate_markdown(document)
+    if document_format not in ("markdown", "rst", "asciidoc"):
+        raise ValueError("unsupported document format")
+    if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
+        raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
+    if any(not isinstance(name, str) or name not in PRESETS for name in presets):
+        raise ValueError("unknown preset; call list_presets")
+    return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
+
+
+def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check fenced Markdown shell snippets against pasted supported CLI help formats.
 
     Map exact command prefixes (e.g. "gh ruleset view") to literal captured
     help text, not file paths or URLs. Returns line numbers and possible fixes.
     Zero matched_examples means nothing was checked, not that examples are valid.
     Set shell_mode to "structured" for the supported static command-list subset.
+    Enable strict_options for missing terminal values and unknown single-letter shorts.
+    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences.
+    quoted_variables (structured mode) treats simple double-quoted variables as opaque values.
     This tool never runs examples, reads files, or sends network requests.
     """
     _validate_markdown(markdown)
@@ -107,7 +137,128 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: str
         except ValueError as exc:
             raise ValueError(f"{command}: {exc}") from exc
         specs[tuple(command.split())] = flags
-    return _lint(markdown, specs, shell_mode)
+    return _lint(markdown, specs, shell_mode, strict_options, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
+
+
+@dataclass
+class VersionOption:
+    canonical: str
+    takes_value: bool
+
+
+@dataclass
+class VersionChange:
+    command: str
+    option: str
+    kind: str
+    source: VersionOption | None
+    target: VersionOption | None
+    line: int | None = None
+    flag_line: int | None = None
+    column: int | None = None
+    end_column: int | None = None
+
+
+@dataclass
+class VersionComparisonReport:
+    source_preset: str
+    target_preset: str
+    shared_commands: list[str]
+    source_only_coverage: list[str]
+    target_only_coverage: list[str]
+    change_counts: dict[str, int]
+    changes: list[VersionChange]
+    findings: list[VersionChange]
+    summary: dict[str, int] | None
+    result_count: int
+    truncated: bool
+    limitations: str
+
+
+def compare_cli_versions(source_preset: str, target_preset: str,
+                         markdown: str | None = None,
+                         shell_mode: str = "structured", prompted_fences: bool = False, quoted_variables: bool = False) -> VersionComparisonReport:
+    """Compare two explicitly chosen preset versions, optionally audit Markdown migration.
+
+    Reports only shared command prefixes; coverage gaps aren't removed commands.
+    Missing flags are absent from captured target help, not proven runtime failures.
+    Markdown mode returns only affected source-recognized option occurrences.
+    Uses no files, network, or execution. Output capped at 100 result rows.
+    """
+    from docflags_migration import compare_catalogs, migration_lint, LIMITATIONS
+    if source_preset not in PRESETS or target_preset not in PRESETS:
+        raise ValueError("unknown preset; use list_presets")
+    if shell_mode not in ("conservative", "structured"):
+        raise ValueError("unknown shell mode")
+    source, target = load_preset(source_preset), load_preset(target_preset)
+    report = compare_catalogs(source, target)
+    if not report["shared_commands"]:
+        raise ValueError("catalogs have no shared command prefixes")
+    if markdown is not None:
+        _validate_markdown(markdown)
+        scanned = migration_lint(markdown, source, target, shell_mode, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
+        rows = scanned["findings"]
+        report.pop("changes")
+        report.update(summary=scanned["summary"], findings=rows[:MAX_RESULTS])
+    else:
+        rows = report["changes"]
+        report["changes"] = rows[:MAX_RESULTS]
+    report.update(source_preset=source_preset,target_preset=target_preset,
+                  result_count=len(rows), truncated=len(rows)>MAX_RESULTS, limitations=LIMITATIONS)
+    def convert(row):
+        return VersionChange(**{**row,
+            "source": VersionOption(**row["source"]) if row["source"] else None,
+            "target": VersionOption(**row["target"]) if row["target"] else None})
+    report["changes"] = [convert(row) for row in report.get("changes", [])]
+    report["findings"] = [convert(row) for row in report.get("findings", [])]
+    report.setdefault("summary", None)
+    return VersionComparisonReport(**report)
+
+
+@dataclass
+class ReviewFinding:
+    line: int
+    command: str
+    flag: str
+    kind: str
+    guidance: str
+    reference: str
+    flag_line: int | None = None
+    column: int | None = None
+    end_column: int | None = None
+    preview_replacement: str | None = None
+
+
+@dataclass
+class DeprecationReviewReport:
+    matched_examples: int
+    reviewed_examples: int
+    review_rule_prefixes: list[str]
+    finding_count: int
+    preview_edits: int
+    findings: list[ReviewFinding]
+    truncated: bool
+    limitations: str
+
+
+def review_deprecated_options(document: str, document_format: str, presets: list[str],
+                              prompted_fences: bool = False, quoted_variables: bool = False) -> DeprecationReviewReport:
+    """Review known deprecated-but-valid options in literal documentation.
+
+    Return only attested deprecations, exact source spans and narrow, static
+    preview replacements where available. Never writes, runs examples, reads
+    files or sends network requests. Suggestions require human review.
+    """
+    from docflags_review import review_document, LIMITATIONS
+    _validate_markdown(document)
+    if document_format not in ('markdown','rst','asciidoc'):
+        raise ValueError('unsupported document format')
+    if not isinstance(presets,list) or not 1<=len(presets)<=len(PRESETS) or any(not isinstance(n,str) or n not in PRESETS for n in presets):
+        raise ValueError('provide explicit versioned presets; call list_presets')
+    result,_=review_document(document,merge_presets(presets,load_preset),document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables)
+    findings=result['findings']
+    return DeprecationReviewReport(result['matched_examples'],result['reviewed_examples'],result['review_rule_prefixes'],len(findings),result['preview_edits'],
+                                   [ReviewFinding(**item) for item in findings[:MAX_RESULTS]],len(findings)>MAX_RESULTS,LIMITATIONS)
 
 
 def create_server():
@@ -115,7 +266,7 @@ def create_server():
     from mcp.types import ToolAnnotations
 
     server = FastMCP("DocFlags")
-    for tool in (lint_markdown, list_presets, lint_markdown_with_presets):
+    for tool in (lint_markdown, list_presets, lint_markdown_with_presets, compare_cli_versions, lint_document_with_presets, review_deprecated_options):
         server.add_tool(
             tool,
             annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

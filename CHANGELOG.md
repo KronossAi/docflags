@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0
+
+### Catalogs and precision
+- Expand to 14 presets and 501 explicit command/version-prefix entries: older kubectl, uv/uvx, ripgrep, two pip versions, Terraform, Docker Compose; source-backed hidden aliases and arity; prefix-local vs inherited options; literal payload boundaries.
+- Add static version migration and catalog comparison, source-scoped review guidance, deprecated-but-valid option review for GitHub CLI, Docker Compose and Docker, and non-mutating patch previews.
+- Support Markdown/MDX nested containers and explicit MkDocs tabs, RST/AsciiDoc, PowerShell literal native commands, strict terminal/short checks, prompt-only fences and simple opaque Bourne quoted variables. Precise physical flag coordinates and Unicode-safe ranges.
+
+### Workflow and integration
+- Project `.docflags.json` policy, changed-document Git scope, pre-commit project hook, bounded reports and coverage gates. Six read-only MCP tools. VS Code diagnostic/config improvements. Rebuilt checksum-pinned browser playground with migration/deprecation modes and safe patch copy.
+- Harden workspace confinement, input size/path/JSON safety, shell data skipping and Git subprocess behavior.
+
+### Verification
+- 114 labeled regression cases, public documentation smoke audits and independent PowerShell AST evidence; batch catalog compilation improves actual audit throughput without changed report content.
+- Python 3.10/3.12/3.14 matrix, actual installed wheel/MCP and WASM smoke tests, deterministic distribution builds and complete source-package tests.
+
 ## 1.2.0
 
 - Support representative plain-text argparse, Click/Typer, Clap and GNU help alongside Cobra and kubectl, plus an offline hash-verified version/provenance catalog importer.

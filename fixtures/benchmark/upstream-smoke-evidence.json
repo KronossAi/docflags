@@ -1,0 +1,918 @@
+{
+  "docker_source_smoke": {
+    "after_findings": 1,
+    "after_matches": 110,
+    "before_findings": 2,
+    "before_matches": 86,
+    "documents": [
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "0eb18f069a32f6c8ab03167d2775686756dac335d3c700532598f6a21a2ad345",
+        "source": "https://github.com/eon01/DockerCheatSheet/blob/8e6cabb30a6df603fb5c9e062e48047bca459bba/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "9b09e612280a846b8a118fc2bd780ce1a430cced8bdee49b3d403caf9ed5a0f1",
+        "source": "https://github.com/abc-club/programmer-book/blob/e8e5727b60313e8384c36fb6f0df2d205a81e3c0/NODEJS.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "2e50b38b69ca9769d2eac369c3265a663caa55615df51d02ce15fe5398fdb8cd",
+        "source": "https://github.com/in28minutes/java-a-course-for-beginners/blob/07a270106088c735ba56443b6fe49a5cd8617263/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "ededc2078d08ec20e5501c4434dfb2f629d18bb24f576cc79b3f9a5b81261ebf",
+        "source": "https://github.com/milesmcc/shynet/blob/ca35caba3af2b888acc990b99152c500a1c44461/GUIDE.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "b18705899f424bbaf90c3b2baea5ed5a196be1d2d99e494f954abec472af1e63",
+        "source": "https://github.com/mit-acl/mader/blob/5e9fdf1583ce4e9fcd9b138cf50fa9c059249c97/Readme.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "a31ee9328c6c9987a685ed062922115c6cf99c9b0f0f1d783c49adab5914195e",
+        "source": "https://github.com/awake1t/linglong/blob/bedbe49597412abab1c1635e133957d782e65325/README.md"
+      },
+      {
+        "findings": [
+          {
+            "command": "docker start",
+            "flag": "--restart",
+            "flag_line": 460,
+            "line": 460
+          }
+        ],
+        "matched": 43,
+        "sha256": "634cd817ffda5c13360ed04de1cd2a0646852eb211650e993d1c6845f0459e14",
+        "source": "https://github.com/jaywcjlove/docker-tutorial/blob/5ad59f447ec3f88d8ff5c8c82a8d335fe8c5c979/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "fdceb72cad2d8c2df994185d543abde704710973cc1c895a029c732a103f4b34",
+        "source": "https://github.com/gkandemi/docker/blob/91894466dbebc9a9314ee482fa38df6830d815e2/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "0aa03abc2188af43b9fccbef449b2e1e4b9d39c0b158ebcaf57ee797f03772c5",
+        "source": "https://github.com/bitsondatadev/trino-getting-started/blob/5371d87017700ec5365e47eec32d271e973a8e3b/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 21,
+        "sha256": "638566d5a47e43c772e024e5b0305f1bc53314994498c0e3fe284305d7746c61",
+        "source": "https://github.com/OMGZui/noteBook/blob/19d48d912e5e07271b370dbe00e498e5f18a29e7/docker.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "2d5eb0b14933c88cb5e0dcac6b646cb29ef94655632d4ce1c94552eac28a5d37",
+        "source": "https://github.com/janosgyerik/cheatsheets/blob/3c890d7a13b98a7786dd07cfaf73b929e8fdc101/docker.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "3edcc8e4c1d697a6579e3e104a01a9c9d9010ed07e3ea9cce6a50c5bdbcfbf4e",
+        "source": "https://github.com/confluentinc/kafka-tutorials/blob/6225e7c1957911520391c7fe0e857138638714fe/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "1b432e7b744ea4efcf68288756e1c63d3039d94b2ff7a422d0bf781e95e92488",
+        "source": "https://github.com/in28minutes/docker/blob/7ec8f68502d5b1f4d38483b3d5afd588fa2e5873/readme.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "d1a183d7b543ec053b2d9ad8e9172cc03ed6e4868a489ba661870a31ef8bb6eb",
+        "source": "https://github.com/Arx-Game/arxcode/blob/124dcc2c3aed1b13729f67e4d7c115e90362bda1/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 10,
+        "sha256": "50d74c687dc49baec0db16333aa12ed714a6c21835523df1cbe896c4f2e9c3ee",
+        "source": "https://github.com/abhisheksr01/spring-boot-microservice-best-practices/blob/896d6f72df3bfae9cd0e0104adaee50c7efa4a87/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "ba653943363084d7534a4a776124cd9d9f9a2fb3890521f44fcdab69279377cf",
+        "source": "https://github.com/blockchain-etl/ethereum-etl/blob/909650d64176fd26a0920fda8884ffc7e8307822/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "8b5a580e424dffa92b1edeb9539ba80d07ddbe54afd0f7e84c5f2e1ad1bc4f30",
+        "source": "https://github.com/in28minutes/docker-crash-course/blob/835a21ed0e72b24edc0dfdd8b2cb7fde22d3c9b6/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "06547a6566da42191d6c8de72f3de2c2b377eccf3a0532c75ca541694c83ea71",
+        "source": "https://github.com/forecho/Quicksilver/blob/c86c6dd42f4688852d0b4c3d9765c466935a0fc5/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 8,
+        "sha256": "690617765a4028745a219267a6c3e30c3daae74d221eb496ae4a1f09d67e5657",
+        "source": "https://github.com/sibelius/relay-workshop/blob/ea044e95db21bbb5c28595ef5cc2991280fce44e/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "0dff71505cc03199ef898d2a13cfc5ebf1917879c9156c067b4e2da89b2f58a4",
+        "source": "https://github.com/delvtech/agent0/blob/0826d5235c58e6d43c398a94093a2b2bd535ffc7/BUILD.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "52bb7b50c72e9752e7a835862f532b2f0ba9df8cc537746735e5a85cfb1c1653",
+        "source": "https://github.com/agoncal/agoncal-application-conference/blob/04c94ae617544a2511783c0dc9f2d94cd632eb81/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "ab66a9d484d937104132049f20e3c675e1dec24e030742c0811091df942c3de2",
+        "source": "https://github.com/antlr/antlr4-lab/blob/13870126f8527780e7d0118d7f2d74abd9249122/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "ee6cadbdd8a1370e7e8974889c58ae5e03e2ec7a38a31cf3f133b3b5d865c4b8",
+        "source": "https://github.com/kaiachain/kaia-etl/blob/ea8865bc9aa2f3a818f2a12a58103d0419b645f1/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "f6d35670b4cd33e5ece930f811dea7943427e7eb8f8c7e0b7ee5c8a799252539",
+        "source": "https://github.com/scalyr/scalyr-agent-2/blob/dc15e4ac876c82a78c02ccb88c151f54124f755d/BUILD.md"
+      },
+      {
+        "findings": [],
+        "matched": 2,
+        "sha256": "5e6871e2873299199d5afb40c6e54e421cdcfe1b23935f5fa9cc1f1965a31228",
+        "source": "https://github.com/shanhuiyang/TypeScript-MERN-Starter/blob/e8470167d4e8d939ca0446a70db0d7b40a94ef83/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "6f56fa098e495edda3940ef54278412a30527a5be8bd098076c7dfe937dc0939",
+        "source": "https://github.com/mateors/docker/blob/9c17d545bba3f3a0ec4321e6a1bb7cc8c26b094a/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 12,
+        "sha256": "7ad0dfd45a5e1699b78a2c45089d9bdbc301ad4b76b5a6543d3307996a260c5e",
+        "source": "https://github.com/juliogomez/devops/blob/b5caaa831d14498b2c07c03ba74a84062fa00b2a/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "32b0ecca37da04b645a6979aed086a1d1697b4f7d5f2c0e3b29ee43a569d25fb",
+        "source": "https://github.com/wowu/docker-rollout/blob/6bf11356da13020095fc71e0c8b0233c9e003f00/docs/cli-options.md"
+      },
+      {
+        "findings": [],
+        "matched": 5,
+        "sha256": "4ba999f502090b5b493d3fd63b159f91d5925ce6dcc29cf74ba5a717605b8475",
+        "source": "https://github.com/mining-containers/xmrig/blob/ba8637a0d22b3330b7068b7bc9a1084ec6093bea/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "5dcec005b3af90ae8f3f36876ee0c1466f058931c8467e367937cefc22a70fb2",
+        "source": "https://github.com/CommonAccord/Cmacc-Org/blob/920aa1e755e4204f41e803de2321485cee7b54fe/infra/README.md"
+      }
+    ],
+    "selection": "30 additional public pinned Markdown documents selected for Docker alias/root-context syntax; not representative, versions not all declared."
+  },
+  "independent_expanded_family_smoke": {
+    "candidate_after_hidden_uv_fix_findings": 2,
+    "candidate_after_hidden_uv_fix_matches": 273,
+    "candidate_before_hidden_uv_fix_findings": 3,
+    "candidate_before_hidden_uv_fix_matches": 273,
+    "documents": [
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "cd8113bc344973761f97086fe10ebe24c0e44ce0edd8feaefbbf8509fa2890ed",
+        "source": "https://github.com/felixgeelhaar/ghostline/blob/1d4aef73aed8c4740d490d111e96ce40534ab710/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 8,
+        "sha256": "8cca12e8959d2ed273a501614770f97835dc051fee981708bbe89d982338564c",
+        "source": "https://github.com/raystyle/gh-mcp/blob/3e6868acb7b57ccc1a479381518bd4660dbe761e/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "5e65c53369ff582a2c8ec06b5a1d23422c6c2c3b7ca7d7cbd770e727d50d4b6a",
+        "source": "https://github.com/daothinh/bunny-tracker/blob/78321927c1b976641fdfba2cf2ac0be555aa878c/app/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "9bd946fdcd89cc51754e71097fb3adcc0b1a3c90a66cf0aa8db21f9b51d374b8",
+        "source": "https://github.com/erishen/lume-talentlens/blob/623eb3735b52195da86fe08797b162356c75a7e6/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "c6fa07d269aa2b4a2b18d1e2a9fd69516b5b2a3dbe5fcf7852900d97c3fa8f21",
+        "source": "https://github.com/estefanostroher/minerador-datasets-vev/blob/d560244802f57d3b445780e52f68dea6c0f476dc/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "627794fd9dab35f335a84b375891a2cb91565fc9905fc71eab313e85b9a3b460",
+        "source": "https://github.com/nikafshan-rad/nem-event-intelligence-agent/blob/0fe2df9c5c01a2d3d184719eec3c305603151f5d/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "2862a5472d7513b92b466961ffc6fd8dfa0804156ff6c218c244326d6a05b2af",
+        "source": "https://github.com/hjosugi/report/blob/b8eb44dc57107a494f0c521d579c5f856b6611bf/t8y2-oss-contributions/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "1a1d7e9e89edaa898c56861d559744531bb1b46bce86a5ce35ee7dc275ff7ff7",
+        "source": "https://github.com/zensworkspace001-afk/nurse-schedule/blob/0a1fd6664628f81e40bdf35ada3c9ae2925fd295/aegis/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "4d9eebb661c889cf742a8e23d56f53b9d7ac6e78e6eca1a7f464ae598403d1cb",
+        "source": "https://github.com/mateofumis/dumpdork/blob/458dd0366ba8e16aba3f89966d7181317ae95dfa/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 2,
+        "sha256": "f349e1101d638ac31b42475fba1edc10f64d24b2985932ab562139d6ae3d8bdb",
+        "source": "https://github.com/P0tenti4L-220/agent-config-open/blob/a9c75959e977a63b1958ff291fe8591cc941c081/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "8b778f04e043b368607cd4dbbed44d3d04057765875e4f4762f0a809a9ad97ea",
+        "source": "https://github.com/emi-dm/gh-specify-finder/blob/c7f54dafb95763a320aa1fe47495e18edfe36349/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "41e4eb4319b054886d1a8543d018791db6af559ed2a2317367a721177832bb60",
+        "source": "https://github.com/rziegler42/knowledge-base/blob/12f8e3978b7ddba5b4b7841260ab3b3ca6d71c36/engine/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "5830ac6edc83de6786b680041c4f744ab168ca1eb08434b448614d56cc523ac3",
+        "source": "https://github.com/hashicorp/terraform-azurerm-consul/blob/0339b8e14f302580befbfdf8402a128dbbf0a9fe/MAIN.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "33c3e65259a03f971a2ef91d948423d8b3473a2ff42e900645275f0923e2bd92",
+        "source": "https://github.com/sumup-oss/terraform-provider-vaulted/blob/26d4417473e48f392c0a14cfb6058cd7db6b150e/FAQ.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "98f99b854b021bb2502ed98dfbf73398ea79458104f3c779cb962f25f801e095",
+        "source": "https://github.com/hashicorp/terraform-azurerm-nomad/blob/d404ca5b290940968032262659f263b9412101f0/MAIN.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "59475700e66f77e80947a383e2805cbb9074053b0816308f72f40ea83a0768b2",
+        "source": "https://github.com/inspec/inspec-gcp/blob/36f22c34f68c2a4eb678a7582dd648a84855e019/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "2115bc41543d06461402775f75ab71e5221aec72353f1c2963e74f3531e21620",
+        "source": "https://github.com/ros2-gbp/ros2-gbp-github-org/blob/013c368b4b36309e60a4fb6eb14551a76dc4cbb2/ADMIN.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "95846cdee77d02f6817cb0b0a13fadb2bd818ffe6f5ba803f71fa29ed935584d",
+        "source": "https://github.com/hashicorp-guides/vault-aws-auth/blob/7a28b6273f666ff4d979580a97201c58087cc4d2/ec2.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "d7e0c98067382473960e8fd1417da0ac11b425dfd501805d596aef86a70bb8e5",
+        "source": "https://github.com/bilalimamoglu/sift/blob/1f3303fded48041f600f6f0b4b7a722c7b7b0d3b/SIFT.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "54701b8e1c2643013fdbe16fd9bbd9522b7d4f576ff46b66e89294a9c02bd63c",
+        "source": "https://github.com/GoogleCloudPlatform/agentsmithy/blob/c3ca56e713e263ce80039d55941397bf1977718a/setup.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "5a94ab9cb80f2720849a3dc59b4771c4ea014ae77582563a19de74ec7a951970",
+        "source": "https://github.com/suzuki-shunsuke/ghtkn/blob/31cd4fc39d3d5dbcddca0cea9979fd3ad23dc05d/USAGE.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "429594a2ec61762f13475394ce03376a17a49a668b08b30c58dee528bdca2631",
+        "source": "https://github.com/TryToLearnProgramming/opa-terraform-policies/blob/e17f169b47b957a6bf5513e5629c6173e1608097/OPA.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "95c7241e1f6c17d5024f788ece0c9b1af54f5baad35b58ad4ffb1170f3e15a8c",
+        "source": "https://github.com/abcxyz/guardian/blob/ae0dc41fd554ea1c6a3ded0b16d1bb8cb5cf60f0/cli.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "8a2a0f76bc5048633324f057a6fc19ec848679e552f46b6c43a37d23fd9e3479",
+        "source": "https://github.com/VikashPR/18CSE316J-DEVOPS/blob/14dc96f20f94b751765f3dc96c32ccc73e59055a/Ex-7.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "6209d8fb74cf4d4bf4a38a2a5824f097a5f30734c09d3a7eb78d2d6459e2e388",
+        "source": "https://github.com/nickhudkins/wordle/blob/ba3873bb8fe386e361e0fc4ccdf4d6e3175002cc/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "cdffd6688b7517859b0b6993b99a90967926270e78555d9c823482d39dea6d3e",
+        "source": "https://github.com/wandb/terraform-aws-wandb/blob/5443b23f6bace84d481a864ed9788855226db8e0/FAQ.md"
+      },
+      {
+        "findings": [],
+        "matched": 5,
+        "sha256": "a950b9c2beb4475bce16f979ed902feabb68c849dc9258af39d9d35e6a07987d",
+        "source": "https://github.com/omdv/ibkr-trading/blob/b574bc99973c29094c9a2b33ec5227f071ef4584/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "5d19c389cd5f1f91eda6616941f37bc25028bc264642567a6230a0f51f3ba02b",
+        "source": "https://github.com/jupyter-infra/jupyter-deploy/blob/5b6546141982fecf459632e21e8ce19000e4605c/AGENT.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "b11aa41d2a88dbc7d1319df393ae1f19ea39c78b04d1a1b9828f06c37d61353d",
+        "source": "https://github.com/Lore-Hex/token-exchange-neocloud-in-a-box/blob/798ba38b6055b645015d26aab042cfd406f53c0e/PLAN.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "040da51b0d46aa46f64b96556dc74b9d290fd0530938b2b08cf88ab346068cd1",
+        "source": "https://github.com/RafaySystems/terraform-provider-rafay/blob/362b3230d3e6a227763bdf137c2818a0adb68b56/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "ecd333258fa0e89243fa24eb1cac65fc0939e494b97cebc7acb43a22c350a025",
+        "source": "https://github.com/NVISIA/gitlab-terraform/blob/4a5296f3e7f13810f80c21397c2e421b8518cb4c/blog.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "d81ebe88be12c87edf143cf2c3307d5ba41fe68cd4b135bb00d6d85d265df2dc",
+        "source": "https://github.com/junchil/eks-cluster/blob/f1a6950402777980f57c97337989ee4749f86ccd/SETUP.md"
+      },
+      {
+        "findings": [],
+        "matched": 4,
+        "sha256": "a75bf8f9ce539a24500660a302dbf33f120cc413fbc4ade76c1e0c8893e5e57b",
+        "source": "https://github.com/fortinet/fortiwebcloud-terraform/blob/5f5807a6b8f2dcbc6f636bc4c70c6f105eae2ba2/Usage.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "1e8959a9644d083e6a9afc8870a76803e4b0047e60b1e96c41cbae95d4bdd4ee",
+        "source": "https://github.com/aidanSoles/terraform-provider-ichdj/blob/bc2bd3a26576e0e46ca2355e309cf2af225f8c17/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "e5544e1c0a441609a725e01bb1ccaa051ae767b77039d7474cf33e6928ab92c1",
+        "source": "https://github.com/parallem-ai/parallem/blob/41b9b680a4537fac1217a8b09df2e2b9df1077d3/dev.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "e753499430888fa0c5ad24e6399fa526784dfc9a7b12c3b92ed8b60f7d617a91",
+        "source": "https://github.com/DmitryBMsk/llm-council-plus/blob/48ca12d5de65967e553c506ff849acf6ddba03c0/RUN.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "f328832de490d2df8c5ae77d18945202573866e2a90d31d860e1d47112525540",
+        "source": "https://github.com/geobeyond/fastgeoapi/blob/5dc95c380ea7e4742c59caf2252d98a2ae533566/uv.md"
+      },
+      {
+        "findings": [],
+        "matched": 7,
+        "sha256": "fb6b70a086ab4cdd01ec9ef736809e1a84fdb066d7c0ac399ce3a21f696a0363",
+        "source": "https://github.com/aihpi/workshop-time-series/blob/53ec23fc8dbc0bb9f565efb3a6cab03669656c44/FAQ.md"
+      },
+      {
+        "findings": [],
+        "matched": 2,
+        "sha256": "a97e4f0ca6bc3277973deebce539fdaeaf5de0da3ca570faff24bd8a26b8b25f",
+        "source": "https://github.com/ahalterman/mordecai3/blob/9602e094ca809f40069f347abec0deb768a21f46/DEV.md"
+      },
+      {
+        "findings": [],
+        "matched": 11,
+        "sha256": "6fd97ea99b1903a4f1bc8dcfc865fda9409bbfb9d1b49d52597bd35068bc7af9",
+        "source": "https://github.com/rvandewater/YAIB/blob/ac0d2a75dc58cf386dbc5b11f8b6aa7ed8d027c0/PAPER.md"
+      },
+      {
+        "findings": [],
+        "matched": 2,
+        "sha256": "c7729bc9b580325b6d925689aaaaeae798d5f27fbe58593a3cdd599b8d610e14",
+        "source": "https://github.com/DeepAgentLabs/agentic-chaos/blob/2ddd25391b65ef2cf84831ba854cd4bb4dcd010b/CI.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "bce8c7e8b6b8d77cc4090d02d791190006322db74c894f5607e2ffb9c6a6a045",
+        "source": "https://github.com/droher/boxball/blob/e5ff087a75b0b76ba2e72244e45cb0e1c03326c5/PLAN.md"
+      },
+      {
+        "findings": [],
+        "matched": 5,
+        "sha256": "05199752ec67607dceace99f31a0b814811686523df3ff16955257396fb7f174",
+        "source": "https://github.com/yusong652/flac-mcp/blob/a5dabe8ecda2d50ac8523b18f7feec49c2aeba3d/WARP.md"
+      },
+      {
+        "findings": [],
+        "matched": 35,
+        "sha256": "abac31f214f9331b3e8232b54b857af49517bfbeb59fb5e966f1977756d6f3c6",
+        "source": "https://github.com/exasol/dbt-exasol/blob/da89c3e1f8ce8e517775c6b7087b748d10acdfb6/uv.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "4f92036a5166653aa574b926d2bde5f69ee2179c37d822372566365a2f29e0b9",
+        "source": "https://github.com/yihong0618/2026/blob/5ea427ff53254f496efd1d41f78d9abcf5e4e2d3/FAQ.md"
+      },
+      {
+        "findings": [],
+        "matched": 6,
+        "sha256": "667a691a08b006b81e97e1ed7ce12b00cdfe2e0f517f3e9b66ebb10a152bf827",
+        "source": "https://github.com/brilliance-admin/backend-python/blob/56f3422c2b4e3b61bdc61006f0d525d208d5e0e4/DEV.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "fad10ba7a0abc40d2c264c1d535085df43f74bfd6c2222ac28ae2554c66c3489",
+        "source": "https://github.com/hoyt-harness/davinci-mcp-professional/blob/58f952edaa537f8cd57885ae5463ef91dc48fbff/BUGS.md"
+      },
+      {
+        "findings": [],
+        "matched": 5,
+        "sha256": "49b661cf7a068545ce7985ddaa4508c9bf821b0cb7619391267c788d779a3d9b",
+        "source": "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/1e0eaf8802f7e7c47c43f669443500304f25b735/PAI.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "ba880ef7df56b10529739f016e0ebd4fbf877878ea36ab5f9b87f9f0ec715b4f",
+        "source": "https://github.com/isaac-for-healthcare/cosmos3-h-dreams/blob/c6d178ad219bae1293f71de2f5bc830dc569713b/DEV.md"
+      },
+      {
+        "findings": [],
+        "matched": 4,
+        "sha256": "2a576626ddb241aaab15465bfaefc96bf0940b007ea3a0f3eadea69e0d5620c2",
+        "source": "https://github.com/simovilab/gtfs-django/blob/cafc25cda42d021c0a5d6f8c7fb579d132aa06bc/PYPI.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "f82f3235fbb9e88b09422abe87967c1bddf2732c52e256a14d2948fd63fc5ec3",
+        "source": "https://github.com/thenoviceoof/pyli/blob/46c004c550015818a72ed9cc705fc1017dafe567/DEV.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "3200490bd2bf2c0138742d7395dbc5189725d8659e55856dd179592b684c8241",
+        "source": "https://github.com/thealphacubicle/OpenContext/blob/502149821558d576506282a80b9b0ea7ccf9653d/AI.md"
+      },
+      {
+        "findings": [],
+        "matched": 3,
+        "sha256": "2d2e7008faf4a4ad1f534183a1014de0e24b0fc38eb9f004dcc12ea702a93c24",
+        "source": "https://github.com/gregorias/anki-code-highlighter/blob/bba80f03b6691d478f8d693651ffbbbf6369d797/DEV.md"
+      },
+      {
+        "findings": [
+          {
+            "command": "uv venv",
+            "flag": "--python-version",
+            "flag_line": 67,
+            "line": 67
+          },
+          {
+            "command": "uv pip install",
+            "flag": "--dev",
+            "flag_line": 98,
+            "line": 98
+          }
+        ],
+        "matched": 21,
+        "sha256": "47611005b81ba5abcfec8cc6f4e54f16517a3e9f9fa5c7aa241647c9f6aeccad",
+        "source": "https://github.com/jeeftor/intellifire4py/blob/342547436c0894cf81a23d4ed41d98bc0ff8b6ae/dev.md"
+      },
+      {
+        "findings": [],
+        "matched": 12,
+        "sha256": "ca5266cf79cfd3c8276a58f6f7c439914100505e5da7b572d2572bf31ca8673b",
+        "source": "https://github.com/itwanger/PaiCLI-Python/blob/2e00cf51a5397d29ec6aaf58c2b4a70cbf21ca73/PAI.md"
+      },
+      {
+        "findings": [],
+        "matched": 4,
+        "sha256": "61a18d2bca45ed3439e952b78473ff6ad73355f84ae0d2f74d685794c477c009",
+        "source": "https://github.com/benbjohnson/litestream/blob/c105ef5fd055b851e29e2467b1602a51fdf726b3/docs/DOC_MAINTENANCE.md"
+      },
+      {
+        "findings": [],
+        "matched": 12,
+        "sha256": "a882730cbc332fcf7be285b13b70e231f2626d370d7c1eb1cd6fe3a7c42d6001",
+        "source": "https://github.com/AzureAD/microsoft-identity-web/blob/d0f979e424a670fa9db9f969076ea65eda3602ae/MIGRATION_GUIDE_V4.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "436a8b53f876d7133256fa818e595eff81df5f58b44b85c13fa3f58fe0a977f9",
+        "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/blob/e59785817e5523c81497b24892a8a2d06e56b553/assets/commands/rg.md"
+      },
+      {
+        "findings": [],
+        "matched": 5,
+        "sha256": "acb8b031775cb7f4ac0d70e005e9d3fd0de55b172a3a89e521c366e07471f417",
+        "source": "https://github.com/llama-farm/llamafarm/blob/6244d466e8866d075883bd898ce5f851de4d8c10/.agents/commands/research.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "8dae7c3f670953d4f334a1943b5aaa6a2218d1249691cf76b205b7a14951a8ce",
+        "source": "https://github.com/XNM1/linux-nixos-hyprland-config-dotfiles/blob/9518598180b4b36fd3bdd964dc83331ba0c208e5/README.md"
+      },
+      {
+        "findings": [],
+        "matched": 21,
+        "sha256": "0e2e9c8a38e0a920e354f5348d4fae05c4d304526b0151b778c01cdd414a5e29",
+        "source": "https://github.com/wenerme/wener/blob/e887f7c7f6ad7b3ffac318b9ea4873f0c1093aa8/notes/os/linux/shell/rg.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "9571bed840a98b0ebe412e47759ca651a4522fd2e70d408c7cdc252911e1d021",
+        "source": "https://github.com/ClickHouse/mcp-clickhouse/blob/df7da491cf31f276824e3920f886c3352278ce69/.claude/agents/fastmcp-reader.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "9f5bc43ce0e05199b562b7308dc38ca5ed47e6118e29aef3f328f4c0825c634c",
+        "source": "https://github.com/Simon-He95/markstream-vue/blob/037d6fdcb937dd0ac3b712a500020ee5e506ed5f/docs/LEGACY-BUILDS.md"
+      },
+      {
+        "findings": [],
+        "matched": 2,
+        "sha256": "026e08df03364c31f1be9882784bdee7adf593a9065ec2b660ba2b6a3039f192",
+        "source": "https://github.com/picosh/pico/blob/87416d8756404b484de61fcac6eb7cd873cb1991/dev.md"
+      },
+      {
+        "findings": [],
+        "matched": 4,
+        "sha256": "f215cfbed1a723f301bc3d5c24243ed1b93018e7efed8514e59c63d64d779595",
+        "source": "https://github.com/open-responses/open-responses/blob/8c0aade24230b6bbdb0c16aa2a15841bf67652d7/CLI.md"
+      },
+      {
+        "findings": [],
+        "matched": 1,
+        "sha256": "f8296d4d83c598ac12833f1585a9438ce021229484779868b0b1634e177d1b36",
+        "source": "https://github.com/chicago-tool-library/circulate/blob/e93bceec3dcd52d286f50dad5db5cb112b8e5f8c/NIX.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "e02616784642b34bd3c8fb32c750a2f081c9bfd567b268aa1360e5fb73b00042",
+        "source": "https://github.com/Trendyol/jest-testcontainers/blob/474677b4a9ca16603ea96362f0b837d2c5b41341/DOC.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "6f6bea5c80e373792d7554e1ef69eb1736f387000df23b44498d0a50ea113bce",
+        "source": "https://github.com/FISCO-BCOS/FISCO-BCOS-SIG/blob/ce6af396943893dfd7aadd218626e72e942ee192/1-2.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "45b11f6c1a0cbd8aac0c3d37cbe78d71a07d73447c93b3cc40eff52c75eb0900",
+        "source": "https://github.com/Cohere-Labs-Community/aya-annotations-ui/blob/d2c0416f28227a593592b67e180dfa9347741ef5/DEV.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "c66c750069f0fc1fbd0f4026e9386ba29657bd281dec510b50f90cba92be5479",
+        "source": "https://github.com/TomDoesTech/rest-api-for-scale/blob/86484c7fcd3d5cfd10c3a09e6d15b52ee256d21e/WT.md"
+      },
+      {
+        "findings": [],
+        "matched": 4,
+        "sha256": "685393d9f6b641cb10dc4c2495386dc67a0335771130de5d37a8b97e54646b5c",
+        "source": "https://github.com/Bizordec/vk-to-tgm/blob/9c0e75aca948b96bc344ef892d4dd3cde9edf273/SSL.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "999617125c1d296a0909e489a32c1f88ddcf7fda74bd4204d0caf0e35bb68e31",
+        "source": "https://github.com/antithesishq/snouty/blob/ac0e12fa1c7ed93fa65bf77bea857b14b6c8b8b5/CI.md"
+      },
+      {
+        "findings": [],
+        "matched": 0,
+        "sha256": "3766ec89cfad3c422201abee53d1506cef2e6376d7e54a179fcef662362649a2",
+        "source": "https://github.com/tajawal/code-challenge/blob/cbff4bdead3ac8fbc7077fafea7bd310c61a5c70/DE.md"
+      },
+      {
+        "findings": [],
+        "matched": 12,
+        "sha256": "a8306897337624530c95c666ed5307909e80f801b4c7f744ee84109b2f10c4d6",
+        "source": "https://github.com/nikhilbadyal/bitwarden-backup/blob/057217c10ece012be0a5692e0000c797db8218cb/API.md"
+      }
+    ],
+    "selection": "74 pinned public Markdown documents from CLI-related code search; no representativeness or author-target-version claims",
+    "stable_same_family_matches": 3
+  },
+  "limitations": "Public docs fetched from explicit tags or pinned commits; no examples executed. A clean static smoke is not a guarantee of valid docs or user adoption. Match counts depend on the exact parser options/version.",
+  "runs": [
+    {
+      "documents": [
+        {
+          "file": "pip_cache.rst",
+          "findings": [],
+          "matched": 0,
+          "sha256": "6422537448402d610b13bf8c84ae9720bee08c7df7157f3556344afa7ba34ecd",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/cli/pip_cache.rst"
+        },
+        {
+          "file": "pip_download.rst",
+          "findings": [],
+          "matched": 13,
+          "sha256": "5b2ff492c525790378ad79260e139cfdf71d058cedd93f9f033f2146e9cc3817",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/cli/pip_download.rst"
+        },
+        {
+          "file": "pip_freeze.rst",
+          "findings": [],
+          "matched": 1,
+          "sha256": "fc2482b61706f9bfa16fe8c001332b8ed51bc9e953917c4ff902bc0ff80e8f69",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/cli/pip_freeze.rst"
+        },
+        {
+          "file": "pip_install.rst",
+          "findings": [],
+          "matched": 64,
+          "sha256": "6ef8533c67063641b1c2496f6a977cf80fa261e332d61c85df3a72daccf853de",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/cli/pip_install.rst"
+        },
+        {
+          "file": "pip_list.rst",
+          "findings": [],
+          "matched": 7,
+          "sha256": "7cbd6b936cb638ba182945a1c89195ca0166c6677873099f1c062c89a81d508d",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/cli/pip_list.rst"
+        },
+        {
+          "file": "user_guide.rst",
+          "findings": [],
+          "matched": 87,
+          "sha256": "cf05cdb818b8117c2e61d4d0668c05d35bc0b5ad401ed7c526cb06dcc9aa8ad8",
+          "source": "https://github.com/pypa/pip/blob/26.3/docs/html/user_guide.rst"
+        }
+      ],
+      "format": "rst",
+      "mode": "structured",
+      "preset": "pip-26.3"
+    },
+    {
+      "documents": [
+        {
+          "file": "apply.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "0a618d11b72e86913c30c8692caa0b589f4c8120592e4fdccc56d85b939145b1",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/apply.mdx"
+        },
+        {
+          "file": "fmt.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "8c1c902838ee232907c8f6bf54f2d266f07517238769cf5781e3b9b40e2b160b",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/fmt.mdx"
+        },
+        {
+          "file": "import.mdx",
+          "findings": [],
+          "matched": 5,
+          "sha256": "cc74390f759e3d190940166d7435afecaa219a8c7483c40fc772219695fa7f15",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/import.mdx"
+        },
+        {
+          "file": "init.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "a63e60dd78c43dbde92c60073afd6ef11f9bd90757e4c8f8622b0eb8d9e21d2a",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/init.mdx"
+        },
+        {
+          "file": "output.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "f8f1421c0bfbd94bb64f737fdbb7d5e35d1203403479c94f5fbfa9886de21986",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/output.mdx"
+        },
+        {
+          "file": "plan.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "79d31651c5b5f73694a919c3bbfef6cee655e59a44d424feaea9214479511cee",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/plan.mdx"
+        },
+        {
+          "file": "providers-lock.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "4a24abf690d526a2d32d7c6350df1df7644e5ff05e4aa6cc6be57f519ca851fc",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/providers/lock.mdx"
+        },
+        {
+          "file": "show.mdx",
+          "findings": [],
+          "matched": 0,
+          "sha256": "7106fc4f3e4c07d21d183c9fbc851883351f5322ab3647761c862b1cd7ae8e60",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/show.mdx"
+        },
+        {
+          "file": "state-mv.mdx",
+          "findings": [],
+          "matched": 8,
+          "sha256": "70832ebfc8d5788a35778c4f8b3f0198ee943df787bab99eca4a5743b84c8bf6",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/state/mv.mdx"
+        },
+        {
+          "file": "state-rm.mdx",
+          "findings": [],
+          "matched": 6,
+          "sha256": "326e9d8ca33642018b80ad5deabd0de7286c608ff20c6f2f87d2827b2391c6ae",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/state/rm.mdx"
+        },
+        {
+          "file": "test.mdx",
+          "findings": [],
+          "matched": 3,
+          "sha256": "8b900b8cf099cd6c2effca7ae65f2894e491b344664e4a983134162ffd87dc3e",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/test.mdx"
+        },
+        {
+          "file": "validate.mdx",
+          "findings": [],
+          "matched": 1,
+          "sha256": "f8ddc45a6597ec6f7bea1d816f50e56dc5f9eef18bbe352ce0234e162eff606c",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/validate.mdx"
+        },
+        {
+          "file": "workspace-new.mdx",
+          "findings": [],
+          "matched": 2,
+          "sha256": "3fd58e24571063856447692974f9558adca0456e2cc29707891fde0f2c2a65d1",
+          "source": "https://github.com/hashicorp/terraform/blob/v1.11.4/website/docs/cli/commands/workspace/new.mdx"
+        }
+      ],
+      "mode": "structured",
+      "preset": "terraform-1.11.4",
+      "prompted_fences": true
+    },
+    {
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "documents": [
+        {
+          "findings": [],
+          "matched": 3,
+          "path": "nginx-flask-mysql",
+          "sha256": "e734bde2be558b02a1ec808ae455d1381688706218526dc70bf34218a38b4db5",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-flask-mysql/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "react-express-mysql",
+          "sha256": "46650b74c24c23a6594a6f4073f3cee497cb1813e92c7b096d776e455b004439",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/react-express-mysql/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 3,
+          "path": "wordpress-mysql",
+          "sha256": "357af040bce0b46e77b0f9ea01274ccbab25dd3135c4dc04005f2468508e13db",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/wordpress-mysql/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 3,
+          "path": "nginx-golang",
+          "sha256": "0636d64d1ffe840cb8acfd3ff2b68e9cf6ad0ae943255363da519dd179169b7c",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-golang/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 3,
+          "path": "flask",
+          "sha256": "c7fab316fbb54895b50256e3855317b1ff65b992b05d00d29a60644a06b77c0d",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/flask/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "aspnet-mssql",
+          "sha256": "f03f8e16a740802731db5662667493d9a827299f3def6967c96214a852a5feee",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/aspnet-mssql/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "nginx-nodejs-redis",
+          "sha256": "fd73e2bbf78b844edd52390889bc84d7bf30454739b4c6dcec54cde643109faa",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-nodejs-redis/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 3,
+          "path": "nginx-golang-mysql",
+          "sha256": "fbfc454a82819b4b59300e37b5428e0b53e8481a671558c9dd6f3872333b4fdd",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/nginx-golang-mysql/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "react-nginx",
+          "sha256": "62a493ad8b936cbab44344cf3eb563d0b0ec2b7e3d71c2aca0c1ac7e0607c06f",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/react-nginx/README.md"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "django",
+          "sha256": "db863dbf46caab6d55a6931ae23e8d38cea8cc7589141d20ac348b1e9fc720c3",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/django/README.md"
+        },
+        {
+          "error": "HTTP Error 404: Not Found",
+          "path": "postgres"
+        },
+        {
+          "findings": [],
+          "matched": 2,
+          "path": "prometheus-grafana",
+          "sha256": "db65536addbab4baed62a7ba7b5a7c97fa8d80d8873399c3bfe2c66402d8ef8c",
+          "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/prometheus-grafana/README.md"
+        }
+      ],
+      "mode": "structured",
+      "preset": "compose-2.39.4",
+      "prompted_fences": true
+    },
+    {
+      "documents": [
+        {
+          "findings": [],
+          "matched": 15,
+          "sha256": "99bcbc2a3acb6010519b55a84ca9d28aa4dae39bd8a509e3f7478dfdfbd69852",
+          "source": "https://github.com/astral-sh/uv/blob/0.13.15/docs/guides/projects.md"
+        }
+      ],
+      "mode": "structured",
+      "preset": "uv-0.13.15",
+      "prompted_fences": true
+    }
+  ],
+  "schema_version": 1
+}

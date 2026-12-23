@@ -6,7 +6,6 @@ on:
       tag:
         description: "Existing reviewed release tag (vX.Y.Z), already available on PyPI"
         required: true
-        default: "v1.1.1"
       publish:
         description: "Publish after validation (otherwise dry run)"
         type: boolean

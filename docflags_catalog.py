@@ -8,14 +8,16 @@ from pathlib import Path
 import re
 import sys
 
-from docflags_help import FORMATS
+from docflags_help import FORMATS, FlagSpecs
+from docflags_io import safe_path_text, MAX_HELP_BYTES
 
 COMMAND = re.compile(r"[A-Za-z0-9_./-]+(?: [A-Za-z0-9_./-]+)*\Z")
-MAX_SNAPSHOT_BYTES = 16 * 1024 * 1024
+MAX_SNAPSHOT_BYTES = MAX_HELP_BYTES
 SCHEMA = "docflags-help-catalog/v1"
 
 
 def read_snapshot(path):
+    safe_path_text(path)
     if not path.is_file():
         raise ValueError(f"{path}: expected an existing regular help file")
     with path.open("rb") as source:
@@ -48,7 +50,7 @@ def parse_manifest(catalog_file, document, parse_help):
             raise ValueError("manifest commands must use literal space-separated tokens")
         if not isinstance(snapshots, list) or not snapshots:
             raise ValueError(f"{command}: expected one or more snapshots")
-        merged, version = {}, None
+        merged, booleans, version = {}, set(), None
         for snapshot in snapshots:
             if not isinstance(snapshot, dict) or set(snapshot) != {
                     "path", "version", "source", "format", "sha256"}:
@@ -70,10 +72,12 @@ def parse_manifest(catalog_file, document, parse_help):
                 raise ValueError(f"{command}: snapshot checksum mismatch: {path}")
             options = parse_help(text, help_format=snapshot["format"])
             for name, value in options.items():
+                if name not in merged and name in getattr(options,"booleans",()):booleans.add(name)
+                elif name not in getattr(options,"booleans",()):booleans.discard(name)
                 if name in merged and merged[name] != value:
                     raise ValueError(f"{command}: conflicting snapshot declarations for {name}")
                 merged[name] = value
-        result[tuple(command.split())] = merged
+        result[tuple(command.split())] = FlagSpecs(merged,booleans=booleans)
     return result
 
 

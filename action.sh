@@ -5,9 +5,12 @@ files=()
 while IFS= read -r line; do
   line="${line%$'\r'}"
   [[ -n "${line//[[:space:]]/}" ]] && files+=("$line")
-done <<< "$DOCFLAGS_FILES"
+done <<< "${DOCFLAGS_FILES:-}"
 
-if [ "${#files[@]}" -eq 0 ]; then
+config="${DOCFLAGS_CONFIG:-}"
+changed=()
+[[ -z "${DOCFLAGS_CHANGED_SINCE:-}" ]] || changed=(--changed-since="$DOCFLAGS_CHANGED_SINCE")
+if [[ -z "$config" && "${#files[@]}" -eq 0 && "${#changed[@]}" -eq 0 ]]; then
   echo "docflags: pass at least one Markdown path in files" >&2
   exit 2
 fi
@@ -18,7 +21,12 @@ while IFS= read -r line; do
   line="${line%$'\r'}"
   [[ -n "${line//[[:space:]]/}" ]] && presets+=(--preset="$line")
 done <<< "$preset"
-if [[ -n "$catalog" && "${#presets[@]}" -eq 0 ]]; then
+if [[ -n "$config" ]]; then
+  if [[ -n "$catalog" || "${#presets[@]}" -gt 0 || "${#files[@]}" -gt 0 ]]; then
+    echo "docflags: config cannot be combined with catalog, preset or files" >&2; exit 2
+  fi
+  selection=()
+elif [[ -n "$catalog" && "${#presets[@]}" -eq 0 ]]; then
   selection=(--catalog="$catalog")
 elif [[ -z "$catalog" && "${#presets[@]}" -gt 0 ]]; then
   selection=("${presets[@]}")
@@ -37,21 +45,61 @@ while IFS= read -r line; do
   line="${line%$'\r'}"
   [[ -n "${line//[[:space:]]/}" ]] && exclusions+=(--exclude="$line")
 done <<< "${DOCFLAGS_EXCLUDE:-}"
+formats=()
+while IFS= read -r line; do
+  line="${line%$'\r'}"
+  case "$line" in
+    rst|asciidoc) formats+=(--include-format="$line") ;;
+    '') ;;
+    *) echo "docflags: include-formats accepts rst or asciidoc, one per line" >&2; exit 2 ;;
+  esac
+done <<< "${DOCFLAGS_INCLUDE_FORMATS:-}"
 shell_mode="${DOCFLAGS_SHELL_MODE:-conservative}"
 case "$shell_mode" in
   conservative|structured) ;;
   *) echo "docflags: shell-mode must be conservative or structured" >&2; exit 2 ;;
 esac
+quoted=()
+case "${DOCFLAGS_QUOTED_VARIABLES:-false}" in
+  true) quoted=(--quoted-variables) ;;
+  false) ;;
+  *) echo "docflags: quoted-variables must be true or false" >&2; exit 2 ;;
+esac
+prompted=()
+case "${DOCFLAGS_PROMPTED_FENCES:-false}" in
+  true) prompted=(--prompted-fences) ;;
+  false) ;;
+  *) echo "docflags: prompted-fences must be true or false" >&2; exit 2 ;;
+esac
+strict=()
+case "${DOCFLAGS_STRICT_OPTIONS:-false}" in
+  true) strict=(--strict-options) ;;
+  false) ;;
+  *) echo "docflags: strict-options must be true or false" >&2; exit 2 ;;
+esac
 report_format="${DOCFLAGS_REPORT_FORMAT:-}"
 report_path="${DOCFLAGS_REPORT_PATH:-}"
 baseline="${DOCFLAGS_BASELINE:-}"
 min_coverage="${DOCFLAGS_MIN_COVERAGE:-}"
+if [[ -n "$config" ]]; then
+  if [[ "${#exclusions[@]}" -gt 0 || "${#formats[@]}" -gt 0 || "${#strict[@]}" -gt 0 || "${#prompted[@]}" -gt 0 || "${#quoted[@]}" -gt 0 || "$shell_mode" != conservative || "${DOCFLAGS_REQUIRE_MATCH:-true}" != true || -n "$baseline" || -n "$min_coverage" ]]; then
+    echo "docflags: config controls scan mode, paths and gates; do not combine scan overrides" >&2; exit 2
+  fi
+fi
 if [[ -z "$report_format" ]]; then
   if [[ -n "$report_path" || -n "$baseline" || -n "$min_coverage" ]]; then
     echo "docflags: report-path, baseline and min-coverage require report-format" >&2
     exit 2
   fi
-  python "$DOCFLAGS_ACTION/docflags.py" --shell-mode="$shell_mode" "${selection[@]}" "${matching[@]}" --recursive "${exclusions[@]}" --format github -- "${files[@]}"
+  if [[ -n "$config" ]]; then
+    python "$DOCFLAGS_ACTION/docflags.py" check --config "$config" --workspace-root "$PWD" "${changed[@]}" --format github
+    exit
+  fi
+  if [[ "${#changed[@]}" -gt 0 ]]; then
+    python "$DOCFLAGS_ACTION/docflags.py" audit --workspace-root "$PWD" --root "$PWD" "${changed[@]}" --shell-mode="$shell_mode" "${selection[@]}" "${matching[@]}" "${strict[@]}" "${prompted[@]}" "${quoted[@]}" "${formats[@]}" "${exclusions[@]}" --format github -- "${files[@]}"
+    exit
+  fi
+  python "$DOCFLAGS_ACTION/docflags.py" --workspace-root "$PWD" --shell-mode="$shell_mode" "${selection[@]}" "${matching[@]}" "${strict[@]}" "${prompted[@]}" "${quoted[@]}" "${formats[@]}" --recursive "${exclusions[@]}" --format github -- "${files[@]}"
   exit
 fi
 case "$report_format" in
@@ -60,26 +108,15 @@ case "$report_format" in
 esac
 # Resolve a user-specified report path within the current checkout; reject
 # absolute paths, path traversal, existing destinations and symlinks.
-report_target=$(python - "$report_path" <<'PYTHON'
+report_target=$(python -I - "$report_path" "$DOCFLAGS_ACTION" <<'PYTHON'
 from pathlib import Path
 import sys
-value = sys.argv[1]
-root = Path.cwd().resolve()
-raw = Path(value)
+sys.path.insert(0,sys.argv[2])
+from docflags_io import report_target
 try:
-    if (not value or raw.is_absolute() or "\n" in value or "\r" in value
-            or ".." in raw.parts or raw.name in {"", ".", ".."}):
-        raise ValueError("use a non-empty, relative report path inside the checkout")
-    path = root / raw
-    parent = path.parent
-    if not parent.resolve().is_relative_to(root):
-        raise ValueError("report directory is outside the checkout")
-    parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() or path.is_symlink():
-        raise ValueError("report path already exists")
-    print(path)
-except (OSError, ValueError) as err:
-    print(f"docflags: {err}", file=sys.stderr)
+    print(report_target(Path.cwd(),sys.argv[1]))
+except (OSError,ValueError) as err:
+    print(f"docflags: {err}",file=sys.stderr)
     sys.exit(2)
 PYTHON
 ) || exit 2
@@ -89,10 +126,24 @@ gates=()
 temporary=$(mktemp "$(dirname "$report_target")/.docflags-audit.XXXXXX")
 trap 'rm -f -- "$temporary"' EXIT
 status=0
-python "$DOCFLAGS_ACTION/docflags.py" audit --root "$PWD" --shell-mode="$shell_mode" "${selection[@]}" "${matching[@]}" "${exclusions[@]}" "${gates[@]}" --format "$report_format" -- "${files[@]}" > "$temporary" || status=$?
+if [[ -n "$config" ]]; then
+  python "$DOCFLAGS_ACTION/docflags.py" check --config "$config" --workspace-root "$PWD" "${changed[@]}" --format "$report_format" > "$temporary" || status=$?
+else
+  python "$DOCFLAGS_ACTION/docflags.py" audit --workspace-root "$PWD" --root "$PWD" "${changed[@]}" --shell-mode="$shell_mode" "${selection[@]}" "${matching[@]}" "${strict[@]}" "${prompted[@]}" "${quoted[@]}" "${formats[@]}" "${exclusions[@]}" "${gates[@]}" --format "$report_format" -- "${files[@]}" > "$temporary" || status=$?
+fi
 if [[ -s "$temporary" ]]; then
-  # Use a hard-link creation so an existing destination cannot be overwritten.
-  ln -- "$temporary" "$report_target" || { echo "docflags: failed to create report without overwriting" >&2; exit 2; }
+  # Exact-target hard-link: never overwrite or link inside a racing directory.
+  python -I - "$report_path" "$temporary" "$DOCFLAGS_ACTION" <<'PYTHON' || exit 2
+from pathlib import Path
+import sys
+sys.path.insert(0,sys.argv[3])
+from docflags_io import commit_report
+try:
+    commit_report(Path.cwd(),sys.argv[1],sys.argv[2])
+except (OSError,ValueError) as err:
+    print(f"docflags: failed to create report without overwriting: {err}",file=sys.stderr)
+    sys.exit(2)
+PYTHON
   printf 'DocFlags report: %s\n' "$report_path"
   if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     printf 'report-path=%s\n' "$report_path" >> "$GITHUB_OUTPUT"

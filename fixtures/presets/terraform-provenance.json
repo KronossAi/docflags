@@ -1,0 +1,251 @@
+{
+  "binary_sha256": "268000fca5c61021c6396893d9483007ba589ad9d0aaccbd7dfa8c78bf7dbe23",
+  "checksums_url": "https://releases.hashicorp.com/terraform/1.11.4/terraform_1.11.4_SHA256SUMS",
+  "commands": {
+    "terraform apply": {
+      "help_option_spellings": 13,
+      "help_sha256": "991414365e6080ca70891fda7e2edd45e101438192f2419e3551da0fa9c44342",
+      "registered_and_preprocessed_spellings": 40,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/apply.go": "7adfe3b46c3a9136a7eb820b38281a305c9159d412a4d5e0753749f1edc6d0d5",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/apply.go": "217fd430ce51a5a9fa2696a62e4076c792357ee51a8b5f989fc3cfc750160ef9",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/extended.go": "abe791a02458c9b7c81cc5f027d4247341ee63bc51d52b43eba9398ebf267a23",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615"
+      }
+    },
+    "terraform console": {
+      "help_option_spellings": 4,
+      "help_sha256": "9949115de7657d83301cb075750b4c968b3dab6f8a974fa6b8f5f68fd36fda06",
+      "registered_and_preprocessed_spellings": 19,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/console.go": "1b881d76b4aa364f0489782f22b529463da8d7557c81e412fdeae44698b97dba",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18"
+      }
+    },
+    "terraform destroy": {
+      "help_option_spellings": 0,
+      "help_sha256": "0f723c1d7c1ce00e9ddad5f399359f12271300ebb0d7c621b4b085f38f42b405",
+      "registered_and_preprocessed_spellings": 40,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/commands.go": "cfdffdab693577ef40cbf3d926b63087313450b09bb2ebfeb067f7d7178cd7bb",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/apply.go": "7adfe3b46c3a9136a7eb820b38281a305c9159d412a4d5e0753749f1edc6d0d5",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/apply.go": "217fd430ce51a5a9fa2696a62e4076c792357ee51a8b5f989fc3cfc750160ef9",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/extended.go": "abe791a02458c9b7c81cc5f027d4247341ee63bc51d52b43eba9398ebf267a23",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615"
+      }
+    },
+    "terraform fmt": {
+      "help_option_spellings": 6,
+      "help_sha256": "3b7a8a182cd42b9fa28cce5e789f5ac8a40122d9354e419517930d4aef984b03",
+      "registered_and_preprocessed_spellings": 15,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/fmt.go": "9a63f8622872d28de66aad8f5ffdd8d9a41c3605ec5b7be9cdbe3696c50c6c39",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18"
+      }
+    },
+    "terraform force-unlock": {
+      "help_option_spellings": 1,
+      "help_sha256": "eda0e16d43e47626f387ba77ef441c8a1e68e74bc8ad2645da8d9247af5253ef",
+      "registered_and_preprocessed_spellings": 7,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/unlock.go": "c505db54c5dbfdb4e24da7f2c4b90033aa2746333ded23c1a514c659041a7e2c"
+      }
+    },
+    "terraform graph": {
+      "help_option_spellings": 4,
+      "help_sha256": "ef9ed719aa1e550246c29932f1dbcc6c216cb46633367b12550b75938bd7ebed",
+      "registered_and_preprocessed_spellings": 15,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/graph.go": "b37ff7c027d11cdb34129c0bf8c35cb0d1c2b2622426f63c1b6dff6c854eeeaf",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18"
+      }
+    },
+    "terraform import": {
+      "help_option_spellings": 8,
+      "help_sha256": "c5f0658ae73825ab014bed4ef8fadb8d664b3495741fbf4815c83068b26ca99a",
+      "registered_and_preprocessed_spellings": 31,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/import.go": "457da88e5676a37a638614ec515e0f4b9a44fd24e1cfe70086c38f03c9529719",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18"
+      }
+    },
+    "terraform init": {
+      "help_option_spellings": 17,
+      "help_sha256": "0ff18c714e1bb4e31985990671f9ee1097c2e1c2a11b10367858ecdf5886bdc2",
+      "registered_and_preprocessed_spellings": 47,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/extended.go": "abe791a02458c9b7c81cc5f027d4247341ee63bc51d52b43eba9398ebf267a23",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/init.go": "adc0d6fecbf97459db3a4183afe62c94e9eda51d3c6997aafa143ef794632549",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/init.go": "bc8779f2a152af116c35f8152ff3a519732c2b74f5fc2cc3e0f4073c8b0bc583",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18"
+      }
+    },
+    "terraform output": {
+      "help_option_spellings": 4,
+      "help_sha256": "b3bcda430d00598ce9017e2e2c9ea7e636129004996ecc7fc5719c6d46275bef",
+      "registered_and_preprocessed_spellings": 12,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/output.go": "70a72e1c551d77f183158fc9e1d9446627be6d0a1dd3800ec8246eef331421ca",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/output.go": "ed35f6e2b3e7ad38de347b9e54658005678884245d42496cd740c92bd4e0db67"
+      }
+    },
+    "terraform plan": {
+      "help_option_spellings": 17,
+      "help_sha256": "c68c745086a17dab343e62898231de493ed016c0129e5206cdc6f01d82b602b7",
+      "registered_and_preprocessed_spellings": 44,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/extended.go": "abe791a02458c9b7c81cc5f027d4247341ee63bc51d52b43eba9398ebf267a23",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/plan.go": "fccf40277296904954c02ad602bf8fd573a547b447e67e8efe2b4b87f4c87cf0",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/plan.go": "da813431b1a2360165d6f96cae300f1ae95f43794aaee952d0f03d4ade2d2ff2"
+      }
+    },
+    "terraform providers lock": {
+      "help_option_spellings": 4,
+      "help_sha256": "99e63fdb5647380ad41fc52ac1aba37d2ebc476a781e180859228949500fa1c1",
+      "registered_and_preprocessed_spellings": 13,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/providers_lock.go": "508d94201cd81bb79fcfb57d0f2fa00d9dd3454973272ff637dc451e3a85de4a"
+      }
+    },
+    "terraform providers mirror": {
+      "help_option_spellings": 2,
+      "help_sha256": "85715a70539e7ecafe30696b69d15c3c9c74668cf20d949637d0c933c3c6fa9e",
+      "registered_and_preprocessed_spellings": 9,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/providers_mirror.go": "52d7428503c2f9b794008cb34910c5e4b13f4c25d00512f6c1105a2e2724749e"
+      }
+    },
+    "terraform show": {
+      "help_option_spellings": 2,
+      "help_sha256": "8afbd2d170e72f087ab766bbfb9eece43d7d6cc1d28eebc764747e21c5c68b7e",
+      "registered_and_preprocessed_spellings": 8,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/show.go": "c9b07741340fa4d8b9f5b1e9d1d2c9b6b3782228a0b6f36e40fb44ba863a9eb9",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/show.go": "41b38d506890e583580456e4ecd7e6c520df6142f953676cf86ebfb67636f705"
+      }
+    },
+    "terraform state list": {
+      "help_option_spellings": 2,
+      "help_sha256": "0f4dbead56a6c0cb9440a3700afb843fb7d55ce171c6c61f03f339e97e21459d",
+      "registered_and_preprocessed_spellings": 9,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/state_list.go": "7b18985ab01f925f2fc778b37bc18b4e352a2907ba4ae9d7875685e79b02d465"
+      }
+    },
+    "terraform state mv": {
+      "help_option_spellings": 4,
+      "help_sha256": "2a1982fdcd9a076218be79b64b9fee93760f5c691848a4edcad706bc87b155a0",
+      "registered_and_preprocessed_spellings": 21,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/state_mv.go": "105fa19e0a796644e321020bbfc5a97c18bb36d1dac485ae700f031efa04888c"
+      }
+    },
+    "terraform state push": {
+      "help_option_spellings": 3,
+      "help_sha256": "fe4c960160099e60ea014fec66cee45d11ed6cb9cab9481379d10c588236ec56",
+      "registered_and_preprocessed_spellings": 13,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/state_push.go": "615520031c96f7079b8dda3b19386f9ed2a996891a5194b239d65a6e98455132"
+      }
+    },
+    "terraform state rm": {
+      "help_option_spellings": 6,
+      "help_sha256": "f0e4f3922016de021fe3f76aa2b8fd74b6a6a274933b6af2318d2ee87f8a94b8",
+      "registered_and_preprocessed_spellings": 17,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/state_rm.go": "26a9f25484d195082dbea0444540ce01386ef85fcb6fcc5d4b226acace30db2b"
+      }
+    },
+    "terraform state show": {
+      "help_option_spellings": 1,
+      "help_sha256": "bc980813a1befa6fe0e4ac3fea34f77d813953aa28e88601f9d396b71bb90b5b",
+      "registered_and_preprocessed_spellings": 7,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/state_show.go": "662c67882d2718fc48745ec26b1dd61ec76e33b344089f08f798fc7c9bf1c084"
+      }
+    },
+    "terraform test": {
+      "help_option_spellings": 8,
+      "help_sha256": "1c1ef9fb9121ae292f26b858c652c63daaebc7fed37668cabf3b158eb190c830",
+      "registered_and_preprocessed_spellings": 22,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/extended.go": "abe791a02458c9b7c81cc5f027d4247341ee63bc51d52b43eba9398ebf267a23",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/test.go": "26d9dac6db34e1d798d10711c24838add6c262b51437eeabd848dfb40e96f7cd",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/test.go": "92c8dc06dcca69f78b4c2536be0cb9e50727426359fe0976b9650a044d245340"
+      }
+    },
+    "terraform validate": {
+      "help_option_spellings": 4,
+      "help_sha256": "a3b639cd65caf18c0af0e6cc2fd5dd79bc19dfae76a5edd49e298996dac80ed0",
+      "registered_and_preprocessed_spellings": 12,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/default.go": "5277875e06e4c00afd2fb145ab631c0339815ae09703cf119c4485af0e77bafc",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/validate.go": "36e34f0b1fd712cf36d77888a0657ffb1f99e70d808b75a04f66584dfd5b5b02",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/arguments/view.go": "1c27f07ab9912779872cf072a4f1defab8f56d47e194150ff6d4dba532387615",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/validate.go": "2748860076c69bd3b0501ce2435dedbb7d5777453079760f6698887594a07897"
+      }
+    },
+    "terraform version": {
+      "help_option_spellings": 1,
+      "help_sha256": "f1154d1535a324f745c0dde2e03cd33ec1fd476e1f472cd1267b75a022370a35",
+      "registered_and_preprocessed_spellings": 11,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/version.go": "7b787770f04fc215513cc9b1971f8cb7497f80a720be4edb79e44c7e27fa1f46"
+      }
+    },
+    "terraform workspace delete": {
+      "help_option_spellings": 3,
+      "help_sha256": "5fcabef15464bd44ae34eb66d86501bcab227723af69809fb04b529ce10ca9f8",
+      "registered_and_preprocessed_spellings": 11,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/workspace_delete.go": "d92c5929ed67a8615922d907edcc9052ff127a994af4dcd97145acadd4188ad3"
+      }
+    },
+    "terraform workspace new": {
+      "help_option_spellings": 0,
+      "help_sha256": "a1ccb621fd1e7d8624bde32c49b167c924687f23bc5fddff737339160a3b620c",
+      "registered_and_preprocessed_spellings": 11,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/workspace_new.go": "000a0075576e0c65bd9b218ed544c69fe5e3cb3c1df3d37c10dea8202964ce86"
+      }
+    },
+    "terraform workspace select": {
+      "help_option_spellings": 0,
+      "help_sha256": "2abc7ebdf2ae1f391253b3696c1f0aee2bbb67e9decd484e88307d6e38ace161",
+      "registered_and_preprocessed_spellings": 7,
+      "source_files": {
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/meta.go": "78f8b0e833ca81233a259e376c718364afdba7bc6a35cd6cefd9f204cfb3ab18",
+        "https://github.com/hashicorp/terraform/blob/v1.11.4/internal/command/workspace_select.go": "d9c8b9ef6fa51e1345004e3f430f82f16dc61ebdde629262ccfbe86ad66e11e7"
+      }
+    }
+  },
+  "global_chdir_source": {
+    "scope": "exact nonempty attached -chdir= before subcommand only",
+    "sha256": "2e8c741c11cb1f85a89d6de228be0d1cbaa9c6715c54fa5d000f90fded141205",
+    "url": "https://github.com/hashicorp/terraform/blob/v1.11.4/main.go"
+  },
+  "sha256": "1ce994251c00281d6845f0f268637ba50c0005657eb3cf096b92f753b42ef4dc",
+  "url": "https://releases.hashicorp.com/terraform/1.11.4/terraform_1.11.4_linux_amd64.zip"
+}

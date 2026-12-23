@@ -17,10 +17,12 @@ from docflags_presets import PRESETS, load_preset
 SCHEMA_VERSION = 1
 SHAPE = ("read", "checked", "uncatalogued", "ignored")
 RULE = "docflags/unknown-cli-option"
-DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported fences; "
+EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
+               "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help")}
+DEFINITION = ("Read = nonblank, noncomment shell records emitted from explicitly labeled code blocks; "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "
-              "fences, and console output are outside this denominator. Covered does not mean "
+              "blocks, and console output are outside this denominator. Covered does not mean "
               "every argument was checked or that the example runs.")
 
 
@@ -59,26 +61,43 @@ def comment_or_blank(line):
 
 def fingerprint(file, item, context):
     fields = [file, item["command"], item["flag"], context]
+    if item.get("kind"):
+        fields.append(item["kind"])
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-def catalog_scope(specs):
+def catalog_scope(specs, shell_mode="conservative"):
     """Digest sorted effective option names, aliases, and value arities."""
     ordered = [[list(prefix), sorted(flags.items())] for prefix, flags in sorted(specs.items())]
+    if shell_mode == "structured":
+        from docflags_routes import scope_rows,drop_scope_rows
+        routes = scope_rows(specs);drops=drop_scope_rows(specs)
+        prefix_only = [["terraform","-chdir="]] if any(x.startswith("terraform-") for x in getattr(specs,"owners",{}).values()) else []
+        if routes or prefix_only or drops:
+            ordered = {"options": ordered, "routes": routes}
+            if prefix_only:ordered["prefix_only"] = prefix_only
+            if drops:ordered["drop_routes"]=drops
     canonical = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
     return {"digest": "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "prefixes": [" ".join(prefix) for prefix in sorted(specs)]}
 
 
-def read_baseline(path, scope, shell_mode):
+def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences=False, quoted_variables=False):
     if path is None:
         return Counter()
-    data = json.loads(path.read_text(encoding="utf-8"))
+    from docflags_io import read_text, MAX_BASELINE_BYTES, reject_duplicate_keys
+    data = json.loads(read_text(path,MAX_BASELINE_BYTES),object_pairs_hook=reject_duplicate_keys)
     if (not isinstance(data, dict) or type(data.get("schema_version")) is not int
             or data["schema_version"] != SCHEMA_VERSION or not isinstance(data.get("findings"), list)):
         raise ValueError("baseline must be a DocFlags audit JSON report with supported schema_version")
     if data.get("shell_mode") != shell_mode:
         raise ValueError("baseline shell mode differs from the current audit")
+    if type(data.get("strict_options", False)) is not bool or data.get("strict_options", False) != strict_options:
+        raise ValueError("baseline strict option mode differs from the current audit")
+    if type(data.get("prompted_fences", False)) is not bool or data.get("prompted_fences", False) != prompted_fences:
+        raise ValueError("baseline prompted fence mode differs from the current audit")
+    if type(data.get("quoted_variables", False)) is not bool or data.get("quoted_variables", False) != quoted_variables:
+        raise ValueError("baseline quoted variable mode differs from the current audit")
     prior = data.get("catalog_scope")
     if not isinstance(prior, dict) or prior.get("digest") != scope["digest"]:
         raise ValueError("baseline catalog differs from the current audit")
@@ -91,27 +110,37 @@ def read_baseline(path, scope, shell_mode):
     return counts
 
 
-def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope):
+def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope, strict_options=False, prompted_fences=False, quoted_variables=False):
     files, findings, summary = [], [], Counter()
     all_prefixes = {}
+    from docflags import compile_scan
+    scan_plan = compile_scan(specs,shell_mode)
     for path in paths:
         real = path.resolve(strict=True)
         if not real.is_relative_to(root):
             raise ValueError(f"{path}: file is outside the audit root")
         file = real.relative_to(root).as_posix()
-        text = path.read_text(encoding="utf-8")
+        from docflags_io import read_text, validate_document_shape
+        text = read_text(path)
+        validate_document_shape(text)
         lines = text.splitlines()
         counts, prefixes = Counter(), {}
-        unknown, matched = source_lint(text, specs, shell_mode=shell_mode)
-        for lineno, tokens, key in command_records(text, specs, shell_mode=shell_mode):
-            if not tokens and comment_or_blank(lines[lineno - 1]):
-                continue
-            status = "checked" if key else "uncatalogued" if tokens else "ignored"
-            name = bucket(tokens, key)
-            counts[status] += 1
-            if status != "ignored":
-                for collection in (prefixes, all_prefixes):
-                    collection.setdefault(name, Counter())[status] += 1
+        from docflags_documents import format_for_path
+        document_format = format_for_path(path)
+        def observed_records():
+            # Inventory and lint share the same streaming parse; don't read
+            # or tokenize each document twice and don't retain its token lists.
+            for lineno, tokens, key in command_records(text, specs, shell_mode=shell_mode, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables, scan_plan=scan_plan):
+                if not tokens and comment_or_blank(lines[lineno - 1]):
+                    continue
+                status = "checked" if key else "uncatalogued" if tokens else "ignored"
+                counts[status] += 1
+                if status != "ignored":
+                    name = bucket(tokens, key)
+                    for collection in (prefixes, all_prefixes):
+                        collection.setdefault(name, Counter())[status] += 1
+                yield lineno, tokens, key
+        unknown, matched = source_lint(text, specs, shell_mode=shell_mode, records=observed_records(), strict_options=strict_options, scan_plan=scan_plan)
         if matched != counts["checked"]:
             raise ValueError(f"{file}: coverage count differs from the linter; cannot report reliable totals")
         n_new = 0
@@ -126,13 +155,13 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
                              "baseline_state": "existing" if existing else "new"})
         summary.update(counts)
         numbers = count_shape(counts)
-        files.append({"file": file, **numbers, "coverage_percent": coverage(numbers),
+        files.append({"file": file, "document_format": document_format, **numbers, "coverage_percent": coverage(numbers),
                       "findings": len(unknown), "new_findings": n_new,
                       "prefixes": prefix_rows(prefixes)})
     numbers = count_shape(summary)
     new = sum(item["baseline_state"] == "new" for item in findings)
     return {
-        "schema_version": SCHEMA_VERSION, "shell_mode": shell_mode, "catalog_scope": scope,
+        "schema_version": SCHEMA_VERSION, "shell_mode": shell_mode, "strict_options": strict_options, "prompted_fences": prompted_fences, "quoted_variables": quoted_variables, "catalog_scope": scope,
         "coverage_definition": DEFINITION,
         "summary": {"files": len(files), **numbers, "coverage_percent": coverage(numbers),
                     "findings": len(findings), "new_findings": new,
@@ -147,6 +176,9 @@ def prefix_rows(prefixes):
 
 
 def message(item):
+    if item.get("kind") or item.get("guidance"):
+        from docflags import finding_message
+        return finding_message(item, short_label="option")
     text = f'{item["command"]}: unknown option {item["flag"]}'
     return text + (f'; possible fix: {item["suggestion"]}' if item["suggestion"] else "")
 
@@ -166,6 +198,11 @@ def markdown(report):
            f'({amount}); {s["uncatalogued"]} uncatalogued; {s["ignored"]} ignored.',
            f'{s["findings"]} findings: {s["new_findings"]} new, {s["baseline_findings"]} baselined.',
            "", DEFINITION]
+    if report.get("scan_scope"):
+        scope=report["scan_scope"]
+        if scope["mode"]=="git-changed-files":
+            out += ["", f"Changed documentation scope: {scope['selected_documents']} of {scope['changed_paths']} changed paths. Base merge commit {scope['merge_base']}. All findings in selected files, not only changed lines."]
+        else:out += ["",scope["definition"]]
     if report["checks"]["failures"]:
         out += ["", "Coverage gates: " + "; ".join(report["checks"]["failures"])]
     out += ["", "## Files", "", "| File | Read | Checked | Uncatalogued | Ignored | Findings | New |",
@@ -178,33 +215,58 @@ def markdown(report):
     out += [f'| {cell(row["prefix"])} | {row["checked"]} | {row["uncatalogued"]} |'
             for row in report["prefixes"]]
     out += ["", "## New findings", ""]
-    out += [f'- {cell(x["file"])}:{x["line"]} {cell(message(x))}' for x in report["findings"]
+    out += [f'- {cell(x["file"])}:{x.get("flag_line",x["line"])} {cell(message(x))}' for x in report["findings"]
             if x["baseline_state"] == "new"] or ["No new findings."]
     return "\n".join(out)
 
 
 def sarif(report):
+    rules = [{"id": RULE, "shortDescription": {"text": "Unknown CLI option in Markdown"}}]
+    if report.get("strict_options"):
+        rules.extend({"id": rule, "shortDescription": {"text": name}} for rule, name in EXTRA_RULES.values())
+    indexes = {entry["id"]: i for i, entry in enumerate(rules)}
     results = []
     for item in report["findings"]:
         if item["baseline_state"] == "existing":
             continue
+        rule = EXTRA_RULES.get(item.get("kind"), (RULE, ""))[0]
+        region={"startLine":item.get("flag_line",item["line"])}
+        if item.get("column") is not None:
+            region["startColumn"]=item["column"]
+            if item.get("end_column") is not None:
+                region["endColumn"]=item["end_column"]
         results.append({
-            "ruleId": RULE, "ruleIndex": 0, "level": "warning",
+            "ruleId": rule, "ruleIndex": indexes[rule], "level": "warning",
             "message": {"text": message(item)},
             "locations": [{"physicalLocation": {
                 "artifactLocation": {"uri": quote(item["file"], safe="/")},
-                "region": {"startLine": item["line"]},
+                "region": region,
             }}],
         })
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
-        "runs": [{"tool": {"driver": {
+        "runs": [{"columnKind": "unicodeCodePoints", "tool": {"driver": {
             "name": "DocFlags", "informationUri": "https://github.com/KronossAi/docflags",
-            "rules": [{"id": RULE, "shortDescription": {"text": "Unknown CLI option in Markdown"}}],
+            "rules": rules,
         }}, "results": results, "properties": {"docflagsCoverage": report["summary"],
                                                "docflagsCoverageGates": report["checks"],
-                                               "docflagsCatalogScope": report["catalog_scope"]}}],
+                                               "docflagsCatalogScope": report["catalog_scope"],
+                                               **({"docflagsScanScope":report["scan_scope"]} if report.get("scan_scope") else {})}}],
     }
+
+
+def github(report):
+    from docflags_config import _escape
+    for item in report['findings']:
+        if item['baseline_state']=='new':
+            pos=f"line={item.get('flag_line',item['line'])}"
+            if item.get('column') is not None:pos+=f",col={item['column']}"
+            print(f"::error file={_escape(item['file'],True)},{pos}::{_escape(message(item))}")
+    for failure in report['checks']['failures']:print('::error::'+_escape(failure))
+    if report['checks'].get('skipped_empty_changed_scope'):
+        print('DocFlags: no selected documentation files in scope.')
+    else:
+        print(f"DocFlags: {report['summary']['checked']} examples checked; {report['summary']['new_findings']} new findings.")
 
 
 def percentage(text):
@@ -223,39 +285,69 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--catalog", type=Path)
     group.add_argument("--preset", choices=sorted(PRESETS), action="append")
+    p.add_argument("--workspace-root", type=Path, help="confine all audit inputs to this workspace")
     p.add_argument("--root", type=Path, default=Path("."), help="report path root (default: current directory)")
+    p.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[])
     p.add_argument("--exclude", action="append", default=[], metavar="GLOB")
-    p.add_argument("--format", choices=("markdown", "json", "sarif"), default="markdown")
+    p.add_argument("--format", choices=("markdown", "json", "sarif", "github"), default="markdown")
+    p.add_argument("--changed-since", help="select documents changed since merge-base with this Git ref")
+    p.add_argument("--worktree", action="store_true", help="include staged/unstaged/untracked files with --changed-since")
+    p.add_argument("--empty-selection", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--shell-mode", choices=("conservative", "structured"), default="conservative")
+    p.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expansion")
+    p.add_argument("--prompted-fences", action="store_true", help="also inspect $ prompts in unlabelled/text Markdown fences")
+    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values and unknown single-letter short options")
     p.add_argument("--baseline", type=Path, help="prior audit JSON; suppress existing findings in Markdown and SARIF")
     p.add_argument("--min-coverage", type=percentage, metavar="PERCENT")
     p.add_argument("--require-match", action="store_true")
     p.add_argument("paths", nargs="*", type=Path, help="files or directories; default: --root")
     args = p.parse_args(argv)
     try:
+        if args.quoted_variables and args.shell_mode != "structured":
+            raise ValueError("--quoted-variables requires --shell-mode structured")
         root = args.root.resolve(strict=True)
         if not root.is_dir():
             raise ValueError("--root must be a directory")
+        if args.workspace_root is not None:
+            from docflags_io import validate_workspace
+            validate_workspace(args.workspace_root,args.paths or [args.root],catalog=args.catalog,baseline=args.baseline,audit_root=args.root)
         specs = merge_presets(args.preset, load_preset) if args.preset else normalize_catalog(args.catalog)
-        paths = markdown_files(args.paths or [args.root], recursive=True, exclusions=args.exclude)
-        scope = catalog_scope(specs)
-        baseline = read_baseline(args.baseline, scope, args.shell_mode)
+        changed_scope=None
+        if args.worktree and args.changed_since is None:
+            raise ValueError("--worktree requires --changed-since")
+        if args.empty_selection:
+            if args.paths or args.changed_since is not None or args.worktree:
+                raise ValueError("empty selection cannot be combined with paths or Git scope")
+            paths=[]
+            changed_scope={"mode":"explicit-file-selection","selected_documents":0,"definition":"No explicit files fall within the project configuration."}
+        elif args.changed_since is not None:
+            from docflags_git import changed_documents
+            paths,changed_scope=changed_documents(root,args.changed_since,args.paths,args.exclude,args.include_format,worktree=args.worktree)
+        else:
+            paths = markdown_files(args.paths or [args.root], recursive=True, exclusions=args.exclude, include_formats=args.include_format)
+        scope = catalog_scope(specs, args.shell_mode)
+        baseline = read_baseline(args.baseline, scope, args.shell_mode, args.strict_options, args.prompted_fences, args.quoted_variables)
         report = audit_files(paths, root, specs, source_lint, command_records,
-                             baseline, args.shell_mode, scope)
+                             baseline, args.shell_mode, scope, args.strict_options, args.prompted_fences, args.quoted_variables)
+        if changed_scope is not None:report["scan_scope"]=changed_scope
     except (OSError, RuntimeError, ValueError) as err:
         print(f"docflags audit: {err}", file=sys.stderr)
         return 2
     s = report["summary"]
     failures = []
-    if args.require_match and not s["checked"]:
+    empty_changed=changed_scope is not None and not paths
+    if args.require_match and not s["checked"] and not empty_changed:
         failures.append("No supported shell records matched the catalog.")
     minimum = args.min_coverage
-    if minimum is not None and (not s["read"] or s["checked"] * 100 < minimum * s["read"]):
+    if minimum is not None and not empty_changed and (not s["read"] or s["checked"] * 100 < minimum * s["read"]):
         failures.append(f"Coverage did not meet {minimum}% (zero read records is undefined).")
     report["checks"] = {"minimum_coverage_percent": str(minimum) if minimum is not None else None,
                         "require_match": args.require_match, "failures": failures}
+    if empty_changed:report["checks"]["skipped_empty_changed_scope"]=True
     if args.format == "markdown":
         print(markdown(report))
+    elif args.format == "github":
+        github(report)
     else:
         print(json.dumps(sarif(report) if args.format == "sarif" else report, indent=2))
     return 2 if failures else int(bool(s["new_findings"]))

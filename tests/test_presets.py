@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import types
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -15,8 +16,10 @@ from docflags_presets import PRESETS, load_preset
 class PresetTests(unittest.TestCase):
     def run_lint(self, preset, text):
         output = io.StringIO()
-        with patch.object(Path, "read_text", return_value=text), contextlib.redirect_stdout(output):
-            code = docflags.main(["--preset", preset, "--format", "json", "--require-match", "doc.md"])
+        with tempfile.TemporaryDirectory() as work, contextlib.redirect_stdout(output):
+            path=Path(work)/"doc.md"
+            path.write_text(text,encoding="utf-8")
+            code = docflags.main(["--preset", preset, "--format", "json", "--require-match", str(path)])
         return code, json.loads(output.getvalue())
 
     def test_scoped_kubectl_flag(self):

@@ -37,7 +37,8 @@ def init_catalog(argv, parse_help):
             if not source.is_file():
                 raise ValueError(f"{source}: expected an existing regular help file")
             try:
-                parse_help(source.read_text(encoding="utf-8"))
+                from docflags_io import read_text, MAX_HELP_BYTES
+                parse_help(read_text(source, MAX_HELP_BYTES))
             except ValueError as exc:
                 raise ValueError(f"{source}: {exc}") from exc
             entries[command] = os.path.relpath(source, output.parent)
@@ -50,13 +51,17 @@ def init_catalog(argv, parse_help):
     return 0
 
 
-def markdown_files(paths, recursive=False, exclusions=()):
+def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
     """Expand directories only on opt-in, never following discovered symlinks."""
     if not recursive:
         return paths
+    from docflags_documents import FORMAT_EXTENSIONS
+    extensions = MARKDOWN | set().union(*(FORMAT_EXTENSIONS[kind] for kind in include_formats))
     result, seen = [], set()
 
     def add(file):
+        from docflags_io import safe_path_text
+        safe_path_text(file)
         real = file.resolve(strict=True)
         if not real.is_file():
             raise ValueError(f"{file}: expected a regular file")
@@ -88,7 +93,7 @@ def markdown_files(paths, recursive=False, exclusions=()):
                               and not excluded(folder / n, path))
             for name in sorted(files):
                 file = folder / name
-                if (file.suffix.lower() not in MARKDOWN or excluded(file, path)
+                if (file.suffix.lower() not in extensions or excluded(file, path)
                         or file.is_symlink() or not file.is_file()):
                     continue
                 if not file.resolve(strict=True).is_relative_to(real_root):
@@ -101,11 +106,25 @@ def markdown_files(paths, recursive=False, exclusions=()):
 
 def merge_presets(names, load_preset):
     """Combine explicitly selected catalogs, never resolve overlapping versions silently."""
-    specs, owners = {}, {}
+    from docflags_routes import RoutedCatalog
+
+    specs, owners = RoutedCatalog(), {}
     for name in dict.fromkeys(names):
-        for command, flags in load_preset(name).items():
+        catalog = load_preset(name)
+        for command, flags in catalog.items():
             if command in owners:
                 raise ValueError(f"{' '.join(command)!r}: presets {owners[command]!r} and {name!r} overlap")
             owners[command] = name
             specs[command] = flags
+            specs.owners[command] = name
+        specs.routes.update(getattr(catalog, "routes", {}))
+        specs.drop_routes.update(getattr(catalog,"drop_routes",{}))
+    # Compose is invoked through the Docker root only when the caller
+    # explicitly selects both versioned catalogs. Root-local flags have
+    # different semantics from Compose project-local flags.
+    if "docker-27.5.1" in owners.values():
+        from docflags_docker_source_presets import DOCKER_ROOT_OPTIONS
+        for key,name in owners.items():
+            if name=="compose-2.39.4" and key[:2]==("docker","compose"):
+                specs.drop_routes.setdefault(key,{})[1]=DOCKER_ROOT_OPTIONS.copy()
     return specs

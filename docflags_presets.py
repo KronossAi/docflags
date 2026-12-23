@@ -385,11 +385,11 @@ _EXTENDED_PRESETS = {
             'gh repo create': """
                 add-readme c:clone d:description= disable-issues disable-wiki g:gitignore=
                 hash-algorithm= h:homepage= include-all-branches internal l:license= private public
-                push r:remote= s:source= t:team= p:template= help
+                push r:remote= s:source= t:team= p:template= y:confirm enable-issues enable-wiki help
             """,
             'gh repo list': """
                 archived fork q:jq= json= l:language= L:limit= no-archived source t:template= topic=
-                visibility= help
+                visibility= public private help
             """,
             'gh repo view': """
                 b:branch= q:jq= json= t:template= w:web help
@@ -1231,6 +1231,105 @@ for _preset, _extension in _EXTENDED_PRESETS.items():
         _target[_field].update(_extension[_field])
 
 
+from docflags_legacy_presets import LEGACY_PRESETS, LEGACY_GLOBALS
+
+PRESETS.update(LEGACY_PRESETS)
+
+from docflags_uv_presets import UV_PRESETS, UV_GLOBALS
+from docflags_uv_source_presets import UV_SOURCE_EXTRA,UV_SOURCE_GLOBALS,UV_COMMAND_ALIASES
+
+_uv=UV_PRESETS['uv-0.13.15']
+for alias,target in UV_COMMAND_ALIASES.items():
+    _uv['commands'][alias]=_uv['commands'][target]
+    _uv['sources'][alias]=_uv['sources'][target]
+for command in _uv['sources']:
+    _uv['sources'][command]+= ('https://github.com/astral-sh/uv/blob/0.13.15/crates/uv-cli/src/lib.rs',)
+PRESETS.update(UV_PRESETS)
+
+from docflags_rg_presets import RG_PRESETS
+
+PRESETS.update(RG_PRESETS)
+
+from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
+
+PRESETS.update(PIP_PRESETS)
+
+from docflags_terraform_presets import TERRAFORM_PRESETS
+
+PRESETS.update(TERRAFORM_PRESETS)
+
+from docflags_docker_source_presets import DOCKER_ROOT_OPTIONS,DOCKER_SOURCE_EXTRA,DOCKER_SOURCE_ALIASES,DOCKER_SOURCE_NEW,DOCKER_NEW_SOURCES
+_docker=PRESETS['docker-27.5.1']
+for command,encoded in DOCKER_SOURCE_NEW.items():
+    _docker['commands'][command]=encoded
+    _docker['sources'][command]=(DOCKER_NEW_SOURCES[command],)
+for alias,target in DOCKER_SOURCE_ALIASES.items():
+    _docker['commands'][alias]=_docker['commands'][target]
+    _docker['sources'][alias]=_docker['sources'][target]
+for command in _docker['sources']:
+    _docker['sources'][command]+= ('https://github.com/docker/cli/blob/v27.5.1/cli/command/commands/commands.go',)
+
+from docflags_compose_presets import COMPOSE_PRESETS, COMPOSE_PREFIX_ONLY
+
+PRESETS.update(COMPOSE_PRESETS)
+
+# Inherited options are independently evidenced by the same version's parent
+# help. Do not infer this property from options shared by unrelated leaves.
+# --help / --version intentionally excluded because they can short circuit.
+_KUBECTL_GLOBAL = """
+    as= as-group= as-uid= as-user-extra= cache-dir= certificate-authority=
+    client-certificate= client-key= cluster= context= disable-compression
+    insecure-skip-tls-verify kubeconfig= kuberc= match-server-version
+    n:namespace= password= profile= profile-output= request-timeout= s:server=
+    tls-server-name= token= user= username= warnings-as-errors
+"""
+_HELM_GLOBAL = """
+    burst-limit= debug kube-apiserver= kube-as-group= kube-as-user= kube-ca-file=
+    kube-context= kube-insecure-skip-tls-verify kube-tls-server-name= kube-token=
+    kubeconfig= n:namespace= qps= registry-config= repository-cache= repository-config=
+"""
+
+
+def _names(encoded):
+    result = set()
+    for word in encoded.split():
+        short, sep, long = word.removesuffix("=").partition(":")
+        result.add("--" + (long if sep else short))
+        if sep:
+            result.add("-" + short)
+    return result
+
+
+def _routing(name, result):
+    routes = {}
+    for key, flags in result.items():
+        positions = {}
+        if name == "kubectl-1.35" or name in LEGACY_GLOBALS:
+            candidates = _names(LEGACY_GLOBALS.get(name, _KUBECTL_GLOBAL))
+            # kubectl options are persistent, including on nested commands.
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name == "helm-3.17.3":
+            candidates = _names(_HELM_GLOBAL)
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name == "compose-2.39.4":
+            positions = {len(key)-1: {"--dry-run"}}
+        elif name in PIP_GLOBALS:
+            positions = {len(key)-1: _names(PIP_GLOBALS[name])}
+        elif name == "uv-0.13.15" and key[0] == "uv":
+            candidates = _names(UV_GLOBALS)|set(UV_SOURCE_GLOBALS)
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name == "gh-2.108.0" and len(key) > 2 and key[1] in {
+                "pr", "issue", "release", "run", "workflow", "ruleset"}:
+            # gh only exposes --repo on these parent groups, not at root.
+            positions = {2: {"-R", "--repo"}}
+        elif name == "gh-2.46.0" and key[:2] == ("gh", "pr"):
+            positions = {2: {"-R", "--repo"}}
+        if positions:
+            routes[key] = {i: {f: flags[f] for f in options if f in flags}
+                           for i, options in positions.items()}
+    return routes
+
+
 def load_preset(name):
     """Return fresh flag dictionaries for the explicitly selected preset."""
     try:
@@ -1243,10 +1342,19 @@ def load_preset(name):
         for option in options.split():
             takes_value = option.endswith("=")
             short, separator, long = option.removesuffix("=").partition(":")
-            canonical = "--" + (long if separator else short)
+            canonical = short if not separator and short.startswith("-") else "--" + (long if separator else short)
             spec = canonical, takes_value
             flags[canonical] = spec
             if separator:
                 flags["-" + short] = spec
+        for alias, canonical in PRESETS[name].get("aliases", {}).get(command, {}).items():
+            flags[alias] = flags[canonical]
+        if name=="docker-27.5.1":
+            flags.update(DOCKER_SOURCE_EXTRA.get(DOCKER_SOURCE_ALIASES.get(command,command),{}))
+        if name=="uv-0.13.15":
+            for spelling,spec in UV_SOURCE_EXTRA.get(command,{}).items():
+                flags.setdefault(spelling,spec)
         result[tuple(command.split())] = flags
-    return result
+    from docflags_routes import RoutedCatalog
+    drops={key:{len(key)-1:COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})
+    return RoutedCatalog(result, routes=_routing(name, result), owners={key:name for key in result},drop_routes=drops)

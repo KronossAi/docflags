@@ -13,7 +13,7 @@ Set your MCP client's local command to the **absolute path** of the installed `d
 After the matching release is published on PyPI, the equivalent portable launch command is:
 
 ```bash
-uvx --from 'docflags[mcp]==1.2.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.3.0' docflags --mcp
 ```
 
 ## Tool: lint_markdown
@@ -50,3 +50,17 @@ uncatalogued command, pass captured help to `lint_markdown` instead. Either lint
 ## Maintainers: registry listing is not automatic
 
 The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.KronossAi/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
+
+Use `review_deprecated_options` with literal `document`, `document_format` (`markdown`, `rst`, `asciidoc`) and explicit `presets` to identify known, version-attested deprecated-but-valid options. It returns precise source ranges and strictly limited preview replacements where appropriate, never writes or runs commands, and caps returned findings. `reviewed_examples` counts only commands with attested deprecation rules, while `matched_examples` counts the broader catalog. Zero reviewed examples is not a clean review.
+
+## Experimental desktop MCP bundle
+
+For distributors, stage an MCPB UV-runtime extension from the **exact reviewed DocFlags wheel**, then validate and pack it with the official MCPB CLI:
+
+```bash
+python tools/build_mcpb.py --wheel dist/docflags-VERSION-py3-none-any.whl --output-dir mcpb-stage
+npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb validate mcpb-stage/manifest.json
+npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb pack mcpb-stage DocFlags-VERSION.mcpb
+```
+
+Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and six read-only tools, with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).

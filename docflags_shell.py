@@ -10,9 +10,33 @@ _RESERVED = {
 _MAX_LINE = 16_384
 _MAX_WORDS = 2_048
 _MAX_SEGMENTS = 256
+# NUL is excluded from all input; it safely marks an opaque quoted value.
+OPAQUE = "\0"
+_SIMPLE_VARIABLE = re.compile(r"\$(?:\{[A-Za-z_][A-Za-z_0-9]*\}|[A-Za-z_][A-Za-z_0-9]*)")
 
 
-def command_segments(line):
+class LocatedWord(str):
+    """Decoded option token with its start offset in the logical source line."""
+    def __new__(cls,value,start,end,source=None):
+        obj=super().__new__(cls,value)
+        obj.start_offset=start;obj.end_offset=end;obj.source=source
+        return obj
+
+    @property
+    def location(self):
+        if self.source is None:return {}
+        from bisect import bisect_right
+        line,origins,offsets=self.source
+        if not offsets:return {}
+        offset,physical,column=origins[bisect_right(offsets,self.start_offset)-1]
+        column+=self.start_offset-offset
+        result={"flag_line":physical,"column":column}
+        name=self.partition("=")[0]
+        if line.startswith(name,self.start_offset):result["end_column"]=column+len(name)
+        return result
+
+
+def command_segments(line, *, quoted_variables=False, positions=False, origins=None):
     """Return decoded words per segment; return [] for unsupported syntax.
 
     No expansion is attempted. Redirections, grouping, expansions, globbing,
@@ -23,6 +47,7 @@ def command_segments(line):
         return []
     segments, words = [], []
     word = None
+    word_start = 0
     assignment = False
     quote = None
     i = size = 0
@@ -31,7 +56,7 @@ def command_segments(line):
     def flush():
         nonlocal word, size
         if word is not None:
-            words.append(("".join(word), assignment))
+            words.append(("".join(word), assignment, word_start, i))
             word = None
             size += 1
         return size <= _MAX_WORDS
@@ -55,6 +80,13 @@ def command_segments(line):
         if quote == '"':
             if char == '"':
                 quote = None
+            elif char == "$" and quoted_variables:
+                match = _SIMPLE_VARIABLE.match(line, i)
+                if match is None:
+                    return []
+                word.append(OPAQUE)
+                i = match.end()
+                continue
             elif char in "`$":
                 return []
             elif char == "\\" and following and following in '"\\`$':
@@ -87,6 +119,7 @@ def command_segments(line):
 
         if word is None:
             word = []
+            word_start = i
             assignment = bool(_ASSIGNMENT.match(line, i))
         if char in "'\"":
             quote = char
@@ -108,17 +141,18 @@ def command_segments(line):
     if len(segments) > _MAX_SEGMENTS:
         return []
 
+    source=(line,origins,[item[0] for item in origins]) if positions and origins else None
     output = []
     for segment in segments:
         # Keep unsupported reserved-word syntax from being split into apparently
         # independent simple commands.
         if segment[0][0] in _RESERVED:
             return []
-        output.append(_unwrap(segment))
+        output.append(_unwrap(segment, positions,source))
     return output
 
 
-def _unwrap(words):
+def _unwrap(words, positions=False,source=None):
     """Strip only prefixes with no ambiguity about the executable boundary."""
     i = 0
     while i < len(words) and words[i][1]:
@@ -140,8 +174,30 @@ def _unwrap(words):
             return []
     if i < len(words) and words[i][0] in _RESERVED:
         return []
-    return [word for word, _ in words[i:]]
+    return [LocatedWord(word,start,end,source) if positions and word.startswith("-") else word
+            for word, _, start, end in words[i:]]
 
+
+def continues(line):
+    """A terminal unescaped backslash outside a single quote/comment splices."""
+    if not line.endswith(chr(92)) or (len(line)-len(line.rstrip(chr(92))))%2==0:return False
+    quote=None;boundary=True;i=0
+    while i<len(line):
+        c=line[i]
+        if quote=="'":
+            if c=="'":quote=None
+            i+=1;continue
+        if c==chr(92):
+            if i+1==len(line):return True
+            i+=2;boundary=False;continue
+        if quote=='"':
+            if c=='"':quote=None
+            i+=1;continue
+        if c=='#' and boundary:return False
+        if c in "'\"":quote=c;boundary=False
+        else:boundary=c.isspace() or c in ';&|()<>'
+        i+=1
+    return False
 
 def short_cluster(token, flags):
     """Return whether a known short cluster consumes the next word, or None.
@@ -164,10 +220,15 @@ def short_cluster(token, flags):
 
 def may_open_multiline_data(line):
     """Stop reading the fence after possible multiline code or here-doc data."""
+    if not any(marker in line for marker in ("\"", "'", "`", "(", "<<")):
+        return False
     quote = None
     escaped = False
     boundary = True
+    skip_until = -1
     for i, char in enumerate(line):
+        if i <= skip_until:
+            continue
         if escaped:
             escaped = False
             boundary = False
@@ -184,7 +245,17 @@ def may_open_multiline_data(line):
             continue
         if char in "`(" and (quote is None or line[max(0, i - 1):i] == "$"
                               or char == "`"):
-            return True
+            # A simple, completely closed single-line substitution/group is
+            # still unsupported by the lexer, but it cannot contain a later
+            # multiline body. Never treat its contents as a command. Complex
+            # nested constructs remain conservative and end the fence scan.
+            closing = '`' if char == '`' else ')'
+            end = line.find(closing, i + 1)
+            if end < 0 or not re.fullmatch(r"[A-Za-z0-9_./ :+@%=-]*", line[i + 1:end]):
+                return True
+            skip_until = end
+            boundary = False
+            continue
         if quote:
             if char == quote:
                 quote = None
@@ -197,3 +268,38 @@ def may_open_multiline_data(line):
             return True
         boundary = char in " \t;|&"
     return quote is not None
+
+
+def literal_heredoc(line):
+    """Detect only one simple literal here-document header with terminal delimiter.
+
+    Return (delimiter, strip_tabs). More complex headers (multiple documents,
+    nested constructs, arbitrary delimiter syntax) are not guessed.
+    """
+    if "<<" not in line:
+        return None
+    quote = None
+    escaped = False
+    boundary = True
+    for i,c in enumerate(line):
+        if escaped:
+            escaped=False;boundary=False;continue
+        if quote == "'":
+            if c == "'":quote=None
+            continue
+        if c=='\\':
+            escaped=True;boundary=False;continue
+        if quote:
+            if c==quote:quote=None
+            continue
+        if c=='#' and boundary:
+            return None
+        if c in ('"',"'"):
+            quote=c;boundary=False;continue
+        if line.startswith('<<',i):
+            if may_open_multiline_data(line[:i]):return None
+            m=re.fullmatch(r"<<(-?)[ \t]*(['\"]?)([A-Za-z_][A-Za-z_0-9.-]*)\2(?:[ \t]+#.*)?[ \t]*",line[i:])
+            if m:return m[3],bool(m[1])
+            return None
+        boundary=c in ' \t;|&'
+    return None
