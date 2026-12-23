@@ -303,3 +303,60 @@ def literal_heredoc(line):
             return None
         boundary=c in ' \t;|&'
     return None
+
+
+# Usage templates are a separate language, not executable shell expressions.
+_USAGE_PREFIX = re.compile(r"[A-Za-z0-9_./]+(?:-[A-Za-z0-9_./]+)*(?:[ \t]+[A-Za-z0-9_./]+(?:-[A-Za-z0-9_./]+)*)*")
+_USAGE_GROUP = re.compile(r"\[([^\[\]\r\n]+)\]")
+_USAGE_PLACEHOLDER = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
+_USAGE_OPTION = re.compile(r"(--[A-Za-z0-9][A-Za-z0-9_-]*|-[A-Za-z])(?:(?:[ \t]+|=)[A-Za-z_][A-Za-z0-9_.-]*)?")
+
+
+def usage_words(line, origins=None):
+    """Parse only a command prefix followed by explicit bracketed groups.
+
+    Return the exact command prefix separately from the independently declared
+    options. Positional placeholders are not invocations or option values.
+    Reject mixed shell syntax, nested groups, ambiguous alternatives, and
+    templates without at least one explicitly named option.
+    """
+    if len(line) > _MAX_LINE:
+        return [], []
+    prefix = _USAGE_PREFIX.match(line.lstrip(" \t"))
+    if prefix is None:
+        return [], []
+    offset = len(line) - len(line.lstrip(" \t"))
+    i = offset + prefix.end()
+    commands = prefix.group().split()
+    if not commands or len(commands) > _MAX_WORDS:
+        return [], []
+    source = (line, origins, [item[0] for item in origins]) if origins else None
+    options = []
+    while i < len(line):
+        start = i
+        while i < len(line) and line[i] in " \t":
+            i += 1
+        if i == len(line):
+            break
+        if i == start:
+            return [], []
+        group = _USAGE_GROUP.match(line, i)
+        if group is None:
+            return [], []
+        i = group.end()
+        content = group.group(1)
+        if _USAGE_PLACEHOLDER.fullmatch(content.strip()):
+            continue
+        position = group.start(1)
+        for arm in content.split("|"):
+            leading = len(arm) - len(arm.lstrip(" \t"))
+            match = _USAGE_OPTION.fullmatch(arm.strip(" \t"))
+            if match is None:
+                return [], []
+            name = match.group(1)
+            begin = position + leading
+            options.append(LocatedWord(name, begin, begin + len(name), source))
+            if len(options) + len(commands) > _MAX_WORDS:
+                return [], []
+            position += len(arm) + 1
+    return (commands, options) if options else ([], [])

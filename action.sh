@@ -56,8 +56,8 @@ while IFS= read -r line; do
 done <<< "${DOCFLAGS_INCLUDE_FORMATS:-}"
 shell_mode="${DOCFLAGS_SHELL_MODE:-conservative}"
 case "$shell_mode" in
-  conservative|structured) ;;
-  *) echo "docflags: shell-mode must be conservative or structured" >&2; exit 2 ;;
+  conservative|structured|usage) ;;
+  *) echo "docflags: shell-mode must be conservative, structured, or usage" >&2; exit 2 ;;
 esac
 quoted=()
 case "${DOCFLAGS_QUOTED_VARIABLES:-false}" in

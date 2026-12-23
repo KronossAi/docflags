@@ -56,11 +56,12 @@
           "type": "string",
           "enum": [
             "conservative",
-            "structured"
+            "structured",
+            "usage"
           ],
           "default": "structured",
           "scope": "resource",
-          "description": "Structured mode checks supported command chains and precise locations."
+          "description": "Structured mode checks supported command chains; usage mode checks bracketed option declarations only. Both report precise locations."
         },
         "docflags.strictOptions": {
           "type": "boolean",

@@ -28,7 +28,7 @@ function cliArguments(root, docPath, settings) {
   if (presets.length) for (const preset of [...new Set(presets)]) args.push('--preset',preset);
   else args.push('--catalog',catalogPath(root,settings.catalog));
   const shellMode=settings.shellMode || 'structured';
-  if (!['conservative','structured'].includes(shellMode)) throw Error('Invalid shell mode.');
+  if (!['conservative','structured','usage'].includes(shellMode)) throw Error('Invalid shell mode.');
   args.push('--shell-mode',shellMode);
   if(settings.strictOptions) args.push('--strict-options');
   if(settings.promptedFences) args.push('--prompted-fences');

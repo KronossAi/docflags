@@ -22,6 +22,9 @@ test('use pinned presets, explicit options and workspace boundary, no shell',()=
   assert.deepEqual(args,['--workspace-root',root,'--format','json','--preset','uv-0.13.15','--preset','ripgrep-15.2.0','--shell-mode','structured','--strict-options','--prompted-fences','--quoted-variables','--',file]);
   assert.throws(()=>cliArguments(root,file,{presets:['bad; echo'],shellMode:'structured'}));
   assert.throws(()=>cliArguments(root,file,{presets:['gh-2.108.0'],shellMode:'conservative',quotedVariables:true}));
+  const usage=cliArguments(root,file,{presets:['gh-2.108.0'],shellMode:'usage'});
+  assert.equal(usage[usage.indexOf('--shell-mode')+1],'usage');
+  assert.throws(()=>cliArguments(root,file,{presets:['gh-2.108.0'],shellMode:'usage',quotedVariables:true}));
   assert.equal(supportedDocument({languageId:'plaintext',uri:{scheme:'file',fsPath:file}}),true);
 });
 test('precise physical lines and UTF-16 ranges for Unicode source',()=>{

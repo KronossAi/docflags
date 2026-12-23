@@ -319,7 +319,7 @@ def flag_polarity(name):
 class ScanPlan:
     """Derived immutable-for-the-scan catalog metadata, built once per audit."""
     def __init__(self,specs,shell_mode):
-        if shell_mode not in {'conservative','structured'}:
+        if shell_mode not in {'conservative','structured','usage'}:
             raise ValueError(f'unknown shell mode: {shell_mode}')
         self.specs=specs;self.shell_mode=shell_mode
         self.owners=getattr(specs,'owners',{})
@@ -364,8 +364,19 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         from docflags_routes import route_words
     from docflags_documents import document_shell_lines
     structured = shell_mode == "structured"
-    for record in document_shell_lines(text, document_format, structured, shell_lines, prompted_fences, structured, with_language=True):
+    usage = shell_mode == "usage"
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True):
         lineno, line = record[:2]
+        if usage:
+            from docflags_shell import usage_words
+            # This mode is dedicated to explicitly labelled shell templates,
+            # never PowerShell, console sessions, or prompted output.
+            if record[-1] not in SHELL or record[-1] in {"console", "shell-session"}:
+                continue
+            prefix, options = usage_words(line, record[2])
+            key = tuple(prefix)
+            yield lineno, prefix + options, key if key in specs else None
+            continue
         if record[-1] in POWERSHELL_LANGUAGES:
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None)]
@@ -418,7 +429,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             if OPAQUE in name:
                 break
             if name in flags:
-                if flags[name][1] and not sep:
+                if shell_mode != "usage" and flags[name][1] and not sep:
                     value = next(args, None)
                     if strict_options and value is None:
                         strict_finding(name, "missing-option-value",token)
@@ -445,7 +456,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     suggestion = None  # semantic change needs human review
                 findings.append({"line": lineno, "command": " ".join(key),
                                  "flag": name, "suggestion": suggestion, **getattr(token,"location",{}), **guidance})
-                # The arity of an unknown option is unknown; don't guess about later tokens.
+                # Usage alternatives are independently declared, not arguments
+                # of the preceding option. An unknown actual argument still
+                # stops ordinary invocation analysis.
+                if shell_mode == "usage":
+                    continue
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
@@ -456,8 +471,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     # clusters of unknown arity and positional payloads aren't.
                     if strict_options and re.fullmatch(r"-[A-Za-z]", token):
                         strict_finding(str(token), "unknown-short-option",token)
+                    if shell_mode == "usage":
+                        continue
                     break
-                if consume:
+                if consume and shell_mode != "usage":
                     value = next(args, None)
                     if strict_options and value is None:
                         strict_finding("-" + token[-1], "missing-option-value",token)
@@ -536,8 +553,8 @@ def main(argv=None):
     catalog_choice.add_argument("--preset", choices=sorted(PRESETS), action="append",
                                 help="versioned built-in catalog; repeat for distinct commands")
     catalog_choice.add_argument("--list-presets", action="store_true", help="show built-in command coverage")
-    cli.add_argument("--shell-mode", choices=("conservative", "structured"), default="conservative",
-                     help="opt in to static parsing of simple shell command chains")
+    cli.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative",
+                     help="structured: static simple shell commands; usage: bracketed option templates only")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
     cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
     cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")

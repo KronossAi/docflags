@@ -1,6 +1,9 @@
 """Local stdio MCP interface to DocFlags; install the optional mcp extra."""
 import re
 from dataclasses import dataclass
+from typing import Literal
+
+LintMode = Literal["conservative", "structured", "usage"]
 
 from docflags import parse_help, source_lint
 from docflags_onboarding import merge_presets
@@ -67,15 +70,18 @@ def list_presets() -> PresetCatalog:
                           for name, metadata in sorted(PRESETS.items())])
 
 
-def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
+def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check fenced shell snippets against explicitly selected versioned presets.
 
     Use list_presets to discover names and coverage. Distinct selected presets
     must not cover the same command; versions are not detected automatically.
     Zero matched_examples means nothing was checked, not that examples are valid.
-    Set shell_mode to "structured" for the supported static command-list subset.
-    Enable strict_options for missing terminal values and unknown single-letter shorts.
-    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences.
+    Set shell_mode to "structured" for the supported static command-list subset,
+    or "usage" for explicitly bracketed option declarations only.
+    Enable strict_options for missing terminal values and unknown single-letter shorts;
+    usage mode checks only short option names, not runtime values.
+    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences
+    (not in usage mode).
     quoted_variables (structured mode) treats simple double-quoted variables as opaque values.
     This tool never executes examples, reads files, or sends network requests.
     """
@@ -88,11 +94,15 @@ def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: st
 
 
 def lint_document_with_presets(document: str, document_format: str, presets: list[str],
-                               shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
+                               shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check literal Markdown, reStructuredText or AsciiDoc using explicit preset versions.
 
     document_format is markdown, rst or asciidoc. Only explicitly labeled shell
     blocks are interpreted; console output and unlabelled literals are skipped.
+    Set shell_mode to "structured" for supported static command lists or "usage"
+    for bracketed option declarations only. In usage mode strict_options checks
+    unknown short option names, not runtime values. Neither prompted_fences
+    nor quoted_variables extends the usage grammar.
     No file, network, or command execution access. Returns original line numbers.
     """
     _validate_markdown(document)
@@ -105,15 +115,18 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
 
 
-def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: str = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
+def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check fenced Markdown shell snippets against pasted supported CLI help formats.
 
     Map exact command prefixes (e.g. "gh ruleset view") to literal captured
     help text, not file paths or URLs. Returns line numbers and possible fixes.
     Zero matched_examples means nothing was checked, not that examples are valid.
-    Set shell_mode to "structured" for the supported static command-list subset.
-    Enable strict_options for missing terminal values and unknown single-letter shorts.
-    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences.
+    Set shell_mode to "structured" for the supported static command-list subset,
+    or "usage" for explicitly bracketed option declarations only.
+    Enable strict_options for missing terminal values and unknown single-letter shorts;
+    usage mode checks only short option names, not runtime values.
+    prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences
+    (not in usage mode).
     quoted_variables (structured mode) treats simple double-quoted variables as opaque values.
     This tool never runs examples, reads files, or sends network requests.
     """

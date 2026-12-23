@@ -74,6 +74,15 @@ class PresetToolsTests(unittest.TestCase):
                     self.assertEqual(structured.structuredContent["findings"][0]["flag"], "--reviewer")
                     rst = await session.call_tool("lint_document_with_presets", {
                         "document": ".. code-block:: bash\n\n   gh pr list --reviewers\n", "document_format": "rst", "presets": ["gh-2.108.0"]})
+                    for lint_tool in ("lint_markdown", "lint_markdown_with_presets", "lint_document_with_presets"):
+                        self.assertEqual(set(tools[lint_tool].inputSchema["properties"]["shell_mode"]["enum"]),
+                                         {"conservative", "structured", "usage"})
+                    usage = await session.call_tool("lint_document_with_presets", {
+                        "document": ".. code-block:: bash\n\n   gh pr list [--state state] [--made-up-option]\n",
+                        "document_format": "rst", "presets": ["gh-2.108.0"], "shell_mode": "usage"})
+                    self.assertFalse(usage.isError)
+                    self.assertEqual(usage.structuredContent["matched_examples"], 1)
+                    self.assertEqual(usage.structuredContent["findings"][0]["flag"], "--made-up-option")
                     self.assertFalse(rst.isError)
                     self.assertEqual(rst.structuredContent["finding_count"], 1)
                     self.assertEqual(rst.structuredContent["findings"][0]["line"], 3)

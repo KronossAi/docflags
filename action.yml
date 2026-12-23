@@ -30,7 +30,7 @@ inputs:
     required: false
     default: ''
   shell-mode:
-    description: Shell parsing mode (conservative or structured).
+    description: Shell parsing mode (conservative, structured, or usage).
     required: false
     default: conservative
   quoted-variables:

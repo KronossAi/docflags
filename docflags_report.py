@@ -293,7 +293,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     p.add_argument("--changed-since", help="select documents changed since merge-base with this Git ref")
     p.add_argument("--worktree", action="store_true", help="include staged/unstaged/untracked files with --changed-since")
     p.add_argument("--empty-selection", action="store_true", help=argparse.SUPPRESS)
-    p.add_argument("--shell-mode", choices=("conservative", "structured"), default="conservative")
+    p.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative")
     p.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expansion")
     p.add_argument("--prompted-fences", action="store_true", help="also inspect $ prompts in unlabelled/text Markdown fences")
     p.add_argument("--strict-options", action="store_true", help="also report missing terminal values and unknown single-letter short options")

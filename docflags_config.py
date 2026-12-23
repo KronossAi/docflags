@@ -109,7 +109,7 @@ def build_args(config_path, workspace_root=None):
         if kind not in ('rst','asciidoc'):raise ValueError('unsupported include format')
         args.extend(['--include-format',kind])
     mode=cfg.get('shell_mode','conservative')
-    if mode not in ('conservative','structured'):raise ValueError('invalid shell mode')
+    if mode not in ('conservative','structured','usage'):raise ValueError('invalid shell mode')
     args.extend(['--shell-mode',mode])
     for name in BOOL_KEYS:
         value=cfg.get(name,name=='require_match')
@@ -188,6 +188,7 @@ def init_main(argv):
     p.add_argument('--output',type=Path,default=Path('.docflags.json'))
     p.add_argument('--preset',choices=sorted(PRESETS),action='append',required=True)
     p.add_argument('--path',action='append',default=[])
+    p.add_argument('--shell-mode',choices=('conservative','structured','usage'),default='structured',help='choose invocation parsing or bracketed usage declarations')
     args=p.parse_args(argv)
     try:
         from docflags_onboarding import merge_presets
@@ -196,7 +197,7 @@ def init_main(argv):
         root=args.output.parent.resolve(strict=True)
         paths=args.path or ['.']
         for path in paths:confined(root,path)
-        config={'schema':SCHEMA,'presets':list(dict.fromkeys(args.preset)),'paths':paths,'shell_mode':'structured','require_match':True}
+        config={'schema':SCHEMA,'presets':list(dict.fromkeys(args.preset)),'paths':paths,'shell_mode':args.shell_mode,'require_match':True}
         with (root/args.output.name).open('x',encoding='utf-8') as f:json.dump(config,f,indent=2);f.write('\n')
     except (OSError,ValueError,RuntimeError) as e:
         print(f'docflags init-config: {e}',file=sys.stderr);return 2

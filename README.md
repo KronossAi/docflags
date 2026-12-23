@@ -143,3 +143,34 @@ Report a minimal reproducible example, exact CLI version, source/help evidence a
 MIT license.
 
 <!-- mcp-name: io.github.KronossAi/docflags -->
+
+### Check bracketed CLI usage declarations
+
+A usage declaration is not a shell invocation. Opt into the dedicated
+`usage` mode separately if your docs contain declarations such as this:
+
+```bash
+gh pr list [--state state] [--author user] [--limit number]
+```
+
+```sh
+docflags --preset gh-2.108.0 --shell-mode usage --format json README.md
+```
+
+This checks only explicitly shell-labelled usage lines with an exact catalog
+command prefix followed by space-separated bracket groups. Groups can contain
+a simple positional placeholder, an option, an option with one simple
+placeholder (including `=value`), or independent option alternatives such as
+`[--enabled|--disabled]`. Each declared option is checked independently of
+its neighbors. A missing runtime value is not an error in a usage declaration;
+`--strict-options` only adds checks for single-letter short option names here.
+
+Ordinary invocations, nested brackets, wildcard suffixes, shell operators,
+quoted or dynamic values, PowerShell and console sessions are deliberately
+outside this mode. This is a conservative subset of documentation notation,
+not a complete grammar. Use `structured` (or the default `conservative` mode)
+in a separate invocation to check executable examples; neither existing
+mode changes behavior. Audit coverage in usage mode refers to this dedicated
+scan, not coverage of ordinary invocations. The audit command, project
+configuration (including `init-config --shell-mode usage`), GitHub Action's `shell-mode` input, VS Code setting and MCP lint tools accept
+`usage`; migration and review workflows continue to interpret invocations.

@@ -7,7 +7,7 @@ docflags init-config --preset gh-2.108.0 --preset uv-0.13.15 --path docs
 docflags check --format markdown
 ```
 
-The starter never overwrites an existing configuration. A representative file is:
+The starter never overwrites an existing configuration. The default starter mode is structured; select `--shell-mode usage` (or set `"shell_mode": "usage"`) for a dedicated scan of bracketed option declarations only. Use a separate structured scan for actual invocations. The conservative mode remains available. A representative file is:
 
 ```json
 {

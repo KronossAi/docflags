@@ -45,7 +45,7 @@ tool does not infer a version from example text. Example payload:
 This checks both catalogued commands and returns the same report schema and
 Markdown/result limits as `lint_markdown`. Unknown presets and command-prefix
 overlap between selected versions produce an error. For another version or an
-uncatalogued command, pass captured help to `lint_markdown` instead. Either lint tool also accepts optional `shell_mode: "structured"` for supported simple command chains and pipelines. The default is conservative. Neither tool executes examples, opens files or makes network calls.
+uncatalogued command, pass captured help to `lint_markdown` instead. The three lint tools accept optional `shell_mode: "structured"` for supported simple command chains and pipelines or `shell_mode: "usage"` for bracketed option declarations only. Use a separate invocation-mode scan for actual commands. The default is conservative. Neither tool executes examples, opens files or makes network calls.
 
 ## Maintainers: registry listing is not automatic
 
