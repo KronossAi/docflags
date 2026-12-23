@@ -22,6 +22,12 @@
 - [Labeled benchmark and public-document smoke evidence](https://github.com/KronossAi/docflags/blob/main/BENCHMARK.md)
 - [Security policy](https://github.com/KronossAi/docflags/blob/main/SECURITY.md)
 
+## Version-specific troubleshooting guides
+
+- [Helm 3: fix unknown flag --name in helm install](https://kronossai.github.io/docflags/guides/helm-install-name.html): Helm 3.17.3 expects the release name as a positional argument. See the migration example, source and a static documentation check.
+- [kubectl run: fix obsolete --generator for Kubernetes 1.35](https://kronossai.github.io/docflags/guides/kubectl-run-generator.html): kubectl 1.35 creates a Pod with kubectl run. Check whether a Pod or a different resource is intended before removing --generator.
+- [GitHub CLI: replace gh pr list --reviewer @me](https://kronossai.github.io/docflags/guides/github-cli-pr-list-reviewer.html): The gh 2.108.0 pr list command uses --search qualifiers for review requests. Distinguish outstanding review requests from completed reviews.
+
 ## Use and limits
 
 Use `docflags --version` and `docflags --list-presets --format json` to discover the actual installed version and supported command prefixes. Select the CLI version that the documentation targets; version coverage is explicit, not automatically detected. A zero-match result is not validation. Suggestions and static patch previews are review aids rather than proof of runtime behavior. The tool does not check remote service state, validate infrastructure changes, authenticate, or run examples. For current functionality use the selected release's own README and documentation.

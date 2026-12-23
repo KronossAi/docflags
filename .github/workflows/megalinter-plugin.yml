@@ -1,0 +1,22 @@
+name: MegaLinter plugin acceptance
+on:
+  push:
+    paths:
+      - 'mega-linter-plugin-docflags/**'
+      - '.github/workflows/megalinter-plugin.yml'
+  pull_request:
+    paths:
+      - 'mega-linter-plugin-docflags/**'
+      - '.github/workflows/megalinter-plugin.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test plugin through MegaLinter
+        run: bash mega-linter-plugin-docflags/tests/test-plugin.sh

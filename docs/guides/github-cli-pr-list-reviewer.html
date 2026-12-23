@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub CLI: replace gh pr list --reviewer @me | DocFlags</title>
+<meta name="description" content="The gh 2.108.0 pr list command uses --search qualifiers for review requests. Distinguish outstanding review requests from completed reviews.">
+<link rel="canonical" href="https://kronossai.github.io/docflags/guides/github-cli-pr-list-reviewer.html">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="article"><meta property="og:title" content="GitHub CLI: replace gh pr list --reviewer @me"><meta property="og:description" content="The gh 2.108.0 pr list command uses --search qualifiers for review requests. Distinguish outstanding review requests from completed reviews."><meta property="og:url" content="https://kronossai.github.io/docflags/guides/github-cli-pr-list-reviewer.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="GitHub CLI: replace gh pr list --reviewer @me"><meta name="twitter:description" content="The gh 2.108.0 pr list command uses --search qualifiers for review requests. Distinguish outstanding review requests from completed reviews.">
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101819;color:#eef8f3;font:1rem/1.65 system-ui,sans-serif}main{max-width:48rem;padding:clamp(1rem,4vw,2.5rem);margin:auto}a{color:#a9efc8}a:focus-visible{outline:2px solid #fff;outline-offset:3px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15}h2{font-size:1.35rem;margin-top:2rem}pre{background:#0b1413;border:1px solid #536a69;border-radius:.5rem;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,monospace}.eyebrow{letter-spacing:.1em;color:#a9efc8;font-size:.83rem;font-weight:bold}.note{border-left:3px solid #a9efc8;padding-left:1rem;color:#bad0c9}nav,footer{margin:1rem 0}</style></head>
+<body><main id="content"><nav aria-label="Primary"><a href="../">DocFlags playground</a> · <a href="https://github.com/KronossAi/docflags">GitHub source</a></nav>
+<article><header><p class="eyebrow">VERSIONED CLI DOCUMENTATION GUIDE</p><h1>GitHub CLI: replace gh pr list --reviewer @me</h1><p>In gh 2.108.0, pr list accepts --search, not --reviewer. Select review-requested:@me for pull requests awaiting your review.</p></header>
+<h2>Outdated example</h2><pre><code>gh pr list --reviewer @me</code></pre>
+<h2>Corrected example for the cited version</h2><pre><code>gh pr list --search &quot;review-requested:@me&quot;</code></pre><p>For reviews already submitted, use reviewed-by:@me instead. These are different GitHub search filters, and the intended query determines the correct replacement. Existing repository, state and search constraints still matter.</p>
+<p>Upstream evidence: <a href="https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/list/list.go">GitHub CLI v2.108.0 pr list command source</a>. The commands illustrate documentation syntax; they are not instructions to execute against a live system.</p>
+<h2>Find the same issue in your documentation</h2>
+<p>Copy this fenced Markdown example into a scratch README.md:</p>
+<pre><code>```bash
+gh pr list --reviewer @me
+```</code></pre>
+<p>In an activated Python virtual environment, install the tested release and run a static check:</p>
+<pre><code>python -m pip install docflags==1.3.0
+docflags --preset gh-2.108.0 --require-match --format json README.md</code></pre>
+<p>Against DocFlags 1.3.0, the outdated example above matches one supported example and produces one finding (exit status 1). Replacing it with the corrected form matches one example and produces no findings (exit status 0). No Helm, Kubernetes or GitHub commands are executed by DocFlags.</p>
+<p>You can also <a href="../">try the browser playground</a>: choose Check options, Markdown, and the <code>gh-2.108.0</code> preset, then paste the fenced example. The local browser checker does not upload documentation input.</p>
+<p class="note">Select the CLI version your documentation actually targets. A zero-match result does not establish validity, and a clean check only covers the catalogued options. Static checking cannot establish runtime behavior, resource semantics, authentication or service state.</p>
+<h2>Related guides</h2><ul><li><a href="./helm-install-name.html">Helm 3: fix unknown flag --name in helm install</a></li><li><a href="./kubectl-run-generator.html">kubectl run: fix obsolete --generator for Kubernetes 1.35</a></li></ul>
+</article><footer><a href="../llms.txt">Project overview</a> · <a href="https://github.com/KronossAi/docflags/blob/main/docs/tutorials/check-cli-flags-in-github-actions.md">CI integration guide</a></footer>
+</main></body></html>

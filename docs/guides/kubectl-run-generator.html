@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kubectl run: fix obsolete --generator for Kubernetes 1.35 | DocFlags</title>
+<meta name="description" content="kubectl 1.35 creates a Pod with kubectl run. Check whether a Pod or a different resource is intended before removing --generator.">
+<link rel="canonical" href="https://kronossai.github.io/docflags/guides/kubectl-run-generator.html">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="article"><meta property="og:title" content="kubectl run: fix obsolete --generator for Kubernetes 1.35"><meta property="og:description" content="kubectl 1.35 creates a Pod with kubectl run. Check whether a Pod or a different resource is intended before removing --generator."><meta property="og:url" content="https://kronossai.github.io/docflags/guides/kubectl-run-generator.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="kubectl run: fix obsolete --generator for Kubernetes 1.35"><meta name="twitter:description" content="kubectl 1.35 creates a Pod with kubectl run. Check whether a Pod or a different resource is intended before removing --generator.">
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101819;color:#eef8f3;font:1rem/1.65 system-ui,sans-serif}main{max-width:48rem;padding:clamp(1rem,4vw,2.5rem);margin:auto}a{color:#a9efc8}a:focus-visible{outline:2px solid #fff;outline-offset:3px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15}h2{font-size:1.35rem;margin-top:2rem}pre{background:#0b1413;border:1px solid #536a69;border-radius:.5rem;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:ui-monospace,monospace}.eyebrow{letter-spacing:.1em;color:#a9efc8;font-size:.83rem;font-weight:bold}.note{border-left:3px solid #a9efc8;padding-left:1rem;color:#bad0c9}nav,footer{margin:1rem 0}</style></head>
+<body><main id="content"><nav aria-label="Primary"><a href="../">DocFlags playground</a> · <a href="https://github.com/KronossAi/docflags">GitHub source</a></nav>
+<article><header><p class="eyebrow">VERSIONED CLI DOCUMENTATION GUIDE</p><h1>kubectl run: fix obsolete --generator for Kubernetes 1.35</h1><p>The 1.35 kubectl run command creates a Pod. The old generator option is not recognized. Remove it only when a standalone Pod is what the example intends to create.</p></header>
+<h2>Outdated example</h2><pre><code>kubectl run sample --image=nginx --generator=run-pod/v1</code></pre>
+<h2>Corrected example for the cited version</h2><pre><code>kubectl run sample --image=nginx</code></pre><p>If the old example intends a Deployment, choose the appropriate resource command, such as kubectl create deployment, or a reviewed manifest instead. Do not blindly remove a generator from every historical example. It may change the intended kind or lifecycle.</p>
+<p>Upstream evidence: <a href="https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_run/">Kubernetes v1.35 kubectl run reference</a>. The commands illustrate documentation syntax; they are not instructions to execute against a live system.</p>
+<h2>Find the same issue in your documentation</h2>
+<p>Copy this fenced Markdown example into a scratch README.md:</p>
+<pre><code>```bash
+kubectl run sample --image=nginx --generator=run-pod/v1
+```</code></pre>
+<p>In an activated Python virtual environment, install the tested release and run a static check:</p>
+<pre><code>python -m pip install docflags==1.3.0
+docflags --preset kubectl-1.35 --require-match --format json README.md</code></pre>
+<p>Against DocFlags 1.3.0, the outdated example above matches one supported example and produces one finding (exit status 1). Replacing it with the corrected form matches one example and produces no findings (exit status 0). No Helm, Kubernetes or GitHub commands are executed by DocFlags.</p>
+<p>You can also <a href="../">try the browser playground</a>: choose Check options, Markdown, and the <code>kubectl-1.35</code> preset, then paste the fenced example. The local browser checker does not upload documentation input.</p>
+<p class="note">Select the CLI version your documentation actually targets. A zero-match result does not establish validity, and a clean check only covers the catalogued options. Static checking cannot establish runtime behavior, resource semantics, authentication or service state.</p>
+<h2>Related guides</h2><ul><li><a href="./helm-install-name.html">Helm 3: fix unknown flag --name in helm install</a></li><li><a href="./github-cli-pr-list-reviewer.html">GitHub CLI: replace gh pr list --reviewer @me</a></li></ul>
+</article><footer><a href="../llms.txt">Project overview</a> · <a href="https://github.com/KronossAi/docflags/blob/main/docs/tutorials/check-cli-flags-in-github-actions.md">CI integration guide</a></footer>
+</main></body></html>

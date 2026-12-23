@@ -110,7 +110,9 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 
 ## Use DocFlags in development tools
 
-- **MCP**: six bounded, read-only stdio tools for AI assistants, including version comparison, document checking and deprecation review. `uvx --from 'docflags[mcp]' docflags --mcp` starts the published package; pin a reviewed version, or install the current checkout with its `mcp` extra. [MCP setup](docs/mcp.md). Registry listing enables discovery, not automatic installation.
+- **MCP**: six bounded, read-only stdio tools for AI assistants, including version comparison, document checking and deprecation review. `uvx --from 'docflags[mcp]' docflags --mcp` starts the published package; pin a reviewed version, or install the current checkout with its `mcp` extra. [MCP setup](docs/mcp.md). Registry listing enables discovery, not automatic installation. See [DocFlags on Glama](https://glama.ai/mcp/servers/KronossAi/docflags) for the public listing and setup information. Local installation is documented here.
+- **Agent Skill**: [portable Agent Skills workflow](docs/agent-skill.md) for Claude Code and Codex; project-local opt-in, no automatic CLI installation or example execution.
+- **Additional CI adapters**: [Reviewdog and GitLab templates](docs/integrations/ci.md); local tests done, hosted catalog and remote reporting not yet verified.
 - **Editor**: experimental VS Code integration with precise diagnostics, workspace trust boundaries and optional checking on save. [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags) · [Installation and configuration](docs/integrations.md).
 - **Pre-commit**: the project hook checks staged, in-scope documentation through the same configuration. [Pre-commit integration](docs/integrations.md).
 - **Browser**: the playground loads a version- and checksum-verified wheel in Pyodide and keeps pasted documentation local. [Playground build and tests](docs/playground-build.md).

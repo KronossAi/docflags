@@ -1,0 +1,69 @@
+spec:
+  inputs:
+    job-name:
+      default: docflags
+      regex: '^[a-zA-Z0-9][a-zA-Z0-9_-]*$'
+    stage:
+      default: test
+    preset:
+      description: 'Exact CLI catalog, e.g. helm-3.17.3 (choose the supported release in your docs).'
+    path:
+      default: .
+      description: 'File or directory in the checked-out project.'
+---
+'$[[ inputs.job-name ]]':
+  stage: $[[ inputs.stage ]]
+  image: python:3.12-slim
+  variables:
+    DOCFLAGS_PRESET: '$[[ inputs.preset ]]'
+    DOCFLAGS_PATH: '$[[ inputs.path ]]'
+  script:
+    - |
+      printf '%s\n' 'docflags==1.3.0 --hash=sha256:9c074202a0342849ee28a74c80450fd0aacf486715cfae7988d58c308c39dee7' > /tmp/docflags-requirements.txt
+      python -m pip install --only-binary=:all: --require-hashes --no-deps -r /tmp/docflags-requirements.txt
+      status=0
+      python -m docflags audit --root . --workspace-root . --preset "$DOCFLAGS_PRESET" --shell-mode structured --require-match --format json -- "$DOCFLAGS_PATH" > docflags-audit.json || status=$?
+      if [ "$status" -eq 2 ]; then
+        echo 'DocFlags could not validate the requested scope (configuration or coverage failure).' >&2
+      elif [ "$status" -gt 2 ]; then
+        exit "$status"
+      fi
+      if [ -s docflags-audit.json ]; then
+        python - <<'PY'
+      import json
+      from pathlib import Path, PurePosixPath
+
+      data = json.loads(Path('docflags-audit.json').read_text(encoding='utf-8'))
+      if data['schema_version'] != 1:
+          raise ValueError('Unsupported DocFlags audit schema')
+      issues = []
+      for item in data['findings']:
+          path = item['file']
+          line = item.get('flag_line') or item['line']
+          if PurePosixPath(path).is_absolute() or path.startswith('./') or '..' in PurePosixPath(path).parts:
+              raise ValueError('Expected a project-relative path')
+          if not isinstance(line, int) or line < 1:
+              raise ValueError('Expected a positive line number')
+          message = f"{item['command']}: unknown option {item['flag']}"
+          if item.get('guidance'):
+              message += ' — ' + item['guidance']
+          issues.append({
+              'description': message,
+              'check_name': 'docflags/unknown-cli-option',
+              'fingerprint': item['fingerprint'],
+              'severity': 'major',
+              'location': {'path': path, 'lines': {'begin': line}},
+          })
+      Path('gl-code-quality-report.json').write_text(json.dumps(issues, ensure_ascii=False), encoding='utf-8')
+      for failure in data['checks']['failures']:
+          print(f'DocFlags coverage: {failure}')
+      PY
+      fi
+      exit "$status"
+  artifacts:
+    when: always
+    paths:
+      - docflags-audit.json
+      - gl-code-quality-report.json
+    reports:
+      codequality: gl-code-quality-report.json

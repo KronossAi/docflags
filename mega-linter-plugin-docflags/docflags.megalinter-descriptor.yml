@@ -1,0 +1,44 @@
+---
+descriptor_id: DOCFLAGS
+descriptor_type: format
+descriptor_flavors:
+  - all_flavors
+file_extensions:
+  - ".md"
+  - ".mdx"
+  - ".rst"
+  - ".rest"
+  - ".adoc"
+  - ".asciidoc"
+lint_all_files: true
+linters:
+  - linter_name: docflags
+    name: DOCFLAGS_DOCFLAGS
+    linter_url: https://github.com/KronossAi/docflags
+    linter_repo: https://github.com/KronossAi/docflags
+    linter_spdx_license: MIT
+    linter_rules_configuration_url: https://github.com/KronossAi/docflags/blob/v1.3.0/docs/project-config.md
+    cli_executable: /opt/docflags-1.3.0/bin/docflags
+    cli_version_arg_name: --version
+    cli_help_arg_name: --help
+    cli_lint_mode: project
+    supported_cli_lint_modes:
+      - project
+    cli_lint_extra_args:
+      - check
+      - --config
+      - .docflags.json
+      - --workspace-root
+      - .
+      - --format
+      - markdown
+    cli_lint_errors_count: regex_number
+    cli_lint_errors_regex: '(?m)^\d+ findings: (\d+) new, \d+ baselined\.$'
+    examples:
+      - docflags check --config .docflags.json --workspace-root . --format markdown
+    install:
+      dockerfile:
+        - >-
+          RUN python3 -m venv /opt/docflags-1.3.0
+          && printf '%s\n' 'docflags==1.3.0 --hash=sha256:9c074202a0342849ee28a74c80450fd0aacf486715cfae7988d58c308c39dee7' > /opt/docflags-1.3.0/requirements.txt
+          && /opt/docflags-1.3.0/bin/python -m pip install --no-deps --only-binary=:all: --require-hashes -r /opt/docflags-1.3.0/requirements.txt
