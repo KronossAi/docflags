@@ -34,6 +34,7 @@ ENABLE_LINTERS:
   - DOCFLAGS_DOCFLAGS
 VALIDATE_ALL_CODEBASE: true
 LOG_LEVEL: DEBUG
+REPORT_OUTPUT_FOLDER: /tmp/megalinter-docflags-reports
 YAML
   rc=0
   docker run --rm -v "$dir:/tmp/lint" -e DEFAULT_WORKSPACE=/tmp/lint "$image" > "$workspace/$scenario.log" 2>&1 || rc=$?
@@ -48,4 +49,5 @@ YAML
     gate) grep -F 'Coverage gates:' "$workspace/$scenario.log"; grep -F '1 uncatalogued' "$workspace/$scenario.log" ;;
     missing) grep -F 'docflags check:' "$workspace/$scenario.log" ;;
   esac
+  echo "PASS: $scenario"
 done
