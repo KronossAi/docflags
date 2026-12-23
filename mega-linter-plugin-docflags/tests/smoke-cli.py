@@ -44,3 +44,28 @@ for name, (example, status, expected, count) in cases.items():
         match = re.search(linter["cli_lint_errors_regex"], result.stdout)
         assert (int(match[1]) if match else None) == count, (name, result.stdout)
         print(f"PASS {name}: exit {status}, matching new findings {count}")
+
+# Check the actual SARIF CLI invoked by MegaLinter, including repeated --format.
+with tempfile.TemporaryDirectory() as work:
+    root = Path(work)
+    (root / "README.md").write_text("# Fixture\n\n```sh\nhelm install --name sample ./chart\n```\n")
+    (root / ".docflags.json").write_text(json.dumps({
+        "schema": "docflags-project/v1",
+        "presets": ["helm-3.17.3"],
+        "paths": ["README.md"],
+        "shell_mode": "structured",
+    }))
+    result = subprocess.run(
+        executable + linter["cli_lint_extra_args"] + linter["cli_sarif_args"], cwd=root,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    assert result.returncode == 1, result.stderr
+    report = json.loads(result.stdout)
+    assert report["version"] == "2.1.0", report
+    findings = [item for run in report["runs"] for item in run["results"]]
+    assert len(findings) == 1, findings
+    assert "--name" in findings[0]["message"]["text"], findings
+    location = findings[0]["locations"][0]["physicalLocation"]
+    assert location["artifactLocation"]["uri"] == "README.md", findings
+    assert location["region"]["startLine"] == 4, findings
+    print("PASS sarif: exit 1, 1 finding at README.md:4")

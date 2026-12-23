@@ -32,10 +32,31 @@ linters:
       - .
       - --format
       - markdown
+    can_output_sarif: true
+    cli_sarif_args:
+      - --format
+      - sarif
     cli_lint_errors_count: regex_number
     cli_lint_errors_regex: '(?m)^\d+ findings: (\d+) new, \d+ baselined\.$'
     examples:
       - docflags check --config .docflags.json --workspace-root . --format markdown
+    native_install:
+      method: pip
+      packages:
+        - docflags==1.3.0
+      requires:
+        - runtime: python
+          version: ">=3.10"
+      platforms:
+        - linux/amd64
+        - linux/arm64
+        - darwin/amd64
+        - darwin/arm64
+        - windows/amd64
+      linter_overrides:
+        cli_executable: docflags
+        cli_executable_version: docflags
+        cli_executable_help: docflags
     install:
       dockerfile:
         - >-
