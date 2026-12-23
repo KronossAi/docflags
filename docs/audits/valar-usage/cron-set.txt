@@ -1,0 +1,13 @@
+Usage:
+  valar cron set name [timespec] [flags]
+
+Flags:
+      --path string       The service path to send a request to
+      --payload string    The body payload to send in a request
+      --enabled count     Enables the specified schedule
+      --disabled count    Disables the specified schedule
+  -h, --help             help for set
+
+Global Flags:
+      --json   Print results as JSON
+  -s, --service string   The service to manage cron schedules for

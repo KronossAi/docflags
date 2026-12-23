@@ -1,0 +1,9 @@
+Usage:
+  valar builds status [buildid] [flags]
+
+Flags:
+  -h, --help   help for status
+
+Global Flags:
+      --json   Print results as JSON
+  -s, --service string   The service to act on
