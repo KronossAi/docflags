@@ -3,7 +3,7 @@ set -euo pipefail
 plugin_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 workspace="$(mktemp -d)"
 trap 'rm -rf "$workspace"' EXIT
-image=oxsecurity/megalinter:v10.2.0
+image=ghcr.io/oxsecurity/megalinter:v10.2.0@sha256:408913d5de428a7a8a82a6dc9693d54dd213c87b4feac997c9288803227a3820
 for scenario in good bad unmatched gate missing; do
   dir="$workspace/$scenario"
   mkdir -p "$dir/mega-linter-plugin-docflags"
