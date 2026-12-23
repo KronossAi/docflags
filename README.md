@@ -39,7 +39,7 @@ To test local changes, install a reviewed checkout with `python -m pip install .
 | ripgrep | 15.2.0 | 1 |
 | Terraform | 1.11.4 | 24 |
 
-**501 versioned command-prefix entries across 14 presets**, including explicitly attested invocation aliases (for example `python -m pip` and `docker compose`). These are not 466 distinct tools or subcommands. The exact inventory and source references are available through `docflags --list-presets --format json`, and in the [preset evidence](fixtures/presets/README.md).
+**501 versioned command-prefix entries across 14 presets**, including explicitly attested invocation aliases (for example `python -m pip` and `docker compose`). These entries are not 501 distinct tools or subcommands. The exact inventory and source references are available through `docflags --list-presets --format json`, and in the [preset evidence](fixtures/presets/README.md).
 
 Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. [Supported document formats and limitations](docs/document-formats.md).
 
@@ -112,6 +112,10 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 - **Editor**: experimental VS Code integration with precise diagnostics, workspace trust boundaries and optional checking on save. [Installation and configuration](docs/integrations.md).
 - **Pre-commit**: the project hook checks staged, in-scope documentation through the same configuration. [Pre-commit integration](docs/integrations.md).
 - **Browser**: the playground loads a version- and checksum-verified wheel in Pyodide and keeps pasted documentation local. [Playground build and tests](docs/playground-build.md).
+
+## Complement your existing documentation checks
+
+Markdown style, link validity and shell syntax are not CLI-option compatibility. The [reproducible five-fixture comparison](examples/linter-comparison/README.md) shows three stale CLI options detected by DocFlags while style, link and syntax checks pass, and separate controls where those other tools catch their own categories. All five outcomes were tested with the public 1.3.0 release; no documented examples were executed.
 
 ## Why trust the results?
 

@@ -1,0 +1,142 @@
+{
+  "stale.md": {
+    "markdownlint": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "markdown-link-check": {
+      "status": 0,
+      "stdout": "\nFILE: fixtures/stale.md\n  [\u2713] reference.md\n\n  1 link checked.\n",
+      "stderr": ""
+    },
+    "docflags": {
+      "status": 1,
+      "stdout": "{\n  \"matched_examples\": 3,\n  \"findings\": [\n    {\n      \"file\": \"fixtures/stale.md\",\n      \"line\": 8,\n      \"command\": \"kubectl run\",\n      \"flag\": \"--generator\",\n      \"suggestion\": null,\n      \"flag_line\": 8,\n      \"column\": 34,\n      \"end_column\": 45,\n      \"guidance\": \"kubectl run creates a Pod in this version. Remove the obsolete generator only if a Pod is intended; otherwise choose the appropriate resource command or manifest.\",\n      \"reference\": \"https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_run/\"\n    },\n    {\n      \"file\": \"fixtures/stale.md\",\n      \"line\": 12,\n      \"command\": \"gh pr list\",\n      \"flag\": \"--reviewer\",\n      \"suggestion\": null,\n      \"flag_line\": 12,\n      \"column\": 12,\n      \"end_column\": 22,\n      \"guidance\": \"Use --search with review-requested:USERNAME for outstanding review requests, or reviewed-by:USERNAME for completed reviews. Choose the qualifier that matches the intended filter.\",\n      \"reference\": \"https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/list/list.go\"\n    },\n    {\n      \"file\": \"fixtures/stale.md\",\n      \"line\": 16,\n      \"command\": \"helm install\",\n      \"flag\": \"--name\",\n      \"suggestion\": null,\n      \"flag_line\": 16,\n      \"column\": 14,\n      \"end_column\": 20,\n      \"guidance\": \"Helm 3 expects the release name as a positional argument before the chart: helm install RELEASE CHART. Review the existing name and chart; do not blindly delete the option.\",\n      \"reference\": \"https://github.com/helm/helm/blob/v3.17.3/cmd/helm/install.go\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    "bash -n": [
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "corrected.md": {
+    "markdownlint": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "markdown-link-check": {
+      "status": 0,
+      "stdout": "\nFILE: fixtures/corrected.md\n  [\u2713] reference.md\n\n  1 link checked.\n",
+      "stderr": ""
+    },
+    "docflags": {
+      "status": 0,
+      "stdout": "{\n  \"matched_examples\": 3,\n  \"findings\": []\n}\n",
+      "stderr": ""
+    },
+    "bash -n": [
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "broken-style.md": {
+    "markdownlint": {
+      "status": 1,
+      "stdout": "",
+      "stderr": "fixtures/broken-style.md:5 error MD001/heading-increment Heading levels should only increment by one level at a time [Expected: h2; Actual: h3]\n"
+    },
+    "markdown-link-check": {
+      "status": 0,
+      "stdout": "\nFILE: fixtures/broken-style.md\n  [\u2713] reference.md\n\n  1 link checked.\n",
+      "stderr": ""
+    },
+    "docflags": {
+      "status": 0,
+      "stdout": "{\n  \"matched_examples\": 1,\n  \"findings\": []\n}\n",
+      "stderr": ""
+    },
+    "bash -n": [
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "broken-link.md": {
+    "markdownlint": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "markdown-link-check": {
+      "status": 1,
+      "stdout": "\nFILE: fixtures/broken-link.md\n  [\u2716] does-not-exist.md\n\n  1 link checked.\n  [\u2716] does-not-exist.md \u2192 Status: 400\n",
+      "stderr": "\n  ERROR: 1 dead link found!\n"
+    },
+    "docflags": {
+      "status": 0,
+      "stdout": "{\n  \"matched_examples\": 1,\n  \"findings\": []\n}\n",
+      "stderr": ""
+    },
+    "bash -n": [
+      {
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "broken-shell.md": {
+    "markdownlint": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "markdown-link-check": {
+      "status": 0,
+      "stdout": "\nFILE: fixtures/broken-shell.md\n  [\u2713] reference.md\n\n  1 link checked.\n",
+      "stderr": ""
+    },
+    "docflags": {
+      "status": 2,
+      "stdout": "",
+      "stderr": "docflags: no supported example matched the catalog\n"
+    },
+    "bash -n": [
+      {
+        "status": 2,
+        "stdout": "",
+        "stderr": "bash: line 1: unexpected EOF while looking for matching `\"'\n"
+      }
+    ]
+  }
+}
