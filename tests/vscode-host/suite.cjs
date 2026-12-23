@@ -22,7 +22,7 @@ async function run() {
   const extension = vscode.extensions.getExtension(extensionId);
   // VS Code can omit disabled extensions from the restricted host's API.
   if (mode === 'trusted') assert(extension, 'installed VSIX not found');
-  if (extension) assert.equal(extension.packageJSON.version, '0.1.0');
+  if (extension) assert.equal(extension.packageJSON.version, process.env.DOCFLAGS_TEST_EXTENSION_VERSION || '0.1.0');
   assert.equal(vscode.workspace.isTrusted, mode === 'trusted');
   const flagFile = 'known;touch MARKDOWN_INJECTION_SENTINEL;.md';
   const uri = vscode.Uri.joinPath(root, flagFile);
