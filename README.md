@@ -8,7 +8,9 @@ CLI options change. A README may be perfectly formatted and still tell users to 
 
 For example, `kubectl run --generator=run-pod/v1` belongs to older kubectl versions. DocFlags can locate that option when migrating to kubectl 1.35 and explain why the intended resource matters before changing the example.
 
-[Try the browser playground](https://kronossai.github.io/docflags/) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags)
+[Try the browser playground](https://kronossai.github.io/docflags/) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags)
+
+**Maintain a repository with CLI examples?** [Try a failing and passing check in about a minute, then opt in to a pilot](docs/tutorials/check-cli-flags-in-github-actions.md).
 
 > The browser playground reports the engine version actually loaded. Check that the selected version matches your local CLI and documentation.
 
@@ -109,7 +111,7 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 ## Use DocFlags in development tools
 
 - **MCP**: six bounded, read-only stdio tools for AI assistants, including version comparison, document checking and deprecation review. `uvx --from 'docflags[mcp]' docflags --mcp` starts the published package; pin a reviewed version, or install the current checkout with its `mcp` extra. [MCP setup](docs/mcp.md). Registry listing enables discovery, not automatic installation.
-- **Editor**: experimental VS Code integration with precise diagnostics, workspace trust boundaries and optional checking on save. [Installation and configuration](docs/integrations.md).
+- **Editor**: experimental VS Code integration with precise diagnostics, workspace trust boundaries and optional checking on save. [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags) · [Installation and configuration](docs/integrations.md).
 - **Pre-commit**: the project hook checks staged, in-scope documentation through the same configuration. [Pre-commit integration](docs/integrations.md).
 - **Browser**: the playground loads a version- and checksum-verified wheel in Pyodide and keeps pasted documentation local. [Playground build and tests](docs/playground-build.md).
 
