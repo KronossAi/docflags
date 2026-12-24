@@ -8,7 +8,7 @@ CLI options change. A README may be perfectly formatted and still tell users to 
 
 ## Try it in your browser — no installation
 
-**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.3.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation and select the CLI version it targets. Nothing from your document is uploaded or executed.
+**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.4.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation and select the CLI version it targets. Nothing from your document is uploaded or executed.
 
 | Outdated for Helm 3.17.3 | Corrected |
 | --- | --- |
@@ -31,7 +31,7 @@ Choose the preset for the documentation you actually maintain (`python -m docfla
 
 **Maintaining a public repository?** [Ask for setup help or share a pilot result](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml). The browser also generates a copyable local command and version-pinned CI workflow for simple Markdown checks.
 
-To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid. The browser currently uses the separately verified 1.3.0 wheel; the 1.4.0 CLI adds opt-in bracketed usage declarations.
+To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid. The browser also supports DocFlags 1.4.0’s opt-in bracketed usage declarations, separately from invocation checks.
 
 ## What can DocFlags check?
 

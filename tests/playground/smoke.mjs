@@ -10,10 +10,26 @@ const doc=fixture(),el=id=>doc.getElementById(id);let copied;
 await wirePlayground(doc,{loadEngine:async()=>({engine:py,metadata}),clipboard:{writeText:async text=>{copied=text;}}});
 assert.equal(el('source').value,'helm-3.17.3');assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,1);assert.match(el('result').textContent,/--name/);
 el('good').onclick();assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,0);
-if(metadata.version==='1.3.0') {await el('copy-workflow').onclick();assert.match(copied,/preset: helm-3.17.3/);assert.match(copied,/persist-credentials: false/);}
+if(['1.3.0','1.4.0'].includes(metadata.version)) {await el('copy-workflow').onclick();assert.match(copied,/preset: helm-3.17.3/);assert.match(copied,/persist-credentials: false/);}
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
+
+if(metadata.version==='1.4.0'){
+ el('mode').value='usage';el('mode').onchange();
+ // Each preset's real usage sample must match and identify one obsolete flag,
+ // and its corrected sample must retain coverage with zero findings.
+ for(const preset of metadata.presets){
+  el('source').value=preset.name;el('source').onchange();el('bad').onclick();
+  assert.equal(el('matched').textContent,1,preset.name+' bad usage match');assert.equal(el('findings').textContent,1,preset.name+' bad usage finding');
+  el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
+ }
+ await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,/3a9836c8a25ff95b904fbbdac2238264f77293eb/);
+ const mixed=runCheck(py,{mode:'usage',format:'markdown',source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});
+ assert.equal(mixed.matched,0);
+ console.log('all 14 bracketed usage sample pairs pass with the published WASM engine');
+}
+
 const base={mode:'lint',format:'markdown',source:'gh-2.108.0',target:'gh-2.108.0',strict:false,prompts:false,variables:false};
 let r=runCheck(py,{...base,document:'```bash\ngh pr list \\\n  --reviewers\n```'});assert.equal(r.finding_count,1);assert.equal(r.findings[0].flag_line,3);assert.equal(r.findings[0].column,3);
 r=runCheck(py,{...base,document:'```bash\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);

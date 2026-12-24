@@ -25,11 +25,11 @@ test('a catalog match with no deprecation rules is not classed as a clean review
 
 test('first visit automatically runs the broken sample and corrected example runs in one click',async()=>{
  const doc=fixture(),el=id=>doc.getElementById(id);let samples=[],copied=[];
- const released={version:'1.3.0',presets:[...metadata.presets,{name:'helm-3.17.3',commands:['helm install'],review_commands:[]}]};
- await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),check:(_engine,p)=>{samples.push(p);const bad=p.document.includes('--name');return {matched:1,scope:1,finding_count:bad?1:0,findings:bad?[{line:2,command:'helm install',flag:'--name'}]:[]};},clipboard:{writeText:async text=>{copied.push(text);}}});
+ const released={version:'1.4.0',presets:[...metadata.presets,{name:'helm-3.17.3',commands:['helm install'],review_commands:[]}]};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),check:(_engine,p)=>{samples.push(p);const bad=/--name(?:\s|\])/.test(p.document);return {matched:1,scope:1,finding_count:bad?1:0,findings:bad?[{line:2,command:'helm install',flag:'--name'}]:[]};},clipboard:{writeText:async text=>{copied.push(text);}}});
  assert.equal(el('source').value,'helm-3.17.3');assert.equal(samples.length,1);assert.match(el('quick-status').textContent,/1 finding/);
  assert.equal(el('starter-panel').hidden,false);assert.match(el('starter-cli').textContent,/--preset helm-3.17.3/);
- await el('copy-cli').onclick();await el('copy-workflow').onclick();assert.equal(copied.length,2);assert.match(copied[1],/preset: helm-3.17.3/);
+ await el('copy-cli').onclick();await el('copy-workflow').onclick();assert.equal(copied.length,2);assert.match(copied[1],/preset: helm-3.17.3/);assert.match(copied[0],/docflags==1.4.0/);assert.match(copied[1],/3a9836c8a25ff95b904fbbdac2238264f77293eb # v1.4.0/);
  el('good').onclick();assert.equal(samples.length,2);assert.match(el('quick-status').textContent,/0 findings/);
  el('document').value='my own private text';el('document').oninput();assert.equal(samples.length,2);assert.match(el('quick-status').textContent,/Not checked/);
  el('source').value='gh-2.108.0';el('source').onchange();assert.equal(el('document').value,'my own private text');assert.match(el('starter-cli').textContent,/--preset gh-2.108.0/);assert(!el('starter-cli').textContent.includes('my own private text'));
@@ -39,6 +39,8 @@ test('preset query is validated against available catalogs; starter rejects unre
  const doc=fixture(),el=id=>doc.getElementById(id);await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:{...metadata,version:'1.3.0'}}),search:'?preset=terraform-1.11.4',check:()=>({matched:1,scope:1,finding_count:0,findings:[]})});
  assert.equal(el('source').value,'terraform-1.11.4');assert.match(el('starter-cli').textContent,/terraform-1.11.4/);
  assert.equal(starterSnippets('gh-2.108.0','1.3.0.dev1'),null);
+ assert.equal(starterSnippets('gh-2.108.0','1.3.0','usage'),null);
+ assert.equal(starterSnippets('gh-2.108.0','1.4.0','usage\nrun: bad'),null);
  assert.equal(starterSnippets('gh-2.108.0\nrun: bad','1.3.0'),null);
  const invalid=fixture();await wirePlayground(invalid,{loadEngine:async()=>({engine:{},metadata}),search:'?preset=bogus',check:()=>({matched:0,scope:0,finding_count:0,findings:[]})});
  assert.equal(invalid.getElementById('source').value,'gh-2.108.0');assert.equal(invalid.getElementById('starter-panel').hidden,true);
@@ -46,4 +48,17 @@ test('preset query is validated against available catalogs; starter rejects unre
 test('engine load failure remains actionable without falsely reporting a result',async()=>{
  const doc=fixture();await wirePlayground(doc,{loadEngine:async()=>{throw Error('offline');},check:()=>{throw Error('must not run');}});
  assert.match(doc.getElementById('quick-status').textContent,/unavailable/);assert.equal(doc.getElementById('run').disabled,true);
+});
+
+test('usage mode preserves text, generates exact release starter and runs bracketed samples',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);let last,copied;
+ const released={version:'1.4.0',presets:[...metadata.presets,{name:'helm-3.17.3',commands:['helm install'],review_commands:[]}]};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),check:(_engine,p)=>{last=p;const bad=/--name(?:\s|\])/.test(p.document);return {matched:1,scope:1,finding_count:bad?1:0,findings:bad?[{line:2,command:'helm install',flag:'--name'}]:[]};},clipboard:{writeText:async text=>{copied=text;}}});
+ el('document').value='my exact text';el('document').oninput();el('mode').value='usage';el('mode').onchange();
+ assert.equal(el('document').value,'my exact text');assert.equal(el('strict').disabled,false);assert.equal(el('variables').disabled,true);
+ assert.match(el('starter-cli').textContent,/docflags==1.4.0/);assert.match(el('starter-cli').textContent,/--shell-mode usage/);
+ await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,/3a9836c8a25ff95b904fbbdac2238264f77293eb/);
+ el('bad').onclick();assert.equal(last.mode,'usage');assert.match(last.document,/\[--name release\]/);assert.equal(el('findings').textContent,1);
+ el('good').onclick();assert.match(last.document,/\[--namespace namespace\]/);assert.equal(el('findings').textContent,0);
+ el('mode').value='lint';el('mode').onchange();assert.equal(el('variables').disabled,false);
 });

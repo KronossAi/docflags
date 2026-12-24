@@ -33,7 +33,7 @@ with zipfile.ZipFile(io.BytesIO(bytes(_df_wheel_bytes.to_py()))) as _df_zip:
 }
 export function runCheck(py, params){
   if(typeof params.document!=='string'||params.document.length>MAX_INPUT)throw Error('Please use at most 50,000 characters.');
-  if(!['lint','migration','review'].includes(params.mode)||!['markdown','rst','asciidoc'].includes(params.format))throw Error('Invalid check mode.');
+  if(!['lint','usage','migration','review'].includes(params.mode)||!['markdown','rst','asciidoc'].includes(params.format))throw Error('Invalid check mode.');
   py.globals.set('_df_text',params.document);py.globals.set('_df_settings',JSON.stringify({...params,document:undefined}));
   try {
     return JSON.parse(py.runPython(`
@@ -45,7 +45,7 @@ from docflags_review import review_document, unified_patch
 
 def _df_check(text,cfg):
     source=load_preset(cfg['source'])
-    args={'shell_mode':'structured','document_format':cfg['format'],'prompted_fences':bool(cfg.get('prompts')),'quoted_variables':bool(cfg.get('variables'))}
+    args={'shell_mode':'usage' if cfg['mode']=='usage' else 'structured','document_format':cfg['format'],'prompted_fences':bool(cfg.get('prompts')),'quoted_variables':bool(cfg.get('variables')) if cfg['mode']!='usage' else False}
     if cfg['mode']=='migration':
         target=load_preset(cfg['target'])
         common=set(source)&set(target)
@@ -86,6 +86,26 @@ const SAMPLES={
  'terraform-1.11.4':['terraform -chdir=infra plan -var-fiel settings.tfvars','terraform -chdir=infra plan -var-file=settings.tfvars'],
  'compose-2.39.4':['docker compose up --file compose.yml','docker compose -f compose.yml up -d']
 };
+const USAGE_SAMPLES={
+ 'gh-2.46.0':['gh ruleset view [--no-parents]','gh ruleset view [--parents=false]'],
+ 'gh-2.108.0':['gh pr list [--reviewer user]','gh pr list [--search query]'],
+ 'kubectl-1.35':['kubectl run [--images image] [name]','kubectl run [--image image] [name]'],
+ 'kubectl-1.29.0':['kubectl get [resource] [--all-namespace]','kubectl get [resource] [--all-namespaces]'],
+ 'kubectl-1.17.17':['kubectl run [--images image] [name]','kubectl run [--image image] [name]'],
+ 'helm-3.17.3':['helm install [--name release] [name] [chart]','helm install [--namespace namespace] [name] [chart]'],
+ 'helm-3.17.2':['helm install [--name release] [name] [chart]','helm install [--namespace namespace] [name] [chart]'],
+ 'docker-27.5.1':['docker ps [--filters status]','docker ps [--filter status]'],
+ 'uv-0.13.15':['uv pip install [--no-dependency] [package]','uv pip install [--no-deps] [package]'],
+ 'ripgrep-15.2.0':['rg [--print0] [pattern]','rg [--null] [pattern]'],
+ 'pip-25.3':['pip install [--only-deps] [package]','pip install [--no-deps] [package]'],
+ 'pip-26.3':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
+ 'terraform-1.11.4':['terraform plan [--var-fiel settings]','terraform plan [--var-file settings]'],
+ 'compose-2.39.4':['docker compose up [--file compose]','docker compose up [--detach]']
+};
+const REVIEWED_RELEASES={
+ '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
+ '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb'
+};
 function wrap(command,format){if(format==='rst')return '.. code-block:: bash\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,bash]\n----\n'+command+'\n----\n';return '```bash\n'+command+'\n```\n';}
 function renderFinding(f){return `Line ${f.flag_line||f.line}${f.column?':'+f.column:''} · ${f.command} · ${f.flag||f.option}${f.kind?': '+f.kind.replaceAll('-',' '):''}${f.suggestion?' (possible fix: '+f.suggestion+')':''}${f.guidance?' · '+f.guidance+' Reference: '+f.reference:''}${f.preview_replacement?' · Preview replacement: '+f.preview_replacement:''}`;}
 
@@ -98,9 +118,9 @@ async function loadBrowserEngine(){
 }
 // Only generate commands for the published, reviewed release. A development
 // playground can still run local checks, but must not advertise unreleased CLI behavior.
-export function starterSnippets(preset,version){
- if(version!=='1.3.0'||!Object.hasOwn(SAMPLES,preset))return null;
- const cli=['python -m pip install --only-binary=:all: docflags==1.3.0','python -m docflags --preset '+preset+' --shell-mode structured --require-match README.md'].join('\n');
+export function starterSnippets(preset,version,shellMode='structured'){
+ if(!Object.hasOwn(REVIEWED_RELEASES,version)||!Object.hasOwn(SAMPLES,preset)||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
+ const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags --preset '+preset+' --shell-mode '+shellMode+' --require-match README.md'].join('\n');
  const workflow=[
   'name: Check CLI examples',
   'on: [pull_request, push]',
@@ -116,11 +136,11 @@ export function starterSnippets(preset,version){
   '      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0',
   "        with:",
   "          python-version: '3.12'",
-  '      - uses: KronossAi/docflags@6299fca98100a2f9b9b0e91e74e3b1c59b3552df # v1.3.0',
+  '      - uses: KronossAi/docflags@'+REVIEWED_RELEASES[version]+' # v'+version,
   '        with:',
   '          preset: '+preset,
   '          files: README.md',
-  '          shell-mode: structured',
+  '          shell-mode: '+shellMode,
   "          require-match: 'true'"
  ].join('\n');
  return {cli,workflow};
@@ -132,17 +152,18 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
  const stale=()=>{clearPatch();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';};
  const copy=async(button,value,label)=>{try{await clipboard.writeText(value);button.textContent='Copied';}catch{button.textContent='Select the text to copy';}if(!value)button.textContent=label;};
  const refreshStarter=()=>{
-  const simple=el('mode').value==='lint'&&el('format').value==='markdown'&&!['strict','prompts','variables'].some(id=>el(id).checked);
-  starter=simple?starterSnippets(el('source').value,metadata.version):null;
+  const mode=el('mode').value,usage=mode==='usage';
+  const simple=['lint','usage'].includes(mode)&&el('format').value==='markdown'&&!['strict','prompts',...(usage?[]:['variables'])].some(id=>el(id).checked);
+  starter=simple?starterSnippets(el('source').value,metadata.version,usage?'usage':'structured'):null;
   el('starter-panel').hidden=!starter;
   el('starter-cli').textContent=starter?.cli||'';
   el('starter-workflow').textContent=starter?.workflow||'';
   el('copy-cli').disabled=!starter;el('copy-workflow').disabled=!starter;
   el('copy-cli').textContent='Copy CLI commands';el('copy-workflow').textContent='Copy workflow';
-  el('starter-notice').textContent=starter?'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':'Choose Markdown, Check options, and turn advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
+  el('starter-notice').textContent=starter?'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':'Choose Markdown and an option or usage check with advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
  };
  const active=()=>{
-  const mode=el('mode').value,migration=mode==='migration',review=mode==='review';el('target-panel').hidden=!migration;el('strict').disabled=mode!=='lint';el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Try the deprecated example':'Try the broken example';
+  const mode=el('mode').value,migration=mode==='migration',review=mode==='review',usage=mode==='usage';el('target-panel').hidden=!migration;el('strict').disabled=!['lint','usage'].includes(mode);el('variables').disabled=usage;el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Try the deprecated example':'Try the broken example';
   const s=metadata.presets.find(p=>p.name===el('source').value);const set=new Set(s?.commands||[]);
   for(const option of el('target').options){const target=metadata.presets.find(p=>p.name===option.value);option.disabled=!!migration&&!target?.commands.some(command=>set.has(command));}
   if(migration&&(el('target').selectedOptions[0]?.disabled||el('target').value===el('source').value)){const options=Array.from(el('target').options).filter(o=>!o.disabled);const available=options.find(o=>o.value!==el('source').value)||options[0];if(available)el('target').value=available.value;}
@@ -157,7 +178,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   if(p.mode==='review'&&r.patch){result.textContent+='\n\nStatic patch preview ('+r.preview_edits+' edits; no files changed)'+(r.patch_truncated?' — truncated, use the local CLI':'')+':\n'+r.patch;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
  }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';}};
  const sample=good=>{
-  const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=SAMPLES[source];
+  const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=mode==='usage'?USAGE_SAMPLES[source]:SAMPLES[source];
   if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];
   if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];
   if(mode==='review'&&source==='docker-27.5.1')examples=['docker update --kernel-memory 32m sample','docker update --memory 128m sample'];
@@ -165,7 +186,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];
   const command=examples?.[good?1:0]||((metadata.presets.find(p=>p.name===source)?.commands[0]||'')+(good?'':' --example-invalid-option'));
   el('document').value=wrap(command,el('format').value);
-  el('sample-explanation').textContent=mode==='lint'&&source==='helm-3.17.3'?'Helm 3 expects a release name before the chart. The old --name flag is not accepted. The correction moves the same name into the first positional argument.':'This is a built-in illustration for '+source+'. No command runs.';
+  el('sample-explanation').textContent=mode==='usage'?'This bracketed example declares CLI syntax; it is not an executable invocation. The corrected example shows supported option names for the selected version.':mode==='lint'&&source==='helm-3.17.3'?'Helm 3 expects a release name before the chart. The old --name flag is not accepted. The correction moves the same name into the first positional argument.':'This is a built-in illustration for '+source+'. No command runs.';
   active();run();
  };
  try{
