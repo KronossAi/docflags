@@ -1,18 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {wirePlayground} from '../../docs/playground.mjs';
+import {wirePlayground,starterSnippets} from '../../docs/playground.mjs';
 
 // A deliberately small DOM fixture tests control wiring without claiming a
 // full visual browser check. The engine is exercised separately in WASM.
-function fixture(){
- const nodes=new Map();
- const make=()=>({value:'',checked:false,disabled:true,hidden:false,textContent:'',options:[],
-   get selectedOptions(){return this.options.filter(x=>x.value===this.value);},
-   replaceChildren(){this.options=[];},append(x){this.options.push(x);}});
- for(const id of ['mode','format','source','target','strict','prompts','variables','bad','good','document','run','result','target-panel','coverage','engine-version','matched','findings','scope','copy-patch','match-label','scope-label'])nodes.set(id,make());
- nodes.get('mode').value='lint';nodes.get('format').value='markdown';
- return {getElementById:id=>nodes.get(id),createElement:()=>make()};
-}
+import {fixture} from './dom-fixture.mjs';
 const metadata={version:'1.3.0.dev0',presets:[{name:'gh-2.108.0',commands:['gh repo list','gh pr list'],review_commands:['gh repo list']},{name:'gh-2.46.0',commands:['gh pr list'],review_commands:[]},{name:'terraform-1.11.4',commands:['terraform plan'],review_commands:[]}]};
 
 test('changing format, version or mode preserves pasted text and clears stale results',async()=>{
@@ -29,4 +21,29 @@ test('changing format, version or mode preserves pasted text and clears stale re
 test('a catalog match with no deprecation rules is not classed as a clean review',async()=>{
  const doc=fixture(),el=id=>doc.getElementById(id);await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata}),check:()=>({matched:0,matched_examples:1,scope:0,finding_count:0,findings:[]})});
  el('mode').value='review';el('mode').onchange();el('source').value='terraform-1.11.4';el('source').onchange();el('run').onclick();assert.match(el('result').textContent,/not a clean review/);assert.equal(el('copy-patch').hidden,true);
+});
+
+test('first visit automatically runs the broken sample and corrected example runs in one click',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);let samples=[],copied=[];
+ const released={version:'1.3.0',presets:[...metadata.presets,{name:'helm-3.17.3',commands:['helm install'],review_commands:[]}]};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),check:(_engine,p)=>{samples.push(p);const bad=p.document.includes('--name');return {matched:1,scope:1,finding_count:bad?1:0,findings:bad?[{line:2,command:'helm install',flag:'--name'}]:[]};},clipboard:{writeText:async text=>{copied.push(text);}}});
+ assert.equal(el('source').value,'helm-3.17.3');assert.equal(samples.length,1);assert.match(el('quick-status').textContent,/1 finding/);
+ assert.equal(el('starter-panel').hidden,false);assert.match(el('starter-cli').textContent,/--preset helm-3.17.3/);
+ await el('copy-cli').onclick();await el('copy-workflow').onclick();assert.equal(copied.length,2);assert.match(copied[1],/preset: helm-3.17.3/);
+ el('good').onclick();assert.equal(samples.length,2);assert.match(el('quick-status').textContent,/0 findings/);
+ el('document').value='my own private text';el('document').oninput();assert.equal(samples.length,2);assert.match(el('quick-status').textContent,/Not checked/);
+ el('source').value='gh-2.108.0';el('source').onchange();assert.equal(el('document').value,'my own private text');assert.match(el('starter-cli').textContent,/--preset gh-2.108.0/);assert(!el('starter-cli').textContent.includes('my own private text'));
+ el('strict').checked=true;el('strict').onchange();assert.equal(el('starter-panel').hidden,true);assert.equal(el('copy-workflow').disabled,true);
+});
+test('preset query is validated against available catalogs; starter rejects unreviewed releases and injection',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:{...metadata,version:'1.3.0'}}),search:'?preset=terraform-1.11.4',check:()=>({matched:1,scope:1,finding_count:0,findings:[]})});
+ assert.equal(el('source').value,'terraform-1.11.4');assert.match(el('starter-cli').textContent,/terraform-1.11.4/);
+ assert.equal(starterSnippets('gh-2.108.0','1.3.0.dev1'),null);
+ assert.equal(starterSnippets('gh-2.108.0\nrun: bad','1.3.0'),null);
+ const invalid=fixture();await wirePlayground(invalid,{loadEngine:async()=>({engine:{},metadata}),search:'?preset=bogus',check:()=>({matched:0,scope:0,finding_count:0,findings:[]})});
+ assert.equal(invalid.getElementById('source').value,'gh-2.108.0');assert.equal(invalid.getElementById('starter-panel').hidden,true);
+});
+test('engine load failure remains actionable without falsely reporting a result',async()=>{
+ const doc=fixture();await wirePlayground(doc,{loadEngine:async()=>{throw Error('offline');},check:()=>{throw Error('must not run');}});
+ assert.match(doc.getElementById('quick-status').textContent,/unavailable/);assert.equal(doc.getElementById('run').disabled,true);
 });

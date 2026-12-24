@@ -2,7 +2,11 @@
 
 A perfectly formatted README can still contain a command that fails when a user copies it. DocFlags checks the options in fenced CLI examples against versioned help snapshots, without executing the examples, contacting services or requiring the target CLI to be installed.
 
-## Try it in about a minute
+## Try the interactive example first
+
+[Open the Helm example in your browser](https://kronossai.github.io/docflags/?preset=helm-3.17.3). The verified engine checks it automatically. Select **Try the corrected example** to compare zero findings against the matched scope, then copy the starter CLI commands or CI workflow.
+
+## Try it locally in about a minute
 
 On Linux or macOS with Python 3.10+ and a shell, use a fresh temporary directory. The deliberately incompatible example targets Helm **3.17.3**; no cluster, chart or Helm installation is needed.
 
@@ -24,6 +28,28 @@ docflags --preset helm-3.17.3 --require-match --format json README.md
 
 Expected: exit **0**, `matched_examples: 1`, `findings: []`. This is a deliberately selected example, not a newly reported upstream defect. In our [reproducible comparison](../../examples/linter-comparison), Markdown style, local link and Bash grammar checks passed all three stale-option examples, while DocFlags detected all three. Keep those complementary checks: DocFlags does a different job.
 
+### Windows PowerShell (no activation required)
+
+Use a fresh scratch directory with Python 3.10+ installed. The commands create an isolated environment; they do not execute the Helm examples.
+
+~~~~powershell
+$demo = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $demo | Out-Null
+Set-Location $demo
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: docflags==1.3.0
+@'
+# Install
+
+```bash
+helm install --name sample ./chart
+```
+'@ | Set-Content -Encoding utf8 README.md
+.\.venv\Scripts\python.exe -m docflags --preset helm-3.17.3 --require-match --format json README.md
+~~~~
+
+Expect exit 1 and one finding. Replace the stale line with `helm install sample ./chart`, then repeat the last command; expect exit 0 and one match. This provides a PowerShell setup for review; the exact Windows shell commands have not been tested on Windows. The same published wheel and Python module invocation are tested on Linux.
+
 ## Add it to your project
 
 If your documentation targets Helm 3.17.3 and your `README.md` contains supported Helm examples, the following complete `.github/workflows/docflags.yml` workflow uses the same preset. For other tools, run `docflags --list-presets` and select the catalog matching the documented version. Repeat `--preset` locally or provide one preset per line in the workflow. Edit the paths to fit your repository.
@@ -38,6 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'

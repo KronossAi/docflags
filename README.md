@@ -6,26 +6,32 @@
 
 CLI options change. A README may be perfectly formatted and still tell users to run a command that no longer exists. DocFlags checks documented options against **explicitly selected CLI versions**, without running the examples, contacting the CLI's services, or requiring credentials.
 
-For example, `kubectl run --generator=run-pod/v1` belongs to older kubectl versions. DocFlags can locate that option when migrating to kubectl 1.35 and explain why the intended resource matters before changing the example.
+## Try it in your browser — no installation
 
-[Try the browser playground](https://kronossai.github.io/docflags/) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags)
+**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.3.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation and select the CLI version it targets. Nothing from your document is uploaded or executed.
 
-**Maintain a repository with CLI examples?** [Try a failing and passing check in about a minute](docs/tutorials/check-cli-flags-in-github-actions.md), then [join the opt-in pilot](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml).
+| Outdated for Helm 3.17.3 | Corrected |
+| --- | --- |
+| `helm install --name sample ./chart` | `helm install sample ./chart` |
 
-> The browser playground reports the engine version actually loaded. Check that the selected version matches your local CLI and documentation.
+The release name is positional in Helm 3; [upstream source](https://github.com/helm/helm/blob/v3.17.3/cmd/helm/install.go). A clean match is not proof of runtime success.
 
-## Quick start
+## Run on your own README
 
-Python 3.10+; the core Python CLI has no runtime dependencies.
+Python 3.10+; use an activated virtual environment. From a repository with Helm 3.17.3 examples:
 
 ```bash
-python -m pip install docflags==1.3.0
-docflags --version
-docflags --list-presets
-docflags --preset gh-2.108.0 --shell-mode structured README.md
+python -m pip install --only-binary=:all: docflags==1.3.0
+python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
-To test local changes, install a reviewed checkout with `python -m pip install .`. Use a virtual environment and pin a reviewed release for CI. The CLI reports physical flag locations where available, unknown options and cautious hints. `--require-match` fails when no supported examples matched; a clean result alone never implies every command was checked.
+Choose the preset for the documentation you actually maintain (`python -m docflags --list-presets`). Change README.md if needed. No CLI installation or service credentials are required for built-in presets. Exit 2 means no supported example matched or another input/configuration problem; it is not a pass.
+
+[Full local demo (Linux, macOS, Windows) and GitHub Actions walkthrough](docs/tutorials/check-cli-flags-in-github-actions.md) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags)
+
+**Maintaining a public repository?** [Ask for setup help or share a pilot result](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml). The browser also generates a copyable local command and version-pinned CI workflow for simple Markdown checks.
+
+To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid.
 
 ## What can DocFlags check?
 

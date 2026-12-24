@@ -1,13 +1,26 @@
 import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';import path from 'node:path';import {pathToFileURL} from 'node:url';
-import {initializeEngine,runCheck,validateConfig} from '../../docs/playground.mjs';
+import {initializeEngine,runCheck,validateConfig,wirePlayground} from '../../docs/playground.mjs';
+import {fixture} from './dom-fixture.mjs';
 const [preview,pyodideModule]=process.argv.slice(2);if(!preview||!pyodideModule)throw Error('Usage: smoke.mjs PREVIEW_DIR PYODIDE_MODULE_DIR');
 const {loadPyodide}=await import(pathToFileURL(path.resolve(pyodideModule,'pyodide.mjs')));
 const config=JSON.parse(await readFile(path.resolve(preview,'playground-config.json'),'utf8'));const bytes=await readFile(path.resolve(preview,config.wheel.slice(2)));const py=await loadPyodide();
 const metadata=await initializeEngine(py,config,new Uint8Array(bytes));assert.equal(metadata.version,config.version);assert(metadata.presets.length>=10);console.log('engine',metadata.version,'presets',metadata.presets.length);
+// Exercise the exact first-visit wiring with a real, checksum-verified WASM engine.
+const doc=fixture(),el=id=>doc.getElementById(id);let copied;
+await wirePlayground(doc,{loadEngine:async()=>({engine:py,metadata}),clipboard:{writeText:async text=>{copied=text;}}});
+assert.equal(el('source').value,'helm-3.17.3');assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,1);assert.match(el('result').textContent,/--name/);
+el('good').onclick();assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,0);
+if(metadata.version==='1.3.0') {await el('copy-workflow').onclick();assert.match(copied,/preset: helm-3.17.3/);assert.match(copied,/persist-credentials: false/);}
+el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
+el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
+console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
 const base={mode:'lint',format:'markdown',source:'gh-2.108.0',target:'gh-2.108.0',strict:false,prompts:false,variables:false};
 let r=runCheck(py,{...base,document:'```bash\ngh pr list \\\n  --reviewers\n```'});assert.equal(r.finding_count,1);assert.equal(r.findings[0].flag_line,3);assert.equal(r.findings[0].column,3);
 r=runCheck(py,{...base,document:'```bash\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);
 r=runCheck(py,{...base,document:'hello'});assert.equal(r.matched,0);
+r=runCheck(py,{...base,source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,1);assert.equal(r.findings[0].flag,'--name');assert.match(r.findings[0].guidance,/positional argument/);
+r=runCheck(py,{...base,source:'helm-3.17.3',document:'```bash\nhelm install sample ./chart\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);
+
 r=runCheck(py,{...base,mode:'migration',source:'kubectl-1.17.17',target:'kubectl-1.35',document:'```bash\nkubectl run test --image=nginx --generator=run-pod/v1\n```'});assert.equal(r.finding_count,1);assert.equal(r.findings[0].kind,'missing-in-target');
 r=runCheck(py,{...base,format:'rst',document:'.. code-block:: bash\n\n   gh pr list --reviewers\n'});assert.equal(r.findings[0].flag_line,3);
 r=runCheck(py,{...base,source:'uv-0.13.15',document:'```bash\nuv run ruff --fix\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);

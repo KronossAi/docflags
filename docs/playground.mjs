@@ -72,11 +72,11 @@ json.dumps(_df_check(_df_text,json.loads(_df_settings)))`));
 }
 const SAMPLES={
  'gh-2.46.0':['gh ruleset view --no-parents','gh ruleset view --parents=false'],
- 'gh-2.108.0':['gh pr list --reviewers @me','gh pr list --search "review-requested:@me"'],
+ 'gh-2.108.0':['gh pr list --reviewer @me','gh pr list --search "review-requested:@me"'],
  'kubectl-1.35':['kubectl run sample --images=nginx','kubectl run sample --image=nginx'],
  'kubectl-1.29.0':['kubectl get pods --all-namespace','kubectl get pods --all-namespaces'],
  'kubectl-1.17.17':['kubectl run sample --images=nginx','kubectl run sample --image=nginx'],
- 'helm-3.17.3':['helm list --all-namespace','helm list --all-namespaces'],
+ 'helm-3.17.3':['helm install --name sample ./chart','helm install sample ./chart'],
  'helm-3.17.2':['helm install name ./chart --name name','helm install name ./chart'],
  'docker-27.5.1':['docker ps --filters status=running','docker ps --filter status=running'],
  'uv-0.13.15':['uv pip install --no-dependency requests','uv pip install --no-deps requests'],
@@ -96,35 +96,96 @@ async function loadBrowserEngine(){
  const {loadPyodide}=await import(PYODIDE_BASE+'pyodide.mjs');const engine=await loadPyodide({indexURL:PYODIDE_BASE});
  return {engine,metadata:await initializeEngine(engine,config,bytes)};
 }
-export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard}={}){
+// Only generate commands for the published, reviewed release. A development
+// playground can still run local checks, but must not advertise unreleased CLI behavior.
+export function starterSnippets(preset,version){
+ if(version!=='1.3.0'||!Object.hasOwn(SAMPLES,preset))return null;
+ const cli=['python -m pip install --only-binary=:all: docflags==1.3.0','python -m docflags --preset '+preset+' --shell-mode structured --require-match README.md'].join('\n');
+ const workflow=[
+  'name: Check CLI examples',
+  'on: [pull_request, push]',
+  'permissions:',
+  '  contents: read',
+  'jobs:',
+  '  docflags:',
+  '    runs-on: ubuntu-latest',
+  '    steps:',
+  '      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0',
+  '        with:',
+  '          persist-credentials: false',
+  '      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0',
+  "        with:",
+  "          python-version: '3.12'",
+  '      - uses: KronossAi/docflags@6299fca98100a2f9b9b0e91e74e3b1c59b3552df # v1.3.0',
+  '        with:',
+  '          preset: '+preset,
+  '          files: README.md',
+  '          shell-mode: structured',
+  "          require-match: 'true'"
+ ].join('\n');
+ return {cli,workflow};
+}
+export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||''}={}){
  const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run'].map(el);
- const result=el('result');let engine,metadata,patch='';
- const stale=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';};
+ const result=el('result');let engine,metadata,patch='',starter=null;
+ const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
+ const stale=()=>{clearPatch();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';};
+ const copy=async(button,value,label)=>{try{await clipboard.writeText(value);button.textContent='Copied';}catch{button.textContent='Select the text to copy';}if(!value)button.textContent=label;};
+ const refreshStarter=()=>{
+  const simple=el('mode').value==='lint'&&el('format').value==='markdown'&&!['strict','prompts','variables'].some(id=>el(id).checked);
+  starter=simple?starterSnippets(el('source').value,metadata.version):null;
+  el('starter-panel').hidden=!starter;
+  el('starter-cli').textContent=starter?.cli||'';
+  el('starter-workflow').textContent=starter?.workflow||'';
+  el('copy-cli').disabled=!starter;el('copy-workflow').disabled=!starter;
+  el('copy-cli').textContent='Copy CLI commands';el('copy-workflow').textContent='Copy workflow';
+  el('starter-notice').textContent=starter?'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':'Choose Markdown, Check options, and turn advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
+ };
  const active=()=>{
-  const mode=el('mode').value,migration=mode==='migration',review=mode==='review';el('target-panel').hidden=!migration;el('strict').disabled=mode!=='lint';el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Load deprecated example':'Load invalid example';
+  const mode=el('mode').value,migration=mode==='migration',review=mode==='review';el('target-panel').hidden=!migration;el('strict').disabled=mode!=='lint';el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Try the deprecated example':'Try the broken example';
   const s=metadata.presets.find(p=>p.name===el('source').value);const set=new Set(s?.commands||[]);
   for(const option of el('target').options){const target=metadata.presets.find(p=>p.name===option.value);option.disabled=!!migration&&!target?.commands.some(command=>set.has(command));}
   if(migration&&(el('target').selectedOptions[0]?.disabled||el('target').value===el('source').value)){const options=Array.from(el('target').options).filter(o=>!o.disabled);const available=options.find(o=>o.value!==el('source').value)||options[0];if(available)el('target').value=available.value;}
-  el('coverage').textContent=s?(review?`${s.name}: ${s.review_commands.length} command prefixes with attested deprecation rules${s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'}`:`${s.name}: ${s.commands.length} exact command prefixes. Example: ${s.commands.slice(0,4).join(', ')}.`):'';
+  el('coverage').textContent=s?(review?s.name+': '+s.review_commands.length+' command prefixes with attested deprecation rules'+(s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'):s.name+': '+s.commands.length+' exact command prefixes. Example: '+s.commands.slice(0,4).join(', ')+'.'):'';
+  refreshStarter();
  };
- const sample=good=>{const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=SAMPLES[source];if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];if(mode==='review'&&source==='docker-27.5.1')examples=['docker update --kernel-memory 32m sample','docker update --memory 128m sample'];if(mode==='migration'&&source==='kubectl-1.17.17'&&target==='kubectl-1.35')examples=['kubectl run sample --image=nginx --generator=run-pod/v1','kubectl run sample --image=nginx'];if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];const command=examples?.[good?1:0]||`${metadata.presets.find(p=>p.name===source)?.commands[0]||''}${good?'':' --example-invalid-option'}`;el('document').value=wrap(command,el('format').value);active();stale();};
- try{
-  ({engine,metadata}=await loadEngine());
-  for(const id of ['source','target']){const select=el(id);select.replaceChildren();for(const p of metadata.presets){const option=document.createElement('option');option.value=p.name;option.textContent=`${p.name} (${p.commands.length})`;select.append(option);}}
-  el('source').value=metadata.presets.some(p=>p.name==='gh-2.108.0')?'gh-2.108.0':metadata.presets[0].name;
-  el('target').value=metadata.presets.some(p=>p.name==='kubectl-1.35')?'kubectl-1.35':metadata.presets[0].name;
-  controls.forEach(c=>c.disabled=false);el('engine-version').textContent=`Engine v${metadata.version} · ${metadata.presets.length} presets`;result.textContent='Ready. Choose Check documentation.';sample(false);
- }catch{result.textContent='The verified engine could not load. Use the local CLI or try again with network access.';el('engine-version').textContent='Engine unavailable';return;}
- const changed=()=>{active();stale();};
- el('mode').onchange=()=>{if(el('mode').value==='review' && !metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
- for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
- el('document').oninput=stale;el('bad').onclick=()=>sample(false);el('good').onclick=()=>sample(true);
- el('copy-patch').onclick=async()=>{if(!patch)return;try{await clipboard.writeText(patch);el('copy-patch').textContent='Copied';}catch{el('copy-patch').textContent='Select the preview to copy';}};
- el('run').onclick=()=>{stale();try{
+ const run=()=>{stale();try{
   const p={mode:el('mode').value,format:el('format').value,source:el('source').value,target:el('target').value,document:el('document').value,strict:el('strict').checked,prompts:el('prompts').checked,variables:el('variables').checked};
   const r=check(engine,p);el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
-  result.textContent=!r.matched?(p.mode==='review'?`No examples with attested deprecation rules were reviewed (${r.matched_examples} catalog matches). This is not a clean review.`:'No examples matched the selected scope. This does not establish validity.'):r.finding_count?`${r.finding_count} finding(s)${r.findings.length<r.finding_count?' (first 100 shown)':''}\n\n${r.findings.map(renderFinding).join('\n')}`:'No findings in the matched scope.';
-  if(p.mode==='review'&&r.patch){result.textContent+=`\n\nStatic patch preview (${r.preview_edits} edits; no files changed)${r.patch_truncated?' — truncated, use the local CLI':''}:\n${r.patch}`;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
- }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';}};
+  result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+r.findings.map(renderFinding).join('\n'):'No findings in the matched scope.';
+  el('quick-status').textContent=!r.matched?'No matched examples: this is not a clean check.':r.finding_count?r.matched+' matched · '+r.finding_count+' finding(s). See the results for details.':r.matched+' matched · 0 findings in the selected scope.';
+  if(p.mode==='review'&&r.patch){result.textContent+='\n\nStatic patch preview ('+r.preview_edits+' edits; no files changed)'+(r.patch_truncated?' — truncated, use the local CLI':'')+':\n'+r.patch;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
+ }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';}};
+ const sample=good=>{
+  const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=SAMPLES[source];
+  if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];
+  if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];
+  if(mode==='review'&&source==='docker-27.5.1')examples=['docker update --kernel-memory 32m sample','docker update --memory 128m sample'];
+  if(mode==='migration'&&source==='kubectl-1.17.17'&&target==='kubectl-1.35')examples=['kubectl run sample --image=nginx --generator=run-pod/v1','kubectl run sample --image=nginx'];
+  if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];
+  const command=examples?.[good?1:0]||((metadata.presets.find(p=>p.name===source)?.commands[0]||'')+(good?'':' --example-invalid-option'));
+  el('document').value=wrap(command,el('format').value);
+  el('sample-explanation').textContent=mode==='lint'&&source==='helm-3.17.3'?'Helm 3 expects a release name before the chart. The old --name flag is not accepted. The correction moves the same name into the first positional argument.':'This is a built-in illustration for '+source+'. No command runs.';
+  active();run();
+ };
+ try{
+  ({engine,metadata}=await loadEngine());
+  for(const id of ['source','target']){const select=el(id);select.replaceChildren();for(const p of metadata.presets){const option=document.createElement('option');option.value=p.name;option.textContent=p.name+' ('+p.commands.length+')';select.append(option);}}
+  const requested=new URLSearchParams(search).get('preset');
+  el('source').value=metadata.presets.some(p=>p.name===requested)?requested:metadata.presets.some(p=>p.name==='helm-3.17.3')?'helm-3.17.3':metadata.presets[0].name;
+  el('target').value=metadata.presets.some(p=>p.name==='kubectl-1.35')?'kubectl-1.35':metadata.presets[0].name;
+  controls.forEach(c=>c.disabled=false);el('engine-version').textContent='Engine v'+metadata.version+' · '+metadata.presets.length+' presets';
+ }catch{result.textContent='The verified engine could not load. Use the local CLI or try again with network access.';el('engine-version').textContent='Engine unavailable';el('quick-status').textContent='The browser engine is unavailable. Use the local CLI walkthrough below.';return;}
+ const changed=()=>{active();el('sample-explanation').textContent='';stale();};
+ el('mode').onchange=()=>{if(el('mode').value==='review'&&!metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
+ for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
+ el('document').oninput=()=>{el('sample-explanation').textContent='';stale();};
+ el('bad').onclick=()=>sample(false);el('good').onclick=()=>sample(true);
+ el('copy-patch').onclick=()=>{if(patch)return copy(el('copy-patch'),patch,'Copy patch preview');};
+ el('copy-cli').onclick=()=>{if(starter)return copy(el('copy-cli'),starter.cli,'Copy CLI commands');};
+ el('copy-workflow').onclick=()=>{if(starter)return copy(el('copy-workflow'),starter.workflow,'Copy workflow');};
+ el('run').onclick=run;
+ // The initial result is based on the real verified engine, not a hardcoded animation.
+ sample(false);
 }
 if(typeof document!=='undefined')wirePlayground(document);
