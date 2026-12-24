@@ -39,7 +39,7 @@ payload boundary; `scope_events` separately counts selected extraction events.
 `sample_lines` provides at most three original line numbers per reason without
 returning document text, values or unknown executable names. These fields use
 the same static parser and counting rules as [repository audit](audit.md).
-Migration and deprecation tools retain their own narrower coverage semantics.
+Migration and deprecation tools retain their own narrower coverage semantics. The document lint tool recognizes the narrow AWS RST literal-example convention when structured mode and an explicitly selected AWS preset are used. See [supported document formats](document-formats.md).
 
 ## Use built-in presets
 

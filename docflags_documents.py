@@ -1,9 +1,12 @@
-"""Conservative discovery of explicitly labeled shell documentation blocks."""
+"""Conservative discovery of shell documentation blocks and explicit AWS examples."""
 import re
 
 SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive'}
 FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}}
 RST_DIRECTIVE = re.compile(r'^(?P<indent> *)\.\. (?:code-block|sourcecode|code)::(?:[ \t]+(?P<language>[^ \t]+))?[ \t]*$')
+AWS_RST_INTRO = re.compile(r"The following ``([a-z0-9][a-z0-9-]*)`` (?:example|command) (.+?)\s*::$")
+AWS_RST_COMMAND = re.compile(r"aws[ \t]+[a-z0-9][a-z0-9-]*[ \t]+([a-z0-9][a-z0-9-]*)(?=[ \t]|$)")
+AWS_RST_OUTPUT = re.compile(r"(?:output|response|result|log|transcript)\b|(?:shows?|displays?|returns?) (?:the |an? )?(?:output|response|result|log|transcript)\b",re.I)
 RST_OPTION = re.compile(r'^\s+:[\w-]+:(?:.*)$')
 ADOC_STYLE = re.compile(r'^\[source,\s*(?P<language>[\w-]+)(?:,[^\]\n]+)?\]\s*$')
 ADOC_LISTING = re.compile(r'^-{4,}$')
@@ -19,7 +22,58 @@ def _indent(line):
     return len(line) - len(line.lstrip(' '))
 
 
-def rst_blocks(text, with_indent=False):
+def _aws_rst_intro(lines, end):
+    """Match only a bounded, top-level explicitly introduced AWS paragraph."""
+    start = end
+    while start > 0 and lines[start-1].strip():
+        start -= 1
+        if end-start >= 8 or lines[start].startswith((" ", "\t", "..")):
+            return None
+    if any(line.startswith((" ", "\t", "..")) for line in lines[start:end+1]):
+        return None
+    paragraph = " ".join(lines[start:end+1]).rstrip()
+    if len(paragraph)>4096:
+        return None
+    matched = AWS_RST_INTRO.fullmatch(paragraph)
+    if not matched or AWS_RST_OUTPUT.match(matched[2]):
+        return None
+    return matched[1]
+
+
+def _aws_rst_literal(body, operation):
+    """One literal AWS invocation with explicit Bourne line continuations.
+
+    Do not infer unlabeled shell from output, prose, nested blocks, multiple
+    commands or Windows/PowerShell continuations. The ordinary static lexer
+    still checks shell syntax and rejects opaque constructs.
+    """
+    from docflags_shell import continues
+    end=len(body)
+    while end and not body[end-1].strip():
+        end-=1
+    body=body[:end]
+    if not body or len(body)>64 or sum(map(len,body))>16384:
+        return None
+    if _indent(body[0])!=4 or any(not row.strip() or _indent(row)<4 for row in body):
+        return None
+    values=[row[4:] for row in body]
+    prefix=AWS_RST_COMMAND.match(values[0])
+    if not prefix or prefix[1]!=operation:
+        return None
+    logical=""
+    for index,row in enumerate(values):
+        logical+=row
+        more=index<len(values)-1
+        if more!=continues(logical):
+            return None
+        if more:
+            logical+="\n"
+        elif row.rstrip().endswith(("^","`")):
+            return None
+    return values
+
+
+def rst_blocks(text, with_indent=False, *, aws_examples=False, scope_events=None):
     lines=text.splitlines(); i=0
     while i<len(lines):
         line=lines[i]
@@ -29,9 +83,23 @@ def rst_blocks(text, with_indent=False):
             # their indented body. Don't skip actual note/admonition directives.
             if ((re.match(r'^ *\.\.(?:[ \t].*)?$',line) and '::' not in line)
                     or (line.rstrip().endswith('::') and not line.lstrip().startswith('.. '))):
-                base=_indent(line); i+=1
+                base=_indent(line)
+                operation=(_aws_rst_intro(lines,i) if aws_examples and base==0
+                           and not line.startswith("..") and line.rstrip().endswith("::") else None)
+                i+=1
+                separated=i<len(lines) and not lines[i].strip()
+                start=i
+                while start<len(lines) and not lines[start].strip():
+                    start+=1
                 while i<len(lines) and (not lines[i].strip() or _indent(lines[i])>base):
                     i+=1
+                if operation:
+                    values=_aws_rst_literal(lines[start:i],operation) if separated else None
+                    if values is not None:
+                        block=(start+1,"aws-rst-example",values)
+                        yield (*block,4) if with_indent else block
+                    elif scope_events is not None:
+                        scope_events["aws-rst-ambiguous-blocks"]+=1
             else:
                 i+=1
             continue
@@ -77,26 +145,32 @@ def asciidoc_blocks(text, with_indent=False):
         i+=1
 
 
-def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None):
+def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, aws_rst_examples=False):
     """Reuse Markdown shell logic with original line coordinates for other formats."""
     if document_format=='markdown':
         yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events)
         return
     if document_format not in FORMAT_EXTENSIONS:
         raise ValueError(f'unsupported document format {document_format!r}')
-    extract = rst_blocks if document_format=='rst' else asciidoc_blocks
-    for start, language, lines, indent in extract(text,with_indent=True):
+    blocks=(rst_blocks(text,with_indent=True,aws_examples=aws_rst_examples,scope_events=scope_events)
+            if document_format=='rst' else asciidoc_blocks(text,with_indent=True))
+    for start, language, lines, indent in blocks:
         # A synthetic fence longer than any tilde run cannot be closed by
         # source content. Only extracted explicit code participates.
         lengths={c:max((len(m.group()) for line in lines for m in re.finditer(re.escape(c)+r'+',line)),default=0) for c in ('~','`')}
         marker=min(lengths,key=lengths.get);longest=lengths[marker]
         if longest>=16384:continue
+        aws_example=language=='aws-rst-example'
+        if aws_example:
+            language='bash'
         if language == 'terminal':
             language = 'console'
         fence=marker*max(3,longest+1)
         artificial=fence+language+'\n'+'\n'.join(lines)+'\n'+fence
         for record in markdown_shell_lines(artificial,structured=structured,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events):
             lineno,command=record[:2]
+            if aws_example and with_language:
+                record=(*record[:-1],"aws-rst-example")
             if with_origins:
                 origins=[(offset,start+line-2,column+indent) for offset,line,column in record[2]]
                 result=(start+lineno-2,command,origins)

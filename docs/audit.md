@@ -58,9 +58,9 @@ copied into the diagnostics.
 - `scope_events` separately counts selected extraction events: nonblank lines
   in unsupported Markdown fences, console output, multiline data (including
   delimiters), suppressed shell lines, abandoned continuations, and records
-  excluded by usage mode. Logical limit events may also produce an ignored
+  excluded by usage mode. `aws-rst-ambiguous-blocks` counts explicitly introduced AWS literal blocks rejected by the narrow extraction rule. Logical limit events may also produce an ignored
   record. These are **not** additional command counts. Prose and non-shell
-  RST/AsciiDoc blocks are not inventoried.
+  RST/AsciiDoc blocks are not comprehensively inventoried.
 
 Use this information to choose the right pinned preset or supported parser mode
 and review exclusions manually. A high match percentage can coexist with early

@@ -1,0 +1,278 @@
+{
+  "after": {
+    "check_outcomes": {
+      "scanned-to-parser-end": 38
+    },
+    "mutations": [
+      {
+        "detected_exactly": true,
+        "flag_column": 32,
+        "path": "awscli/examples/ec2/describe-instances.rst",
+        "source_line": 5
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 27,
+        "path": "awscli/examples/ec2/run-instances.rst",
+        "source_line": 5
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 25,
+        "path": "awscli/examples/ec2/create-tags.rst",
+        "source_line": 5
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 28,
+        "path": "awscli/examples/s3api/list-buckets.rst",
+        "source_line": 6
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 15,
+        "path": "awscli/examples/s3/cp.rst",
+        "source_line": 6
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 24,
+        "path": "awscli/examples/iam/list-users.rst",
+        "source_line": 5
+      },
+      {
+        "detected_exactly": true,
+        "flag_column": 32,
+        "path": "awscli/examples/lambda/create-function.rst",
+        "source_line": 5
+      }
+    ],
+    "record_reasons": {},
+    "scope_events": {},
+    "sources": [
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 11
+        },
+        "checked": 11,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/describe-instances.rst",
+        "read": 11,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "68bc086b3e8a08af5a2ba50538727efcbbc243aa5cf1ba2c3adc0d3819fc1aa6",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 6
+        },
+        "checked": 6,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/run-instances.rst",
+        "read": 6,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "36269312bff87fda71ae26f3ccce7096ca80c4a1d3b969975b0a94c28c4d5a5a",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 2
+        },
+        "checked": 2,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/create-tags.rst",
+        "read": 2,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "33cbe1fd6009bb36f6dec45d41a5cacad91ded7a676abe8f437de64b04332a33",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 1
+        },
+        "checked": 1,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/s3api/list-buckets.rst",
+        "read": 1,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "05bd73bf4883ff190c165f282bf95885a69014e7cdc5705a791e7fb232553752",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 16
+        },
+        "checked": 16,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/s3/cp.rst",
+        "read": 16,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "1ee78f7535a45fe3aac4e5f7273f2687d6ffb33a4855b831e4aa1b76cef60fda",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 1
+        },
+        "checked": 1,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/iam/list-users.rst",
+        "read": 1,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "202ea7e0781fca2e6b9a9b957c14010499b4a20662b012ab56ec5df6902f1aa2",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {
+          "scanned-to-parser-end": 1
+        },
+        "checked": 1,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/lambda/create-function.rst",
+        "read": 1,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "f9c8a2ee753b23295e00eb1d1e5adc38e9484abad9aa5dd5e45a82e6b9c0a2b8",
+        "uncatalogued": 0
+      }
+    ],
+    "totals": {
+      "checked": 38,
+      "findings": 0,
+      "ignored": 0,
+      "read": 38,
+      "uncatalogued": 0
+    }
+  },
+  "baseline_commit": "7772cb93c45bd47f4b72277d84005c863467374f",
+  "before": {
+    "check_outcomes": {},
+    "mutations": [],
+    "record_reasons": {},
+    "scope_events": {},
+    "sources": [
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/describe-instances.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "68bc086b3e8a08af5a2ba50538727efcbbc243aa5cf1ba2c3adc0d3819fc1aa6",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/run-instances.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "36269312bff87fda71ae26f3ccce7096ca80c4a1d3b969975b0a94c28c4d5a5a",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/ec2/create-tags.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "33cbe1fd6009bb36f6dec45d41a5cacad91ded7a676abe8f437de64b04332a33",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/s3api/list-buckets.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "05bd73bf4883ff190c165f282bf95885a69014e7cdc5705a791e7fb232553752",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/s3/cp.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "1ee78f7535a45fe3aac4e5f7273f2687d6ffb33a4855b831e4aa1b76cef60fda",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/iam/list-users.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "202ea7e0781fca2e6b9a9b957c14010499b4a20662b012ab56ec5df6902f1aa2",
+        "uncatalogued": 0
+      },
+      {
+        "check_outcomes": {},
+        "checked": 0,
+        "finding_locations": [],
+        "findings": 0,
+        "ignored": 0,
+        "path": "awscli/examples/lambda/create-function.rst",
+        "read": 0,
+        "repo": "aws/aws-cli",
+        "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+        "sha256": "f9c8a2ee753b23295e00eb1d1e5adc38e9484abad9aa5dd5e45a82e6b9c0a2b8",
+        "uncatalogued": 0
+      }
+    ],
+    "totals": {
+      "checked": 0,
+      "findings": 0,
+      "ignored": 0,
+      "read": 0,
+      "uncatalogued": 0
+    }
+  },
+  "preset": "awscli-2.44.8",
+  "schema_version": 1,
+  "scope": "Seven pinned exact AWS CLI v2 source example files from the prior public-doc benchmark; identical UTF-8 bytes and versioned catalog. No examples executed or source text retained. Explicitly introduced top-level operation example paragraphs followed by a single matching AWS invocation; Windows and other ambiguous layouts remain excluded. Mutation controls insert one invented unknown flag into each document, not a population accuracy estimate.",
+  "shell_mode": "structured"
+}

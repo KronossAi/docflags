@@ -11,6 +11,7 @@
 - Share the same in-memory coverage inspection with all three MCP lint tools and the browser playground; surface bounded reason/location data without additional command text, preserve older playground engines, and add verified invocation/usage samples for every new preset.
 - Add opt-in single-file JSON coverage diagnostics without altering default CLI output; VS Code extension 0.4.0 surfaces them for saved local files, clears stale state on edits/config changes, and retains legacy 1.4.0 lint support.
 - Add pnpm 12.30.1 native help, source-attested bare settings, version-specific strict long flags and script payload boundaries. Replay the six pinned pnpm documents from the public benchmark against both versions.
+- Recognize explicitly introduced, single-command AWS CLI RST examples in structured mode with an explicit AWS catalog. Preserve original coordinates and exclude output, ambiguous literal blocks, shell compounds and Windows continuations; seven upstream files replay at 0 to 38 checked records.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

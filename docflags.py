@@ -375,6 +375,7 @@ class ScanPlan:
         self.single_long={key for key,flags in specs.items() if self.owners.get(key,'').startswith(('terraform-','go-'))
                           or (key not in self.owners and any(SINGLE_LONG.fullmatch(f) for f in flags))}
         self.terraform_prefix=shell_mode=='structured' and any(v.startswith('terraform-') for v in self.owners.values())
+        self.aws_rst_examples=shell_mode=='structured' and any(v.startswith('awscli-') for v in self.owners.values())
         if shell_mode=='structured':
             from docflags_routes import route_index
             self.routing=route_index(specs)
@@ -427,7 +428,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             reason = reason or "empty-or-unparsed-record"
         return lineno, tokens, key, reason
 
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events):
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples):
         lineno, line = record[:2]
         if usage:
             from docflags_shell import usage_words
@@ -446,6 +447,9 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
             segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons) if structured else [tokenize(line, reasons=reasons)]
+        if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
+            yield describe(lineno, [], None, "unsupported-aws-rst-compound")
+            continue
         for index, tokens in enumerate(segments or [[]]):
             # Terraform consumes one literal attached working-directory option
             # before its subcommand; never treat it as a leaf flag.

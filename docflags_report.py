@@ -19,7 +19,7 @@ SHAPE = ("read", "checked", "uncatalogued", "ignored")
 RULE = "docflags/unknown-cli-option"
 EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
                "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help")}
-DEFINITION = ("Read = nonblank, noncomment shell records emitted from explicitly labeled code blocks; "
+DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples in structured mode); "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "
               "blocks, and console output are outside this denominator. Covered does not mean "
@@ -31,7 +31,7 @@ DIAGNOSTICS_DEFINITION = (
     "checked records. A scan reaching its parser end does not prove validity. "
     "Scope events count selected excluded physical lines or extraction events separately, "
     "not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc "
-    "blocks and prose are not inventoried. Logical limit events may also yield an ignored "
+    "blocks and prose are not comprehensively inventoried. Ambiguous AWS RST candidates are counted separately. Logical limit events may also yield an ignored "
     "record. Up to three source locations per reason are retained without command text."
 )
 

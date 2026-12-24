@@ -150,7 +150,7 @@ first option in each of 24 eligible finding-free documents with an absent
 synthetic option. All 24 were detected at the exact physical source location.
 This is not a statistical precision or recall estimate, nor does it mean every
 argument was scanned. Unlabelled reStructuredText literal blocks (including AWS
-CLI examples) remain outside scope, and unsupported command families are not
+CLI examples) were outside scope in this frozen run, and unsupported command families are not
 validated. No source example was executed and no external repository was
 modified or contacted.
 
@@ -167,3 +167,18 @@ For the released baseline, download the DocFlags 1.4.0 wheel separately, verify
 its SHA-256 from the results file, extract it, and repeat the evaluator with
 `--engine-root /path/to/extracted-wheel`. No source code or document contents are
 included in the stored benchmark.
+
+### AWS RST example extraction (subsequent candidate)
+
+Replaying the seven exact AWS CLI v2 2.44.8 example sources from the original
+manifest against the preceding candidate and new extraction rule, using the
+same AWS v2 preset and structured mode, increases matched records from **0 to
+38**, all with no option-name findings. All seven independent unknown-option
+insertions into the original documents are detected at the exact physical
+location. Previous unsupported output blocks remain outside scope. The
+[result](fixtures/benchmark/aws-rst-literal-smoke.json) records source hashes
+and outcomes. This remains a purposive comparison, not a population-wide
+accuracy estimate. No examples were executed.
+
+Use the same pinned corpus directory described above and run
+`python tools/evaluate_aws_rst_examples.py --manifest fixtures/benchmark/public-docs-manifest.json --corpus /path/to/corpus --mutate --output /tmp/aws-rst-after.json`. For the earlier candidate, pass its checkout to `--engine-root` and omit `--mutate`.

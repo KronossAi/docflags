@@ -140,8 +140,9 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
                                shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check literal Markdown, reStructuredText or AsciiDoc using explicit preset versions.
 
-    document_format is markdown, rst or asciidoc. Only explicitly labeled shell
-    blocks are interpreted; console output and unlabelled literals are skipped.
+    document_format is markdown, rst or asciidoc. Explicit shell blocks and narrowly
+    introduced AWS RST examples (structured mode, selected AWS preset) are interpreted;
+    console output and other unlabelled literals are skipped.
     Set shell_mode to "structured" for supported static command lists or "usage"
     for bracketed option declarations only. In usage mode strict_options checks
     unknown short option names, not runtime values. Neither prompted_fences

@@ -67,6 +67,13 @@ r=runCheck(py,{...base,source:'terraform-1.11.4',document:'```bash\nterraform -c
 r=runCheck(py,{...base,mode:'review',document:'```bash\ngh repo list --private\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.matched_examples,2);assert.equal(r.scope,2);assert.equal(r.finding_count,1);assert.equal(r.preview_edits,1);assert(r.patch.includes('+gh repo list --visibility=private'));
 r=runCheck(py,{...base,mode:'review',source:'terraform-1.11.4',document:'```bash\nterraform plan -no-color\n```'});assert.equal(r.matched,0);assert.equal(r.matched_examples,1);assert.equal(r.scope,0);
 
+if(metadata.presets.some(p=>p.name==='awscli-2.44.8')) {
+  const awsRst='The following ``describe-instances`` example describes a sample. ::\n\n    aws ec2 describe-instances --docflags-rst-mutated\n\nOutput::\n\n    aws ec2 describe-instances --not-a-command\n';
+  r=runCheck(py,{...base,source:'awscli-2.44.8',format:'rst',document:awsRst});
+  assert.equal(r.matched,1);assert.equal(r.finding_count,1);
+  assert.equal(r.findings[0].flag_line,3);assert.equal(r.findings[0].column,32);
+}
+
 // The development wheel must carry the new catalogs, not just the source tree.
 for(const [preset,valid,invalid,flag] of [
  ['git-2.56.1','git clone --depth 1 sample','git clone --depth-typo 1 sample','--depth-typo'],
