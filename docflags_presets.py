@@ -1273,6 +1273,22 @@ from docflags_compose_presets import COMPOSE_PRESETS, COMPOSE_PREFIX_ONLY
 
 PRESETS.update(COMPOSE_PRESETS)
 
+from docflags_git_presets import GIT_PRESETS, GIT_ROOT_OPTIONS
+
+PRESETS.update(GIT_PRESETS)
+
+from docflags_aws_presets import AWS_PRESETS, AWS_GLOBALS
+
+PRESETS.update(AWS_PRESETS)
+
+from docflags_ansible_presets import ANSIBLE_PRESETS, ANSIBLE_DROP_ROUTES
+
+PRESETS.update(ANSIBLE_PRESETS)
+
+from docflags_pnpm_presets import PNPM_PRESETS
+
+PRESETS.update(PNPM_PRESETS)
+
 # Inherited options are independently evidenced by the same version's parent
 # help. Do not infer this property from options shared by unrelated leaves.
 # --help / --version intentionally excluded because they can short circuit.
@@ -1311,6 +1327,15 @@ def _routing(name, result):
         elif name == "helm-3.17.3":
             candidates = _names(_HELM_GLOBAL)
             positions = {i: candidates for i in range(1, len(key))}
+        elif name in AWS_PRESETS:
+            candidates = _names(AWS_GLOBALS) - {"--version"}
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name in PNPM_PRESETS:
+            candidates = {"--color", "--dir", "--filter", "--filter-prod", "--loglevel",
+                          "--reporter", "--stream", "--aggregate-output", "--ignore-workspace",
+                          "--workspace-root", "--yes", "--fail-if-no-match", "--recursive",
+                          "-C", "-F", "-w", "-y", "-r"}
+            positions = {1: candidates}
         elif name == "compose-2.39.4":
             positions = {len(key)-1: {"--dry-run"}}
         elif name in PIP_GLOBALS:
@@ -1357,4 +1382,9 @@ def load_preset(name):
         result[tuple(command.split())] = flags
     from docflags_routes import RoutedCatalog
     drops={key:{len(key)-1:COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})
+    if name in GIT_PRESETS:
+        drops = {key: {1: GIT_ROOT_OPTIONS.copy()} for key in result}
+    if name in ANSIBLE_PRESETS:
+        drops = {key: {pos: flags.copy() for pos, flags in positions.items()}
+                 for key, positions in ANSIBLE_DROP_ROUTES.items()}
     return RoutedCatalog(result, routes=_routing(name, result), owners={key:name for key in result},drop_routes=drops)

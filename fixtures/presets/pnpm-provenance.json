@@ -1,0 +1,179 @@
+{
+  "archive_sha256": "33dd0748f27e7916c4f1c8b6943461983e3453b06bbda6312a6280130b4881e5",
+  "capture": "Isolated parser registration metadata only; verified selected nopt negation, abbreviation, unknown flag and payload behavior without calling command handlers.",
+  "commands": {
+    "pnpm add": {
+      "canonical": "add",
+      "option_spellings": 216
+    },
+    "pnpm approve-builds": {
+      "canonical": "approve-builds",
+      "option_spellings": 67
+    },
+    "pnpm audit": {
+      "canonical": "audit",
+      "option_spellings": 182
+    },
+    "pnpm bin": {
+      "canonical": "bin",
+      "option_spellings": 65
+    },
+    "pnpm create": {
+      "canonical": "create",
+      "option_spellings": 63
+    },
+    "pnpm dedupe": {
+      "canonical": "dedupe",
+      "option_spellings": 197
+    },
+    "pnpm deploy": {
+      "canonical": "deploy",
+      "option_spellings": 218
+    },
+    "pnpm dislink": {
+      "canonical": "unlink",
+      "option_spellings": 214
+    },
+    "pnpm dlx": {
+      "canonical": "dlx",
+      "option_spellings": 74
+    },
+    "pnpm exec": {
+      "canonical": "exec",
+      "option_spellings": 87
+    },
+    "pnpm fetch": {
+      "canonical": "fetch",
+      "option_spellings": 216
+    },
+    "pnpm i": {
+      "canonical": "install",
+      "option_spellings": 247
+    },
+    "pnpm ignored-builds": {
+      "canonical": "ignored-builds",
+      "option_spellings": 61
+    },
+    "pnpm import": {
+      "canonical": "import",
+      "option_spellings": 61
+    },
+    "pnpm install": {
+      "canonical": "install",
+      "option_spellings": 247
+    },
+    "pnpm licenses": {
+      "canonical": "licenses",
+      "option_spellings": 89
+    },
+    "pnpm link": {
+      "canonical": "link",
+      "option_spellings": 91
+    },
+    "pnpm list": {
+      "canonical": "list",
+      "option_spellings": 97
+    },
+    "pnpm ln": {
+      "canonical": "link",
+      "option_spellings": 91
+    },
+    "pnpm ls": {
+      "canonical": "list",
+      "option_spellings": 97
+    },
+    "pnpm outdated": {
+      "canonical": "outdated",
+      "option_spellings": 96
+    },
+    "pnpm pack": {
+      "canonical": "pack",
+      "option_spellings": 78
+    },
+    "pnpm patch": {
+      "canonical": "patch",
+      "option_spellings": 65
+    },
+    "pnpm patch-commit": {
+      "canonical": "patch-commit",
+      "option_spellings": 63
+    },
+    "pnpm patch-remove": {
+      "canonical": "patch-remove",
+      "option_spellings": 61
+    },
+    "pnpm prune": {
+      "canonical": "prune",
+      "option_spellings": 71
+    },
+    "pnpm publish": {
+      "canonical": "publish",
+      "option_spellings": 99
+    },
+    "pnpm rb": {
+      "canonical": "rebuild",
+      "option_spellings": 74
+    },
+    "pnpm rebuild": {
+      "canonical": "rebuild",
+      "option_spellings": 74
+    },
+    "pnpm remove": {
+      "canonical": "remove",
+      "option_spellings": 110
+    },
+    "pnpm rm": {
+      "canonical": "remove",
+      "option_spellings": 110
+    },
+    "pnpm root": {
+      "canonical": "root",
+      "option_spellings": 65
+    },
+    "pnpm run": {
+      "canonical": "run",
+      "option_spellings": 89
+    },
+    "pnpm run-script": {
+      "canonical": "run",
+      "option_spellings": 89
+    },
+    "pnpm sbom": {
+      "canonical": "sbom",
+      "option_spellings": 100
+    },
+    "pnpm un": {
+      "canonical": "remove",
+      "option_spellings": 110
+    },
+    "pnpm uni": {
+      "canonical": "remove",
+      "option_spellings": 110
+    },
+    "pnpm uninstall": {
+      "canonical": "remove",
+      "option_spellings": 110
+    },
+    "pnpm unlink": {
+      "canonical": "unlink",
+      "option_spellings": 214
+    },
+    "pnpm up": {
+      "canonical": "update",
+      "option_spellings": 179
+    },
+    "pnpm update": {
+      "canonical": "update",
+      "option_spellings": 179
+    },
+    "pnpm upgrade": {
+      "canonical": "update",
+      "option_spellings": 179
+    },
+    "pnpm why": {
+      "canonical": "why",
+      "option_spellings": 93
+    }
+  },
+  "version": "11.25.0"
+}

@@ -6,7 +6,7 @@ import re
 import shlex
 import sys
 
-__version__ = "1.4.0"
+__version__ = "1.5.0.dev1"
 
 from pathlib import Path
 
@@ -39,6 +39,8 @@ PAYLOAD_BOUNDARIES = {
     ("uv", "run"), ("uv", "tool", "run"), ("uvx",),
     ("docker","compose","run"), ("docker","compose","exec"),
     ("docker-compose","run"), ("docker-compose","exec"),
+    ("pnpm","run"), ("pnpm","run-script"), ("pnpm","exec"),
+    ("pnpm","dlx"), ("pnpm","create"),
 }
 
 
@@ -433,6 +435,14 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     value = next(args, None)
                     if strict_options and value is None:
                         strict_finding(name, "missing-option-value",token)
+            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-")) and LONG.fullmatch(name) and any(
+                    flag.startswith(name) for flag in flags if flag.startswith("--")):
+                # These pinned CLI parsers permit abbreviated long spellings.
+                # Do not mistake a prefix for a stale flag; stop rather than
+                # invent the resolved option or its argument arity.
+                if shell_mode == "usage":
+                    continue
+                break
             elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
                     and not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags) is not None))):
                 positive = name.removeprefix("--no-")

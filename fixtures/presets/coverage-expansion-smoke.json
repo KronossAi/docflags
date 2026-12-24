@@ -1,0 +1,209 @@
+{
+  "baseline": [
+    "kubectl-1.35",
+    "gh-2.108.0",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "compose-2.39.4",
+    "pip-26.3",
+    "uv-0.13.15",
+    "ripgrep-15.2.0",
+    "terraform-1.11.4"
+  ],
+  "additional": [
+    "git-2.56.1",
+    "awscli-1.46.3",
+    "ansible-core-2.21.7",
+    "pnpm-11.25.0"
+  ],
+  "scope": "Fixed purposive public README sample; explicit shell records, not representative, versions of examples unspecified. No examples executed or external contact.",
+  "results": [
+    {
+      "repository": "actions/checkout",
+      "path": "README.md",
+      "blob": "5509e7d17642d051e38cac68c6ffa675d6e834e3",
+      "raw_sha256": "3df94d90d0df6df603a549cc779bc6cab4b21f8deef82eb6fef1f4d88b788174",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "aws-actions/configure-aws-credentials",
+      "path": "README.md",
+      "blob": "343bd7fe7ae0ae90f090b3f6644281a61de783da",
+      "raw_sha256": "5a04e8fa17c5e030b272f7c6d433b6d624158720e964e66b8d9690ee97876038",
+      "format": "markdown",
+      "baseline": {
+        "records": 3,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 3,
+        "checked": 1,
+        "findings": []
+      }
+    },
+    {
+      "repository": "kubernetes-sigs/kubespray",
+      "path": "README.md",
+      "blob": "85142d1cbac16edb880e1b5dd1490769f854491f",
+      "raw_sha256": "d5e567fe3232fdd493800d483f8da04c47714bbaf72d2512ad10a2d684ffb134",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "ansible/ansible",
+      "path": "README.md",
+      "blob": "ed464e118bf451b1274cee7994d0b66f1774c632",
+      "raw_sha256": "a0d060dbbf5cc7d8881761018364e29f9b503a1b1229934d1150563f0773448c",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "git-lfs/git-lfs",
+      "path": "README.md",
+      "blob": "096f98fcf17372685e1b3865f459ef33bd5b8ea2",
+      "raw_sha256": "8912bec18736cf5af1c50860932128fac83d7f9c358e825863ae9e5b6e89b747",
+      "format": "markdown",
+      "baseline": {
+        "records": 13,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 13,
+        "checked": 5,
+        "findings": []
+      }
+    },
+    {
+      "repository": "aws/aws-sam-cli",
+      "path": "README.md",
+      "blob": "f1f1f1c7c95ebafeca97111be38e41d6a506458c",
+      "raw_sha256": "bbca26f98a2f62e50d607ff6bd6f48778b0303abb32ef37e629f43142dabb83d",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "aws/aws-cli",
+      "path": "README.rst",
+      "blob": "f6f3a9c96c17a1fb5aaddd51ac5c8d1f9dfca22c",
+      "raw_sha256": "bffe3c48b1448ca60ecb3467df262e6ab0ae71c78ab0146d2845fd11d4629726",
+      "format": "rst",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "pnpm/action-setup",
+      "path": "README.md",
+      "blob": "0d7325291806858580b4d7ae3b16876251ed79e3",
+      "raw_sha256": "92177e7add29f5150564ce21fe1f13a40fb474d1b0f2ca1be576569070c49171",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "pnpm/pnpm",
+      "path": "README.md",
+      "blob": "a535e56c03cc2119e22c15151a42e0bc32cb07d9",
+      "raw_sha256": "52b3c4f85e25ede66a63799e6243117f5bba96f326e04d2ad8ae8c25ca7414bb",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "vitejs/vite",
+      "path": "README.md",
+      "blob": "069c468a98123f873f4626f6fb5a666389cdfb45",
+      "raw_sha256": "588718673f32a3691b8e75b93fb4c2f8e8bc9a6dc0bf61794ba7b6c006594111",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "shadcn-ui/ui",
+      "path": "README.md",
+      "blob": "35657b37e0ef00aa7b477896d51a8fd0d5af8f49",
+      "raw_sha256": "bb0869848a2063e405b141aa6fae8b10f132ac45036f613459e2d778b7609619",
+      "format": "markdown",
+      "baseline": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "expanded": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    }
+  ]
+}

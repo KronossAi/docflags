@@ -62,3 +62,16 @@ The ripgrep preset covers `rg` and all 189 option spellings in the 15.2.0 tagged
 uv 0.13.15 now supplements help with [explicit tagged Clap hidden/alias and flatten-scope evidence](uv-source-provenance.json), including the valid hidden `uv sync --dev`, registered global aliases and eight command aliases whose help was separately checked. This is not a full inventory of every hidden option.
 
 Docker CLI 27.5.1 supplements its original generated-reference capture with [tagged command registration, shared container argument and root option evidence](docker-source-provenance.json): 23 exact aliases, four additional command prefixes, hidden valid spellings and two corrected boolean arities. The Docker and Compose parent option scopes remain independently versioned.
+
+### Development catalog expansion
+
+| Preset | Exact command prefixes | Evidence |
+| --- | ---: | --- |
+| Git 2.56.1 | 39 | [Help-all capture and tagged source documentation](git-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
+| AWS CLI v1 1.46.3 | 1,807 | [Registered argparse actions](aws-provenance.json), official SHA-verified PyPI wheel, 13 API services and nine high-level `aws s3` commands. |
+| ansible-core 2.21.7 | 34 | [Registered argparse actions](ansible-provenance.json), official SHA-verified PyPI wheel, nine CLI executables including explicit Galaxy/Config/Vault subcommands. |
+| pnpm 11.25.0 | 43 | [Registered nopt options and aliases](pnpm-provenance.json), official SHA-verified npm tarball. |
+
+Regenerate these factual catalogs using the developer-only `tools/capture_*_catalog.py` scripts. Use trusted versions, isolated HOME, no credentials and no network at capture time. The AWS and Ansible tools construct argument parsers only; the pnpm tool replaces the entrypoint in a disposable copy so that it initializes metadata without executing handlers. The Git tool calls help only in a temporary empty repository. The public README [smoke sample](coverage-expansion-smoke.json) is deliberately small and chosen to exercise related tools; it is not representative of the internet or a correctness benchmark for version-unspecified documents.
+
+The Git inventory excludes commands whose full flags depend on secondary revision parsers (e.g. `git log`/`diff`/`show`) and does not infer aliases from Git configuration. AWS support is explicitly **v1 only**, with registered operations for the listed services, not v2 or every AWS service. Some nonstandard AWS operations are intentionally skipped. Ansible checks CLI flags, not playbook YAML or modules. pnpm checks the registered options for explicitly selected prefixes, including the combined `install`/`add` registration scope; custom scripts, arbitrary config keys, version switches, values, runtime behavior and mode-specific option combinations are outside scope. Child executable/script flags are not interpreted as pnpm flags. For these parsers, abbreviated long-option prefixes conservatively stop ordinary invocation checking, rather than invent a resolution or arity. Prefix matching is not a guarantee of accepted values, unambiguous abbreviations, or successful execution.

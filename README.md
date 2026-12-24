@@ -35,6 +35,8 @@ To test local changes, install a reviewed checkout with `python -m pip install .
 
 ## What can DocFlags check?
 
+**This development checkout** contains additional catalogs intended for the next release. Published version 1.4.0 and the live browser playground still contain the original 501 entries. To test the new catalogs, install this reviewed checkout locally.
+
 | Family | Explicit versions | Command-prefix entries |
 | --- | --- | ---: |
 | Kubernetes CLI | 1.17.17, 1.29.0, 1.35 | 90 |
@@ -46,8 +48,12 @@ To test local changes, install a reviewed checkout with `python -m pip install .
 | uv / uvx | 0.13.15 | 43 |
 | ripgrep | 15.2.0 | 1 |
 | Terraform | 1.11.4 | 24 |
+| Git | 2.56.1 | 39 |
+| AWS CLI v1 | 1.46.3 | 1,807 |
+| Ansible Core | 2.21.7 | 34 |
+| pnpm | 11.25.0 | 43 |
 
-**501 versioned command-prefix entries across 14 presets**, including explicitly attested invocation aliases (for example `python -m pip` and `docker compose`). These entries are not 501 distinct tools or subcommands. The exact inventory and source references are available through `docflags --list-presets --format json`, and in the [preset evidence](fixtures/presets/README.md).
+**2,424 versioned command-prefix entries across 18 presets**, including explicitly attested invocation aliases (for example `python -m pip` and `docker compose`). These entries are not 501 distinct tools or subcommands. AWS CLI v1 is not AWS CLI v2; only the 13 specified API services and S3 command group are covered. The new Git/Ansible/pnpm catalogs intentionally leave unsupported command scopes unclassified. The exact inventory and source references are available through `docflags --list-presets --format json`, and in the [preset evidence](fixtures/presets/README.md).
 
 Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. [Supported document formats and limitations](docs/document-formats.md).
 

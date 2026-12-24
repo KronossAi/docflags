@@ -45,6 +45,21 @@ r=runCheck(py,{...base,source:'terraform-1.11.4',document:'```bash\nterraform -c
 r=runCheck(py,{...base,mode:'review',document:'```bash\ngh repo list --private\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.matched_examples,2);assert.equal(r.scope,2);assert.equal(r.finding_count,1);assert.equal(r.preview_edits,1);assert(r.patch.includes('+gh repo list --visibility=private'));
 r=runCheck(py,{...base,mode:'review',source:'terraform-1.11.4',document:'```bash\nterraform plan -no-color\n```'});assert.equal(r.matched,0);assert.equal(r.matched_examples,1);assert.equal(r.scope,0);
 
+// The development wheel must carry the new catalogs, not just the source tree.
+for(const [preset,valid,invalid,flag] of [
+ ['git-2.56.1','git clone --depth 1 sample','git clone --depth-typo 1 sample','--depth-typo'],
+ ['awscli-1.46.3','aws s3 cp data s3://sample --dryrun','aws s3 cp data s3://sample --dry-run','--dry-run'],
+ ['ansible-core-2.21.7','ansible-playbook --check play.yml','ansible-playbook --not-a-docflags-option-xyz play.yml','--not-a-docflags-option-xyz'],
+ ['pnpm-11.25.0','pnpm add --save-dev demo','pnpm add --not-a-docflags-option-xyz demo','--not-a-docflags-option-xyz'],
+]) {
+ if(!metadata.presets.some(p=>p.name===preset))continue;
+ for(const [command,count] of [[valid,0],[invalid,1]]) {
+  const result=runCheck(py,{...base,source:preset,document:'```bash\n'+command+'\n```'});
+  assert.equal(result.matched,1,preset);assert.equal(result.finding_count,count,preset);
+  if(count)assert.equal(result.findings[0].flag,flag,preset);
+ }
+}
+
 const imported=fixture(),imp=id=>imported.getElementById(id);
 await wirePlayground(imported,{loadEngine:async()=>({engine:py,metadata}),loadReadme:async()=>({owner:'example',repo:'demo',url:'https://github.com/example/demo',path:'.github/README.rst',format:'rst',sha:'a'.repeat(40),text:'.. code-block:: bash\n\n   helm install --name sample ./chart\n'})});
 imp('repo-url').value='https://github.com/example/demo';imp('source').value='helm-3.17.3';imp('source').onchange();await imp('repo-load').onclick();

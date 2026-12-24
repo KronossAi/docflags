@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Expand from 501 to 2,424 explicit command/version prefixes across 18 presets and 13 CLI families: Git 2.56.1, AWS CLI v1 1.46.3, ansible-core 2.21.7, and pnpm 11.25.0.
+- Capture Git help and exact source documentation, AWS and Ansible argparse registrations from SHA-verified wheels, and pnpm nopt registrations from its SHA-verified distribution, without executing documentation examples. Add explicit scoped globals, aliases and cautious abbreviation handling, and pnpm child-command payload boundaries.
+- Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record a bounded public README coverage smoke sample.
+
 ## 1.4.0
 
 ### Static checking
