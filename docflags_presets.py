@@ -1281,6 +1281,10 @@ from docflags_aws_presets import AWS_PRESETS, AWS_GLOBALS
 
 PRESETS.update(AWS_PRESETS)
 
+from docflags_aws_v2_presets import AWS_V2_PRESETS, AWS_V2_GLOBALS
+
+PRESETS.update(AWS_V2_PRESETS)
+
 from docflags_ansible_presets import ANSIBLE_PRESETS, ANSIBLE_DROP_ROUTES
 
 PRESETS.update(ANSIBLE_PRESETS)
@@ -1288,6 +1292,20 @@ PRESETS.update(ANSIBLE_PRESETS)
 from docflags_pnpm_presets import PNPM_PRESETS
 
 PRESETS.update(PNPM_PRESETS)
+
+from docflags_go_presets import GO_PRESETS
+from docflags_cargo_presets import CARGO_PRESETS, CARGO_ROOT_OPTIONS
+
+PRESETS.update(GO_PRESETS)
+PRESETS.update(CARGO_PRESETS)
+
+from docflags_yarn_presets import YARN_PRESETS
+
+PRESETS.update(YARN_PRESETS)
+
+from docflags_npm_presets import NPM_PRESETS, NPM_ROOT_OPTIONS
+
+PRESETS.update(NPM_PRESETS)
 
 # Inherited options are independently evidenced by the same version's parent
 # help. Do not infer this property from options shared by unrelated leaves.
@@ -1327,9 +1345,14 @@ def _routing(name, result):
         elif name == "helm-3.17.3":
             candidates = _names(_HELM_GLOBAL)
             positions = {i: candidates for i in range(1, len(key))}
-        elif name in AWS_PRESETS:
-            candidates = _names(AWS_GLOBALS) - {"--version"}
+        elif name in AWS_PRESETS or name in AWS_V2_PRESETS:
+            candidates = _names(AWS_V2_GLOBALS if name in AWS_V2_PRESETS else AWS_GLOBALS) - {"--version", "--help"}
             positions = {i: candidates for i in range(1, len(key))}
+        elif name in NPM_PRESETS:
+            candidates = set(NPM_ROOT_OPTIONS) - {"--help", "-h", "--version", "-v"}
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name in CARGO_PRESETS:
+            positions = {1: {f for f, spec in CARGO_ROOT_OPTIONS.items() if flags.get(f) == spec}}
         elif name in PNPM_PRESETS:
             candidates = {"--color", "--dir", "--filter", "--filter-prod", "--loglevel",
                           "--reporter", "--stream", "--aggregate-output", "--ignore-workspace",
@@ -1387,4 +1410,31 @@ def load_preset(name):
     if name in ANSIBLE_PRESETS:
         drops = {key: {pos: flags.copy() for pos, flags in positions.items()}
                  for key, positions in ANSIBLE_DROP_ROUTES.items()}
+    if name in GO_PRESETS:
+        drops = {key: {position: {"-C": ("-C", True), "--C": ("-C", True)}
+                       for position in range(1, len(key))} for key in result}
+    if name in CARGO_PRESETS:
+        drops = {key: {1: {f: spec for f, spec in CARGO_ROOT_OPTIONS.items() if result[key].get(f) != spec}}
+                 for key in result}
+    if name in YARN_PRESETS:
+        drops = {key: {1: {"--cwd": ("--cwd", True)}} for key in result}
     return RoutedCatalog(result, routes=_routing(name, result), owners={key:name for key in result},drop_routes=drops)
+
+
+def preset_inventory(preset_name=None, command_prefix=None):
+    """Yield matching literal prefixes without loading the complete flag data."""
+    import re
+    if preset_name is not None and preset_name not in PRESETS:
+        raise ValueError("unknown preset_name")
+    if command_prefix is not None and (not isinstance(command_prefix, str)
+            or len(command_prefix) > 160
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+(?: [A-Za-z0-9_.-]+)*", command_prefix)):
+        raise ValueError("command_prefix must be a literal space-separated command prefix")
+    for name, metadata in sorted(PRESETS.items()):
+        if preset_name is not None and name != preset_name:
+            continue
+        matches = sorted(command for command in metadata['commands']
+                         if command_prefix is None or command == command_prefix
+                         or command.startswith(command_prefix + ' '))
+        if command_prefix is None or matches:
+            yield name, metadata, matches

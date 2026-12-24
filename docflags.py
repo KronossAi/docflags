@@ -41,6 +41,9 @@ PAYLOAD_BOUNDARIES = {
     ("docker-compose","run"), ("docker-compose","exec"),
     ("pnpm","run"), ("pnpm","run-script"), ("pnpm","exec"),
     ("pnpm","dlx"), ("pnpm","create"),
+    ("cargo","run"), ("cargo","r"),
+    ("yarn","run"), ("yarn","dlx"), ("yarn","init"), ("yarn","create"),
+    ("yarn","workspaces","foreach"), ("yarn","config"),
 }
 
 
@@ -329,7 +332,7 @@ class ScanPlan:
         for key in specs:
             if key:lengths.setdefault(key[0],set()).add(len(key))
         self.lengths={root:sorted(ns,reverse=True) for root,ns in lengths.items()}
-        self.single_long={key for key,flags in specs.items() if self.owners.get(key,'').startswith('terraform-')
+        self.single_long={key for key,flags in specs.items() if self.owners.get(key,'').startswith(('terraform-','go-'))
                           or (key not in self.owners and any(SINGLE_LONG.fullmatch(f) for f in flags))}
         self.terraform_prefix=shell_mode=='structured' and any(v.startswith('terraform-') for v in self.owners.values())
         if shell_mode=='structured':
@@ -415,6 +418,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         if key is None:
             continue
         flags = specs[key]
+        go_flags = owners.get(key, "").startswith("go-")
+        npm_flags = owners.get(key, "").startswith("npm-")
+        if npm_flags:
+            from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
         args = iter(tokens[len(key):])
         def strict_finding(name, kind, token):
@@ -435,6 +442,22 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     value = next(args, None)
                     if strict_options and value is None:
                         strict_finding(name, "missing-option-value",token)
+            elif npm_flags and name in NPM_REJECTED_SINGLE_HYPHEN:
+                findings.append({"line": lineno, "command": " ".join(key), "flag": name,
+                                 "suggestion": "-" + name if "-" + name in flags else None,
+                                 **getattr(token,"location",{})})
+                if shell_mode == "usage":
+                    continue
+                break
+            elif (npm_flags or owners.get(key, "").startswith("pnpm-")) and name.startswith("--no-no-"):
+                base_name = name[2:]
+                while base_name.startswith("no-"):
+                    base_name = base_name[3:]
+                if "--" + base_name not in flags:
+                    findings.append({"line": lineno, "command": " ".join(key), "flag": name,
+                                     "suggestion": None, **getattr(token,"location",{})})
+                    if shell_mode != "usage":
+                        break
             elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
@@ -444,7 +467,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     continue
                 break
             elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
-                    and not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags) is not None))):
+                    and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags) is not None)))):
                 positive = name.removeprefix("--no-")
                 case_matches=[f for f in flags if f.casefold()==name.casefold()]
                 if len(case_matches)==1:
@@ -474,7 +497,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
-                consume = short_cluster(token, flags) if shell_mode == "structured" else None
+                consume = short_cluster(token, flags) if shell_mode == "structured" and not go_flags else None
                 if consume is None:
                     # In strict mode only a literal single alphabetic short
                     # spelling is certain enough to report. Negative numbers,
@@ -488,7 +511,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     value = next(args, None)
                     if strict_options and value is None:
                         strict_finding("-" + token[-1], "missing-option-value",token)
-            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform":
+            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags:
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 break
@@ -553,7 +576,7 @@ def main(argv=None):
             return 2
         return mcp_main()
 
-    from docflags_presets import PRESETS, load_preset
+    from docflags_presets import PRESETS, load_preset, preset_inventory
 
     cli = argparse.ArgumentParser(
         description=__doc__, epilog="Setup: docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
@@ -563,6 +586,9 @@ def main(argv=None):
     catalog_choice.add_argument("--preset", choices=sorted(PRESETS), action="append",
                                 help="versioned built-in catalog; repeat for distinct commands")
     catalog_choice.add_argument("--list-presets", action="store_true", help="show built-in command coverage")
+    cli.add_argument("--preset-name", help="list only this exact preset (requires --list-presets)")
+    cli.add_argument("--command-prefix", help="filter literal command prefixes (requires --list-presets)")
+    cli.add_argument("--summary-only", action="store_true", help="omit detailed command lists and sources (requires --list-presets)")
     cli.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative",
                      help="structured: static simple shell commands; usage: bracketed option templates only")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
@@ -583,19 +609,27 @@ def main(argv=None):
         cli.error("--include-format requires --recursive")
     if args.exclude and not args.recursive:
         cli.error("--exclude requires --recursive")
+    if not args.list_presets and (args.preset_name is not None or args.command_prefix is not None or args.summary_only):
+        cli.error("inventory filters require --list-presets")
     if args.list_presets:
         if args.files or args.recursive:
             cli.error("--list-presets does not accept files")
+        try:
+            inventory = list(preset_inventory(args.preset_name, args.command_prefix))
+        except ValueError as exc:
+            cli.error(str(exc))
         if args.format == "json":
-            print(json.dumps({"version":__version__,"presets":[{
-                "name": name, "commands": sorted(metadata["commands"]),
-                "command_count": len(metadata["commands"]),
-                "option_spelling_count": sum(len(v) for v in load_preset(name).values()),
-                "sources": metadata["sources"],
-            } for name,metadata in sorted(PRESETS.items())]},indent=2))
+            rows = []
+            for name, metadata, commands in inventory:
+                flags = load_preset(name)
+                rows.append({"name": name, "commands": [] if args.summary_only else commands,
+                             "command_count": len(commands),
+                             "option_spelling_count": sum(len(flags[tuple(c.split())]) for c in commands),
+                             "sources": {} if args.summary_only else {c: metadata['sources'][c] for c in commands}})
+            print(json.dumps({"version": __version__, "presets": rows}, indent=2))
         else:
-            for name, metadata in sorted(PRESETS.items()):
-                print(f"{name}: {', '.join(metadata['commands'])}")
+            for name, _, commands in inventory:
+                print(f"{name}: {len(commands)} command prefixes" if args.summary_only else f"{name}: {', '.join(commands)}")
         return 0
     if not args.files:
         cli.error("the following arguments are required: files")

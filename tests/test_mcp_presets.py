@@ -22,6 +22,18 @@ class PresetToolsTests(unittest.TestCase):
         self.assertEqual([f.suggestion for f in a.findings], ["--parents=false", "--all-namespaces"])
         self.assertEqual(lint_markdown_with_presets(EXAMPLE, ["kubectl-1.35"]).matched_examples, 0)
 
+    def test_compact_and_filtered_inventory(self):
+        summary=list_presets(include_commands=False)
+        self.assertTrue(all(not row.commands and row.command_count>0 for row in summary.presets))
+        self.assertEqual(len(summary.presets),len(list_presets().presets))
+        selected=list_presets(preset_name='awscli-2.44.8',command_prefix='aws s3')
+        self.assertEqual(len(selected.presets),1)
+        self.assertEqual(selected.presets[0].command_count,9)
+        self.assertTrue(all(x.startswith('aws s3 ') for x in selected.presets[0].commands))
+        self.assertEqual(list_presets(command_prefix='not-a-real-command').presets,[])
+        for query in ({'preset_name':'unknown'},{'command_prefix':'aws; unsafe'}):
+            with self.assertRaises(ValueError):list_presets(**query)
+
     def test_structured_mode_is_opt_in(self):
         text = "```bash\ngh pr list --reviewer @me && docker ps --all\n```"
         self.assertEqual(lint_markdown_with_presets(text, ["gh-2.108.0", "docker-27.5.1"]).matched_examples, 0)
@@ -60,6 +72,9 @@ class PresetToolsTests(unittest.TestCase):
                     self.assertIn("helm list", names["helm-3.17.3"])
                     self.assertIn("helm upgrade", names["helm-3.17.3"])
                     self.assertIn("gh pr diff", names["gh-2.108.0"])
+                    compact = await session.call_tool("list_presets", {"preset_name":"awscli-2.44.8","command_prefix":"aws s3","include_commands":False})
+                    self.assertFalse(compact.isError)
+                    self.assertEqual(compact.structuredContent["presets"], [{"name":"awscli-2.44.8","commands":[],"command_count":9}])
                     checked = await session.call_tool("lint_markdown_with_presets",
                                                       {"markdown": EXAMPLE, "presets": SELECTION})
                     self.assertFalse(checked.isError)

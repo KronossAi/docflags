@@ -7,7 +7,7 @@ LintMode = Literal["conservative", "structured", "usage"]
 
 from docflags import parse_help, source_lint
 from docflags_onboarding import merge_presets
-from docflags_presets import PRESETS, load_preset
+from docflags_presets import PRESETS, load_preset, preset_inventory
 
 MAX_MARKDOWN = 64_000
 MAX_HELP_TOTAL = 96_000
@@ -57,6 +57,7 @@ def _lint(markdown, specs, shell_mode="conservative", strict_options=False, docu
 class Preset:
     name: str
     commands: list[str]
+    command_count: int
 
 
 @dataclass
@@ -64,10 +65,26 @@ class PresetCatalog:
     presets: list[Preset]
 
 
-def list_presets() -> PresetCatalog:
-    """List the available versioned presets and the exact command prefixes they cover."""
-    return PresetCatalog([Preset(name, sorted(metadata["commands"]))
-                          for name, metadata in sorted(PRESETS.items())])
+def list_presets(preset_name: str | None = None, command_prefix: str | None = None,
+                 include_commands: bool = True) -> PresetCatalog:
+    """Discover versioned presets. For a compact overview, use include_commands=false.
+
+    Filter with an exact preset_name (e.g. awscli-2.44.8) or a literal
+    command_prefix (e.g. aws s3). command_count is the number of matching
+    prefixes, even when include_commands is false. No arguments preserves the
+    full inventory response; use filters to avoid unnecessary context.
+    """
+    return PresetCatalog([Preset(name, matches if include_commands else [], len(matches))
+                          for name, _, matches in preset_inventory(preset_name, command_prefix)])
+
+
+def _validate_presets(presets):
+    if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
+        raise ValueError(f"provide 1–{len(PRESETS)} distinct versioned preset names")
+    if any(not isinstance(name, str) or name not in PRESETS for name in presets):
+        raise ValueError("unknown preset; call list_presets")
+    if len(set(presets)) != len(presets):
+        raise ValueError("duplicate preset names are not allowed")
 
 
 def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
@@ -86,10 +103,7 @@ def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: Li
     This tool never executes examples, reads files, or sends network requests.
     """
     _validate_markdown(markdown)
-    if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
-        raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
-    if any(not isinstance(name, str) or name not in PRESETS for name in presets):
-        raise ValueError("unknown preset; call list_presets to show available versions")
+    _validate_presets(presets)
     return _lint(markdown, merge_presets(presets, load_preset), shell_mode, strict_options, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
 
 
@@ -108,10 +122,7 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     _validate_markdown(document)
     if document_format not in ("markdown", "rst", "asciidoc"):
         raise ValueError("unsupported document format")
-    if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
-        raise ValueError(f"provide 1–{len(PRESETS)} versioned preset names")
-    if any(not isinstance(name, str) or name not in PRESETS for name in presets):
-        raise ValueError("unknown preset; call list_presets")
+    _validate_presets(presets)
     return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
 
 
@@ -266,8 +277,7 @@ def review_deprecated_options(document: str, document_format: str, presets: list
     _validate_markdown(document)
     if document_format not in ('markdown','rst','asciidoc'):
         raise ValueError('unsupported document format')
-    if not isinstance(presets,list) or not 1<=len(presets)<=len(PRESETS) or any(not isinstance(n,str) or n not in PRESETS for n in presets):
-        raise ValueError('provide explicit versioned presets; call list_presets')
+    _validate_presets(presets)
     result,_=review_document(document,merge_presets(presets,load_preset),document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables)
     findings=result['findings']
     return DeprecationReviewReport(result['matched_examples'],result['reviewed_examples'],result['review_rule_prefixes'],len(findings),result['preview_edits'],

@@ -28,9 +28,10 @@ authorization.
 
    ```sh
    docflags --version
-   docflags --list-presets --format json
+   docflags --list-presets --summary-only --format json
    ```
 
+   When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
    If missing or a different version is installed, stop and explain the
    prerequisite. The pinned release is `docflags==1.5.0`; offer the documented
    manual installation into an isolated environment, without installing it

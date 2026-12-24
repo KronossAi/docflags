@@ -1,0 +1,23 @@
+{
+  "fallback": {
+    "seconds": [
+      3.6032,
+      3.7385,
+      3.7682
+    ],
+    "median_seconds": 3.7385
+  },
+  "uniform": {
+    "seconds": [
+      0.0132,
+      0.013,
+      0.0133
+    ],
+    "median_seconds": 0.0132
+  },
+  "records": 500,
+  "checked": 500,
+  "findings": 0,
+  "preset": "awscli-2.44.8",
+  "scope": "Synthetic repeated command with global flag before service; compiled plans exclude index construction from both timings; no command execution."
+}

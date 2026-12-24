@@ -1,0 +1,205 @@
+{
+  "archive_sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+  "binary_sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b",
+  "capture": "Official binary --help only with isolated HOME and offline mode; aliases independently captured.",
+  "commands": {
+    "cargo add": {
+      "canonical": "add",
+      "help_sha256": "eddf34beeb5d8c0de35fda4f366d9341a0308ee0ceca9459a186cda47d1ed499",
+      "option_spellings": 38
+    },
+    "cargo b": {
+      "canonical": "build",
+      "help_sha256": "153109ec4301b9d20e1f8884896a7fc438b320b441c4ca6c0b283dea0eb23004",
+      "option_spellings": 47
+    },
+    "cargo bench": {
+      "canonical": "bench",
+      "help_sha256": "6c0bc84d73bc3a83c4671d0718c355e585a9c44125565c4087caa52c26f4dc21",
+      "option_spellings": 44
+    },
+    "cargo build": {
+      "canonical": "build",
+      "help_sha256": "22e171a1556fea52af95ad55817aff9f61292dae2448c0611cb14553ab826802",
+      "option_spellings": 47
+    },
+    "cargo c": {
+      "canonical": "check",
+      "help_sha256": "e5043e932c50a802605fe647fc8a3cea50cf1687037a99747b31c877b55c0135",
+      "option_spellings": 46
+    },
+    "cargo check": {
+      "canonical": "check",
+      "help_sha256": "5f97c2c546a28c45efbb6af5c7c33b833c2c4c48602d0fb1dfd4af2ae95cc7f3",
+      "option_spellings": 46
+    },
+    "cargo clean": {
+      "canonical": "clean",
+      "help_sha256": "646f2ca2942f7989fae656d59ad6170ca46f217775e874a728b181722f5c34a8",
+      "option_spellings": 25
+    },
+    "cargo d": {
+      "canonical": "doc",
+      "help_sha256": "6b058882fd31a68a9d14e083541d3c5a73129a289617c07aa8be10f663873aac",
+      "option_spellings": 44
+    },
+    "cargo doc": {
+      "canonical": "doc",
+      "help_sha256": "6938c2214d7610fbb81cc94a7423acb7416d9ed05bc15d0f9214dc9428db2d91",
+      "option_spellings": 44
+    },
+    "cargo fetch": {
+      "canonical": "fetch",
+      "help_sha256": "396ee1e102d02bab2e9ae1e57165169652b963a9390b94bd1a21b137cfa0ac1b",
+      "option_spellings": 15
+    },
+    "cargo fix": {
+      "canonical": "fix",
+      "help_sha256": "20dc38859d26d80e8673025ec79e6401de3f61402b4200fa0de883b410a189b3",
+      "option_spellings": 50
+    },
+    "cargo generate-lockfile": {
+      "canonical": "generate-lockfile",
+      "help_sha256": "3f1ed1d62e180bc2eaab71f1370a347bb622789541698b01271aca9e96f62768",
+      "option_spellings": 16
+    },
+    "cargo info": {
+      "canonical": "info",
+      "help_sha256": "25bf067cee4bc3c34bcf983e6307454b2ad70fa8fc456dd1639d43951e83d347",
+      "option_spellings": 14
+    },
+    "cargo init": {
+      "canonical": "init",
+      "help_sha256": "5303deb3744df822bdd0a5f2e9a1365d93ad27fcaff090c996caed9c0b4fc811",
+      "option_spellings": 18
+    },
+    "cargo install": {
+      "canonical": "install",
+      "help_sha256": "7652f5690ca02711d76d8499bfac443c16b4c105dde1407bd711922a8288e53f",
+      "option_spellings": 45
+    },
+    "cargo locate-project": {
+      "canonical": "locate-project",
+      "help_sha256": "59fbccdfec7838836c8ab4eb3839c99053cb1708100eafee424e7954bb458442",
+      "option_spellings": 16
+    },
+    "cargo login": {
+      "canonical": "login",
+      "help_sha256": "11ad46dbfa9ba59e99f28fb3f37391d82bd3a2259853d01e339fe0866eb1e897",
+      "option_spellings": 13
+    },
+    "cargo logout": {
+      "canonical": "logout",
+      "help_sha256": "194bdbae07d61da1b4bd3fa677c1d7bb6d8d4ae114833fd9b6e251fc3515bddc",
+      "option_spellings": 13
+    },
+    "cargo metadata": {
+      "canonical": "metadata",
+      "help_sha256": "37c32a15a5b70f2258bedd0fd4774e2772857e2b3ac6ee29c5973a1a93b9fadf",
+      "option_spellings": 21
+    },
+    "cargo new": {
+      "canonical": "new",
+      "help_sha256": "2ddee73449672d817ff3718d13c0a3bb81e847322691b137f7d18038318d8e73",
+      "option_spellings": 18
+    },
+    "cargo owner": {
+      "canonical": "owner",
+      "help_sha256": "f24e1330c55f78050edc1e7f68e45d27e97c98b7a8a8031720b540df0e2fff73",
+      "option_spellings": 21
+    },
+    "cargo package": {
+      "canonical": "package",
+      "help_sha256": "7ce870d0bff2453992eb2a8711c42b92df815fbafd0fc59531134727a40fd7ce",
+      "option_spellings": 36
+    },
+    "cargo pkgid": {
+      "canonical": "pkgid",
+      "help_sha256": "e6987565a82ee1fb97643dd311f8a15ab7a161de83b71d9f1b8b42508e5ad7ff",
+      "option_spellings": 16
+    },
+    "cargo publish": {
+      "canonical": "publish",
+      "help_sha256": "000b536f800976719e819661a31aae4f022d5a920b04c4564b64ce844014e38b",
+      "option_spellings": 33
+    },
+    "cargo r": {
+      "canonical": "run",
+      "help_sha256": "3ce92a8d62b0af6e88801593bf184f101ba85dafed7c205bcd7aef959ad3ac47",
+      "option_spellings": 34
+    },
+    "cargo remove": {
+      "canonical": "remove",
+      "help_sha256": "46a005522d184de64a39a9ec8032a1f5300133f8009f6b3aba72e44963d174a1",
+      "option_spellings": 21
+    },
+    "cargo report future-incompatibilities": {
+      "canonical": "report future-incompatibilities",
+      "help_sha256": "2234af4ecf78ef46e374c390f80aab619853380fa9ba86dcae7042d3f3642981",
+      "option_spellings": 15
+    },
+    "cargo rm": {
+      "canonical": "remove",
+      "help_sha256": "3a2e3bacff77bd8d9b40e56077ec39b9cebe229e5291af620dbd9a55bd8f30c7",
+      "option_spellings": 21
+    },
+    "cargo run": {
+      "canonical": "run",
+      "help_sha256": "17d21c5ce4d8042e2b769862f6828a668058b3f09798ea67304ceb1969e3f956",
+      "option_spellings": 34
+    },
+    "cargo rustc": {
+      "canonical": "rustc",
+      "help_sha256": "4f80e4665254c052a1163a72f72874af02549a784fd87175f85fed6b9e8bc551",
+      "option_spellings": 45
+    },
+    "cargo rustdoc": {
+      "canonical": "rustdoc",
+      "help_sha256": "8f9aaabf077cb36eb873884a56a942afc04dae85c03200499ec03b440d1c83bc",
+      "option_spellings": 44
+    },
+    "cargo search": {
+      "canonical": "search",
+      "help_sha256": "e9268f6aa3f70e2962395d9c0a818e1ab5cf243d51494df51cc634d92ef4f6ec",
+      "option_spellings": 15
+    },
+    "cargo t": {
+      "canonical": "test",
+      "help_sha256": "e95e2b0fc8d036d7c6cb807c5a718a905298f0c06cc2af55a8172369ef2cb045",
+      "option_spellings": 48
+    },
+    "cargo test": {
+      "canonical": "test",
+      "help_sha256": "7dcb2223fbcd9d6c65f1f5d684c7f988f74cd7ebe1a7e2e136ccb9a6101fe0f9",
+      "option_spellings": 48
+    },
+    "cargo tree": {
+      "canonical": "tree",
+      "help_sha256": "301ef832f763b02a6bb78d0f087b8d30005819898a47391c6f23455027dddf9d",
+      "option_spellings": 36
+    },
+    "cargo uninstall": {
+      "canonical": "uninstall",
+      "help_sha256": "fffef9e97386c5b54929d6c702f14df61c624605cb7952df95e31eb450d531ba",
+      "option_spellings": 16
+    },
+    "cargo update": {
+      "canonical": "update",
+      "help_sha256": "ed6e59f57e17275e52a5554a557c2b199b53c2858991daab2bc384fa7465927a",
+      "option_spellings": 21
+    },
+    "cargo vendor": {
+      "canonical": "vendor",
+      "help_sha256": "241140b6a8fa766bb2c646f99ed21d1cdce9883dfe2a306a1bdcb62269a845bf",
+      "option_spellings": 19
+    },
+    "cargo yank": {
+      "canonical": "yank",
+      "help_sha256": "3afcb8037afd1b18df1cc97dcc1ad08a2831e06a74f4d66d37cab18ba78f6986",
+      "option_spellings": 17
+    }
+  },
+  "root_help_sha256": "3b3d46146458487be5743972113ebbaab66ca58f5d5dafd9df13592661a20616",
+  "source_commit": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532",
+  "version": "1.101.0"
+}

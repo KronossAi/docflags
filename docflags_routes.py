@@ -31,13 +31,56 @@ def consume(words, i, allowed):
     return i + 2
 
 
+class RouteIndex(dict):
+    """Index identical sibling scopes once, retaining the precise fallback."""
+    def __init__(self):
+        super().__init__()
+        self.uniform = {}
+
+
 def route_index(specs):
-    groups = {}
+    groups = RouteIndex()
     routes=getattr(specs,'routes',{});drops=getattr(specs,'drop_routes',{})
     for key in sorted(routes.keys()|drops.keys()):
         for i in range(1,len(key)):
             groups.setdefault(key[:i],[]).append((key,routes.get(key,{}),drops.get(key,{})))
+    # Large service catalogs have thousands of leaves with the same global
+    # options. Prove equality of the entire scope before using a single parse;
+    # heterogeneous scopes continue through the existing per-leaf resolver.
+    for prefix, rows in groups.items():
+        key, positions, drops = rows[0]
+        if len(rows) > 1 and all(len(k) == len(key) and p == positions and d == drops
+                                 for k, p, d in rows[1:]):
+            groups.uniform[prefix] = (len(key), positions, drops, {k for k, _, _ in rows})
     return groups
+
+
+def _route_uniform(words, exact, group):
+    length, positions, drops, keys = group
+    if exact and len(exact) >= length:
+        return words, exact
+    i, moved, parts, routed = 1, [], [words[0]], False
+    for position in range(1, length):
+        while i < len(words) and words[i].startswith('-') and words[i] != '--':
+            drop_end = consume(words, i, drops.get(position, {}))
+            if drop_end is not None:
+                i = drop_end
+                routed = True
+                continue
+            end = consume(words, i, positions.get(position, {}))
+            if end is None:
+                break
+            moved.extend(words[i:end])
+            i = end
+            routed = True
+        if i >= len(words):
+            return words, exact
+        parts.append(words[i])
+        i += 1
+    key = tuple(parts)
+    if routed and key in keys:
+        return list(key) + moved + words[i:], key
+    return words, exact
 
 
 def route_words(words, index, exact):
@@ -63,6 +106,9 @@ def route_words(words, index, exact):
             return words, exact
     else:
         return words, exact
+    group = getattr(index, "uniform", {}).get(prefix)
+    if group is not None:
+        return _route_uniform(words, exact, group)
     matches = []
     for key, positions, drops in index.get(prefix, []):
         if exact and len(key) <= len(exact):

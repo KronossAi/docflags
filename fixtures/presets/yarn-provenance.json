@@ -1,0 +1,370 @@
+{
+  "archive_sha256": "96a5c3ec72472c44e16042caded154ad4c5cf267ab42ed337a9aa1f501a4f735",
+  "binary_sha256": "070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
+  "capture": "Verified official Yarn --help, grouped overloaded command usage; no CLI operations. Both --cwd help forms verified.",
+  "commands": {
+    "yarn add": {
+      "option_spellings": 23,
+      "usage_rows": [
+        "yarn add [--json] [-F,--fixed] [-E,--exact] [-T,--tilde] [-C,--caret] [-D,--dev] [-P,--peer] [-O,--optional] [--prefer-dev] [-i,--interactive] [--cached] [--no-time-gate] [--mode #0] ..."
+      ]
+    },
+    "yarn bin": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn bin [-v,--verbose] [--json] [name]"
+      ]
+    },
+    "yarn cache clean": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn cache clean [--mirror] [--all]"
+      ]
+    },
+    "yarn config": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn config [--no-defaults] [--json] ..."
+      ]
+    },
+    "yarn config get": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn config get [--why] [--json] [--no-redacted] <name>"
+      ]
+    },
+    "yarn config set": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn config set [--json] [-H,--home] <name> <value>"
+      ]
+    },
+    "yarn config unset": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn config unset [-H,--home] <name>"
+      ]
+    },
+    "yarn constraints": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn constraints [--fix] [--json]"
+      ]
+    },
+    "yarn constraints query": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn constraints query [--json] <query>"
+      ]
+    },
+    "yarn constraints source": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn constraints source [-v,--verbose]"
+      ]
+    },
+    "yarn create": {
+      "option_spellings": 6,
+      "usage_rows": [
+        "yarn create [-p,--package #0] [-q,--quiet] <command> ..."
+      ]
+    },
+    "yarn dedupe": {
+      "option_spellings": 8,
+      "usage_rows": [
+        "yarn dedupe [-s,--strategy #0] [-c,--check] [--json] [--mode #0] ..."
+      ]
+    },
+    "yarn dlx": {
+      "option_spellings": 6,
+      "usage_rows": [
+        "yarn dlx [-p,--package #0] [-q,--quiet] <command> ..."
+      ]
+    },
+    "yarn explain": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn explain [--json] [code]"
+      ]
+    },
+    "yarn explain peer-requirements": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn explain peer-requirements [hash]"
+      ]
+    },
+    "yarn info": {
+      "option_spellings": 14,
+      "usage_rows": [
+        "yarn info [-A,--all] [-R,--recursive] [-X,--extra #0] [--cache] [--dependents] [--manifest] [--name-only] [--virtuals] [--json] ..."
+      ]
+    },
+    "yarn init": {
+      "option_spellings": 10,
+      "usage_rows": [
+        "yarn init [-p,--private] [-w,--workspace] [-i,--install] [-n,--name #0]",
+        "yarn init [-p,--private] [-w,--workspace] [-i,--install] [-n,--name #0] <initializer> ..."
+      ]
+    },
+    "yarn install": {
+      "option_spellings": 10,
+      "usage_rows": [
+        "yarn install [--json] [--immutable] [--immutable-cache] [--refresh-lockfile] [--check-cache] [--check-resolutions] [--inline-builds] [--mode #0]"
+      ]
+    },
+    "yarn link": {
+      "option_spellings": 8,
+      "usage_rows": [
+        "yarn link [-A,--all] [-p,--private] [-r,--relative] ..."
+      ]
+    },
+    "yarn npm audit": {
+      "option_spellings": 12,
+      "usage_rows": [
+        "yarn npm audit [-A,--all] [-R,--recursive] [--environment #0] [--json] [--no-deprecations] [--severity #0] [--exclude #0] [--ignore #0]"
+      ]
+    },
+    "yarn npm info": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn npm info [-f,--fields #0] [--json] ..."
+      ]
+    },
+    "yarn npm login": {
+      "option_spellings": 7,
+      "usage_rows": [
+        "yarn npm login [-s,--scope #0] [--publish] [--always-auth] [--web-login]"
+      ]
+    },
+    "yarn npm logout": {
+      "option_spellings": 7,
+      "usage_rows": [
+        "yarn npm logout [-s,--scope #0] [--publish] [-A,--all]"
+      ]
+    },
+    "yarn npm publish": {
+      "option_spellings": 11,
+      "usage_rows": [
+        "yarn npm publish [--access #0] [--tag #0] [--tolerate-republish] [--otp #0] [--provenance] [-n,--dry-run] [--json] [--staged]"
+      ]
+    },
+    "yarn npm stage approve": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn npm stage approve [--otp #0] <stageId>"
+      ]
+    },
+    "yarn npm stage list": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn npm stage list [--json] [package]"
+      ]
+    },
+    "yarn npm stage reject": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn npm stage reject [--otp #0] <stageId>"
+      ]
+    },
+    "yarn npm tag add": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn npm tag add <package> <tag>"
+      ]
+    },
+    "yarn npm tag list": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn npm tag list [--json] [package]"
+      ]
+    },
+    "yarn npm tag remove": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn npm tag remove <package> <tag>"
+      ]
+    },
+    "yarn npm whoami": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn npm whoami [-s,--scope #0] [--publish]"
+      ]
+    },
+    "yarn pack": {
+      "option_spellings": 8,
+      "usage_rows": [
+        "yarn pack [--install-if-needed] [-n,--dry-run] [--json] [-o,--out #0]"
+      ]
+    },
+    "yarn patch": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn patch [-u,--update] [--json] <package>"
+      ]
+    },
+    "yarn patch-commit": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn patch-commit [-s,--save] <patchFolder>"
+      ]
+    },
+    "yarn plugin check": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn plugin check [--json]"
+      ]
+    },
+    "yarn plugin import": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn plugin import [--checksum] <name>"
+      ]
+    },
+    "yarn plugin import from sources": {
+      "option_spellings": 8,
+      "usage_rows": [
+        "yarn plugin import from sources [--path #0] [--repository #0] [--branch #0] [--no-minify] [-f,--force] <name>"
+      ]
+    },
+    "yarn plugin list": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn plugin list [--json]"
+      ]
+    },
+    "yarn plugin remove": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn plugin remove <name>"
+      ]
+    },
+    "yarn plugin runtime": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn plugin runtime [--json]"
+      ]
+    },
+    "yarn rebuild": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn rebuild ..."
+      ]
+    },
+    "yarn remove": {
+      "option_spellings": 5,
+      "usage_rows": [
+        "yarn remove [-A,--all] [--mode #0] ..."
+      ]
+    },
+    "yarn run": {
+      "option_spellings": 9,
+      "usage_rows": [
+        "yarn run [--inspect] [--inspect-brk] [-T,--top-level] [-B,--binaries-only] [--require #0] <scriptName> ..."
+      ]
+    },
+    "yarn search": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn search"
+      ]
+    },
+    "yarn set resolution": {
+      "option_spellings": 2,
+      "usage_rows": [
+        "yarn set resolution <descriptor> <resolution>"
+      ]
+    },
+    "yarn set version": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn set version [--yarn-path] [--only-if-needed] <version>"
+      ]
+    },
+    "yarn set version from sources": {
+      "option_spellings": 12,
+      "usage_rows": [
+        "yarn set version from sources [--path #0] [--repository #0] [--branch #0] [--plugin #0] [-n,--dry-run] [--no-minify] [-f,--force] [--skip-plugins]"
+      ]
+    },
+    "yarn stage": {
+      "option_spellings": 8,
+      "usage_rows": [
+        "yarn stage [-c,--commit] [-r,--reset] [-n,--dry-run]"
+      ]
+    },
+    "yarn unlink": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn unlink [-A,--all] ..."
+      ]
+    },
+    "yarn unplug": {
+      "option_spellings": 7,
+      "usage_rows": [
+        "yarn unplug [-A,--all] [-R,--recursive] [--json] ..."
+      ]
+    },
+    "yarn up": {
+      "option_spellings": 16,
+      "usage_rows": [
+        "yarn up [-i,--interactive] [-F,--fixed] [-E,--exact] [-T,--tilde] [-C,--caret] [-R,--recursive] [--no-time-gate] [--mode #0] ..."
+      ]
+    },
+    "yarn upgrade-interactive": {
+      "option_spellings": 3,
+      "usage_rows": [
+        "yarn upgrade-interactive [--mode #0]"
+      ]
+    },
+    "yarn version": {
+      "option_spellings": 14,
+      "usage_rows": [
+        "yarn version [-d,--deferred] [-i,--immediate] [--all] [-R,--recursive] [--exact] [--prerelease] [--dry-run] [--force] [--json] <strategy>"
+      ]
+    },
+    "yarn version apply": {
+      "option_spellings": 10,
+      "usage_rows": [
+        "yarn version apply [--all] [-R,--recursive] [--exact] [--prerelease] [--dry-run] [--force] [--json]"
+      ]
+    },
+    "yarn version check": {
+      "option_spellings": 4,
+      "usage_rows": [
+        "yarn version check [-i,--interactive]"
+      ]
+    },
+    "yarn why": {
+      "option_spellings": 6,
+      "usage_rows": [
+        "yarn why [-R,--recursive] [--json] [--peers] <package>"
+      ]
+    },
+    "yarn workspaces focus": {
+      "option_spellings": 6,
+      "usage_rows": [
+        "yarn workspaces focus [--json] [--production] [-A,--all] ..."
+      ]
+    },
+    "yarn workspaces foreach": {
+      "option_spellings": 26,
+      "usage_rows": [
+        "yarn workspaces foreach [--from #0] [-A,--all] [-R,--recursive] [-W,--worktree] [-v,--verbose] [-p,--parallel] [-i,--interlaced] [-j,--jobs #0] [-t,--topological] [--topological-dev] [--include #0] [--exclude #0] [--no-private] [--since] [-n,--dry-run] <commandName> ..."
+      ]
+    },
+    "yarn workspaces list": {
+      "option_spellings": 9,
+      "usage_rows": [
+        "yarn workspaces list [--since] [-R,--recursive] [--no-private] [-v,--verbose] [--json]"
+      ]
+    }
+  },
+  "create_help_sha256": "56428fdb27a1b252e88a0170237b93b20e3563cda320066bb64c48c2ecefb949",
+  "root_help_sha256": "a878b638f9b5de2519de883bc50a4ca5aca087c3f01cb4e741e60afb9144d8a1",
+  "skipped_payload_wrappers": [
+    "yarn exec",
+    "yarn node",
+    "yarn workspace"
+  ],
+  "version": "4.19.0"
+}

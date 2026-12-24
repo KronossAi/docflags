@@ -31,8 +31,12 @@ Use snapshots captured from a trusted CLI at the version your documentation targ
 ## Use built-in presets
 
 Call `list_presets` with no arguments to get a structured object of the form
-`{"presets":[{"name":"helm-3.17.3","commands":["helm list"]}]}`. The actual result
-lists all bundled versions and their exact command prefixes.
+`{"presets":[{"name":"helm-3.17.3","commands":["helm list"],"command_count":1}]}`. The actual result
+lists all bundled versions and their exact command prefixes. For a compact overview, call
+`list_presets` with `{"include_commands":false}`. To avoid returning thousands of unrelated names,
+filter an exact preset (`{"preset_name":"awscli-2.44.8","command_prefix":"aws s3"}`) or
+a literal command word prefix across versions. `command_count` counts matching prefixes even
+when the detailed list is omitted.
 
 Pass an explicit list of versioned names to `lint_markdown_with_presets` instead
 of pasting help. Choose the versions your documentation actually targets; the

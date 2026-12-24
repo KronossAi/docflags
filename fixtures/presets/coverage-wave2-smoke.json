@@ -1,0 +1,218 @@
+{
+  "scope": "Fixed purposive public document sample, explicit shell records, versions in docs not inferred, no commands executed; coverage rather than validity. AWS is selected as v1 in wave1 and v2 in wave2 to avoid incompatible overlap.",
+  "stable": [
+    "kubectl-1.35",
+    "gh-2.108.0",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "compose-2.39.4",
+    "pip-26.3",
+    "uv-0.13.15",
+    "ripgrep-15.2.0",
+    "terraform-1.11.4"
+  ],
+  "wave1": [
+    "kubectl-1.35",
+    "gh-2.108.0",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "compose-2.39.4",
+    "pip-26.3",
+    "uv-0.13.15",
+    "ripgrep-15.2.0",
+    "terraform-1.11.4",
+    "git-2.56.1",
+    "awscli-1.46.3",
+    "ansible-core-2.21.7",
+    "pnpm-11.25.0"
+  ],
+  "wave2": [
+    "kubectl-1.35",
+    "gh-2.108.0",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "compose-2.39.4",
+    "pip-26.3",
+    "uv-0.13.15",
+    "ripgrep-15.2.0",
+    "terraform-1.11.4",
+    "git-2.56.1",
+    "awscli-2.44.8",
+    "ansible-core-2.21.7",
+    "pnpm-11.25.0",
+    "go-1.27.5",
+    "cargo-1.101.0",
+    "yarn-4.19.0",
+    "npm-12.2.3"
+  ],
+  "results": [
+    {
+      "repository": "vitejs/vite",
+      "path": "docs/guide/index.md",
+      "blob": "96b4d5594b7b9f5024c2c7a0422e61cbafc7c6ac",
+      "raw_sha256": "6a66574988783e1057b1d73ee4ed23a02e5f0e67b041ac4105fb930b5431194a",
+      "stable": {
+        "records": 36,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 36,
+        "checked": 8,
+        "findings": []
+      },
+      "wave2": {
+        "records": 36,
+        "checked": 18,
+        "findings": []
+      }
+    },
+    {
+      "repository": "vitejs/vite",
+      "path": "docs/guide/features.md",
+      "blob": "2a8f3a593dca3e6edb0c2f348ca2be081367babc",
+      "raw_sha256": "edf2eb3e4cd796799de59a131bed97813b2195484d1916ab9936ecfeef89aef8",
+      "stable": {
+        "records": 9,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 9,
+        "checked": 0,
+        "findings": []
+      },
+      "wave2": {
+        "records": 9,
+        "checked": 4,
+        "findings": []
+      }
+    },
+    {
+      "repository": "rust-lang/cargo",
+      "path": "README.md",
+      "blob": "bbee9643d6c0360a095d844310ffe2a34e8e5dd5",
+      "raw_sha256": "6f778118403c42a5aa305b7b638b2b55a1ada7cad678de8d7b5d22a75b657b3f",
+      "stable": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "wave2": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "golang/example",
+      "path": "README.md",
+      "blob": "88aa3ed2802222c5619a29ef94e3ae1d94132906",
+      "raw_sha256": "74ee6f39f1ffbb129e0887fb3d9a80e55527808c30b7afe665b83723cff012e4",
+      "stable": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      },
+      "wave2": {
+        "records": 0,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "yarnpkg/berry",
+      "path": "README.md",
+      "blob": "91c7beff3fa4f43ade042048f06d8b747ecce5e0",
+      "raw_sha256": "67c93fc2af0b3248e537a222f5c8633b3b3382e36f778207bfa646d4b1915ec0",
+      "stable": {
+        "records": 1,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 1,
+        "checked": 0,
+        "findings": []
+      },
+      "wave2": {
+        "records": 1,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "npm/cli",
+      "path": "README.md",
+      "blob": "4d79b192e1f47c35c3da8049eb01ac9a8722130b",
+      "raw_sha256": "4c8033d19dbb94ea04739f077aaf17b8d24b9d7f1a49db50d61f7d37509fba19",
+      "stable": {
+        "records": 3,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 3,
+        "checked": 0,
+        "findings": []
+      },
+      "wave2": {
+        "records": 3,
+        "checked": 0,
+        "findings": []
+      }
+    },
+    {
+      "repository": "aws-actions/configure-aws-credentials",
+      "path": "README.md",
+      "blob": "343bd7fe7ae0ae90f090b3f6644281a61de783da",
+      "raw_sha256": "5a04e8fa17c5e030b272f7c6d433b6d624158720e964e66b8d9690ee97876038",
+      "stable": {
+        "records": 3,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 3,
+        "checked": 1,
+        "findings": []
+      },
+      "wave2": {
+        "records": 3,
+        "checked": 1,
+        "findings": []
+      }
+    },
+    {
+      "repository": "git-lfs/git-lfs",
+      "path": "README.md",
+      "blob": "096f98fcf17372685e1b3865f459ef33bd5b8ea2",
+      "raw_sha256": "8912bec18736cf5af1c50860932128fac83d7f9c358e825863ae9e5b6e89b747",
+      "stable": {
+        "records": 13,
+        "checked": 0,
+        "findings": []
+      },
+      "wave1": {
+        "records": 13,
+        "checked": 5,
+        "findings": []
+      },
+      "wave2": {
+        "records": 13,
+        "checked": 5,
+        "findings": []
+      }
+    }
+  ]
+}

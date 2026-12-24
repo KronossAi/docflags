@@ -1,0 +1,119 @@
+{
+  "archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+  "binary_sha256": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9",
+  "capture": "Compile metadata-only cmd/go overlay against exact verified distribution; no Go commands or documentation examples executed by capture binary.",
+  "commands": {
+    "go bug": {
+      "option_spellings": 8,
+      "registered_flags": 2
+    },
+    "go build": {
+      "option_spellings": 76,
+      "registered_flags": 36
+    },
+    "go clean": {
+      "option_spellings": 78,
+      "registered_flags": 37
+    },
+    "go env": {
+      "option_spellings": 18,
+      "registered_flags": 7
+    },
+    "go fmt": {
+      "option_spellings": 18,
+      "registered_flags": 7
+    },
+    "go generate": {
+      "option_spellings": 70,
+      "registered_flags": 33
+    },
+    "go get": {
+      "option_spellings": 82,
+      "registered_flags": 39
+    },
+    "go install": {
+      "option_spellings": 74,
+      "registered_flags": 35
+    },
+    "go list": {
+      "option_spellings": 98,
+      "registered_flags": 47
+    },
+    "go mod download": {
+      "option_spellings": 18,
+      "registered_flags": 7
+    },
+    "go mod edit": {
+      "option_spellings": 56,
+      "registered_flags": 26
+    },
+    "go mod graph": {
+      "option_spellings": 16,
+      "registered_flags": 6
+    },
+    "go mod init": {
+      "option_spellings": 12,
+      "registered_flags": 4
+    },
+    "go mod tidy": {
+      "option_spellings": 24,
+      "registered_flags": 10
+    },
+    "go mod vendor": {
+      "option_spellings": 18,
+      "registered_flags": 7
+    },
+    "go mod verify": {
+      "option_spellings": 12,
+      "registered_flags": 4
+    },
+    "go mod why": {
+      "option_spellings": 16,
+      "registered_flags": 6
+    },
+    "go run": {
+      "option_spellings": 76,
+      "registered_flags": 36
+    },
+    "go telemetry": {
+      "option_spellings": 6,
+      "registered_flags": 1
+    },
+    "go tool": {
+      "option_spellings": 14,
+      "registered_flags": 5
+    },
+    "go version": {
+      "option_spellings": 12,
+      "registered_flags": 4
+    },
+    "go work edit": {
+      "option_spellings": 28,
+      "registered_flags": 12
+    },
+    "go work init": {
+      "option_spellings": 12,
+      "registered_flags": 4
+    },
+    "go work sync": {
+      "option_spellings": 12,
+      "registered_flags": 4
+    },
+    "go work use": {
+      "option_spellings": 14,
+      "registered_flags": 5
+    },
+    "go work vendor": {
+      "option_spellings": 18,
+      "registered_flags": 7
+    }
+  },
+  "skipped_custom_parsers": [
+    "go doc",
+    "go fix",
+    "go test",
+    "go vet"
+  ],
+  "source_main_sha256": "750f5cbf07bb4304e33d34d7c2655ad977db7ea5855c47051bf122988f63068a",
+  "version": "1.27.5"
+}

@@ -50,10 +50,17 @@ The CLI release 1.5.0 includes the expanded catalogs below. The public browser s
 | Terraform | 1.11.4 | 24 |
 | Git | 2.56.1 | 39 |
 | AWS CLI v1 | 1.46.3 | 1,807 |
+| AWS CLI v2 | 2.44.8 | 3,756 |
 | Ansible Core | 2.21.7 | 34 |
 | pnpm | 11.25.0 | 43 |
+| Go | 1.27.5 | 26 |
+| Cargo | 1.101.0 | 39 |
+| Yarn Berry | 4.19.0 | 59 |
+| npm | 12.2.3 | 125 |
 
-**2,424 versioned command-prefix entries across 18 presets**, including explicitly attested invocation aliases (for example `python -m pip` and `docker compose`). These entries are not 501 distinct tools or subcommands. AWS CLI v1 is not AWS CLI v2; only the 13 specified API services and S3 command group are covered. The new Git/Ansible/pnpm catalogs intentionally leave unsupported command scopes unclassified. The exact inventory and source references are available through `docflags --list-presets --format json`, and in the [preset evidence](fixtures/presets/README.md).
+**6,429 versioned command-prefix entries across 23 presets** (232,361 per-entry option spellings), including explicitly attested invocation aliases and multiple version scopes. These counts are not distinct executables or proof of general coverage. AWS CLI v1 and v2 have separate catalogs; select the documented version, not both. Go excludes custom parser commands such as `go test` and `go vet`; npm 12's strict flag behavior does not describe npm 11. Unsupported command scopes remain outside validation. The exact inventory and source references are in the [preset evidence](fixtures/presets/README.md).
+
+Use `docflags --list-presets --summary-only --format json` for a compact inventory, and `docflags --list-presets --preset-name awscli-2.44.8 --command-prefix "aws s3" --format json` for targeted details. The MCP `list_presets` tool also supports compact and filtered responses.
 
 Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. [Supported document formats and limitations](docs/document-formats.md).
 

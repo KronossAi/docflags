@@ -17,3 +17,11 @@ class CliVersionTests(unittest.TestCase):
         rg=next(x for x in data['presets'] if x['name']=='ripgrep-15.2.0')
         self.assertEqual(rg['option_spelling_count'],189)
         self.assertTrue(rg['sources']['rg'])
+    def test_compact_filtered_inventory(self):
+        data=json.loads(self.run_cli('--list-presets','--format','json','--summary-only'))
+        self.assertEqual(len(data['presets']),len(PRESETS))
+        self.assertTrue(all(not p['commands'] and not p['sources'] and p['command_count']>0 for p in data['presets']))
+        data=json.loads(self.run_cli('--list-presets','--preset-name','awscli-2.44.8','--command-prefix','aws s3','--format','json'))
+        self.assertEqual(len(data['presets']),1)
+        self.assertEqual(data['presets'][0]['command_count'],9)
+        self.assertEqual(set(data['presets'][0]['commands']),set(data['presets'][0]['sources']))
