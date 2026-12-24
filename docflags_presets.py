@@ -1307,6 +1307,10 @@ from docflags_npm_presets import NPM_PRESETS, NPM_ROOT_OPTIONS
 
 PRESETS.update(NPM_PRESETS)
 
+from docflags_gcloud_presets import GCLOUD_PRESETS, GCLOUD_PARENT_FLAGS
+
+PRESETS.update(GCLOUD_PRESETS)
+
 # Inherited options are independently evidenced by the same version's parent
 # help. Do not infer this property from options shared by unrelated leaves.
 # --help / --version intentionally excluded because they can short circuit.
@@ -1348,6 +1352,10 @@ def _routing(name, result):
         elif name in AWS_PRESETS or name in AWS_V2_PRESETS:
             candidates = _names(AWS_V2_GLOBALS if name in AWS_V2_PRESETS else AWS_GLOBALS) - {"--version", "--help"}
             positions = {i: candidates for i in range(1, len(key))}
+        elif name in GCLOUD_PRESETS:
+            positions = {i: {f for f, spec in GCLOUD_PARENT_FLAGS.get(" ".join(key[:i]), {}).items()
+                             if flags.get(f) == spec}
+                         for i in range(1, len(key))}
         elif name in NPM_PRESETS:
             candidates = set(NPM_ROOT_OPTIONS) - {"--help", "-h", "--version", "-v"}
             positions = {i: candidates for i in range(1, len(key))}
