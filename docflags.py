@@ -29,7 +29,7 @@ KUBECTL_FLAG_ROW = re.compile(
 KUBECTL_GLOBAL_SECTION = "THE FOLLOWING OPTIONS CAN BE PASSED TO ANY COMMAND"
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SINGLE_LONG = re.compile(r"-[a-zA-Z][a-zA-Z0-9-]+\Z")
-SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session"}
+SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session", "azurecli", "azurecli-interactive"}
 from docflags_powershell import LANGUAGES as POWERSHELL_LANGUAGES
 # These commands stop their option parser at the first payload/positional token.
 PAYLOAD_BOUNDARIES = {
@@ -97,8 +97,8 @@ def parse_help(text, help_format="auto"):
     return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False):
-    from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False):
+    from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues, leading_literal_names
 
     fence, active, console, pending, first = "", False, False, [], 0
     fence_depth = 0
@@ -111,6 +111,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
     ps_end=None
     powershell=False
     kind=""
+    literal_state = None
     origins, pending_size = [], 0
     for lineno, line in enumerate(text.splitlines(), 1):
         original = line
@@ -199,6 +200,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             powershell=kind in POWERSHELL_LANGUAGES
             active = kind in SHELL or powershell or prompt_only
             console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
+            literal_state = frozenset() if with_literals and structured and not console and kind in {"bash", "sh", "shell", "azurecli", "azurecli-interactive"} else None
             continue
         else:
             continue
@@ -226,6 +228,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             else:
                 if console and not prompt.startswith("$ "):continue
                 if prompt.startswith("$ "):
+                    literal_state = None
                     base_col += len(cmd)-len(prompt)+2
                     cmd = prompt[2:]
             first = lineno
@@ -233,6 +236,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         # lexer runs; an overlong input cannot create millions of pending rows.
         if pending_size+len(cmd)>MAX_LOGICAL_LINE or len(pending)>=MAX_CONTINUATIONS:
             record=(first,'',[]) if with_origins else (first,'')
+            if with_literals:record=(*record,frozenset())
             yield (*record,kind) if with_language else record
             active=False;pending=[];origins=[];pending_size=0
             continue
@@ -250,6 +254,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
                 pending.append(cmd+'\n');pending_size+=len(cmd)+1;continue
             logical=''.join([*pending,cmd])
             record=(first,logical,origins) if with_origins else (first,logical)
+            if with_literals:record=(*record,frozenset())
             yield (*record,kind) if with_language else record
             if ps_multiline(logical):active=False
         elif structured:
@@ -261,6 +266,9 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
                 continue
             logical = "".join([*pending, cmd])
             record=(first,logical,origins) if with_origins else (first,logical)
+            if with_literals:
+                literal_state, names = leading_literal_names(logical,literal_state)
+                record=(*record,names)
             yield (*record,kind) if with_language else record
             heredoc = literal_heredoc(logical)
             if heredoc is None and may_open_multiline_data(logical):
@@ -370,7 +378,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
     from docflags_documents import document_shell_lines
     structured = shell_mode == "structured"
     usage = shell_mode == "usage"
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True):
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured):
         lineno, line = record[:2]
         if usage:
             from docflags_shell import usage_words
@@ -386,7 +394,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None)]
         else:
-            segments = command_segments(line, quoted_variables=quoted_variables, positions=True, origins=record[2]) if structured else [tokenize(line)]
+            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2]) if structured else [tokenize(line)]
         for tokens in segments or [[]]:
             # Terraform consumes one literal attached working-directory option
             # before its subcommand; never treat it as a leaf flag.

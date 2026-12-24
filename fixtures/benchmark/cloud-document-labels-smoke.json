@@ -1,0 +1,153 @@
+{
+  "baseline_commit": "3a9db569d35726fa385c41a98bae54042efadbc9",
+  "excluded_fetches": [
+    {
+      "reason": "URLError during retrieval",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/quick-create-cli"
+    }
+  ],
+  "mode": "structured",
+  "preset": "azure-cli-2.94.1",
+  "scope": "Purposive sample of rendered Microsoft Learn code blocks. Only explicit Bash, Azure CLI and PowerShell language-class blocks were reconstructed as independent fenced blocks. Both runs use the exact same extracted text and Azure CLI 2.94.1 catalog. The documentation versions are not inferred. No examples were executed; no code or secret values are retained. The sample is not representative and does not establish accuracy or runtime validity.",
+  "sources": [
+    {
+      "after": {
+        "checked": 5,
+        "finding_count": 0,
+        "findings": [],
+        "records": 6
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 1
+      },
+      "block_labels": {
+        "azurecli": 5,
+        "bash": 1
+      },
+      "extracted_text_sha256": "6c813f7cebe9b0b8f888ef99b432f006bbbb38cd836f4e218725a026d19010ac",
+      "html_sha256": "66aa80590f19ea49cdc9c8b898d794e3f8b7b531f00c4e400e9cb2a3541326b2",
+      "sample": "container-build",
+      "url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-quickstart-task-cli"
+    },
+    {
+      "after": {
+        "checked": 4,
+        "finding_count": 0,
+        "findings": [],
+        "records": 7
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 0
+      },
+      "block_labels": {
+        "azurecli": 7
+      },
+      "extracted_text_sha256": "0c525d871d29e069396fcd5ab3190af23a9eb43e3e246b20a9e8675be6d24ee2",
+      "html_sha256": "a0e180b52b5a2696cd2852fda0891b5e1c3752a4bdbdaff232c13d7a0d8e2684",
+      "sample": "container-registry",
+      "url": "https://learn.microsoft.com/azure/container-registry/container-registry-get-started-azure-cli"
+    },
+    {
+      "after": {
+        "checked": 2,
+        "finding_count": 0,
+        "findings": [],
+        "records": 9
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 0
+      },
+      "block_labels": {
+        "azurecli": 9
+      },
+      "extracted_text_sha256": "8de03eb9d8b11b1e07cb3de9f72028c3d830af7b933b499ab166e4f012ac2931",
+      "html_sha256": "4ddc9f0bdbacadeaff14d8dec58119f89b37128d8eef0bb65ecbbd0e88ff74bc",
+      "sample": "getting-started",
+      "url": "https://learn.microsoft.com/en-us/cli/azure/get-started-with-azure-cli"
+    },
+    {
+      "after": {
+        "checked": 6,
+        "finding_count": 0,
+        "findings": [],
+        "records": 7
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 0
+      },
+      "block_labels": {
+        "azurecli": 6
+      },
+      "extracted_text_sha256": "5bc7b85ba0919da5cfec612430b32fc7e118a8a9c2c2b01a51ca0aa7f82749e2",
+      "html_sha256": "3ee06c382bae9fc692f0eb5f5f8bf141b484f82053650c67d35d8b85ef237dec",
+      "sample": "key-vault-keys",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/keys/quick-create-cli"
+    },
+    {
+      "after": {
+        "checked": 3,
+        "finding_count": 0,
+        "findings": [],
+        "records": 3
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 0
+      },
+      "block_labels": {
+        "azurecli": 3
+      },
+      "extracted_text_sha256": "7d54ff1352e428ff205ba78a838d0e9a80943bd40b9affb28d79d4b72333cc79",
+      "html_sha256": "4f53727ba00522889d06f4e11c19421a47d4f3d9863a8e471afc28fb2f86205f",
+      "sample": "key-vault",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-cli"
+    },
+    {
+      "after": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 11
+      },
+      "before": {
+        "checked": 0,
+        "finding_count": 0,
+        "findings": [],
+        "records": 11
+      },
+      "block_labels": {
+        "bash": 5
+      },
+      "extracted_text_sha256": "e797a0047f94c7fb84cc7c7ace6cf5c2d0be22e61ae2165a974990e852e4ab39",
+      "html_sha256": "b9fd80a0a037bf8f75dace4593ac01d9031a9a49dd40d159126206cf5a9ab419",
+      "sample": "linux-vm",
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-cli"
+    }
+  ],
+  "totals": {
+    "after": {
+      "checked": 20,
+      "finding_count": 0,
+      "records": 43
+    },
+    "before": {
+      "checked": 0,
+      "finding_count": 0,
+      "records": 12
+    }
+  }
+}

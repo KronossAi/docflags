@@ -86,3 +86,9 @@ const badHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bad
 await assert.rejects(initializeEngine(py,{...config,sha256:badHash},bad),/Unsafe or incomplete wheel member set/);
 if(badProxy.destroy)badProxy.destroy();
 await assert.rejects(initializeEngine(py,{...config,sha256:'f'.repeat(64)},new Uint8Array(bytes)),/checksum/);assert.throws(()=>validateConfig({...config,wheel:'https://example.net/x.whl'}));console.log('all WASM smoke paths pass');
+
+// The development engine also handles Microsoft Learn labels and initial scalar bindings.
+if(metadata.version==='1.5.0'&&metadata.presets.some(p=>p.name==='azure-cli-2.94.1')) {
+ const result=runCheck(py,{mode:'lint',format:'markdown',source:'azure-cli-2.94.1',document:'```azurecli-interactive\nRG=demo\naz group create -n $RG --location francecentral --unknown\n```'});
+ assert.equal(result.matched,1);assert.equal(result.finding_count,1);assert.equal(result.findings[0].flag,'--unknown');
+}

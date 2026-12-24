@@ -1,7 +1,7 @@
 """Conservative discovery of explicitly labeled shell documentation blocks."""
 import re
 
-SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session'}
+SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive'}
 FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}}
 RST_DIRECTIVE = re.compile(r'^(?P<indent> *)\.\. (?:code-block|sourcecode|code)::(?:[ \t]+(?P<language>[^ \t]+))?[ \t]*$')
 RST_OPTION = re.compile(r'^\s+:[\w-]+:(?:.*)$')
@@ -77,10 +77,10 @@ def asciidoc_blocks(text, with_indent=False):
         i+=1
 
 
-def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False):
+def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False):
     """Reuse Markdown shell logic with original line coordinates for other formats."""
     if document_format=='markdown':
-        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language)
+        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals)
         return
     if document_format not in FORMAT_EXTENSIONS:
         raise ValueError(f'unsupported document format {document_format!r}')
@@ -95,12 +95,12 @@ def document_shell_lines(text, document_format, structured, markdown_shell_lines
             language = 'console'
         fence=marker*max(3,longest+1)
         artificial=fence+language+'\n'+'\n'.join(lines)+'\n'+fence
-        for record in markdown_shell_lines(artificial,structured=structured,with_origins=with_origins,with_language=with_language):
+        for record in markdown_shell_lines(artificial,structured=structured,with_origins=with_origins,with_language=with_language,with_literals=with_literals):
             lineno,command=record[:2]
             if with_origins:
                 origins=[(offset,start+line-2,column+indent) for offset,line,column in record[2]]
                 result=(start+lineno-2,command,origins)
-                yield (*result,record[-1]) if with_language else result
+                yield (*result,*record[3:])
             else:
                 result=(start+lineno-2,command)
-                yield (*result,record[-1]) if with_language else result
+                yield (*result,*record[2:])

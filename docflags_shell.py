@@ -10,9 +10,43 @@ _RESERVED = {
 _MAX_LINE = 16_384
 _MAX_WORDS = 2_048
 _MAX_SEGMENTS = 256
-# NUL is excluded from all input; it safely marks an opaque quoted value.
+# NUL is excluded from all input; it safely marks an opaque scalar value.
 OPAQUE = "\0"
 _SIMPLE_VARIABLE = re.compile(r"\$(?:\{[A-Za-z_][A-Za-z_0-9]*\}|[A-Za-z_][A-Za-z_0-9]*)")
+# Only an initial run of literal, ASCII alphanumeric assignments is tracked.
+# Do not assume values of special shell variables or alter the shell state.
+_LITERAL_ASSIGNMENT = re.compile(r"([A-Za-z_][A-Za-z_0-9]*)=(?:([A-Za-z0-9_][A-Za-z0-9_./:@%+=,-]*)|'([A-Za-z0-9_][A-Za-z0-9_./:@%+=,-]*)'|\"([A-Za-z0-9_][A-Za-z0-9_./:@%+=,-]*)\")(?:[ \t]+#.*)?[ \t]*$")
+_SPECIAL_VARIABLES = {"IFS", "PATH", "CDPATH", "ENV", "SHELLOPTS", "BASHOPTS",
+                      "GLOBIGNORE", "PROMPT_COMMAND", "RANDOM", "SRANDOM", "SECONDS",
+                      "LINENO", "PWD", "OLDPWD", "UID", "EUID", "PPID", "GROUPS",
+                      "DIRSTACK", "FUNCNAME", "PIPESTATUS", "OPTIND", "OPTARG",
+                      "SHLVL", "_", "EPOCHSECONDS", "EPOCHREALTIME", "MACHTYPE", "OSTYPE", "HOSTTYPE", "HISTFILE", "HISTCONTROL", "HISTIGNORE",
+                      "PS0", "PS1", "PS2", "PS3", "PS4", "ZDOTDIR", "ZSH_NAME"}
+
+
+def leading_literal_names(line, state):
+    """Return (next_state, names for one following command), never values.
+
+    State is None after any non-literal statement. No assignments propagate
+    through commands, unsupported constructs or block boundaries.
+    """
+    if state is None:
+        return None, frozenset()
+    stripped = line.strip()
+    if not stripped or stripped.startswith('#'):
+        return state, frozenset()
+    match = _LITERAL_ASSIGNMENT.fullmatch(stripped)
+    if match:
+        name = match[1]
+        if (name in _SPECIAL_VARIABLES or name.startswith(('BASH', 'ZSH'))
+                or len(state) >= 128):
+            return None, frozenset()
+        return state | {name}, frozenset()
+    # Reject any ambiguous assignment instead of letting stale bindings survive.
+    if _ASSIGNMENT.match(stripped):
+        return None, frozenset()
+    return None, frozenset(state)
+
 
 
 class LocatedWord(str):
@@ -36,7 +70,7 @@ class LocatedWord(str):
         return result
 
 
-def command_segments(line, *, quoted_variables=False, positions=False, origins=None):
+def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None):
     """Return decoded words per segment; return [] for unsupported syntax.
 
     No expansion is attempted. Redirections, grouping, expansions, globbing,
@@ -52,6 +86,7 @@ def command_segments(line, *, quoted_variables=False, positions=False, origins=N
     quote = None
     i = size = 0
     last_separator = None
+    used_literal = False
 
     def flush():
         nonlocal word, size
@@ -80,10 +115,12 @@ def command_segments(line, *, quoted_variables=False, positions=False, origins=N
         if quote == '"':
             if char == '"':
                 quote = None
-            elif char == "$" and quoted_variables:
+            elif char == "$" and (quoted_variables or literal_variables):
                 match = _SIMPLE_VARIABLE.match(line, i)
-                if match is None:
+                if match is None or (not quoted_variables and match[0][1:].strip('{}') not in literal_variables):
                     return []
+                if not quoted_variables:
+                    used_literal = True
                 word.append(OPAQUE)
                 i = match.end()
                 continue
@@ -104,6 +141,16 @@ def command_segments(line, *, quoted_variables=False, positions=False, origins=N
             continue
         if char == "#" and word is None:
             break
+        if char == "$" and literal_variables:
+            match = _SIMPLE_VARIABLE.match(line, i)
+            if match is None or match[0][1:].strip('{}') not in literal_variables:
+                return []
+            if word is None:
+                word, word_start, assignment = [], i, False
+            word.append(OPAQUE)
+            used_literal = True
+            i = match.end()
+            continue
         if char in "`$<>(){}*?[]~":
             return []
         if char in ";|&":
@@ -138,7 +185,10 @@ def command_segments(line, *, quoted_variables=False, positions=False, origins=N
         segments.append(words)
     elif last_separator not in {None, ";"}:
         return []
-    if len(segments) > _MAX_SEGMENTS:
+    if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)):
+        return []
+    if used_literal and any(word.startswith('-') and OPAQUE in word.partition('=')[0]
+                            for word,_,_,_ in segments[0]):
         return []
 
     source=(line,origins,[item[0] for item in origins]) if positions and origins else None

@@ -64,7 +64,7 @@ The CLI release 1.5.0 includes the expanded catalogs below. The public browser s
 
 Use `docflags --list-presets --summary-only --format json` for a compact inventory, and `docflags --list-presets --preset-name awscli-2.44.8 --command-prefix "aws s3" --format json` for targeted details. The MCP `list_presets` tool also supports compact and filtered responses.
 
-Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. [Supported document formats and limitations](docs/document-formats.md).
+Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. Microsoft Learn Azure CLI and PowerShell labels are recognized; structured mode safely recognizes bounded initial literal scalar bindings. [Supported document formats and limitations](docs/document-formats.md).
 
 ## A repeatable documentation CI check
 

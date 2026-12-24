@@ -6,7 +6,7 @@ parsing, redirection and compound commands are deliberately not inferred.
 import re
 from docflags_shell import LocatedWord
 
-LANGUAGES={'powershell','pwsh','ps1','posh','powershell-session','pwsh-session'}
+LANGUAGES={'powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurepowershell','azurepowershell-interactive'}
 PROMPT=re.compile(r'^PS(?: [^>\r\n]+)?>[ \t]+',re.I)
 HERE_HEADER=re.compile(r'@([\'\"])[ \t]*$')
 MAX_LINE=16384
