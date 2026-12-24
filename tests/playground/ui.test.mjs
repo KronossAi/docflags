@@ -88,3 +88,21 @@ test('failed or late import cannot overwrite edited text',async()=>{
  el('document').value='new text typed while fetching';el('document').oninput();resolve({owner:'example',repo:'project',url:'https://github.com/example/project',text:'late README',path:'README.md',format:'markdown',sha:'a'.repeat(40)});await pending;
  assert.equal(el('document').value,'new text typed while fetching');assert.match(el('repo-status').textContent,/cancelled/);
 });
+
+
+test('coverage reasons show partial inspection and clear on input or mode changes',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);
+ const result={matched:2,scope:1,finding_count:0,findings:[],
+  coverage:{read:4,checked:2,uncatalogued:1,ignored:1,coverage_percent:50},
+  coverage_diagnostics:{record_reasons:{'uncatalogued-executable':1,'unresolved-expansion':1},check_outcomes:{'scanned-to-parser-end':1,'abbreviated-option':1},scope_events:{'console-output-lines':2},sample_lines:{'unresolved-expansion':[6]}}};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata}),check:(_engine,p)=>p.mode==='lint'?result:{matched:0,scope:1,finding_count:0,findings:[]}});
+ assert.equal(el('diagnostics-panel').hidden,false);
+ assert.match(el('diagnostics-summary').textContent,/2 of 4.*50%.*1 uncatalogued.*1 ignored/);
+ assert.match(el('diagnostics-detail').textContent,/Unresolved shell expansion: 1 \(sample line 6\)/);
+ assert.match(el('diagnostics-detail').textContent,/Stopped at an abbreviated option/);
+ assert.match(el('quick-status').textContent,/Coverage limits/);
+ el('document').oninput();assert.equal(el('diagnostics-panel').hidden,true);assert.equal(el('diagnostics-detail').textContent,'');
+ el('run').onclick();assert.equal(el('diagnostics-panel').hidden,false);
+ el('mode').value='migration';el('mode').onchange();el('run').onclick();assert.equal(el('diagnostics-panel').hidden,true);
+ assert.equal(starterSnippets('git-2.56.1','1.4.0'),null);
+});

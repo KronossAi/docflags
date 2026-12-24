@@ -28,6 +28,19 @@ Expected finding: line 2, unknown flag `--no-parents`, suggested fix `--parents=
 
 Use snapshots captured from a trusted CLI at the version your documentation targets. Complex shell syntax and commands outside the catalog are skipped. The result reports `matched_examples`, `finding_count`, `findings`, and `truncated`. **Zero matches does not mean the docs are valid.** Input limits: Markdown 64,000 characters, 1–8 snapshots, 24,000 characters per snapshot and 96,000 combined, 2,000 characters per line. The report returns at most the first 100 findings.
 
+All three lint tools also return additive `coverage` and `coverage_diagnostics`
+objects. For example, a document with one supported invocation, an unknown
+executable and an unresolved variable can report three emitted records, one
+checked, one uncatalogued, one ignored, and zero findings. That is not a clean
+audit of all examples. The exact counts are independent of the 100-finding
+display cap. `record_reasons` explains ignored/uncatalogued records;
+`check_outcomes` distinguishes reaching the parser end from an early stop or
+payload boundary; `scope_events` separately counts selected extraction events.
+`sample_lines` provides at most three original line numbers per reason without
+returning document text, values or unknown executable names. These fields use
+the same static parser and counting rules as [repository audit](audit.md).
+Migration and deprecation tools retain their own narrower coverage semantics.
+
 ## Use built-in presets
 
 Call `list_presets` with no arguments to get a structured object of the form

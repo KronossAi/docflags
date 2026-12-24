@@ -22,6 +22,20 @@ class LintTests(unittest.TestCase):
         self.assertEqual(report.matched_examples, 0)
         self.assertEqual(report.findings, [])
 
+    def test_reports_coverage_without_exposing_arguments(self):
+        text = "~~~bash\ngh ruleset view --parents\ngh ruleset view $SECRET\nunknown-program private-value\n~~~"
+        report = lint_markdown(text, HELP, shell_mode="structured")
+        self.assertEqual(report.finding_count, 0)
+        self.assertEqual(report.coverage.read, 3)
+        self.assertEqual(report.coverage.checked, 1)
+        self.assertEqual(report.coverage.uncatalogued, 1)
+        self.assertEqual(report.coverage.ignored, 1)
+        self.assertEqual(report.coverage_diagnostics.record_reasons,
+                         {"uncatalogued-executable": 1, "unresolved-expansion": 1})
+        self.assertEqual(report.coverage_diagnostics.sample_lines["unresolved-expansion"], [3])
+        self.assertNotIn("private-value", repr(report.coverage_diagnostics))
+        self.assertNotIn("SECRET", repr(report.coverage_diagnostics))
+
     def test_invalid_inputs(self):
         for text, snapshots in [("x" * (MAX_MARKDOWN + 1), HELP), ("", {}),
                                 (TEXT, {"gh ruleset view": "/etc/passwd"}),
@@ -34,6 +48,8 @@ class LintTests(unittest.TestCase):
         self.assertTrue(report.truncated)
         self.assertEqual(report.finding_count, 103)
         self.assertEqual(len(report.findings), 100)
+        self.assertEqual(report.coverage_diagnostics.check_outcomes, {"unknown-option":103})
+        self.assertEqual(len(report.coverage_diagnostics.sample_lines["unknown-option"]),3)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
     def test_stdio_protocol(self):
@@ -54,6 +70,8 @@ class LintTests(unittest.TestCase):
                     )
                     self.assertFalse(response.isError)
                     self.assertEqual(response.structuredContent["matched_examples"], 1)
+                    self.assertEqual(response.structuredContent["coverage"]["checked"], 1)
+                    self.assertEqual(response.structuredContent["coverage_diagnostics"]["check_outcomes"], {"unknown-option":1})
                     self.assertEqual(response.structuredContent["findings"][0]["suggestion"],
                                      "--parents=false")
 

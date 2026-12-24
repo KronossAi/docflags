@@ -130,6 +130,68 @@ def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences
     return counts
 
 
+def inspect_document(text, specs, *, shell_mode="conservative", document_format="markdown",
+                     strict_options=False, prompted_fences=False, quoted_variables=False,
+                     scan_plan=None, source_lint_fn=None, command_records_fn=None,
+                     on_prefix=None, lines=None):
+    """Inspect literal documentation once, with bounded, content-free coverage diagnostics.
+
+    No filesystem or network access. The optional prefix observer is used only
+    by repository audit reports; in-memory diagnostics do not expose unknown
+    executable names.
+    """
+    from docflags import compile_scan, command_records, source_lint
+    if scan_plan is None:
+        scan_plan = compile_scan(specs, shell_mode)
+    source_lint_fn = source_lint if source_lint_fn is None else source_lint_fn
+    command_records_fn = command_records if command_records_fn is None else command_records_fn
+    lines = text.splitlines() if lines is None else lines
+    counts, reasons, outcomes, events = Counter(), Counter(), Counter(), Counter()
+    samples = {}
+
+    def observe(collection, reason, lineno):
+        collection[reason] += 1
+        locations = samples.setdefault(reason, [])
+        if len(locations) < 3:
+            locations.append(lineno)
+
+    def checked_status(lineno, status):
+        observe(outcomes, status, lineno)
+
+    def observed_records():
+        for lineno, tokens, key, reason in command_records_fn(
+                text, specs, shell_mode=shell_mode, document_format=document_format,
+                prompted_fences=prompted_fences, quoted_variables=quoted_variables,
+                scan_plan=scan_plan, with_diagnostics=True, scope_events=events):
+            if not tokens and comment_or_blank(lines[lineno - 1]):
+                continue
+            status = "checked" if key else "uncatalogued" if tokens else "ignored"
+            counts[status] += 1
+            if status != "checked":
+                observe(reasons, reason, lineno)
+            if on_prefix is not None and status != "ignored":
+                on_prefix(bucket(tokens, key), status)
+            yield lineno, tokens, key
+
+    findings, matched = source_lint_fn(
+        text, specs, shell_mode=shell_mode, records=observed_records(),
+        strict_options=strict_options, scan_plan=scan_plan, on_check_status=checked_status)
+    if matched != counts["checked"]:
+        raise ValueError("coverage count differs from the linter; cannot report reliable totals")
+    if sum(reasons.values()) != counts["uncatalogued"] + counts["ignored"] or sum(outcomes.values()) != matched:
+        raise ValueError("coverage diagnostics do not reconcile with record counts")
+    numbers = count_shape(counts)
+    return {
+        "findings": findings,
+        "summary": {**numbers, "coverage_percent": coverage(numbers)},
+        "coverage_diagnostics": {
+            **coverage_diagnostics(reasons, outcomes, events),
+            "definition": DIAGNOSTICS_DEFINITION,
+            "sample_lines": dict(sorted(samples.items())),
+        },
+    }
+
+
 def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope, strict_options=False, prompted_fences=False, quoted_variables=False):
     files, findings, summary = [], [], Counter()
     all_prefixes = {}
@@ -146,36 +208,31 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
         text = read_text(path)
         validate_document_shape(text)
         lines = text.splitlines()
-        counts, prefixes = Counter(), {}
-        reasons, outcomes, events = Counter(), Counter(), Counter()
-        def observe(collection, reason, lineno):
-            collection[reason] += 1
-            locations = samples.setdefault(reason, [])
-            if len(locations) < 3:
-                locations.append({"file": file, "line": lineno})
-        def checked_status(lineno, status):
-            observe(outcomes, status, lineno)
+        prefixes = {}
+        def on_prefix(name, status):
+            for collection in (prefixes, all_prefixes):
+                collection.setdefault(name, Counter())[status] += 1
         from docflags_documents import format_for_path
         document_format = format_for_path(path)
-        def observed_records():
-            # Inventory and lint share the same streaming parse; don't read
-            # or tokenize each document twice and don't retain its token lists.
-            for lineno, tokens, key, reason in command_records(text, specs, shell_mode=shell_mode, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables, scan_plan=scan_plan, with_diagnostics=True, scope_events=events):
-                if not tokens and comment_or_blank(lines[lineno - 1]):
-                    continue
-                status = "checked" if key else "uncatalogued" if tokens else "ignored"
-                counts[status] += 1
-                if status != "checked":observe(reasons, reason, lineno)
-                if status != "ignored":
-                    name = bucket(tokens, key)
-                    for collection in (prefixes, all_prefixes):
-                        collection.setdefault(name, Counter())[status] += 1
-                yield lineno, tokens, key
-        unknown, matched = source_lint(text, specs, shell_mode=shell_mode, records=observed_records(), strict_options=strict_options, scan_plan=scan_plan, on_check_status=checked_status)
-        if matched != counts["checked"]:
-            raise ValueError(f"{file}: coverage count differs from the linter; cannot report reliable totals")
-        if sum(reasons.values()) != counts["uncatalogued"] + counts["ignored"] or sum(outcomes.values()) != matched:
-            raise ValueError(f"{file}: coverage diagnostics do not reconcile with record counts")
+        # Inventory and lint share the same streaming parse.
+        try:
+            inspected = inspect_document(
+                text, specs, shell_mode=shell_mode, document_format=document_format,
+                strict_options=strict_options, prompted_fences=prompted_fences,
+                quoted_variables=quoted_variables, scan_plan=scan_plan,
+                source_lint_fn=source_lint, command_records_fn=command_records,
+                on_prefix=on_prefix, lines=lines)
+        except ValueError as exc:
+            raise ValueError(f"{file}: {exc}") from exc
+        unknown = inspected["findings"]
+        numbers = {key: inspected["summary"][key] for key in SHAPE}
+        counts = Counter({key:numbers[key] for key in SHAPE if key != "read"})
+        diagnostics = inspected["coverage_diagnostics"]
+        reasons, outcomes, events = (diagnostics[key] for key in
+                                    ("record_reasons", "check_outcomes", "scope_events"))
+        for reason, line_numbers in diagnostics["sample_lines"].items():
+            locations = samples.setdefault(reason, [])
+            locations.extend({"file": file, "line": line} for line in line_numbers[:3-len(locations)])
         all_reasons.update(reasons); all_outcomes.update(outcomes); all_events.update(events)
         n_new = 0
         for item in unknown:

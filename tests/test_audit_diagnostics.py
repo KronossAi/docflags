@@ -148,6 +148,22 @@ gh pr list --state "$VALUE"
         self.assertIn("logical-limit-events=1",output.getvalue())
         self.assertNotIn("--ignored",output.getvalue())
 
+    def test_in_memory_mcp_and_repository_audit_agree(self):
+        from dataclasses import asdict
+        from docflags_mcp import lint_document_with_presets
+        spec = load_preset("gh-2.46.0")
+        text = "~~~bash\ngh pr list --state open\ngh pr list $UNKNOWN\ncat secret-value\n~~~"
+        disk = self.audit({"a.md":text}, spec)
+        memory = lint_document_with_presets(text,"markdown",["gh-2.46.0"],shell_mode="structured")
+        for key in ("read","checked","uncatalogued","ignored","coverage_percent"):
+            self.assertEqual(asdict(memory.coverage)[key],disk["summary"][key])
+        d = asdict(memory.coverage_diagnostics)
+        for key in ("record_reasons","check_outcomes","scope_events"):
+            self.assertEqual(d[key],disk["coverage_diagnostics"][key])
+        self.assertEqual(d["sample_lines"], {
+            reason:[x["line"] for x in locations] for reason,locations in
+            disk["coverage_diagnostics"]["sample_locations"].items()})
+
     def test_atomic_rejection_does_not_count_prior_segments(self):
         specs = load_preset("gh-2.46.0")
         text = "~~~bash\nX=literal; if gh pr list; then echo OK; fi\n~~~"

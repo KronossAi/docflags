@@ -57,8 +57,10 @@ authorization.
 4. Interpret the report, not only the exit status. In audit/check mode, zero
    means no new findings or gate failures in the selected scope, one signals
    new findings, and two signals invalid input/configuration or a coverage gate failure. Report
-   checked, uncatalogued and ignored records, coverage and findings; unsupported
-   syntax, commands or prose may be outside the denominator. A clean result
+   checked, uncatalogued and ignored records, coverage and findings. If
+   available, inspect coverage diagnostics for ignored reasons, early parser
+   stops and separate extraction events. Unsupported syntax, commands or prose
+   may be outside the denominator. A clean result
    is not proof every example works.
 5. Present precise path/line, command and option, selected CLI version, and
    the evidence and uncertainty for any proposed fix. Do not apply a hint

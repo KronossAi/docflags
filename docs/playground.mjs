@@ -40,6 +40,7 @@ export function runCheck(py, params){
     return JSON.parse(py.runPython(`
 import json
 from docflags import source_lint
+import docflags_report
 from docflags_presets import load_preset
 from docflags_migration import migration_lint
 from docflags_review import review_document, unified_patch
@@ -63,8 +64,15 @@ def _df_check(text,cfg):
         out['patch_truncated']=len(patch)>20000
         out['patch']=patch[:20000]
     else:
-        rows,count=source_lint(text,source,strict_options=bool(cfg.get('strict')),**args)
-        out={'matched':count,'scope':len(source),'findings':rows}
+        # A reviewed older browser wheel remains compatible until separately upgraded.
+        if hasattr(docflags_report,'inspect_document'):
+            inspected=docflags_report.inspect_document(text,source,strict_options=bool(cfg.get('strict')),**args)
+            out={'matched':inspected['summary']['checked'],'scope':len(source),'findings':inspected['findings'],
+                 'coverage':{**inspected['summary'],'definition':docflags_report.DEFINITION},
+                 'coverage_diagnostics':inspected['coverage_diagnostics']}
+        else:
+            rows,count=source_lint(text,source,strict_options=bool(cfg.get('strict')),**args)
+            out={'matched':count,'scope':len(source),'findings':rows}
     out['finding_count']=len(out['findings'])
     out['findings']=out['findings'][:100]
     return out
@@ -85,7 +93,18 @@ const SAMPLES={
  'pip-25.3':['python -m pip install --only-deps package','python -m pip install --no-deps package'],
  'pip-26.3':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
  'terraform-1.11.4':['terraform -chdir=infra plan -var-fiel settings.tfvars','terraform -chdir=infra plan -var-file=settings.tfvars'],
- 'compose-2.39.4':['docker compose up --file compose.yml','docker compose -f compose.yml up -d']
+ 'compose-2.39.4':['docker compose up --file compose.yml','docker compose -f compose.yml up -d'],
+ 'git-2.56.1':["git clone --depth-typo 1 sample", "git clone --depth 1 sample"],
+ 'awscli-1.46.3':["aws s3 cp data s3://sample --dry-run", "aws s3 cp data s3://sample --dryrun"],
+ 'awscli-2.44.8':["aws s3 cp data s3://sample --dry-run", "aws s3 cp data s3://sample --dryrun"],
+ 'ansible-core-2.21.7':["ansible-playbook --checks play.yml", "ansible-playbook --check play.yml"],
+ 'pnpm-11.25.0':["pnpm add --save-devel demo", "pnpm add --save-dev demo"],
+ 'go-1.27.5':["go build -rac", "go build -race ./..."],
+ 'cargo-1.101.0':["cargo build --releasex", "cargo build --release"],
+ 'yarn-4.19.0':["yarn install --frozen-lockfile", "yarn install --immutable"],
+ 'npm-12.2.3':["npm install --legacy-peer-dep", "npm install --legacy-peer-deps"],
+ 'gcloud-596.0.2':["gcloud compute instances list --lim 3", "gcloud compute instances list --limit 3"],
+ 'azure-cli-2.94.1':["az group list --outputt json", "az group list --output json"]
 };
 const USAGE_SAMPLES={
  'gh-2.46.0':['gh ruleset view [--no-parents]','gh ruleset view [--parents=false]'],
@@ -101,14 +120,73 @@ const USAGE_SAMPLES={
  'pip-25.3':['pip install [--only-deps] [package]','pip install [--no-deps] [package]'],
  'pip-26.3':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
  'terraform-1.11.4':['terraform plan [--var-fiel settings]','terraform plan [--var-file settings]'],
- 'compose-2.39.4':['docker compose up [--file compose]','docker compose up [--detach]']
+ 'compose-2.39.4':['docker compose up [--file compose]','docker compose up [--detach]'],
+ 'git-2.56.1':["git clone [--depth-typo N] [URL]", "git clone [--depth N] [URL]"],
+ 'awscli-1.46.3':["aws s3 cp [--dry-run]", "aws s3 cp [--dryrun]"],
+ 'awscli-2.44.8':["aws s3 cp [--dry-run]", "aws s3 cp [--dryrun]"],
+ 'ansible-core-2.21.7':["ansible-playbook [--checks] [PLAYBOOK]", "ansible-playbook [--check] [PLAYBOOK]"],
+ 'pnpm-11.25.0':["pnpm add [--save-devel] [PKG]", "pnpm add [--save-dev] [PKG]"],
+ 'go-1.27.5':["go build [--rac]", "go build [--race]"],
+ 'cargo-1.101.0':["cargo build [--releasex]", "cargo build [--release]"],
+ 'yarn-4.19.0':["yarn install [--frozen-lockfile]", "yarn install [--immutable]"],
+ 'npm-12.2.3':["npm install [--legacy-peer-dep]", "npm install [--legacy-peer-deps]"],
+ 'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
+ 'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
+const CANDIDATE_PRESETS=new Set(["git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
  '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb'
 };
 function wrap(command,format){if(format==='rst')return '.. code-block:: bash\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,bash]\n----\n'+command+'\n----\n';return '```bash\n'+command+'\n```\n';}
 function renderFinding(f){return `Line ${f.flag_line||f.line}${f.column?':'+f.column:''} · ${f.command} · ${f.flag||f.option}${f.kind?': '+f.kind.replaceAll('-',' '):''}${f.suggestion?' (possible fix: '+f.suggestion+')':''}${f.guidance?' · '+f.guidance+' Reference: '+f.reference:''}${f.preview_replacement?' · Preview replacement: '+f.preview_replacement:''}`;}
+
+const REASON_LABELS={
+ 'scanned-to-parser-end':'Reached the option parser end (not runtime validation)',
+ 'uncatalogued-executable':'Executable not covered by the selected catalog',
+ 'unmatched-command-prefix':'Known executable, but no matching command prefix',
+ 'opaque-executable':'Executable depends on an opaque variable',
+ 'unresolved-expansion':'Unresolved shell expansion',
+ 'unsupported-glob-or-tilde-marker':'Unsupported glob or tilde syntax',
+ 'unsupported-shell-operator':'Unsupported shell operator',
+ 'unsupported-shell-control-flow':'Unsupported shell control flow',
+ 'unsupported-wrapper-or-control-flow':'Unsupported wrapper or control flow',
+ 'noncommand-assignment':'Assignment without a command',
+ 'not-supported-usage-template':'Not a supported bracketed usage template',
+ 'unknown-option':'Stopped at an unknown option',
+ 'unresolved-short-option':'Stopped at an unresolved short option',
+ 'abbreviated-option':'Stopped at an abbreviated option',
+ 'opaque-argument':'Stopped at an opaque argument',
+ 'missing-terminal-value':'Option missing its terminal value',
+ 'positional-payload-boundary':'Reached a positional payload boundary',
+ 'explicit-end-of-options':'Reached the explicit end-of-options marker',
+ 'unresolved-usage-option':'One or more declared options could not be resolved',
+ 'unsupported-fence-lines':'Lines in unsupported Markdown fences',
+ 'console-output-lines':'Console output lines',
+ 'multiline-data-lines':'Multiline data and delimiters',
+ 'suppressed-shell-lines':'Shell lines suppressed after unsafe syntax or a limit',
+ 'abandoned-continuations':'Abandoned continuations',
+ 'logical-limit-events':'Logical input limit events',
+ 'usage-excluded-records':'Records outside usage mode'
+};
+export function formatCoverageDiagnostics(result){
+ const c=result.coverage,d=result.coverage_diagnostics;
+ if(!c||!d)return null;
+ const percentage=c.coverage_percent===null?'undefined':Number(c.coverage_percent).toLocaleString('en-US',{maximumFractionDigits:2})+'%';
+ const summary=c.checked+' of '+c.read+' emitted shell records matched ('+percentage+'). '+c.uncatalogued+' uncatalogued · '+c.ignored+' ignored.';
+ const sections=[
+  ['Why records were not checked',d.record_reasons],
+  ['Matched record outcomes',d.check_outcomes],
+  ['Separate extraction events (not additional commands)',d.scope_events]
+ ];
+ const detail=sections.map(([heading,values])=>heading+'\n'+(Object.entries(values||{}).map(([key,count])=>{
+  const label=Object.hasOwn(REASON_LABELS,key)?REASON_LABELS[key]:key.replaceAll('-',' ');
+  const lines=d.sample_lines?.[key];
+  return '• '+label+': '+count+(lines?.length?' (sample '+(lines.length===1?'line ':'lines ')+lines.join(', ')+')':'');
+ }).join('\n')||'None recorded')).join('\n\n');
+ const stops=c.checked-(d.check_outcomes?.['scanned-to-parser-end']||0);
+ return {summary,detail,notice:(c.uncatalogued+c.ignored||stops||Object.keys(d.scope_events||{}).length)?' Coverage limits are shown below.': ''};
+}
 
 async function loadBrowserEngine(){
  const config=validateConfig(await(await fetch('./playground-config.json',{cache:'no-store'})).json());
@@ -120,7 +198,7 @@ async function loadBrowserEngine(){
 // Only generate commands for the published, reviewed release. A development
 // playground can still run local checks, but must not advertise unreleased CLI behavior.
 export function starterSnippets(preset,version,shellMode='structured',documentPath=null){
- if(!Object.hasOwn(REVIEWED_RELEASES,version)||!Object.hasOwn(SAMPLES,preset)||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
+ if(!Object.hasOwn(REVIEWED_RELEASES,version)||!Object.hasOwn(SAMPLES,preset)||CANDIDATE_PRESETS.has(preset)||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
  const path=documentPath??'README.md';
  if(!readmePathFormat(path))return null;
  const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags --preset '+preset+' --shell-mode '+shellMode+' --require-match -- '+path].join('\n');
@@ -154,7 +232,8 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
  const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run','repo-url','repo-load'].map(el);
  const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null;
  const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
- const stale=()=>{lastMatch=null;clearPatch();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
+ const clearDiagnostics=()=>{el('diagnostics-panel').hidden=true;el('diagnostics-summary').textContent='';el('diagnostics-detail').textContent='';};
+ const stale=()=>{lastMatch=null;clearPatch();clearDiagnostics();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
  const copy=async(button,value,label)=>{try{await clipboard.writeText(value);button.textContent='Copied';}catch{button.textContent='Select the text to copy';}if(!value)button.textContent=label;};
  const refreshStarter=()=>{
   const mode=el('mode').value,usage=mode==='usage';
@@ -182,6 +261,13 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   const r=check(engine,p);lastMatch=r.matched;el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
   result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+r.findings.map(renderFinding).join('\n'):'No findings in the matched scope.';
   el('quick-status').textContent=!r.matched?'No matched examples: this is not a clean check.':r.finding_count?r.matched+' matched · '+r.finding_count+' finding(s). See the results for details.':r.matched+' matched · 0 findings in the selected scope.';
+  const diagnostics=formatCoverageDiagnostics(r);
+  if(diagnostics){
+   el('diagnostics-panel').hidden=false;
+   el('diagnostics-summary').textContent=diagnostics.summary;
+   el('diagnostics-detail').textContent=diagnostics.detail;
+   el('quick-status').textContent+=diagnostics.notice;
+  }
   if(p.mode==='review'&&r.patch){result.textContent+='\n\nStatic patch preview ('+r.preview_edits+' edits; no files changed)'+(r.patch_truncated?' — truncated, use the local CLI':'')+':\n'+r.patch;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
   refreshStarter();return r;
  }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';return null;}};

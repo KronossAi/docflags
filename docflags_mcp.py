@@ -5,7 +5,8 @@ from typing import Literal
 
 LintMode = Literal["conservative", "structured", "usage"]
 
-from docflags import parse_help, source_lint
+from docflags import parse_help
+from docflags_report import inspect_document, DEFINITION
 from docflags_onboarding import merge_presets
 from docflags_presets import PRESETS, load_preset, preset_inventory
 
@@ -33,11 +34,32 @@ class Finding:
 
 
 @dataclass
+class Coverage:
+    read: int
+    checked: int
+    uncatalogued: int
+    ignored: int
+    coverage_percent: float | None
+    definition: str
+
+
+@dataclass
+class CoverageDiagnostics:
+    record_reasons: dict[str, int]
+    check_outcomes: dict[str, int]
+    scope_events: dict[str, int]
+    definition: str
+    sample_lines: dict[str, list[int]]
+
+
+@dataclass
 class Report:
     matched_examples: int
     finding_count: int
     findings: list[Finding]
     truncated: bool
+    coverage: Coverage
+    coverage_diagnostics: CoverageDiagnostics
 
 
 def _validate_markdown(markdown):
@@ -48,9 +70,14 @@ def _validate_markdown(markdown):
 
 
 def _lint(markdown, specs, shell_mode="conservative", strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False):
-    findings, matched = source_lint(markdown, specs, shell_mode=shell_mode, strict_options=strict_options, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables)
-    return Report(matched, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
-                  len(findings) > MAX_RESULTS)
+    result = inspect_document(markdown, specs, shell_mode=shell_mode, strict_options=strict_options,
+                              document_format=document_format, prompted_fences=prompted_fences,
+                              quoted_variables=quoted_variables)
+    findings = result["findings"]
+    coverage = Coverage(**result["summary"], definition=DEFINITION)
+    diagnostics = CoverageDiagnostics(**result["coverage_diagnostics"])
+    return Report(coverage.checked, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
+                  len(findings) > MAX_RESULTS, coverage, diagnostics)
 
 
 @dataclass
@@ -93,6 +120,8 @@ def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: Li
     Use list_presets to discover names and coverage. Distinct selected presets
     must not cover the same command; versions are not detected automatically.
     Zero matched_examples means nothing was checked, not that examples are valid.
+    Inspect coverage and coverage_diagnostics for unexamined records and parser stops.
+    A matched record is not proof of runtime validity.
     Set shell_mode to "structured" for the supported static command-list subset,
     or "usage" for explicitly bracketed option declarations only.
     Enable strict_options for missing terminal values and unknown single-letter shorts;
@@ -117,6 +146,7 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     for bracketed option declarations only. In usage mode strict_options checks
     unknown short option names, not runtime values. Neither prompted_fences
     nor quoted_variables extends the usage grammar.
+    Coverage and coverage_diagnostics explain unexamined records and parser stops.
     No file, network, or command execution access. Returns original line numbers.
     """
     _validate_markdown(document)
@@ -132,6 +162,8 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: Lin
     Map exact command prefixes (e.g. "gh ruleset view") to literal captured
     help text, not file paths or URLs. Returns line numbers and possible fixes.
     Zero matched_examples means nothing was checked, not that examples are valid.
+    Inspect coverage and coverage_diagnostics for unexamined records and parser stops.
+    A matched record is not proof of runtime validity.
     Set shell_mode to "structured" for the supported static command-list subset,
     or "usage" for explicitly bracketed option declarations only.
     Enable strict_options for missing terminal values and unknown single-letter shorts;

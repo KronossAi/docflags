@@ -15,7 +15,7 @@ el('document').value='my own docs';el('document').oninput();assert.equal(el('mat
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
 
-if(metadata.version==='1.4.0'){
+if(['1.4.0','1.5.0'].includes(metadata.version)){
  el('mode').value='usage';el('mode').onchange();
  // Each preset's real usage sample must match and identify one obsolete flag,
  // and its corrected sample must retain coverage with zero findings.
@@ -24,10 +24,32 @@ if(metadata.version==='1.4.0'){
   assert.equal(el('matched').textContent,1,preset.name+' bad usage match');assert.equal(el('findings').textContent,1,preset.name+' bad usage finding');
   el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
  }
- await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,/3a9836c8a25ff95b904fbbdac2238264f77293eb/);
+ if(metadata.version==='1.4.0'){await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,/3a9836c8a25ff95b904fbbdac2238264f77293eb/);}else{assert.equal(el('starter-panel').hidden,true);}
  const mixed=runCheck(py,{mode:'usage',format:'markdown',source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});
  assert.equal(mixed.matched,0);
- console.log('all 14 bracketed usage sample pairs pass with the published WASM engine');
+ console.log('all '+metadata.presets.length+' bracketed usage sample pairs pass with the verified WASM engine');
+}
+
+if(metadata.version==='1.5.0'){
+ el('mode').value='lint';el('mode').onchange();
+ for(const preset of metadata.presets){
+  el('source').value=preset.name;el('source').onchange();el('bad').onclick();
+  assert.equal(el('matched').textContent,1,preset.name+' bad lint match');assert.equal(el('findings').textContent,1,preset.name+' bad lint finding');
+  el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected lint match');assert.equal(el('findings').textContent,0,preset.name+' corrected lint finding');
+ }
+ console.log('all '+metadata.presets.length+' invocation sample pairs pass');
+ el('source').value='git-2.56.1';el('source').onchange();
+ el('document').value='~~~bash\ngit status --porc\ngit status --short\ngit status $UNKNOWN\ncat value\n~~~';
+ el('document').oninput();assert.equal(el('diagnostics-panel').hidden,true);
+ const checked=el('run').onclick();
+ assert.equal(checked.coverage.checked,2);assert.equal(checked.coverage.read,4);
+ assert.equal(checked.finding_count,0);
+ assert.equal(checked.coverage_diagnostics.check_outcomes['abbreviated-option'],1);
+ assert.equal(checked.coverage_diagnostics.record_reasons['unresolved-expansion'],1);
+ assert.equal(checked.coverage_diagnostics.sample_lines['unresolved-expansion'][0],4);
+ assert.match(el('diagnostics-summary').textContent,/2 of 4.*50%/);
+ assert.match(el('diagnostics-detail').textContent,/Stopped at an abbreviated option/);
+ el('mode').value='migration';el('mode').onchange();assert.equal(el('diagnostics-panel').hidden,true);
 }
 
 const base={mode:'lint',format:'markdown',source:'gh-2.108.0',target:'gh-2.108.0',strict:false,prompts:false,variables:false};

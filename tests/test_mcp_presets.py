@@ -97,9 +97,12 @@ class PresetToolsTests(unittest.TestCase):
                         "document_format": "rst", "presets": ["gh-2.108.0"], "shell_mode": "usage"})
                     self.assertFalse(usage.isError)
                     self.assertEqual(usage.structuredContent["matched_examples"], 1)
+                    self.assertEqual(usage.structuredContent["coverage"]["read"], 1)
+                    self.assertEqual(usage.structuredContent["coverage_diagnostics"]["sample_lines"]["scanned-to-parser-end"], [3])
                     self.assertEqual(usage.structuredContent["findings"][0]["flag"], "--made-up-option")
                     self.assertFalse(rst.isError)
                     self.assertEqual(rst.structuredContent["finding_count"], 1)
+                    self.assertEqual(rst.structuredContent["coverage_diagnostics"]["sample_lines"]["unknown-option"], [3])
                     self.assertEqual(rst.structuredContent["findings"][0]["line"], 3)
                     migration = await session.call_tool("compare_cli_versions", {
                         "source_preset": "kubectl-1.17.17", "target_preset": "kubectl-1.35",
