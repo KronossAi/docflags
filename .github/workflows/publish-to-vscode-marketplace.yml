@@ -1,0 +1,38 @@
+name: Publish DocFlags VS Code 0.3.0
+on:
+  push:
+    branches:
+      - publish/vscode-0.3.0
+permissions: {}
+concurrency:
+  group: docflags-vscode-marketplace-0-3-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'KronossAi/docflags' && github.ref == 'refs/heads/publish/vscode-0.3.0' && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 3a9836c8a25ff95b904fbbdac2238264f77293eb
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: docflags-vscode-candidate-verified
+          run-id: 51584707014
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/docflags-vscode
+      - name: Verify the exact VSIX tested by the installed extension host
+        run: |
+          echo "29b5a83310cebcfea302d78a66a851667673ee8c2ed3d9b7ed07db3ebb259372  $RUNNER_TEMP/docflags-vscode/docflags-candidate.vsix" | sha256sum --check
+          python3 tools/release_preflight.py --version 1.4.0 --vsix "$RUNNER_TEMP/docflags-vscode/docflags-candidate.vsix"
+      - name: Publish reviewed VSIX using Marketplace Trusted Publishing
+        run: npx --yes --package @vscode/vsce@4.1.1 vsce publish --oidc --packagePath "$RUNNER_TEMP/docflags-vscode/docflags-candidate.vsix"
