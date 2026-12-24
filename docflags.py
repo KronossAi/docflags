@@ -458,7 +458,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                                      "suggestion": None, **getattr(token,"location",{})})
                     if shell_mode != "usage":
                         break
-            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-")) and LONG.fullmatch(name) and any(
+            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-", "azure-cli-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than

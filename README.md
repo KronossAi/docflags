@@ -58,8 +58,9 @@ The CLI release 1.5.0 includes the expanded catalogs below. The public browser s
 | Yarn Berry | 4.19.0 | 59 |
 | npm | 12.2.3 | 125 |
 | Google Cloud CLI | 596.0.2 | 1,503 |
+| Azure CLI | 2.94.1 | 2,689 |
 
-**7,932 versioned command-prefix entries across 24 presets** (283,689 per-entry option spellings), including explicitly attested invocation aliases and multiple version scopes. These counts are not distinct executables or proof of general coverage. AWS CLI v1 and v2 have separate catalogs; select the documented version, not both. Google Cloud covers selected GA service scopes, excluding unloaded commands and alpha/beta/preview. Go excludes custom parser commands such as `go test` and `go vet`; npm 12's strict flag behavior does not describe npm 11. Unsupported command scopes remain outside validation. The exact inventory and source references are in the [preset evidence](fixtures/presets/README.md).
+**10,621 versioned command-prefix entries across 25 presets** (345,795 per-entry option spellings), including explicitly attested invocation aliases and multiple version scopes. These counts are not distinct executables or proof of general coverage. AWS CLI v1 and v2 have separate catalogs; select the documented version, not both. Google Cloud covers selected GA service scopes, excluding unloaded commands and alpha/beta/preview. Azure CLI covers 31 built-in command scopes, not external extensions, and omits one malformed parser registration. Go excludes custom parser commands such as `go test` and `go vet`; npm 12's strict flag behavior does not describe npm 11. Unsupported command scopes remain outside validation. The exact inventory and source references are in the [preset evidence](fixtures/presets/README.md).
 
 Use `docflags --list-presets --summary-only --format json` for a compact inventory, and `docflags --list-presets --preset-name awscli-2.44.8 --command-prefix "aws s3" --format json` for targeted details. The MCP `list_presets` tool also supports compact and filtered responses.
 

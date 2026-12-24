@@ -57,6 +57,7 @@ for(const [preset,valid,invalid,flag] of [
  ['yarn-4.19.0','yarn install --immutable','yarn install --frozen-lockfile','--frozen-lockfile'],
  ['npm-12.2.3','npm install --legacy-peer-deps','npm install --legacy-peer-dep','--legacy-peer-dep'],
  ['gcloud-596.0.2','gcloud --project demo compute instances list --limit 3','gcloud compute instances list --lim 3','--lim'],
+ ['azure-cli-2.94.1','az group create -g demo --location francecentral','az group list --outputt json','--outputt'],
 ]) {
  if(!metadata.presets.some(p=>p.name===preset))continue;
  for(const [command,count] of [[valid,0],[invalid,1]]) {

@@ -1311,6 +1311,10 @@ from docflags_gcloud_presets import GCLOUD_PRESETS, GCLOUD_PARENT_FLAGS
 
 PRESETS.update(GCLOUD_PRESETS)
 
+from docflags_azure_presets import AZURE_PRESETS
+
+PRESETS.update(AZURE_PRESETS)
+
 # Inherited options are independently evidenced by the same version's parent
 # help. Do not infer this property from options shared by unrelated leaves.
 # --help / --version intentionally excluded because they can short circuit.
