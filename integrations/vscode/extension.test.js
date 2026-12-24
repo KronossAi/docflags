@@ -36,3 +36,29 @@ test('precise physical lines and UTF-16 ranges for Unicode source',()=>{
   assert.match(findingMessage({kind:'missing-option-value',flag:'--output'}),/Missing required value/);
   assert.equal(readReport(null,'{"findings":[],"matched_examples":0}','').matched,0);
 });
+
+const {coverageText,unsupportedCoverage}=require('./extension');
+test('coverage reports distinguish ignored, unmatched, stopped and excluded records',()=>{
+  const report={matched_examples:2,findings:[],coverage:{read:4,checked:2,ignored:1,uncatalogued:1},
+    coverage_diagnostics:{record_reasons:{'unresolved-expansion':1,'uncatalogued-executable':1},
+      check_outcomes:{'abbreviated-option':1,'scanned-to-parser-end':1},
+      scope_events:{'unsupported-fence-lines':2},sample_lines:{'unresolved-expansion':[4],'abbreviated-option':[2],'scanned-to-parser-end':[99]}}};
+  const text=coverageText(readReport(null,JSON.stringify(report),''),8);
+  assert.equal(text.short,'DocFlags: 2/4 checked');
+  assert.match(text.details,/abbreviated option: 1 \(line 2\)/);
+  assert.match(text.details,/unresolved expansion: 1 \(line 4\)/);
+  assert.match(text.details,/outside record totals/);
+  assert.doesNotMatch(text.details,/line 99/);
+  assert.match(coverageText(readReport(null,'{"findings":[],"matched_examples":0}',''),8).details,/requires DocFlags CLI 1.5.0/);
+  report.coverage.read=3;
+  assert.throws(()=>readReport(null,JSON.stringify(report),''),/coverage totals/);
+  report.coverage.read=4;report.coverage_diagnostics.sample_lines['abbreviated-option']=[1,2,3,4];
+  assert.throws(()=>readReport(null,JSON.stringify(report),''),/coverage locations/);
+});
+test('fallback only on explicit legacy argparse rejection',()=>{
+  assert(unsupportedCoverage({code:2},'usage: docflags ...\ndocflags: error: unrecognized arguments: --coverage-diagnostics\n'));
+  assert(unsupportedCoverage({code:2},'docflags.py: error: unrecognized arguments: --coverage-diagnostics\n'));
+  assert(!unsupportedCoverage({code:2},'docflags: missing catalog'));
+  assert(!unsupportedCoverage({code:1},'docflags: error: unrecognized arguments: --coverage-diagnostics'));
+  assert(!unsupportedCoverage({code:2},'docflags: error: unrecognized arguments: --coverage-diagnostics --another'));
+});

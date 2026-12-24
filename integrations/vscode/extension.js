@@ -16,8 +16,63 @@ function readReport(err, stdout, stderr) {
   if (err && err.code !== 1) throw Error((stderr.trim() || err.message).slice(0, 400));
   const parsed = JSON.parse(stdout);
   if (!Array.isArray(parsed.findings)) throw Error('Invalid DocFlags output.');
-  return {matched: Number.isSafeInteger(parsed.matched_examples) && parsed.matched_examples >= 0 ? parsed.matched_examples : null,
+  const matched = Number.isSafeInteger(parsed.matched_examples) && parsed.matched_examples >= 0 ? parsed.matched_examples : null;
+  return {matched, coverage: readCoverage(parsed, matched),
     findings: parsed.findings.filter(f => f && Number.isSafeInteger(f.line) && f.line > 0 && typeof f.flag === 'string')};
+}
+// Only render validated aggregate counts, bounded reason codes and line numbers.
+function readCoverage(parsed, matched) {
+  const c=parsed.coverage, d=parsed.coverage_diagnostics;
+  if (c===undefined && d===undefined) return null; // Legacy CLI.
+  const count=n=>Number.isSafeInteger(n) && n>=0;
+  const object=x=>x && typeof x==='object' && !Array.isArray(x);
+  const fields=['read','checked','uncatalogued','ignored'];
+  if (!object(c) || !object(d) || !fields.every(k=>count(c[k])) ||
+      c.checked!==matched || c.read!==c.checked+c.uncatalogued+c.ignored)
+    throw Error('Invalid DocFlags coverage totals.');
+  const groups=['record_reasons','check_outcomes','scope_events'];
+  const validKey=k=>/^[a-z][a-z-]{0,79}$/.test(k);
+  const sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+  for(const g of groups) {
+    if(!object(d[g]) || Object.keys(d[g]).length>128 ||
+      !Object.entries(d[g]).every(([k,n])=>validKey(k)&&count(n)&&n>0))
+        throw Error('Invalid DocFlags coverage reasons.');
+  }
+  if(sum(d.record_reasons)!==c.uncatalogued+c.ignored || sum(d.check_outcomes)!==matched ||
+     !object(d.sample_lines) || Object.keys(d.sample_lines).length>256)
+    throw Error('Invalid DocFlags coverage diagnostics.');
+  const lines=Object.create(null);
+  for(const [k,v] of Object.entries(d.sample_lines)) {
+    if(!validKey(k) || !Array.isArray(v) || v.length>3 ||
+      !v.every(n=>count(n)&&n>0) ||
+      !(Object.hasOwn(d.record_reasons,k)||Object.hasOwn(d.check_outcomes,k)))
+      throw Error('Invalid DocFlags coverage locations.');
+    lines[k]=v;
+  }
+  return {...Object.fromEntries(fields.map(k=>[k,c[k]])),
+    record_reasons:d.record_reasons, check_outcomes:d.check_outcomes,
+    scope_events:d.scope_events, sample_lines:lines};
+}
+function coverageText(report, lineCount) {
+  const c=report.coverage;
+  if(!c) return {short:'DocFlags: '+(report.matched===null?'coverage unavailable':report.matched+' matched'),
+    details:'Detailed coverage requires DocFlags CLI 1.5.0 or later. Legacy CLI matched examples: '+(report.matched??'unknown')+'. A clean result is not proof every command was checked.'};
+  const ratio=c.read ? (100*c.checked/c.read).toFixed(1)+'%' : 'no records';
+  const lines=[`Checked ${c.checked}/${c.read} emitted records (${ratio}); ${c.uncatalogued} uncatalogued; ${c.ignored} ignored.`,
+    'Checked means a catalog prefix matched and checking was attempted, not that every argument or runtime behavior was validated.'];
+  for(const [title,group] of [['Uncatalogued / ignored',c.record_reasons],['Matched-record outcomes',c.check_outcomes],['Excluded extraction events (outside record totals)',c.scope_events]]) {
+    if(!Object.keys(group).length) continue;
+    lines.push(title+':');
+    for(const [reason,n] of Object.entries(group)) {
+      const samples=title.startsWith('Excluded')?[]:(c.sample_lines[reason]||[]).filter(n=>n<=lineCount);
+      lines.push('  '+reason.replaceAll('-',' ')+': '+n+(samples.length?' (line'+(samples.length===1?' ':'s ')+samples.join(', ')+')':''));
+    }
+  }
+  return {short:`DocFlags: ${c.checked}/${c.read} checked`,details:lines.join('\n')};
+}
+function unsupportedCoverage(err,stderr) {
+  // Retry only the exact old argparse error, not arbitrary CLI failures.
+  return err?.code===2 && /(?:^|\n)docflags(?:\.py)?: error: unrecognized arguments: --coverage-diagnostics\s*$/.test(stderr);
 }
 function readFindings(err, stdout, stderr) {return readReport(err,stdout,stderr).findings;}
 
@@ -67,13 +122,22 @@ function activate(context) {
   const vscode = require('vscode');
   const diagnostics = vscode.languages.createDiagnosticCollection('docflags');
   const output = vscode.window.createOutputChannel('DocFlags');
-  const jobs = new Map();
+  const jobs = new Map(), reports = new Map();
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 30);
+  status.command='docflags.showCoverage';
+  function refreshStatus() {
+    const doc=vscode.window.activeTextEditor?.document;
+    const value=doc && !doc.isDirty && vscode.workspace.isTrusted && reports.get(doc.uri.toString());
+    if(!value) {status.hide();return;}
+    status.text=value.short;status.tooltip=value.details;status.show();
+  }
   function stop(uri) {
     const key = uri.toString();
     const child = jobs.get(key);
     jobs.delete(key);
     if (child) child.kill();
     diagnostics.delete(uri);
+    reports.delete(key);refreshStatus();
   }
   function check(doc, manual) {
     const report = msg => {output.appendLine(msg);if(manual)vscode.window.showWarningMessage('DocFlags: '+msg);};
@@ -93,12 +157,15 @@ function activate(context) {
       args=cliArguments(folder.uri.fsPath,doc.uri.fsPath,Object.fromEntries(['catalog','presets','shellMode','strictOptions','promptedFences','quotedVariables'].map(k=>[k,config.get(k)])));
     } catch (e) { report(e.message); return; }
     const uri = doc.uri, key = uri.toString(), version = doc.version;
-    const child = execFile('docflags', args,
+    function launch(detailed) {
+    const request=detailed?['--coverage-diagnostics',...args]:args;
+    const child = execFile('docflags', request,
       {shell: false, windowsHide: true, timeout: 10000, maxBuffer: 1024 * 1024},
       (err, stdout, stderr) => {
         if (jobs.get(key) !== child) return;
         jobs.delete(key);
-        if (doc.version !== version) return;
+        if (doc.version !== version || doc.isDirty || !vscode.workspace.isTrusted) return;
+        if(detailed && unsupportedCoverage(err,stderr)) {launch(false);return;}
         try {
           const parsed=readReport(err,stdout,stderr);
           const values=[];
@@ -112,15 +179,30 @@ function activate(context) {
             item.source='DocFlags'; item.code=f.kind || 'unknown-cli-option'; values.push(item);
           }
           diagnostics.set(uri,values);
+          reports.set(key,coverageText(parsed,doc.lineCount));refreshStatus();
           if(manual && values.length===0) vscode.window.setStatusBarMessage(parsed.matched===0?'DocFlags: no examples matched the selected catalog':'DocFlags: no findings in covered examples',4000);
         } catch(e) {report(err&&err.code==='ENOENT'?'Install the current DocFlags CLI and ensure it is on the extension host PATH.':e.message);}
       });
     jobs.set(key,child);
+    }
+    launch(true);
   }
-  context.subscriptions.push(diagnostics,output,{dispose:()=>{for(const child of jobs.values())child.kill();jobs.clear();}},
+  context.subscriptions.push(diagnostics,output,status,{dispose:()=>{for(const child of jobs.values())child.kill();jobs.clear();}},
     vscode.commands.registerCommand('docflags.check',()=>check(vscode.window.activeTextEditor?.document,true)),
+    vscode.commands.registerCommand('docflags.showCoverage',()=>{
+      const doc=vscode.window.activeTextEditor?.document;
+      const value=doc && !doc.isDirty && vscode.workspace.isTrusted && reports.get(doc.uri.toString());
+      if(!value) {vscode.window.showWarningMessage('DocFlags: check the saved active document first.');return null;}
+      output.appendLine(value.details);output.show(true);return value.details;
+    }),
+    vscode.window.onDidChangeActiveTextEditor(refreshStatus),
+    vscode.workspace.onDidChangeConfiguration(event=>{
+      if(event.affectsConfiguration('docflags')) {
+        for(const doc of vscode.workspace.textDocuments) stop(doc.uri);
+      }
+    }),
     vscode.workspace.onDidSaveTextDocument(doc=>{if(vscode.workspace.getConfiguration('docflags',doc.uri).get('checkOnSave'))check(doc,false);}),
     vscode.workspace.onDidChangeTextDocument(event=>stop(event.document.uri)),
     vscode.workspace.onDidCloseTextDocument(doc=>stop(doc.uri)));
 }
-module.exports={activate,catalogPath,readFindings,readReport,cliArguments,codePointRange,safeLine,supportedDocument,findingMessage};
+module.exports={activate,catalogPath,readFindings,readReport,cliArguments,codePointRange,safeLine,supportedDocument,findingMessage,coverageText,unsupportedCoverage};

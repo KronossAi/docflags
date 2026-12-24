@@ -7,6 +7,7 @@ const mode = process.env.DOCFLAGS_TEST_MODE;
 const logfile = process.env.DOCFLAGS_TEST_LOG;
 const extensionId = 'kronossai.docflags';
 const development = process.env.DOCFLAGS_TEST_DEVELOPMENT === '1';
+const coverage = process.env.DOCFLAGS_TEST_COVERAGE === '1';
 const sleep = n => new Promise(resolve => setTimeout(resolve, n));
 
 async function until(fn, msg) {
@@ -57,7 +58,25 @@ async function run() {
   assert.equal(vscode.languages.getDiagnostics(clean).filter(x=>x.source==='DocFlags').length,0);
   const expected=development?['--workspace-root',root.fsPath,'--format','json','--catalog',path.join(root.fsPath,'cli-help.json'),'--shell-mode','structured','--',uri.fsPath]:
     ['--catalog',path.join(root.fsPath,'cli-help.json'),'--format','json','--',uri.fsPath];
-  assert.deepEqual(lines.find(row=>row.phase==='start' && row.argv.at(-1)===uri.fsPath).argv,expected);
+  assert.deepEqual(lines.find(row=>row.phase==='start' && row.argv.at(-1)===uri.fsPath).argv,coverage?['--coverage-diagnostics',...expected]:expected);
+  if(coverage){
+    const sample=vscode.Uri.joinPath(root,'coverage.md');
+    await fs.writeFile(sample.fsPath,'```bash\ngh pr list --state open\ngh pr list $UNKNOWN\ncat secret-value\n```\n');
+    await vscode.workspace.getConfiguration('docflags',sample).update('presets',['gh-2.108.0'],vscode.ConfigurationTarget.Workspace);
+    const editor=await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(sample));
+    await vscode.commands.executeCommand('docflags.check');
+    await until(async()=>{const rows=(await fs.readFile(logfile,'utf8')).trim().split('\n').map(JSON.parse);return rows.some(row=>row.phase==='finish'&&row.argv.at(-1)===sample.fsPath);},'coverage run never finished');
+    await sleep(300);
+    const details=await vscode.commands.executeCommand('docflags.showCoverage');
+    assert.match(details,/Checked 1\/3 emitted records/);
+    assert.match(details,/unresolved expansion: 1 \(line 3\)/);
+    assert.match(details,/uncatalogued executable: 1 \(line 4\)/);
+    assert.doesNotMatch(details,/secret-value/);
+    assert.equal(vscode.languages.getDiagnostics(sample).filter(x=>x.source==='DocFlags').length,0);
+    await vscode.window.showTextDocument(editor.document);
+    await editor.edit(builder=>builder.insert(new vscode.Position(0,0),'# changed\n'));
+    assert.equal(await vscode.commands.executeCommand('docflags.showCoverage'),null);
+  }
   if(development){
     await vscode.workspace.getConfiguration('docflags',uri).update('presets',['gh-2.108.0'],vscode.ConfigurationTarget.Workspace);
     const precise=vscode.Uri.joinPath(root,'precise.md');

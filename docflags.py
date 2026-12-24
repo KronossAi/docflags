@@ -664,6 +664,7 @@ def main(argv=None):
     cli.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative",
                      help="structured: static simple shell commands; usage: bracketed option templates only")
     cli.add_argument("--format", choices=("text", "json", "github"), default="text")
+    cli.add_argument("--coverage-diagnostics", action="store_true", help="include coverage diagnostics in single-file JSON output")
     cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
     cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")
     cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
@@ -683,6 +684,8 @@ def main(argv=None):
         cli.error("--exclude requires --recursive")
     if not args.list_presets and (args.preset_name is not None or args.command_prefix is not None or args.summary_only):
         cli.error("inventory filters require --list-presets")
+    if args.coverage_diagnostics and (args.format != "json" or args.list_presets or args.recursive or len(args.files) != 1):
+        cli.error("--coverage-diagnostics requires --format json and one explicit file")
     if args.list_presets:
         if args.files or args.recursive:
             cli.error("--list-presets does not accept files")
@@ -706,6 +709,7 @@ def main(argv=None):
     if not args.files:
         cli.error("the following arguments are required: files")
     findings, matched = [], 0
+    extra = {}
     try:
         from docflags_onboarding import markdown_files, merge_presets
         from docflags_documents import format_for_path
@@ -718,7 +722,19 @@ def main(argv=None):
         for file in markdown_files(args.files, args.recursive, args.exclude, args.include_format):
             if workspace is not None:
                 workspace_path(workspace,file,file=True)
-            items, count = source_lint(read_text(file), specs, shell_mode=args.shell_mode, strict_options=args.strict_options, document_format=format_for_path(file), prompted_fences=args.prompted_fences, quoted_variables=args.quoted_variables,scan_plan=scan_plan)
+            text = read_text(file)
+            options = dict(shell_mode=args.shell_mode, strict_options=args.strict_options,
+                           document_format=format_for_path(file), prompted_fences=args.prompted_fences,
+                           quoted_variables=args.quoted_variables, scan_plan=scan_plan)
+            if args.coverage_diagnostics:
+                from docflags_report import DEFINITION, inspect_document
+                report = inspect_document(text, specs, source_lint_fn=source_lint,
+                                          command_records_fn=command_records, **options)
+                items, count = report["findings"], report["summary"]["checked"]
+                extra = {"coverage": {**report["summary"], "definition": DEFINITION},
+                         "coverage_diagnostics": report["coverage_diagnostics"]}
+            else:
+                items, count = source_lint(text, specs, **options)
             matched += count
             findings += [{"file": str(file), **item} for item in items]
         if args.require_match and not matched:
@@ -727,7 +743,7 @@ def main(argv=None):
         print(f"docflags: {err}", file=sys.stderr)
         return 2
     if args.format == "json":
-        print(json.dumps({"matched_examples": matched, "findings": findings}, indent=2))
+        print(json.dumps({"matched_examples": matched, "findings": findings, **extra}, indent=2))
     elif args.format == "github":
         def escape(value, prop=False):
             value = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")

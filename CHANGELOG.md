@@ -9,6 +9,7 @@
 - Recognize Microsoft Learn Azure CLI/PowerShell fence labels and bounded initial literal scalar bindings in structured mode, preserving source coordinates and skipping unresolved dynamic syntax. Six-page documentation smoke: 0 to 20 checked records.
 - Add reconciled audit diagnostics for ignored and uncatalogued records, matched-record stop reasons, and separate extraction events, with bounded source locations and unchanged coverage gates and finding fingerprints.
 - Share the same in-memory coverage inspection with all three MCP lint tools and the browser playground; surface bounded reason/location data without additional command text, preserve older playground engines, and add verified invocation/usage samples for every new preset.
+- Add opt-in single-file JSON coverage diagnostics without altering default CLI output; VS Code extension 0.4.0 surfaces them for saved local files, clears stale state on edits/config changes, and retains legacy 1.4.0 lint support.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

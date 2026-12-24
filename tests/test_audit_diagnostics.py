@@ -164,6 +164,30 @@ gh pr list --state "$VALUE"
             reason:[x["line"] for x in locations] for reason,locations in
             disk["coverage_diagnostics"]["sample_locations"].items()})
 
+    def test_single_file_cli_coverage_preserves_legacy_json_and_exit_codes(self):
+        import subprocess
+        import sys
+        engine = Path(__file__).resolve().parents[1] / "docflags.py"
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "doc.md"
+            command = [sys.executable, str(engine), "--preset", "gh-2.108.0",
+                       "--format", "json", "--shell-mode", "structured"]
+            for flag, exit_code in (("--state open", 0), ("--reviewers", 1)):
+                path.write_text(f"```bash\ngh pr list {flag}\ngh pr list $UNKNOWN\ncat secret-value\n```\n")
+                legacy = subprocess.run([*command, str(path)], capture_output=True, text=True)
+                detailed = subprocess.run([*command, "--coverage-diagnostics", str(path)], capture_output=True, text=True)
+                self.assertEqual((legacy.returncode, detailed.returncode), (exit_code, exit_code))
+                first, second = json.loads(legacy.stdout), json.loads(detailed.stdout)
+                coverage = second.pop("coverage")
+                diagnostics = second.pop("coverage_diagnostics")
+                self.assertEqual(first, second)
+                self.assertEqual((coverage["read"], coverage["checked"], coverage["ignored"], coverage["uncatalogued"]), (3,1,1,1))
+                self.assertEqual(diagnostics["sample_lines"]["unresolved-expansion"], [3])
+                self.assertNotIn("secret-value", json.dumps(diagnostics))
+            empty = subprocess.run([*command, "--coverage-diagnostics", str(path), str(path)], capture_output=True, text=True)
+            self.assertEqual(empty.returncode, 2)
+            self.assertIn("one explicit file", empty.stderr)
+
     def test_atomic_rejection_does_not_count_prior_segments(self):
         specs = load_preset("gh-2.46.0")
         text = "~~~bash\nX=literal; if gh pr list; then echo OK; fi\n~~~"

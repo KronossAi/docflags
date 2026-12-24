@@ -1,7 +1,7 @@
 {
   "name": "docflags",
   "displayName": "DocFlags",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "kronossai",
   "license": "MIT",
   "engines": {
@@ -26,6 +26,10 @@
       {
         "command": "docflags.check",
         "title": "DocFlags: Check Active Documentation File"
+      },
+      {
+        "command": "docflags.showCoverage",
+        "title": "DocFlags: Show Active File Coverage"
       }
     ],
     "configuration": {

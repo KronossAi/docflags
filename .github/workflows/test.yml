@@ -53,6 +53,14 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: docflags --list-presets
       - run: node --test integrations/vscode/extension*.test.js tests/playground/*.test.mjs
+      - name: Verify editor fallback with the exact released 1.4.0 wheel
+        run: |
+          python -m pip download --no-deps --dest "$RUNNER_TEMP/legacy-docflags" docflags==1.4.0
+          cd "$RUNNER_TEMP/legacy-docflags"
+          echo '8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65  docflags-1.4.0-py3-none-any.whl' | sha256sum --check
+          python -m zipfile -e docflags-1.4.0-py3-none-any.whl source
+          cd "$GITHUB_WORKSPACE"
+          DOCFLAGS_TEST_LEGACY_ENGINE="$RUNNER_TEMP/legacy-docflags/source/docflags.py" node --test integrations/vscode/extension.integration.test.js
       - name: Test real browser Python engine in WebAssembly
         run: |
           python tools/build_reproducible.py --output-dir "$RUNNER_TEMP/docflags-wheel" --epoch "$(git show -s --format=%ct HEAD)"
