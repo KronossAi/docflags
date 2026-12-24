@@ -63,7 +63,7 @@ uv 0.13.15 now supplements help with [explicit tagged Clap hidden/alias and flat
 
 Docker CLI 27.5.1 supplements its original generated-reference capture with [tagged command registration, shared container argument and root option evidence](docker-source-provenance.json): 23 exact aliases, four additional command prefixes, hidden valid spellings and two corrected boolean arities. The Docker and Compose parent option scopes remain independently versioned.
 
-### Development catalog expansion
+### Git, AWS CLI v1, Ansible and pnpm catalogs
 
 | Preset | Exact command prefixes | Evidence |
 | --- | ---: | --- |

@@ -13,7 +13,7 @@ Set your MCP client's local command to the **absolute path** of the installed `d
 After the matching release is published on PyPI, the equivalent portable launch command is:
 
 ```bash
-uvx --from 'docflags[mcp]==1.4.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.5.0' docflags --mcp
 ```
 
 ## Tool: lint_markdown

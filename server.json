@@ -7,12 +7,12 @@
     "url": "https://github.com/KronossAi/docflags",
     "source": "github"
   },
-  "version": "1.4.0",
+  "version": "1.5.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "docflags",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
         {
           "type": "named",
           "name": "--from",
-          "value": "docflags[mcp]==1.4.0",
+          "value": "docflags[mcp]==1.5.0",
           "isRequired": true
         }
       ],

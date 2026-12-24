@@ -21,7 +21,7 @@ The release name is positional in Helm 3; [upstream source](https://github.com/h
 Python 3.10+; use an activated virtual environment. From a repository with Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.4.0
+python -m pip install --only-binary=:all: docflags==1.5.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
@@ -35,7 +35,7 @@ To test local changes, install a reviewed checkout with `python -m pip install .
 
 ## What can DocFlags check?
 
-**This development checkout** contains additional catalogs intended for the next release. Published version 1.4.0 and the live browser playground still contain the original 501 entries. To test the new catalogs, install this reviewed checkout locally.
+The CLI release 1.5.0 includes the expanded catalogs below. The public browser still uses 1.4.0 until its updated wheel is independently verified and deployed.
 
 | Family | Explicit versions | Command-prefix entries |
 | --- | --- | ---: |
@@ -71,7 +71,7 @@ docflags check --format markdown
 Use the GitHub Action after checking out the repository. Pin a reviewed release tag or exact commit SHA:
 
 ```yaml
-- uses: KronossAi/docflags@v1.4.0
+- uses: KronossAi/docflags@v1.5.0
   with:
     config: .docflags.json
     report-format: sarif

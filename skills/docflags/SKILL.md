@@ -2,10 +2,10 @@
 name: docflags
 description: Check documented CLI flags against explicitly selected, versioned command catalogs without executing the examples. Use for README, Markdown/MDX, reStructuredText or AsciiDoc shell-example review, documentation regressions, stale options, and version-specific CLI migration or CI planning. Not a general shell validator or a guarantee that an example runs.
 license: MIT
-compatibility: Python 3.10+ and a separately installed, reviewed DocFlags 1.4.0 CLI. Local filesystem access and terminal required; core checks need no network or credentials.
+compatibility: Python 3.10+ and a separately installed, reviewed DocFlags 1.5.0 CLI. Local filesystem access and terminal required; core checks need no network or credentials.
 metadata:
   author: KronossAi
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Review documented CLI options
@@ -32,7 +32,7 @@ authorization.
    ```
 
    If missing or a different version is installed, stop and explain the
-   prerequisite. The pinned release is `docflags==1.4.0`; offer the documented
+   prerequisite. The pinned release is `docflags==1.5.0`; offer the documented
    manual installation into an isolated environment, without installing it
    automatically.
 3. For a known version, run a scoped audit from the authorized workspace root.
@@ -67,4 +67,4 @@ authorization.
    or complete migration.
 
 Use the version-pinned release documentation for additional flags and report
-formats: https://github.com/KronossAi/docflags/tree/v1.4.0/docs.
+formats: https://github.com/KronossAi/docflags/tree/v1.5.0/docs.
