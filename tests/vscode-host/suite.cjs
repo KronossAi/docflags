@@ -67,6 +67,21 @@ async function run() {
     assert.equal(found.length,1);assert.equal(found[0].range.start.line,2);assert.equal(found[0].range.start.character,2);
     assert.equal(found[0].range.end.character,13);
   }
+  if (process.env.DOCFLAGS_TEST_USAGE==='1') {
+    const usage=vscode.Uri.joinPath(root,'usage.md');
+    await fs.writeFile(usage.fsPath,'```bash\ngh pr list [--reviewers]\n```\n');
+    await vscode.workspace.getConfiguration('docflags',usage).update('shellMode','usage',vscode.ConfigurationTarget.Workspace);
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(usage));
+    await vscode.commands.executeCommand('docflags.check');
+    const findings=await until(()=>{const results=vscode.languages.getDiagnostics(usage).filter(x=>x.source==='DocFlags');return results.length && results;},'no usage diagnostic');
+    assert.equal(findings.length,1);
+    assert.equal(findings[0].range.start.line,1);
+    assert.equal(findings[0].range.start.character,12);
+    assert.match(findings[0].message,/--reviewers/);
+    const rows=(await fs.readFile(logfile,'utf8')).trim().split('\n').map(JSON.parse);
+    const run=rows.find(row=>row.phase==='start' && row.argv.at(-1)===usage.fsPath);
+    assert.equal(run.argv[run.argv.indexOf('--shell-mode')+1],'usage');
+  }
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===uri.fsPath).exit,1);
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===clean.fsPath).exit,0);
   await assert.rejects(fs.access(path.join(root.fsPath,'MARKDOWN_INJECTION_SENTINEL')), {code:'ENOENT'});

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0
+
+### Static checking
+- Add opt-in usage mode for explicit bracketed CLI option declarations; preserve existing conservative and structured modes and exact source locations. Expose the mode in CLI, project config, GitHub Action, MCP and VS Code. Ambiguous or dynamic declarations remain outside scope.
+- Document a reproducible Valar CLI regression using pinned source evidence. No example is executed.
+
+### Adoption and integrations
+- Add a portable, instructions-only Agent Skill and plugin compatible with Codex, Claude Code and Copilot CLI; no bundled executable or automatic installation.
+- Add Reviewdog and GitLab CI templates, a configuration-gated external MegaLinter plugin, and a reproducible complementary-linter comparison. External integration acceptance is not implied by template availability.
+- Improve first-use browser guidance, version-pinned CI starters, focused documentation guides and explicit pilot intake. The current public browser demo and independently reviewed CI adapters retain their verified 1.3.0 pins until separately upgraded.
+
+### Packaging
+- Include integration, skill and plugin source in the source distribution, validate release metadata, and test the candidate editor extension against the matching checkout.
+
 ## 1.3.0
 
 ### Catalogs and precision

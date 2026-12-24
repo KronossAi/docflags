@@ -11,7 +11,7 @@ valar cron set [name] [schedule] [--path path] [--data payload] [--service servi
 
 The local catalog is a deliberately limited help-shaped fixture reconstructed from the pinned Go/Cobra source, not a captured binary help transcript. The [build command and its alias](https://github.com/valar/cli/blob/2a1257ef15be38a25d56582c78d8501d2f3a7a23/cmd/builds.go#L38-L43), [status definition](https://github.com/valar/cli/blob/2a1257ef15be38a25d56582c78d8501d2f3a7a23/cmd/builds.go#L338-L344), [build options](https://github.com/valar/cli/blob/2a1257ef15be38a25d56582c78d8501d2f3a7a23/cmd/builds.go#L583-L591), [cron options](https://github.com/valar/cli/blob/2a1257ef15be38a25d56582c78d8501d2f3a7a23/cmd/cron.go#L201-L209) and [global JSON option](https://github.com/valar/cli/blob/2a1257ef15be38a25d56582c78d8501d2f3a7a23/cmd/root.go#L45) are the evidence. Neither Valar nor its documented examples were executed.
 
-From a DocFlags checkout containing this case study (the usage parser was introduced in `56408426dae784e1dd4c8eb7526ba2e4440d9ce0`, after the 1.3.0 PyPI release), run:
+From a DocFlags 1.4.0 checkout containing this case study (the usage parser was introduced in `56408426dae784e1dd4c8eb7526ba2e4440d9ce0`), run:
 
 ```sh
 python -m docflags --catalog docs/audits/valar-usage/catalog.json --shell-mode usage --require-match --format json docs/audits/valar-usage/README.md

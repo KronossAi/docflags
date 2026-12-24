@@ -14,13 +14,27 @@ class ReleasePreflightTests(unittest.TestCase):
         self.assertEqual(r['metadata'],'verified')
         with self.assertRaisesRegex(ValueError,'five artifacts'):
             preflight(ROOT,__version__,development=dev,complete=True)
-        self.assertIn('tools/release_preflight.py',expected_sdist_paths(ROOT))
+        paths=expected_sdist_paths(ROOT)
+        for path in ('tools/release_preflight.py','tools/smoke_agent_skill.sh','skills/docflags/SKILL.md',
+                     'plugin.json','.claude-plugin/icon.png','assets/docflags-icon.svg',
+                     'mega-linter-plugin-docflags/docflags.megalinter-descriptor.yml',
+                     'examples/linter-comparison/run-comparison.py','tests/vscode-host/run-ci.sh',
+                     'tests/vscode-host/bin/docflags','tests/vscode-host/workspace/help.txt'):
+            self.assertIn(path,paths)
     def test_registry_runtime_pin_mismatch(self):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work)
             for name in ('docflags.py','pyproject.toml','README.md','CHANGELOG.md','server.json'):shutil.copyfile(ROOT/name,root/name)
             p=root/'server.json';m=json.loads(p.read_text());m['packages'][0]['runtimeArguments'][0]['value']='docflags[mcp]==999.999.999';p.write_text(json.dumps(m))
             with self.assertRaisesRegex(ValueError,'runtime pin mismatch'):
+                preflight(root,__version__,development='.dev' in __version__)
+    def test_agent_plugin_version_mismatch(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            for name in ('docflags.py','pyproject.toml','README.md','CHANGELOG.md','server.json','plugin.json'):
+                shutil.copyfile(ROOT/name,root/name)
+            p=root/'plugin.json';m=json.loads(p.read_text());m['version']='999.999.999';p.write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'plugin.json version mismatch'):
                 preflight(root,__version__,development='.dev' in __version__)
     def test_missing_wheel_source_rejected_and_generated_site_wheel_excluded(self):
         with tempfile.TemporaryDirectory() as work:

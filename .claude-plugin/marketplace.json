@@ -8,7 +8,7 @@
       "name": "docflags",
       "source": "./",
       "description": "Review documented CLI flags against versioned catalogs without executing the examples.",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ],
   "description": "A local marketplace for the DocFlags documentation review skill."

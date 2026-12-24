@@ -21,7 +21,7 @@ The release name is positional in Helm 3; [upstream source](https://github.com/h
 Python 3.10+; use an activated virtual environment. From a repository with Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.3.0
+python -m pip install --only-binary=:all: docflags==1.4.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
@@ -31,7 +31,7 @@ Choose the preset for the documentation you actually maintain (`python -m docfla
 
 **Maintaining a public repository?** [Ask for setup help or share a pilot result](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml). The browser also generates a copyable local command and version-pinned CI workflow for simple Markdown checks.
 
-To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid.
+To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid. The browser currently uses the separately verified 1.3.0 wheel; the 1.4.0 CLI adds opt-in bracketed usage declarations.
 
 ## What can DocFlags check?
 
@@ -65,7 +65,7 @@ docflags check --format markdown
 Use the GitHub Action after checking out the repository. Pin a reviewed release tag or exact commit SHA:
 
 ```yaml
-- uses: KronossAi/docflags@v1.3.0
+- uses: KronossAi/docflags@v1.4.0
   with:
     config: .docflags.json
     report-format: sarif

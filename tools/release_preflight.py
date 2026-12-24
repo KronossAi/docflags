@@ -34,12 +34,17 @@ def project_version(path):
 def expected_sdist_paths(root):
     paths={'MANIFEST.in','pyproject.toml','LICENSE','README.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','BENCHMARK.md','action.sh','action.yml','.pre-commit-hooks.yaml','server.json','integrations/vscode/LICENSE','integrations/vscode/.vscodeignore'}
     paths.update(p.name for p in root.glob('docflags*.py'))
+    paths.update(rel for rel in ('plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json',
+        '.claude-plugin/icon.png','.agents/plugins/marketplace.json','assets/docflags-icon.svg','glama.json','tests/vscode-host/bin/docflags')
+        if (root/rel).is_file())
     formats={
         'fixtures':{'.md','.mdx','.rst','.adoc','.asciidoc','.txt','.json'},
         'docs':{'.md','.mdx','.rst','.adoc','.html','.mjs','.css','.txt','.xml'},
         'integrations':{'.js','.json','.md','.yml','.yaml'},
-        'tests':{'.py','.mjs','.cjs','.js','.md','.mdx','.rst','.adoc','.json'},
-        'tools':{'.py'},'.github/workflows':{'.yml','.yaml'},
+        'tests':{'.py','.mjs','.cjs','.js','.md','.mdx','.rst','.adoc','.json','.sh','.txt'},
+        'tools':{'.py','.sh'},'.github/workflows':{'.yml','.yaml'},'.github/releases':{'.md'},
+        'skills':{'.md'},'mega-linter-plugin-docflags':{'.md','.yml','.yaml','.py','.sh'},
+        'examples/linter-comparison':{'.md','.json','.py'},
     }
     for folder,suffixes in formats.items():
         for path in (root/folder).rglob('*'):
@@ -69,6 +74,14 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
         require(rv==version,'MCP registry release version mismatch')
         require(f'## {version}' in changelog,'release changelog heading missing')
         require('This development checkout' not in readme,'remove development-only README notice')
+    for rel in ('plugin.json','.claude-plugin/plugin.json'):
+        manifest=json.loads((root/rel).read_text(encoding='utf-8'))
+        require(manifest['name']=='docflags' and manifest['version']==rv,f'{rel} version mismatch')
+    marketplace=json.loads((root/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
+    require(len(marketplace['plugins'])==1 and marketplace['plugins'][0]['name']=='docflags' and
+        marketplace['plugins'][0]['version']==rv,'Claude marketplace version mismatch')
+    skill=(root/'skills/docflags/SKILL.md').read_text(encoding='utf-8')
+    require(re.search(r'^  version: "'+re.escape(rv)+r'"$',skill,re.M) is not None,'agent skill version mismatch')
     results={'version':version,'registry_version':rv,'development':development,'metadata':'verified'}
     require(not complete or all([wheel,sdist,playground,mcpb,vsix]),'complete preflight requires all five artifacts')
     wheel_hash=None;modules={}

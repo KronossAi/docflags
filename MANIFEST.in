@@ -6,6 +6,15 @@ recursive-include fixtures *.md *.mdx *.rst *.adoc *.asciidoc *.txt *.json
 recursive-include docs *.md *.mdx *.rst *.adoc *.html *.mjs *.css *.txt *.xml
 recursive-include integrations *.js *.json *.md *.yml *.yaml
 recursive-include tests *.py *.mjs *.cjs *.js *.md *.mdx *.rst *.adoc *.json
-recursive-include tools *.py
+recursive-include tools *.py *.sh
+recursive-include tests *.sh *.txt
+include tests/vscode-host/bin/docflags
+recursive-include .github/releases *.md
+include plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .claude-plugin/icon.png .agents/plugins/marketplace.json
+include assets/docflags-icon.svg glama.json
+recursive-include skills *.md
+recursive-include mega-linter-plugin-docflags *.md *.yml *.yaml *.py *.sh
+recursive-include examples/linter-comparison *.md *.json *.py
+prune examples/linter-comparison/node_modules
 global-exclude *.pyc *.pyo *.whl *.vsix
 prune docs/assets

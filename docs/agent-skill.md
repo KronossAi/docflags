@@ -10,11 +10,11 @@ CLI or grant access to additional files or tools.
 
 ## Project-local setup
 
-1. Install the reviewed DocFlags 1.3.0 CLI into a Python virtual environment
+1. Install the reviewed DocFlags 1.4.0 CLI into a Python virtual environment
    (Python 3.10+), if not already installed:
 
    ```sh
-   python -m pip install docflags==1.3.0
+   python -m pip install docflags==1.4.0
    docflags --version
    ```
 

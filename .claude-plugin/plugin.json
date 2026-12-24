@@ -1,6 +1,6 @@
 {
   "name": "docflags",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Review documented CLI flags against versioned catalogs without executing the examples. Requires a separately installed DocFlags CLI.",
   "author": {
     "name": "KronossAi",
