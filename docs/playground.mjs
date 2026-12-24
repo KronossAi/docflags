@@ -99,6 +99,7 @@ const SAMPLES={
  'awscli-2.44.8':["aws s3 cp data s3://sample --dry-run", "aws s3 cp data s3://sample --dryrun"],
  'ansible-core-2.21.7':["ansible-playbook --checks play.yml", "ansible-playbook --check play.yml"],
  'pnpm-11.25.0':["pnpm add --save-devel demo", "pnpm add --save-dev demo"],
+ 'pnpm-12.30.1':["pnpm add demo --save-type", "pnpm add demo --save-types"],
  'go-1.27.5':["go build -rac", "go build -race ./..."],
  'cargo-1.101.0':["cargo build --releasex", "cargo build --release"],
  'yarn-4.19.0':["yarn install --frozen-lockfile", "yarn install --immutable"],
@@ -126,6 +127,7 @@ const USAGE_SAMPLES={
  'awscli-2.44.8':["aws s3 cp [--dry-run]", "aws s3 cp [--dryrun]"],
  'ansible-core-2.21.7':["ansible-playbook [--checks] [PLAYBOOK]", "ansible-playbook [--check] [PLAYBOOK]"],
  'pnpm-11.25.0':["pnpm add [--save-devel] [PKG]", "pnpm add [--save-dev] [PKG]"],
+ 'pnpm-12.30.1':["pnpm add [--save-type] [PKG]", "pnpm add [--save-types] [PKG]"],
  'go-1.27.5':["go build [--rac]", "go build [--race]"],
  'cargo-1.101.0':["cargo build [--releasex]", "cargo build [--release]"],
  'yarn-4.19.0':["yarn install [--frozen-lockfile]", "yarn install [--immutable]"],
@@ -133,7 +135,7 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
-const CANDIDATE_PRESETS=new Set(["git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
+const CANDIDATE_PRESETS=new Set(["git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
  '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb'

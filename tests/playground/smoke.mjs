@@ -73,6 +73,7 @@ for(const [preset,valid,invalid,flag] of [
  ['awscli-1.46.3','aws s3 cp data s3://sample --dryrun','aws s3 cp data s3://sample --dry-run','--dry-run'],
  ['ansible-core-2.21.7','ansible-playbook --check play.yml','ansible-playbook --not-a-docflags-option-xyz play.yml','--not-a-docflags-option-xyz'],
  ['pnpm-11.25.0','pnpm add --save-dev demo','pnpm add --not-a-docflags-option-xyz demo','--not-a-docflags-option-xyz'],
+ ['pnpm-12.30.1','pnpm install --minimum-release-age 1440','pnpm add demo --save-type','--save-type'],
  ['awscli-2.44.8','aws ec2 describe-instances --cli-input-yaml file://example.yml','aws s3 cp data s3://sample --dry-run','--dry-run'],
  ['go-1.27.5','go build -race ./...','go build -rac','-rac'],
  ['cargo-1.101.0','cargo build --release','cargo build --not-a-docflags-option-xyz','--not-a-docflags-option-xyz'],

@@ -479,6 +479,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         flags = specs[key]
         go_flags = owners.get(key, "").startswith("go-")
         npm_flags = owners.get(key, "").startswith("npm-")
+        pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
         if npm_flags:
             from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
@@ -496,6 +497,13 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             name, sep, _ = token.partition("=")
             # Opaque quoted variables can be consumed as a known option value,
             # but an unknown option name or positional word can change arity.
+            if pnpm12_flags and name.startswith("--config."):
+                # Dotted configuration keys are deliberately opaque. The
+                # native pre-parser may accept keys not yet implemented.
+                status = "opaque-argument" if shell_mode != "usage" else "unresolved-usage-option"
+                if shell_mode == "usage":
+                    continue
+                break
             if OPAQUE in name:
                 status = "opaque-argument"
                 break
@@ -513,7 +521,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     continue
                 status = "unknown-option"
                 break
-            elif (npm_flags or owners.get(key, "").startswith("pnpm-")) and name.startswith("--no-no-"):
+            elif (npm_flags or owners.get(key, "").startswith("pnpm-11.")) and name.startswith("--no-no-"):
                 base_name = name[2:]
                 while base_name.startswith("no-"):
                     base_name = base_name[3:]
@@ -523,7 +531,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-", "azure-cli-")) and LONG.fullmatch(name) and any(
+            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -580,7 +588,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags:
+            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"

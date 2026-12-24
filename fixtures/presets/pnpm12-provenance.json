@@ -1,0 +1,855 @@
+{
+  "archive_sha256": "a380c12cb70d0f40b1e632ca1d19d9c1be6b95bfa885df284e11b3e04c9eeeef",
+  "archive_url": "https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.30.1.tgz",
+  "bare_setting_arities": {
+    "allow-unused-patches": "Boolean",
+    "auto-dedupe": "Boolean",
+    "cache-dir": "Text",
+    "child-concurrency": "Parsed",
+    "dangerously-allow-all-builds": "Boolean",
+    "engine-strict": "Boolean",
+    "force-legacy-deploy": "Boolean",
+    "frozen-lockfile": "Boolean",
+    "frozen-store": "Boolean",
+    "global-dir": "Text",
+    "hoist": "Boolean",
+    "hoist-pattern": "Text",
+    "ignore-pnpmfile": "Boolean",
+    "ignore-scripts": "Boolean",
+    "link-workspace-packages": "BooleanOr",
+    "local-address": "Text",
+    "lockfile": "Boolean",
+    "lockfile-dir": "Text",
+    "lockfile-include-tarball-url": "Boolean",
+    "lockfile-only": "Boolean",
+    "merge-git-branch-lockfiles": "Boolean",
+    "merge-git-branch-lockfiles-branch-pattern": "Text",
+    "minimum-release-age": "Parsed",
+    "minimum-release-age-exclude": "Text",
+    "modules-dir": "Text",
+    "node-experimental-package-map": "Boolean",
+    "node-linker": "Parsed",
+    "offline": "Boolean",
+    "optimistic-repeat-install": "Boolean",
+    "package-import-method": "Parsed",
+    "pm-on-fail": "Parsed",
+    "prefer-frozen-lockfile": "Boolean",
+    "prefer-offline": "Boolean",
+    "prefer-workspace-packages": "Boolean",
+    "public-hoist-pattern": "Text",
+    "runtime-on-fail": "Parsed",
+    "save-workspace-protocol": "BooleanOr",
+    "shamefully-hoist": "Boolean",
+    "shared-workspace-lockfile": "Boolean",
+    "side-effects-cache": "Boolean",
+    "side-effects-cache-readonly": "Boolean",
+    "strict-peer-dependencies": "Boolean",
+    "strict-ssl": "Boolean",
+    "trust-lockfile": "Boolean",
+    "trust-policy": "Parsed",
+    "trust-policy-exclude": "Text",
+    "trust-policy-ignore-after": "Parsed",
+    "unsafe-perm": "Boolean",
+    "verify-store-integrity": "Boolean",
+    "virtual-store-dir": "Text",
+    "virtual-store-only": "Boolean"
+  },
+  "binary_sha256": "290f96d4f3d789084fac82d9d5e48d7572bc68c3dfffca2480b974a25672e67c",
+  "commands": {
+    "pnpm add": {
+      "canonical": "add",
+      "help_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac",
+      "option_inventory_sha256": "416ec38d5449d96ca5845b38dce9c34a9985338945cd01c07bb9f66db5d19b58",
+      "option_spellings": 162
+    },
+    "pnpm approve": {
+      "canonical": "approve",
+      "help_sha256": "8f75ef61c2564f315e185e88cfe31fea7e8fe10bf62644cbb48aa2ce50fe2ef9",
+      "option_inventory_sha256": "adfbf73c354d08b2fe8838dd58f7c5ef3b16abfee0fb382c1e81b050a1fd6dad",
+      "option_spellings": 131
+    },
+    "pnpm approve-builds": {
+      "canonical": "approve-builds",
+      "help_sha256": "bf3edda9adca9e09187c1e9e9e7ae948fe1bd78e611e05ea5dc82466e38f093b",
+      "option_inventory_sha256": "ec7fa8fd9816c4e912acd022d3e411c73b06197d934f289dda95feffaaecb265",
+      "option_spellings": 130
+    },
+    "pnpm audit": {
+      "canonical": "audit",
+      "help_sha256": "096d14e9a712b59d6b10692704f7c6c19c31bc947a5647477bc6d4200537ccde",
+      "option_inventory_sha256": "02cab9f7aed39b4f64b5cac308f60a9a58a24d7f4914f8afe1324fb88c755e60",
+      "option_spellings": 143
+    },
+    "pnpm bin": {
+      "canonical": "bin",
+      "help_sha256": "6fefacf543a718154c4b1fe45905d527cecdc405e2b78aab7767ddba8e84dbef",
+      "option_inventory_sha256": "e031edcc2edf3bfb33a2c4ad9a7a9defd3768bb7c452069c19f900b7baaaf0f9",
+      "option_spellings": 129
+    },
+    "pnpm c delete": {
+      "canonical": "config delete",
+      "help_sha256": "a496560f4ea184298be781592a6e6da01a4551afc31291e303935ff3ce650e89",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm c get": {
+      "canonical": "config get",
+      "help_sha256": "b181a677136a91af7759b8b6284b0a7a17eea01e5c9bb3c4f956db0fb0ce25ef",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm c list": {
+      "canonical": "config list",
+      "help_sha256": "342f5c8c0d2b59146a4fce8373e019e9492a1c2e3ec295a1261653495b6b6f0e",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm c set": {
+      "canonical": "config set",
+      "help_sha256": "e66f98d624a9dc9184a01d3a582b1e6d45a7053cd0aa8e284c34003c8eeaceca",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm cache delete": {
+      "canonical": "cache delete",
+      "help_sha256": "8190b14937dc09d245155fbae247fc60ace2e9d65a637c2cd19ab654dd1faac8",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cache list": {
+      "canonical": "cache list",
+      "help_sha256": "4882af900f3a9ba63b2112ecaf39f85ac620f884c00b644ab3b4e6a89b2b4646",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cache list-registries": {
+      "canonical": "cache list-registries",
+      "help_sha256": "d124bf2bcd922da2505da8a472e328ccb96a549f04b632b5b4609d0ea6c182c7",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cache path": {
+      "canonical": "cache path",
+      "help_sha256": "eb08d485e512059ee8ed7b0146bf0fb90311c2047d0c2311fac76340ae158082",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cache prune": {
+      "canonical": "cache prune",
+      "help_sha256": "e321b54a3c80e4f1d4ff2c4876dba13bced7bc7b45198234cf255aab47a1b4bb",
+      "option_inventory_sha256": "7d83c79361f74ef288c7b109060eba10345ed81365054086c342e1e648e8e3f6",
+      "option_spellings": 128
+    },
+    "pnpm cache view": {
+      "canonical": "cache view",
+      "help_sha256": "0cfd3596f141ea7a9b3856320a54c056a5818aaf3848bb04a524735716f26e36",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cat-file": {
+      "canonical": "cat-file",
+      "help_sha256": "e3b8c68d1a7ff87cfc8780e772ea1b7a001f10a2cb777bf490a3659e4938646e",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm cat-index": {
+      "canonical": "cat-index",
+      "help_sha256": "fb87dc571a96b359f5b8756e0030b939f69f57b07410c43b410a7674647b4079",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm catalog migrate": {
+      "canonical": "catalog migrate",
+      "help_sha256": "99d4ab2b3703f5fa8afefbff90decc6cc1e435b664ba6a29a861a3818d296be7",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm change": {
+      "canonical": "change",
+      "help_sha256": "07dfc3fe6d9690a9d54e31f9368eceeb554de465322cbc53d3d20eb4f2bba0cd",
+      "option_inventory_sha256": "8108498fe4a19c70d736431bbc31e5f33f1d4afb165a3768570775eaaa70411f",
+      "option_spellings": 129
+    },
+    "pnpm ci": {
+      "canonical": "ci",
+      "help_sha256": "b4d758003a13fdd6e27e3e56572fc9042576eb24a7480afd7e22d5c1e69b4ca8",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm clean-install": {
+      "canonical": "ci",
+      "help_sha256": "b4d758003a13fdd6e27e3e56572fc9042576eb24a7480afd7e22d5c1e69b4ca8",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm config delete": {
+      "canonical": "config delete",
+      "help_sha256": "a496560f4ea184298be781592a6e6da01a4551afc31291e303935ff3ce650e89",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm config get": {
+      "canonical": "config get",
+      "help_sha256": "b181a677136a91af7759b8b6284b0a7a17eea01e5c9bb3c4f956db0fb0ce25ef",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm config list": {
+      "canonical": "config list",
+      "help_sha256": "342f5c8c0d2b59146a4fce8373e019e9492a1c2e3ec295a1261653495b6b6f0e",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm config set": {
+      "canonical": "config set",
+      "help_sha256": "e66f98d624a9dc9184a01d3a582b1e6d45a7053cd0aa8e284c34003c8eeaceca",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm create": {
+      "canonical": "create",
+      "help_sha256": "3eeb5b07653bf013b7006c47827b6e3ef41d5948127d8596b43b6d5a125010c8",
+      "option_inventory_sha256": "6f1bd44402634076ce0a992abcf6187c0342de17e4641119b038bddee0c3e2f4",
+      "option_spellings": 133
+    },
+    "pnpm dedupe": {
+      "canonical": "dedupe",
+      "help_sha256": "e734eca609e9b4b70b83679a14c87473d29b40e3d2940b30e561fc2aa52e90f8",
+      "option_inventory_sha256": "7edabaf80ea4c0262caf468b3af72f95cf96e20e462939a20bee98df594248f3",
+      "option_spellings": 127
+    },
+    "pnpm deploy": {
+      "canonical": "deploy",
+      "help_sha256": "63fd059fc982acc8a3f4a2929313e0bfec23f02211412bc169c60dea64cc7868",
+      "option_inventory_sha256": "47efce07a2141da455dd4a90d831d3fed81cb647026540dc6e63c902d267fb20",
+      "option_spellings": 148
+    },
+    "pnpm deprecate": {
+      "canonical": "deprecate",
+      "help_sha256": "f8e6c89e855442654b5c5b95b0e706f1d59926638b693e2d3f1deffe09b3a2e0",
+      "option_inventory_sha256": "f44ebbc8e7c51f9bdc8cce164c8ad30608b010e0fbca2e63b46355982fa24140",
+      "option_spellings": 128
+    },
+    "pnpm dislink": {
+      "canonical": "unlink",
+      "help_sha256": "deaf1f163d40cffc98c3aa63adf41ba0d775031c2727e839211c9cd3ffe48b12",
+      "option_inventory_sha256": "01bdfe81246dc5f5fdc1b1b48fc64cd70a63dff427760b5b1602488e04fe916c",
+      "option_spellings": 126
+    },
+    "pnpm dlx": {
+      "canonical": "dlx",
+      "help_sha256": "b8ddcb2d0194eecfde9cc322a47ee65c05da2ba69a56196442d41c311ab94410",
+      "option_inventory_sha256": "249ef160586c3974a34c9ea43d43754d40f58ed52a5c94741c539d803ecaaa33",
+      "option_spellings": 136
+    },
+    "pnpm exec": {
+      "canonical": "exec",
+      "help_sha256": "1a7c5ed0c2656faabeb2c8f84a8c2cf858f54fea0e0c1b159d4a8116e1d2c7d9",
+      "option_inventory_sha256": "a8df9ab20b51d0ee630bab7c3f6f2eee622d82a94215083e39add4f9e530e61e",
+      "option_spellings": 129
+    },
+    "pnpm fetch": {
+      "canonical": "fetch",
+      "help_sha256": "68fb072dc69b8d6f857713122ac03877357ba7373bf8b2ed38ba2e383ea47c3f",
+      "option_inventory_sha256": "46dbdac8a27d88a679df4cd1e69b7ab5dd16ac63590852a9b14d93cf8d7c58a9",
+      "option_spellings": 131
+    },
+    "pnpm find": {
+      "canonical": "search",
+      "help_sha256": "7d9a009d6cc68f316980df7bb53e282b0f0cab2c55683760124b3d5ecce06b66",
+      "option_inventory_sha256": "3f6fc5b6e68001f3d7410cca8d0ce39de611506e956e342bf80719b597f312c8",
+      "option_spellings": 129
+    },
+    "pnpm fund": {
+      "canonical": "fund",
+      "help_sha256": "0d750d02d0745c4a8fcb266047eec6c05a8c4a62358eb2a63beab2786bd7a8e5",
+      "option_inventory_sha256": "bd53fe276622738f1e6ea684902ac78be606f7db7d16c9ce3bbbecafabff6d4c",
+      "option_spellings": 129
+    },
+    "pnpm get": {
+      "canonical": "get",
+      "help_sha256": "020177c9d366580eaaa097c26b756fd5a93657b6dbae8bedfebc66cb4431b3bb",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm i": {
+      "canonical": "install",
+      "help_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686",
+      "option_inventory_sha256": "274c6bb365b3c13a9d1c2894ad2a4930b4f9d4cfcda92eafdfdd5591b5303440",
+      "option_spellings": 173
+    },
+    "pnpm ic": {
+      "canonical": "ci",
+      "help_sha256": "b4d758003a13fdd6e27e3e56572fc9042576eb24a7480afd7e22d5c1e69b4ca8",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm ignored-builds": {
+      "canonical": "ignored-builds",
+      "help_sha256": "5581a2359d2cc8322bfcbedf5994b534833d51ebc1677024bbd8775f133c7ec1",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm import": {
+      "canonical": "import",
+      "help_sha256": "ceb9fe3859a29d0e647b6d15c0e32d7f35436ece8b3f2ed8fd95e8f834b3a791",
+      "option_inventory_sha256": "172ae04c9c54f0ff11598324e85e15a666c64442796e4009bbaf3982b6320711",
+      "option_spellings": 128
+    },
+    "pnpm info": {
+      "canonical": "view",
+      "help_sha256": "11b81855aa7adf8ee20ccd6d286d87b01c44a2877ad63b0e14fbbfe123369b45",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm install": {
+      "canonical": "install",
+      "help_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686",
+      "option_inventory_sha256": "274c6bb365b3c13a9d1c2894ad2a4930b4f9d4cfcda92eafdfdd5591b5303440",
+      "option_spellings": 173
+    },
+    "pnpm install-clean": {
+      "canonical": "ci",
+      "help_sha256": "b4d758003a13fdd6e27e3e56572fc9042576eb24a7480afd7e22d5c1e69b4ca8",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm install-test": {
+      "canonical": "install-test",
+      "help_sha256": "085bed834f698c6965f30b0fac5ea659fabbf7577f71e59498ebcd8be3838f20",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm it": {
+      "canonical": "install-test",
+      "help_sha256": "085bed834f698c6965f30b0fac5ea659fabbf7577f71e59498ebcd8be3838f20",
+      "option_inventory_sha256": "405d4cd8ee5e478a75222db7ab6041b21dc06c4514d1913c293d1eb6c87e6e01",
+      "option_spellings": 147
+    },
+    "pnpm la": {
+      "canonical": "ll",
+      "help_sha256": "b04190003820b072ef482fc9cf57d20945cb9ca7ff0a7ecebaff26a03342816b",
+      "option_inventory_sha256": "18bb33024c7d3db61c4f96c67b733377ae195039df7eb0a989ac7545b09a5d9c",
+      "option_spellings": 142
+    },
+    "pnpm lane": {
+      "canonical": "lane",
+      "help_sha256": "e44bea42202eacf9ef4b6ad58b0fc35ae193af6ce7a734c2f6692d405f0d3604",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm licences": {
+      "canonical": "licenses",
+      "help_sha256": "2e03cbd7b3d237bd3059803d75a2fc23f8fdba41a40513e5f6c8c09484d78457",
+      "option_inventory_sha256": "f4f6bb2dbf4ef2a6aeb25ca2e105f2625583753b1e871d6d5be505389f57c8e2",
+      "option_spellings": 137
+    },
+    "pnpm licenses": {
+      "canonical": "licenses",
+      "help_sha256": "2e03cbd7b3d237bd3059803d75a2fc23f8fdba41a40513e5f6c8c09484d78457",
+      "option_inventory_sha256": "f4f6bb2dbf4ef2a6aeb25ca2e105f2625583753b1e871d6d5be505389f57c8e2",
+      "option_spellings": 137
+    },
+    "pnpm link": {
+      "canonical": "link",
+      "help_sha256": "32db1f0efb084ee1268341eb91334e405269c6506cfdc1a5486edd7d7043676b",
+      "option_inventory_sha256": "d81a3793fd763bf71790d317250b624946cffaf657ecf8b7aa102630a7833a32",
+      "option_spellings": 128
+    },
+    "pnpm list": {
+      "canonical": "list",
+      "help_sha256": "a089cde78a2e47f78a9d850b48222fd9e82e91cc83b6b90eef3b64c0b222ddf4",
+      "option_inventory_sha256": "18bb33024c7d3db61c4f96c67b733377ae195039df7eb0a989ac7545b09a5d9c",
+      "option_spellings": 142
+    },
+    "pnpm ll": {
+      "canonical": "ll",
+      "help_sha256": "b04190003820b072ef482fc9cf57d20945cb9ca7ff0a7ecebaff26a03342816b",
+      "option_inventory_sha256": "18bb33024c7d3db61c4f96c67b733377ae195039df7eb0a989ac7545b09a5d9c",
+      "option_spellings": 142
+    },
+    "pnpm ln": {
+      "canonical": "link",
+      "help_sha256": "32db1f0efb084ee1268341eb91334e405269c6506cfdc1a5486edd7d7043676b",
+      "option_inventory_sha256": "d81a3793fd763bf71790d317250b624946cffaf657ecf8b7aa102630a7833a32",
+      "option_spellings": 128
+    },
+    "pnpm ls": {
+      "canonical": "list",
+      "help_sha256": "a089cde78a2e47f78a9d850b48222fd9e82e91cc83b6b90eef3b64c0b222ddf4",
+      "option_inventory_sha256": "18bb33024c7d3db61c4f96c67b733377ae195039df7eb0a989ac7545b09a5d9c",
+      "option_spellings": 142
+    },
+    "pnpm outdated": {
+      "canonical": "outdated",
+      "help_sha256": "778c48d8596daea384065e36d99b82b667742d4d99828c41895fdad19bea5246",
+      "option_inventory_sha256": "5c6013c200fd133c2ce2dad6e67ab2a6c6ef8e2f46e4acdcef96ee15aa1eccc4",
+      "option_spellings": 144
+    },
+    "pnpm pack": {
+      "canonical": "pack",
+      "help_sha256": "1c53f8fe56adc4a5d220aa999f3f890ad67fb15be533441b46a160f917f185eb",
+      "option_inventory_sha256": "c9beb56b22a22985aed4019bc8053f3c9d3262a32e18db7a9659da91d9a8b95d",
+      "option_spellings": 133
+    },
+    "pnpm pack-app": {
+      "canonical": "pack-app",
+      "help_sha256": "53186488b06f46ef5ae481e3a7e6bc7e92de486c1588a95a6904cd5215f02173",
+      "option_inventory_sha256": "730d4365c5f4575a0db0dd35a769eb738a14f5484358d71277f2624cd1fe7d54",
+      "option_spellings": 134
+    },
+    "pnpm patch": {
+      "canonical": "patch",
+      "help_sha256": "2ae13a3bd2bd9a10ea7bed14333834b97f588b88f8b2d0e3c00ff849c2716a7c",
+      "option_inventory_sha256": "29e2d59c18f0fa69230281fefd2c202f1226e1d90529c75b5ef4f91d799fb19a",
+      "option_spellings": 130
+    },
+    "pnpm patch-commit": {
+      "canonical": "patch-commit",
+      "help_sha256": "1f4ae2ad705c7ae6c2caeeb4e874776b9c805815bdc7765e977b0ca826aeea31",
+      "option_inventory_sha256": "edbdbc82499e13d55e8d9162fd5e66c2b65ca31de18f309c0b4ee02057aaacf4",
+      "option_spellings": 128
+    },
+    "pnpm patch-remove": {
+      "canonical": "patch-remove",
+      "help_sha256": "a118775f28ebf312ef6fc32c816850efb5525b2cfc32e3ad73cce35b36cbc6a7",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm peers": {
+      "canonical": "peers",
+      "help_sha256": "211b0c9d825fa6b9270e6a39d9d4943f04a0d3821cbec817fa42342a3c81547d",
+      "option_inventory_sha256": "d0325f7d2d413afb2c3e5a02b30da2dad6d3ed91710f869bace44acafcb938bc",
+      "option_spellings": 129
+    },
+    "pnpm permissions approve": {
+      "canonical": "permissions approve",
+      "help_sha256": "19e00d18a574671d48b6a93f92c485d1af2e1da83c3396da159c708921585ece",
+      "option_inventory_sha256": "adfbf73c354d08b2fe8838dd58f7c5ef3b16abfee0fb382c1e81b050a1fd6dad",
+      "option_spellings": 131
+    },
+    "pnpm permissions list": {
+      "canonical": "permissions list",
+      "help_sha256": "b7d60e5c774852c03cedcc5013d3bdda5977fe77f19f58d3e25eb2c205ad0405",
+      "option_inventory_sha256": "331b099d432ad94c8044d7bda6a58be5f2dd2d83d3852361144f323f8bcd935d",
+      "option_spellings": 129
+    },
+    "pnpm ping": {
+      "canonical": "ping",
+      "help_sha256": "606d19737e5fb93c55103e4c13208b56e181899878b5e4b1bdddc9da090290f2",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm pkg delete": {
+      "canonical": "pkg delete",
+      "help_sha256": "82ad2aa07ca88db3eaed71e548604916aa4dbcddd07183e9d92384c871cedaa6",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm pkg fix": {
+      "canonical": "pkg fix",
+      "help_sha256": "412f99376c037bcc54360ade2db6a180b13beac041b15541d09a8d6f6c146bf4",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm pkg get": {
+      "canonical": "pkg get",
+      "help_sha256": "28213ff19fac40d88e498136bbc8dc71888324b99e0bc1bce5a1805f5a339fa1",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm pkg set": {
+      "canonical": "pkg set",
+      "help_sha256": "dfbdd03b8d3809b94374232ca8588b71227723e47f6e3fac1ef5d06b42b73d38",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm prefix": {
+      "canonical": "prefix",
+      "help_sha256": "c96640d3b401d18d5f730fa777bca82af8789417392392b0db7b8868cfdc8d29",
+      "option_inventory_sha256": "e031edcc2edf3bfb33a2c4ad9a7a9defd3768bb7c452069c19f900b7baaaf0f9",
+      "option_spellings": 129
+    },
+    "pnpm prune": {
+      "canonical": "prune",
+      "help_sha256": "9db76ead5c79629de7e6045e7ca89293bdfb2dde913d16e8d98b3d5e64828072",
+      "option_inventory_sha256": "8ae38a13d514fbd4e9f2d851f4a47eed2a130304b44bff780d716055a23bbfef",
+      "option_spellings": 134
+    },
+    "pnpm publish": {
+      "canonical": "publish",
+      "help_sha256": "dc4791eb1cc252b5f4e61a3e4b661c54bdc9a6e85de7727442caf703ff495852",
+      "option_inventory_sha256": "d3449005dc5f94221757f281d8e5eb57b07073c63de59e91e8ce8e4d308095dc",
+      "option_spellings": 144
+    },
+    "pnpm remove": {
+      "canonical": "remove",
+      "help_sha256": "fe7c71f1b694e55f044801a4a082de07a21ca20917bde2408fa8583832e7d626",
+      "option_inventory_sha256": "9e92f7da43294008bc6085fcea125bc001825c89d9066a8fa0b13644b7084c9f",
+      "option_spellings": 134
+    },
+    "pnpm rm": {
+      "canonical": "remove",
+      "help_sha256": "fe7c71f1b694e55f044801a4a082de07a21ca20917bde2408fa8583832e7d626",
+      "option_inventory_sha256": "9e92f7da43294008bc6085fcea125bc001825c89d9066a8fa0b13644b7084c9f",
+      "option_spellings": 134
+    },
+    "pnpm root": {
+      "canonical": "root",
+      "help_sha256": "1fd25d4f2e51a1e51a5882adbdabe337f282109a8c51091289d093f931963dce",
+      "option_inventory_sha256": "e031edcc2edf3bfb33a2c4ad9a7a9defd3768bb7c452069c19f900b7baaaf0f9",
+      "option_spellings": 129
+    },
+    "pnpm run": {
+      "canonical": "run",
+      "help_sha256": "dba1f26a941aded67e7b74a9d742bcc9e5a74f5328964965bb83ee378f5fd35a",
+      "option_inventory_sha256": "94b6f991814d1c5df88c091a794aec35c6d835daf6b8e9e122a7800115dca577",
+      "option_spellings": 131
+    },
+    "pnpm run-script": {
+      "canonical": "run",
+      "help_sha256": "dba1f26a941aded67e7b74a9d742bcc9e5a74f5328964965bb83ee378f5fd35a",
+      "option_inventory_sha256": "94b6f991814d1c5df88c091a794aec35c6d835daf6b8e9e122a7800115dca577",
+      "option_spellings": 131
+    },
+    "pnpm s": {
+      "canonical": "search",
+      "help_sha256": "7d9a009d6cc68f316980df7bb53e282b0f0cab2c55683760124b3d5ecce06b66",
+      "option_inventory_sha256": "3f6fc5b6e68001f3d7410cca8d0ce39de611506e956e342bf80719b597f312c8",
+      "option_spellings": 129
+    },
+    "pnpm sbom": {
+      "canonical": "sbom",
+      "help_sha256": "a9464fe8eff09d8cc60270ff9c5ba4b284c2c52fc5d71d9ac69ea8208b97e183",
+      "option_inventory_sha256": "a5a1abbff0800448084bddc7043dc1977df4ae0d1107b92cfe760e769becbb74",
+      "option_spellings": 141
+    },
+    "pnpm se": {
+      "canonical": "search",
+      "help_sha256": "7d9a009d6cc68f316980df7bb53e282b0f0cab2c55683760124b3d5ecce06b66",
+      "option_inventory_sha256": "3f6fc5b6e68001f3d7410cca8d0ce39de611506e956e342bf80719b597f312c8",
+      "option_spellings": 129
+    },
+    "pnpm search": {
+      "canonical": "search",
+      "help_sha256": "7d9a009d6cc68f316980df7bb53e282b0f0cab2c55683760124b3d5ecce06b66",
+      "option_inventory_sha256": "3f6fc5b6e68001f3d7410cca8d0ce39de611506e956e342bf80719b597f312c8",
+      "option_spellings": 129
+    },
+    "pnpm set": {
+      "canonical": "set",
+      "help_sha256": "57eb0f4e9dc09a3383cf4d2a0395b8080b7485c5b5cc67e8fac61189e22d1438",
+      "option_inventory_sha256": "b5477fbb46f209378229609cc117c34f440ad8ce95f10b9bd3c29a8d9bbcc8fe",
+      "option_spellings": 131
+    },
+    "pnpm set-script": {
+      "canonical": "set-script",
+      "help_sha256": "984e66d9380e37677199048003e05e4ee5b0e5e26af699da33e455c37eb1ccf3",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm show": {
+      "canonical": "view",
+      "help_sha256": "11b81855aa7adf8ee20ccd6d286d87b01c44a2877ad63b0e14fbbfe123369b45",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm ss": {
+      "canonical": "set-script",
+      "help_sha256": "984e66d9380e37677199048003e05e4ee5b0e5e26af699da33e455c37eb1ccf3",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm star": {
+      "canonical": "star",
+      "help_sha256": "4a6c6c498ccf63ff0d189e3ae80b3afe80a462f4b48dcc4107d750f5aa5376fa",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm stars": {
+      "canonical": "stars",
+      "help_sha256": "2454fcdaf67d33f4070d3bf0b46d7321e4039281ff8361e9833ee9932470bfc0",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm store add": {
+      "canonical": "store add",
+      "help_sha256": "16eb939a0f4480cbb94dc659e228e92e09c7cf499cc25d98f74f7df979fce112",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm store path": {
+      "canonical": "store path",
+      "help_sha256": "0e5f80bc7bf535fc4a9b22e5ba5612f42c6b9f37ae91216eedd5babd82947f39",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm store prune": {
+      "canonical": "store prune",
+      "help_sha256": "e180e61b8798ab02489cb393fb850994269d97b8b184583f9e2a64dc2ed80b5f",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm store status": {
+      "canonical": "store status",
+      "help_sha256": "9329be981abf599b9c69c5b825e173861e78c8332c459e03d0f892a9398bb968",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm un": {
+      "canonical": "remove",
+      "help_sha256": "fe7c71f1b694e55f044801a4a082de07a21ca20917bde2408fa8583832e7d626",
+      "option_inventory_sha256": "9e92f7da43294008bc6085fcea125bc001825c89d9066a8fa0b13644b7084c9f",
+      "option_spellings": 134
+    },
+    "pnpm undeprecate": {
+      "canonical": "undeprecate",
+      "help_sha256": "ae9e25c0cbbd557b5dc3599bb673b898050b001068d8f0d15a8d853237c63b12",
+      "option_inventory_sha256": "f44ebbc8e7c51f9bdc8cce164c8ad30608b010e0fbca2e63b46355982fa24140",
+      "option_spellings": 128
+    },
+    "pnpm uni": {
+      "canonical": "remove",
+      "help_sha256": "fe7c71f1b694e55f044801a4a082de07a21ca20917bde2408fa8583832e7d626",
+      "option_inventory_sha256": "9e92f7da43294008bc6085fcea125bc001825c89d9066a8fa0b13644b7084c9f",
+      "option_spellings": 134
+    },
+    "pnpm uninstall": {
+      "canonical": "remove",
+      "help_sha256": "fe7c71f1b694e55f044801a4a082de07a21ca20917bde2408fa8583832e7d626",
+      "option_inventory_sha256": "9e92f7da43294008bc6085fcea125bc001825c89d9066a8fa0b13644b7084c9f",
+      "option_spellings": 134
+    },
+    "pnpm unlink": {
+      "canonical": "unlink",
+      "help_sha256": "deaf1f163d40cffc98c3aa63adf41ba0d775031c2727e839211c9cd3ffe48b12",
+      "option_inventory_sha256": "01bdfe81246dc5f5fdc1b1b48fc64cd70a63dff427760b5b1602488e04fe916c",
+      "option_spellings": 126
+    },
+    "pnpm unpublish": {
+      "canonical": "unpublish",
+      "help_sha256": "16d780f2268950f56f0a850dafb929ff9128a6ae2433e60631f36a574a98c376",
+      "option_inventory_sha256": "0565c9101993e2261e00188aba7e78502757159c38bec035462e3b6dd82917f6",
+      "option_spellings": 129
+    },
+    "pnpm unstar": {
+      "canonical": "unstar",
+      "help_sha256": "db2b3926a4fac7aa8fa2d20a7d6dea2b3daed7cf65f3db979c654e5164b86e9e",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm up": {
+      "canonical": "update",
+      "help_sha256": "d019e703bbb8061f1c75a9e20f3bc2f84bc39479b733921cd9c3a1e4f04b5e1a",
+      "option_inventory_sha256": "e4b3a8b03befbe26682de875efaca9e0585963f45f078bcf1bbe05b7c4efed9e",
+      "option_spellings": 154
+    },
+    "pnpm update": {
+      "canonical": "update",
+      "help_sha256": "d019e703bbb8061f1c75a9e20f3bc2f84bc39479b733921cd9c3a1e4f04b5e1a",
+      "option_inventory_sha256": "e4b3a8b03befbe26682de875efaca9e0585963f45f078bcf1bbe05b7c4efed9e",
+      "option_spellings": 154
+    },
+    "pnpm upgrade": {
+      "canonical": "update",
+      "help_sha256": "d019e703bbb8061f1c75a9e20f3bc2f84bc39479b733921cd9c3a1e4f04b5e1a",
+      "option_inventory_sha256": "e4b3a8b03befbe26682de875efaca9e0585963f45f078bcf1bbe05b7c4efed9e",
+      "option_spellings": 154
+    },
+    "pnpm v": {
+      "canonical": "view",
+      "help_sha256": "11b81855aa7adf8ee20ccd6d286d87b01c44a2877ad63b0e14fbbfe123369b45",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm version": {
+      "canonical": "version",
+      "help_sha256": "83ef60371fcdcba0320c6671c79ff2c9e9eb7b8cfe86b41b8b434662dbb2f4e9",
+      "option_inventory_sha256": "a646d34d88b855f3e326562fbf6f4d314eb6c813f13696aa992a4ea9e29aa614",
+      "option_spellings": 139
+    },
+    "pnpm view": {
+      "canonical": "view",
+      "help_sha256": "11b81855aa7adf8ee20ccd6d286d87b01c44a2877ad63b0e14fbbfe123369b45",
+      "option_inventory_sha256": "0b94eb56a3d90460eaa7e4b2ca391e86724f8d49beff94d2f65c81cb918c339a",
+      "option_spellings": 128
+    },
+    "pnpm whoami": {
+      "canonical": "whoami",
+      "help_sha256": "36b01530fc731a3033b504c26512535a4d5d58cd6144dbbc700738aa5b82ad1c",
+      "option_inventory_sha256": "1aae7f6a93996ad60a45623bb3bb0a0fccedb8b16244a1d241c99842f2619ded",
+      "option_spellings": 127
+    },
+    "pnpm why": {
+      "canonical": "why",
+      "help_sha256": "2231740075f4ca8bfe8687ae6e969cd257b917baf99a78dc53eaac8f4701d275",
+      "option_inventory_sha256": "ae1b614487cc8fc7ed18416ee4d07455be6739c4abcc40649bd76197748f0955",
+      "option_spellings": 143
+    }
+  },
+  "parser_help_probes": [
+    {
+      "arguments": [
+        "add",
+        "--save-types"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm add",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac"
+    },
+    {
+      "arguments": [
+        "install",
+        "--minimum-release-age",
+        "1440",
+        "--minimum-release-age-exclude",
+        "demo"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm install",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686"
+    },
+    {
+      "arguments": [
+        "update",
+        "--long"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm update",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d019e703bbb8061f1c75a9e20f3bc2f84bc39479b733921cd9c3a1e4f04b5e1a"
+    },
+    {
+      "arguments": [
+        "add",
+        "--save-type"
+      ],
+      "exit": 2,
+      "expected_marker": "unexpected argument",
+      "stderr_sha256": "c2866a7537238a8249c9754a7973ab840ff4a79930ae54c94d714caf69ee9194",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "add",
+        "--no-no-save-types"
+      ],
+      "exit": 2,
+      "expected_marker": "unexpected argument",
+      "stderr_sha256": "a647fa752caf6b0b869e4a38cdf7edd90584b4f3566d4dfd085379b049720c45",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "install",
+        "--no-minimum-release-age"
+      ],
+      "exit": 2,
+      "expected_marker": "unexpected argument",
+      "stderr_sha256": "91d47ba7300c38a8f43c9df21567c4b8d464572ec30cf8f2ebea4fe176c72c58",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "install",
+        "demo"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm add",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac"
+    },
+    {
+      "arguments": [
+        "i",
+        "demo"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm add",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac"
+    },
+    {
+      "arguments": [
+        "--minimum-release-age",
+        "1440",
+        "install"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm install",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686"
+    },
+    {
+      "arguments": [
+        "--filter",
+        "demo",
+        "add"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm add",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac"
+    },
+    {
+      "arguments": [
+        "install",
+        "--config.minimum-release-age=1440"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm install",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686"
+    },
+    {
+      "arguments": [
+        "install",
+        "--unknown-docflags-benchmark"
+      ],
+      "exit": 2,
+      "expected_marker": "unexpected argument",
+      "stderr_sha256": "00244dc055ee4aebf314155df35fd381a74dc61a535a105f574c1643b99415c7",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arguments": [
+        "run",
+        "--silent"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm run",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "dba1f26a941aded67e7b74a9d742bcc9e5a74f5328964965bb83ee378f5fd35a"
+    },
+    {
+      "arguments": [
+        "--silent",
+        "run"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm run",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "dba1f26a941aded67e7b74a9d742bcc9e5a74f5328964965bb83ee378f5fd35a"
+    },
+    {
+      "arguments": [
+        "install",
+        "-s"
+      ],
+      "exit": 0,
+      "expected_marker": "pnpm install",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6e0d8c8ca561489f77882d5c3d4bf9fed47354cce901b84cba18ec1c4bde9686"
+    }
+  ],
+  "root_help_sha256": "63b80996f5fcd34f03c15b10a8533dfea5f0c2fda937b5957285f50a7782fd67",
+  "scope": "Native help and exact source setting registrations only. No package operations, runtime scripts or examples executed. Mode-specific flags and values are not validated.",
+  "shorthands_sha256": "d3bc58fa1b78d28e1d6fe31a3d9ff666af9be71ece6f03179f279f091d4b94fb",
+  "shorthands_url": "https://github.com/pnpm/pnpm/blob/10cf4b1edaee08df8578e4fe84a60e9a42dfcd12/pnpm/crates/cli/src/shorthands.rs",
+  "source_commit": "10cf4b1edaee08df8578e4fe84a60e9a42dfcd12",
+  "source_sha256": "14939d1e02f8f0331bf2bfb579bd7e775c14f3e25bafc317d4843bab27c697d1",
+  "source_url": "https://github.com/pnpm/pnpm/blob/10cf4b1edaee08df8578e4fe84a60e9a42dfcd12/pnpm/crates/cli/src/config_overrides/tokens.rs",
+  "version": "12.30.1"
+}

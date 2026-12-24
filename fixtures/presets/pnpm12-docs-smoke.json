@@ -1,0 +1,179 @@
+{
+  "review": "The initial help-only native inventory also incorrectly flagged --silent in run.md. The pinned shorthands.rs source and parser-before-help probes attest the global --silent/-s rewrite, with run owning -s for sequential execution. The updated catalog removes that false positive without changing the historical pnpm 11 inventory.",
+  "schema_version": 1,
+  "scope": "Same six exact source documents from public-docs-manifest.json; both explicitly selected pnpm versions. No examples executed or version inferred. Coverage measures matched records, not runtime validity.",
+  "sources": [
+    {
+      "path": "docs/cli/add.md",
+      "pnpm-11.25.0": {
+        "checked": 11,
+        "coverage_percent": 73.33,
+        "findings": [
+          {
+            "column": 18,
+            "command": "pnpm add",
+            "flag": "--save-types",
+            "flag_line": 151,
+            "line": 151
+          }
+        ],
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 1
+      },
+      "pnpm-12.30.1": {
+        "checked": 11,
+        "coverage_percent": 73.33,
+        "findings": [],
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 1
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "25fe3a7d46e5bf8e37b0424b1486e2a8afba1adf9299d06371b1f57567e19abb"
+    },
+    {
+      "path": "docs/cli/install.md",
+      "pnpm-11.25.0": {
+        "checked": 2,
+        "coverage_percent": 100.0,
+        "findings": [
+          {
+            "column": 14,
+            "command": "pnpm install",
+            "flag": "--minimum-release-age",
+            "flag_line": 213,
+            "line": 213
+          }
+        ],
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "pnpm-12.30.1": {
+        "checked": 2,
+        "coverage_percent": 100.0,
+        "findings": [],
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "8685f76928e2f9b23da77cb6d2b201957f86844f09c6ae78f6b79097f163e46e"
+    },
+    {
+      "path": "docs/cli/fetch.md",
+      "pnpm-11.25.0": {
+        "checked": 0,
+        "coverage_percent": null,
+        "findings": [],
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "pnpm-12.30.1": {
+        "checked": 0,
+        "coverage_percent": null,
+        "findings": [],
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "7dcbcd9c936a850a8f6ae0868672fcf860a5b2a690efa3b66e5f791644be025b"
+    },
+    {
+      "path": "docs/cli/run.md",
+      "pnpm-11.25.0": {
+        "checked": 7,
+        "coverage_percent": 63.64,
+        "findings": [],
+        "ignored": 1,
+        "read": 11,
+        "uncatalogued": 3
+      },
+      "pnpm-12.30.1": {
+        "checked": 8,
+        "coverage_percent": 72.73,
+        "findings": [],
+        "ignored": 1,
+        "read": 11,
+        "uncatalogued": 2
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "6c7a6b3cfe63bbc646ad37b60a355cdc0b7c311494c6d580c4ea52f1a3446e67"
+    },
+    {
+      "path": "docs/cli/update.md",
+      "pnpm-11.25.0": {
+        "checked": 8,
+        "coverage_percent": 100.0,
+        "findings": [
+          {
+            "column": 27,
+            "command": "pnpm update",
+            "flag": "--long",
+            "flag_line": 256,
+            "line": 256
+          }
+        ],
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 0
+      },
+      "pnpm-12.30.1": {
+        "checked": 8,
+        "coverage_percent": 100.0,
+        "findings": [],
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 0
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "0c4ddcffb50da4903860ef9dfb094d5d5f4877ea07c33f1a36feadb139b18870"
+    },
+    {
+      "path": "docs/cli/deploy.md",
+      "pnpm-11.25.0": {
+        "checked": 0,
+        "coverage_percent": 0.0,
+        "findings": [],
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "pnpm-12.30.1": {
+        "checked": 0,
+        "coverage_percent": 0.0,
+        "findings": [],
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "8df233206e13201acec671878bc46859feee77eac988dd17e95d9c9911ab1b32"
+    }
+  ],
+  "totals": {
+    "pnpm-11.25.0": {
+      "checked": 28,
+      "findings": 3,
+      "ignored": 6,
+      "read": 38,
+      "uncatalogued": 4
+    },
+    "pnpm-12.30.1": {
+      "checked": 29,
+      "findings": 0,
+      "ignored": 6,
+      "read": 38,
+      "uncatalogued": 3
+    }
+  }
+}

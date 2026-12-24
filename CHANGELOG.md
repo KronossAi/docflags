@@ -2,7 +2,7 @@
 
 ## 1.5.0
 
-- Expand from 501 to 10,621 explicit command/version prefixes across 25 presets and 19 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
+- Expand from 501 to 10,726 explicit command/version prefixes across 26 presets and 19 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
 - Capture exact upstream source registries and SHA-verified binary/distribution help without running documentation examples. Add explicit scoped globals, aliases, conservative payload boundaries, Go single-dash word flags, and npm 12 strict abbreviated/multi-hyphen flag behavior.
 - Optimize identical sibling routing scopes: one parse and direct prefix lookup instead of per-leaf scans, with the old resolver retained for heterogeneous scopes. Verify matching output and a targeted 500-record AWS benchmark.
 - Add compact, filtered CLI and MCP preset inventories so agents can discover relevant versions without loading thousands of unrelated command names; preserve the no-argument full inventory response.
@@ -10,6 +10,7 @@
 - Add reconciled audit diagnostics for ignored and uncatalogued records, matched-record stop reasons, and separate extraction events, with bounded source locations and unchanged coverage gates and finding fingerprints.
 - Share the same in-memory coverage inspection with all three MCP lint tools and the browser playground; surface bounded reason/location data without additional command text, preserve older playground engines, and add verified invocation/usage samples for every new preset.
 - Add opt-in single-file JSON coverage diagnostics without altering default CLI output; VS Code extension 0.4.0 surfaces them for saved local files, clears stale state on edits/config changes, and retains legacy 1.4.0 lint support.
+- Add pnpm 12.30.1 native help, source-attested bare settings, version-specific strict long flags and script payload boundaries. Replay the six pinned pnpm documents from the public benchmark against both versions.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

@@ -52,7 +52,7 @@ The CLI release 1.5.0 includes the expanded catalogs below. The public browser s
 | AWS CLI v1 | 1.46.3 | 1,807 |
 | AWS CLI v2 | 2.44.8 | 3,756 |
 | Ansible Core | 2.21.7 | 34 |
-| pnpm | 11.25.0 | 43 |
+| pnpm | 11.25.0, 12.30.1 | 43 + 105 |
 | Go | 1.27.5 | 26 |
 | Cargo | 1.101.0 | 39 |
 | Yarn Berry | 4.19.0 | 59 |
@@ -60,7 +60,7 @@ The CLI release 1.5.0 includes the expanded catalogs below. The public browser s
 | Google Cloud CLI | 596.0.2 | 1,503 |
 | Azure CLI | 2.94.1 | 2,689 |
 
-**10,621 versioned command-prefix entries across 25 presets** (345,795 per-entry option spellings), including explicitly attested invocation aliases and multiple version scopes. These counts are not distinct executables or proof of general coverage. AWS CLI v1 and v2 have separate catalogs; select the documented version, not both. Google Cloud covers selected GA service scopes, excluding unloaded commands and alpha/beta/preview. Azure CLI covers 31 built-in command scopes, not external extensions, and omits one malformed parser registration. Go excludes custom parser commands such as `go test` and `go vet`; npm 12's strict flag behavior does not describe npm 11. Unsupported command scopes remain outside validation. The exact inventory and source references are in the [preset evidence](fixtures/presets/README.md).
+**10,726 versioned command-prefix entries across 26 presets** (359,826 per-entry option spellings), including explicitly attested invocation aliases and multiple version scopes. These counts are not distinct executables or proof of general coverage. AWS CLI v1 and v2 have separate catalogs; select the documented version, not both. Google Cloud covers selected GA service scopes, excluding unloaded commands and alpha/beta/preview. Azure CLI covers 31 built-in command scopes, not external extensions, and omits one malformed parser registration. Go excludes custom parser commands such as `go test` and `go vet`; npm 12's strict flag behavior does not describe npm 11. pnpm 12 uses a separate native Rust catalog including source-attested bare setting overrides; pnpm 11's abbreviation and repeated negation assumptions do not apply. Explicit version selection is required for pnpm, too. Unsupported command scopes remain outside validation. The exact inventory and source references are in the [preset evidence](fixtures/presets/README.md).
 
 Use `docflags --list-presets --summary-only --format json` for a compact inventory, and `docflags --list-presets --preset-name awscli-2.44.8 --command-prefix "aws s3" --format json` for targeted details. The MCP `list_presets` tool also supports compact and filtered responses.
 

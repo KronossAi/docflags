@@ -1293,6 +1293,10 @@ from docflags_pnpm_presets import PNPM_PRESETS
 
 PRESETS.update(PNPM_PRESETS)
 
+from docflags_pnpm12_presets import PNPM12_PRESETS, PNPM12_ROUTES
+
+PRESETS.update(PNPM12_PRESETS)
+
 from docflags_go_presets import GO_PRESETS
 from docflags_cargo_presets import CARGO_PRESETS, CARGO_ROOT_OPTIONS
 
@@ -1365,6 +1369,8 @@ def _routing(name, result):
             positions = {i: candidates for i in range(1, len(key))}
         elif name in CARGO_PRESETS:
             positions = {1: {f for f, spec in CARGO_ROOT_OPTIONS.items() if flags.get(f) == spec}}
+        elif name in PNPM12_PRESETS:
+            positions = PNPM12_ROUTES[" ".join(key)]
         elif name in PNPM_PRESETS:
             candidates = {"--color", "--dir", "--filter", "--filter-prod", "--loglevel",
                           "--reporter", "--stream", "--aggregate-output", "--ignore-workspace",
