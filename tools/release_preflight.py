@@ -129,7 +129,11 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
         with zipfile.ZipFile(vsix) as z:
             meta=json.loads(z.read('extension/package.json'));require(meta['publisher']=='kronossai' and meta['name']=='docflags' and meta['version']==expected['version'],'VSIX manifest mismatch')
             identity=ET.fromstring(z.read('extension.vsixmanifest')).find('.//{*}Identity');require(identity is not None and identity.attrib.get('Id')=='docflags' and identity.attrib.get('Publisher')=='kronossai' and identity.attrib.get('Version')==expected['version'],'VSIX identity mismatch')
-            require(z.read('extension/extension.js')==(root/'integrations/vscode/extension.js').read_bytes(),'VSIX implementation mismatch')
+            module_root=root/'integrations/vscode'
+            runtime_modules={f'extension/{p.name}':p for p in module_root.glob('*.js') if not p.name.endswith('.test.js')}
+            packaged_modules={name for name in z.namelist() if name.startswith('extension/') and name.endswith('.js')}
+            require(packaged_modules==set(runtime_modules),'VSIX implementation module inventory mismatch')
+            require(all(z.read(name)==p.read_bytes() for name,p in runtime_modules.items()),'VSIX implementation mismatch')
         results['vsix_version']=expected['version'];results['vsix_sha256']=sha(Path(vsix).read_bytes())
     return results
 

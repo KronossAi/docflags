@@ -36,6 +36,27 @@ class ReleasePreflightTests(unittest.TestCase):
             p=root/'plugin.json';m=json.loads(p.read_text());m['version']='999.999.999';p.write_text(json.dumps(m))
             with self.assertRaisesRegex(ValueError,'plugin.json version mismatch'):
                 preflight(root,__version__,development='.dev' in __version__)
+    def test_vsix_runtime_modules_are_verified_as_a_complete_inventory(self):
+        with tempfile.TemporaryDirectory() as work:
+            vsix=Path(work)/'candidate.vsix'
+            module_root=ROOT/'integrations/vscode'
+            manifest=json.loads((module_root/'package.json').read_text())
+            identity=f'<PackageManifest><Metadata><Identity Id="docflags" Publisher="kronossai" Version="{manifest["version"]}"/></Metadata></PackageManifest>'
+            def package(files):
+                with zipfile.ZipFile(vsix,'w') as archive:
+                    archive.writestr('extension/package.json',json.dumps(manifest))
+                    archive.writestr('extension.vsixmanifest',identity)
+                    for name,data in files.items():archive.writestr('extension/'+name,data)
+            modules={p.name:p.read_bytes() for p in module_root.glob('*.js') if not p.name.endswith('.test.js')}
+            self.assertIn('suggestions.js',modules)
+            package(modules)
+            self.assertEqual(preflight(ROOT,__version__,development='.dev' in __version__,vsix=vsix)['vsix_version'],manifest['version'])
+            package({k:v for k,v in modules.items() if k!='suggestions.js'})
+            with self.assertRaisesRegex(ValueError,'module inventory mismatch'):
+                preflight(ROOT,__version__,development='.dev' in __version__,vsix=vsix)
+            package({**modules,'suggestions.js':b'changed'})
+            with self.assertRaisesRegex(ValueError,'VSIX implementation mismatch'):
+                preflight(ROOT,__version__,development='.dev' in __version__,vsix=vsix)
     def test_missing_wheel_source_rejected_and_generated_site_wheel_excluded(self):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work);wheel=root/f'docflags-{__version__}-py3-none-any.whl'

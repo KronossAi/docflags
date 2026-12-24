@@ -37,6 +37,17 @@ async function run() {
     return;
   }
   await extension.activate();
+  if(process.env.DOCFLAGS_TEST_SUGGESTIONS==='1'){
+    const manifest=vscode.Uri.joinPath(root,'package.json');
+    await fs.writeFile(manifest.fsPath,JSON.stringify({packageManager:'pnpm@12.30.1',engines:{yarn:'4.19.0'}}));
+    const prior=vscode.workspace.getConfiguration('docflags',root).get('presets');
+    const details=await vscode.commands.executeCommand('docflags.suggestPresets');
+    assert.match(details,/Suggested: pnpm-12.30.1 \(105 command prefixes\)/);
+    assert.match(details,/yarn: Constraint only/);
+    assert.deepEqual(vscode.workspace.getConfiguration('docflags',root).get('presets'),prior);
+    const calls=(await fs.readFile(logfile,'utf8')).trim().split('\n').map(JSON.parse);
+    assert(calls.some(row=>row.phase==='start'&&JSON.stringify(row.argv)===JSON.stringify(['suggest-presets','--root',root.fsPath,'--format','json'])));
+  }
   await vscode.commands.executeCommand('docflags.check');
   const warnings = await until(() => {
     const values = vscode.languages.getDiagnostics(uri).filter(x=>x.source==='DocFlags');

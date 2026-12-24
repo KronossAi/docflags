@@ -13,6 +13,7 @@
 - Add pnpm 12.30.1 native help, source-attested bare settings, version-specific strict long flags and script payload boundaries. Replay the six pinned pnpm documents from the public benchmark against both versions.
 - Recognize explicitly introduced, single-command AWS CLI RST examples in structured mode with an explicit AWS catalog. Preserve original coordinates and exclude output, ambiguous literal blocks, shell compounds and Windows continuations; seven upstream files replay at 0 to 38 checked records.
 - Add read-only `suggest-presets` discovery from bounded, explicit project version declarations. Report exact catalog matches, conflicts, unavailable versions and existing configuration mismatches without executing tools or writing configuration.
+- Add VS Code workspace catalog discovery with read-only evidence, explicit selection and confirmation before folder-scoped editor updates, stale evidence rechecks, and legacy CLI lint compatibility. Verify every packaged runtime JavaScript module in release preflight.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

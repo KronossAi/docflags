@@ -29,11 +29,14 @@ jobs:
           npx --yes --package @vscode/vsce@3.6.1 vsce package --out "$RUNNER_TEMP/docflags-candidate.vsix"
           sha256sum "$RUNNER_TEMP/docflags-candidate.vsix" > "$RUNNER_TEMP/vsix.sha256"
           echo "DOCFLAGS_TEST_EXTENSION_VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+      - name: Verify exact extension source modules
+        run: python tools/release_preflight.py --version "$(python docflags.py --version | cut -d' ' -f2)" --vsix "$RUNNER_TEMP/docflags-candidate.vsix"
       - name: Verify installed VSIX in VS Code
         env:
           DOCFLAGS_TEST_DEVELOPMENT: "1"
           DOCFLAGS_TEST_USAGE: "1"
           DOCFLAGS_TEST_COVERAGE: "1"
+          DOCFLAGS_TEST_SUGGESTIONS: "1"
         run: bash tests/vscode-host/run-ci.sh "$RUNNER_TEMP/docflags-candidate.vsix" "$GITHUB_WORKSPACE/docflags.py"
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:

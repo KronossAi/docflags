@@ -11,3 +11,9 @@ Settings include structured, conservative or opt-in bracketed usage mode, option
 Requires VS Code 1.85+ and a trusted local workspace with the matching CLI; untrusted and web workspaces are not supported. The extension confines input paths to the workspace and invokes the CLI without shell evaluation. No findings does not mean every command was checked.
 
 [Source and setup guide](https://github.com/KronossAi/docflags/blob/main/docs/integrations.md)
+
+### Discover the project's declared CLI versions
+
+With DocFlags CLI 1.5.0 or later, run **DocFlags: Suggest Workspace Presets**. The extension inspects the active trusted local workspace folder (or asks which folder to inspect) using the engine's read-only project metadata discovery. The DocFlags output channel lists exact catalog candidates, original evidence fields or line numbers, conflicts, unavailable versions, and any project config mismatch. A declared build-tool version is not proof of the CLI version a documentation example describes.
+
+To change editor settings explicitly, run **DocFlags: Review and Apply Suggested Presets**. Select only the exact catalogs you want, then review the old and new list in a separate confirmation. The extension rechecks the evidence and settings before applying the selection, replaces only the selected tool families, preserves unrelated presets, and writes the workspace-folder editor setting only. A nonempty preset list takes precedence over the editor's custom help catalog. The project's `.docflags.json` is never modified. No suggestions run on activation or save. CLI 1.4.0 retains ordinary checking; the new discovery commands report that a newer CLI is required.

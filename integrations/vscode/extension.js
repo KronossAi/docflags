@@ -187,6 +187,7 @@ function activate(context) {
     }
     launch(true);
   }
+  context.subscriptions.push(...require('./suggestions').registerSuggestions(vscode,output,execFile));
   context.subscriptions.push(diagnostics,output,status,{dispose:()=>{for(const child of jobs.values())child.kill();jobs.clear();}},
     vscode.commands.registerCommand('docflags.check',()=>check(vscode.window.activeTextEditor?.document,true)),
     vscode.commands.registerCommand('docflags.showCoverage',()=>{
