@@ -10,7 +10,7 @@ cleanup() {
 }
 trap cleanup EXIT
 image=ghcr.io/oxsecurity/megalinter:v10.2.0@sha256:408913d5de428a7a8a82a6dc9693d54dd213c87b4feac997c9288803227a3820
-for scenario in good bad unmatched gate missing sarif; do
+for scenario in good bad unmatched gate missing invalid sarif; do
   dir="$workspace/$scenario"
   mkdir -p "$dir/mega-linter-plugin-docflags"
   cp "$plugin_dir/docflags.megalinter-descriptor.yml" "$dir/mega-linter-plugin-docflags/"
@@ -24,11 +24,14 @@ JSON
   fi
   case "$scenario" in
     good|missing) command='helm install sample ./chart'; expected=0 ;;
+    invalid) command='helm install sample ./chart'; expected=1 ;;
     bad|sarif) command='helm install --name sample ./chart'; expected=1 ;;
     unmatched) command='echo hello'; expected=0 ;;
     gate) command='echo hello'; expected=1 ;;
   esac
-  [[ "$scenario" != missing ]] || expected=1
+  if [[ "$scenario" == invalid ]]; then
+    printf '{invalid json\n' > "$dir/.docflags.json"
+  fi
   printf '# Fixture\n\n```sh\n%s\n```\n' "$command" > "$dir/README.md"
   git -C "$dir" init -q
   git -C "$dir" add .
@@ -75,7 +78,13 @@ PY
     unmatched) grep -F '1 uncatalogued' "$workspace/$scenario.log"; grep -F '0 findings: 0 new' "$workspace/$scenario.log" ;;
     gate) grep -F 'Coverage gates:' "$workspace/$scenario.log"; grep -F '1 uncatalogued' "$workspace/$scenario.log" ;;
     sarif) grep -F -- '--name' "$workspace/$scenario.log" ;;
-    missing) grep -F 'docflags check:' "$workspace/$scenario.log" ;;
+    missing)
+      grep -F '[Activation] DOCFLAGS_DOCFLAGS has been set inactive' "$workspace/$scenario.log"
+      if grep -Fq 'docflags check:' "$workspace/$scenario.log"; then
+        echo 'Unexpected DocFlags execution without config' >&2
+        exit 1
+      fi ;;
+    invalid) grep -F 'docflags check:' "$workspace/$scenario.log" ;;
   esac
   echo "PASS: $scenario"
 done

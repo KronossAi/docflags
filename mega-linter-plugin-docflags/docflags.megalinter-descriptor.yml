@@ -22,6 +22,8 @@ linters:
     cli_version_arg_name: --version
     cli_help_arg_name: --help
     cli_lint_mode: project
+    active_only_if_file_found:
+      - ".docflags.json"
     supported_cli_lint_modes:
       - project
     cli_lint_extra_args:
