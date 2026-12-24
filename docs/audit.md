@@ -33,6 +33,40 @@ Markdown renders a summary and new finding details; SARIF 2.1.0 includes new
 diagnostics and summary properties. The line number is the start of the shell
 record, not necessarily the exact token column for a multiline command.
 
+## Understand what was not checked
+
+The additive `coverage_diagnostics` object reconciles with the existing totals:
+`record_reasons` counts every ignored or uncatalogued record, and
+`check_outcomes` counts every matched record once. JSON includes these counts
+per file and globally, plus up to three source locations per reason across the
+audit. Markdown and GitHub output summarize reasons; SARIF includes the global
+object as run properties. No additional command text or argument values are
+copied into the diagnostics.
+
+- `uncatalogued-executable` means the executable has no selected catalog entry;
+  `unmatched-command-prefix` means the executable is known but its invocation
+  could not be matched (including unsupported subcommands or routing syntax).
+- Lexer reasons distinguish unresolved expansions, unsupported operators,
+  ambiguous wrappers/control flow, assignments without a command, malformed
+  quoting, conservative-mode expansion markers, and parser-specific limits.
+  They describe the actual rejection, not a guessed repair.
+- `scanned-to-parser-end` means the option scan reached the end of the record;
+  this does **not** certify it. Other outcomes identify a stop at an unknown
+  option, unresolved short option, abbreviation, opaque argument, missing
+  terminal value, explicit end-of-options marker or positional payload boundary.
+  Usage mode may continue after an unresolved declared option.
+- `scope_events` separately counts selected extraction events: nonblank lines
+  in unsupported Markdown fences, console output, multiline data (including
+  delimiters), suppressed shell lines, abandoned continuations, and records
+  excluded by usage mode. Logical limit events may also produce an ignored
+  record. These are **not** additional command counts. Prose and non-shell
+  RST/AsciiDoc blocks are not inventoried.
+
+Use this information to choose the right pinned preset or supported parser mode
+and review exclusions manually. A high match percentage can coexist with early
+stops or excluded content. The existing `--min-coverage` and
+`--require-match` gates, finding fingerprints, and exit statuses are unchanged.
+
 ## Baselines and CI
 
 Keep a reviewed JSON audit snapshot and pass it with `--baseline prior.json`.

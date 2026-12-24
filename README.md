@@ -97,7 +97,7 @@ Run against only changed documents using the existing Git base ref; all findings
 docflags audit --preset gh-2.108.0 --preset kubectl-1.35 --shell-mode structured --include-format rst --format markdown docs/
 ```
 
-Audit output distinguishes checked, uncatalogued and ignored shell records. JSON, Markdown and SARIF reports, minimum coverage gates and reviewable baselines support incremental adoption. [Audit reference](docs/audit.md).
+Audit output distinguishes checked, uncatalogued and ignored shell records, explains parser rejection and early-stop reasons, and reports selected excluded content separately. JSON, Markdown and SARIF reports, minimum coverage gates and reviewable baselines support incremental adoption. [Audit reference](docs/audit.md).
 
 **Compare CLI versions without running commands**
 

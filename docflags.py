@@ -97,7 +97,7 @@ def parse_help(text, help_format="auto"):
     return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False):
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None):
     from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues, leading_literal_names
 
     fence, active, console, pending, first = "", False, False, [], 0
@@ -112,6 +112,10 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
     powershell=False
     kind=""
     literal_state = None
+    inactive_reason = "unsupported-fence-lines"
+    def excluded(reason):
+        if scope_events is not None:
+            scope_events[reason] += 1
     origins, pending_size = [], 0
     for lineno, line in enumerate(text.splitlines(), 1):
         original = line
@@ -120,7 +124,10 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             quote_depth += 1
             line = line[prefix.end():]
         if quote_depth==MAX_CONTAINER_DEPTH and QUOTE_PREFIX.match(line):
-            if fence:active=False;pending=[];origins=[];pending_size=0
+            if fence:
+                if pending:excluded("abandoned-continuations")
+                active=False;pending=[];origins=[];pending_size=0
+                inactive_reason="suppressed-shell-lines"
             continue
         if fence and quote_depth > fence_depth:
             # Additional > characters inside a fence are literal code.
@@ -129,6 +136,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
                 line = line[QUOTE_PREFIX.match(line).end():]
         if fence and (quote_depth < fence_depth or (fence_list_indent and line.strip() and len(line)-len(line.lstrip(" "))<fence_list_indent)):
             # Leaving a blockquote or list item also ends its fence.
+            if pending:excluded("abandoned-continuations")
             fence, pending = "", []
             origins,pending_size = [],0
             heredoc = None
@@ -181,6 +189,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         m = FENCE.match(line)
         if fence:
             if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
+                if pending:excluded("abandoned-continuations")
                 fence, pending = "", []
                 origins,pending_size = [],0
                 heredoc = None
@@ -199,18 +208,22 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             prompt_only = prompted_fences and kind in {"", "text", "plaintext"}
             powershell=kind in POWERSHELL_LANGUAGES
             active = kind in SHELL or powershell or prompt_only
+            inactive_reason = "unsupported-fence-lines"
             console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
             literal_state = frozenset() if with_literals and structured and not console and kind in {"bash", "sh", "shell", "azurecli", "azurecli-interactive"} else None
             continue
         else:
             continue
         if not active:
+            if line.strip():excluded(inactive_reason)
             continue
         if powershell and ps_end is not None:
+            if line.strip():excluded("multiline-data-lines")
             if (ps_end=="#>" and "#>" in line) or (ps_end!="#>" and line.rstrip()==ps_end):
                 ps_end=None
             continue
         if heredoc is not None:
+            if line.strip():excluded("multiline-data-lines")
             delimiter, strip_tabs = heredoc
             if (line.lstrip("\t") if strip_tabs else line) == delimiter:
                 heredoc = None
@@ -222,11 +235,15 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             if powershell:
                 from docflags_powershell import PROMPT
                 match=PROMPT.match(prompt)
-                if console and not match:continue
+                if console and not match:
+                    if prompt:excluded("console-output-lines")
+                    continue
                 if match:
                     base_col+=len(cmd)-len(prompt)+match.end();cmd=prompt[match.end():]
             else:
-                if console and not prompt.startswith("$ "):continue
+                if console and not prompt.startswith("$ "):
+                    if prompt:excluded("console-output-lines")
+                    continue
                 if prompt.startswith("$ "):
                     literal_state = None
                     base_col += len(cmd)-len(prompt)+2
@@ -239,15 +256,19 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             if with_literals:record=(*record,frozenset())
             yield (*record,kind) if with_language else record
             active=False;pending=[];origins=[];pending_size=0
+            inactive_reason="suppressed-shell-lines"
+            excluded("logical-limit-events")
             continue
         if powershell:
             if pending and console and (continuation:=re.match(r"^ *>>[ \t]+",cmd)):
                 base_col+=continuation.end();cmd=cmd[continuation.end():]
             from docflags_powershell import HERE_HEADER,may_open_multiline_data as ps_multiline,continues as ps_continues
             if not pending and cmd.lstrip().startswith('<#'):
+                excluded('multiline-data-lines')
                 if '#>' not in cmd:ps_end='#>'
                 continue
             if match:=HERE_HEADER.search(cmd):
+                excluded('multiline-data-lines')
                 ps_end=match.group(1)+'@';pending=[];origins=[];pending_size=0;continue
             if with_origins:origins.append((pending_size,lineno,base_col))
             if cmd.endswith("`") and ps_continues(''.join([*pending,cmd])):
@@ -256,7 +277,9 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             record=(first,logical,origins) if with_origins else (first,logical)
             if with_literals:record=(*record,frozenset())
             yield (*record,kind) if with_language else record
-            if ps_multiline(logical):active=False
+            if ps_multiline(logical):
+                active=False
+                inactive_reason="suppressed-shell-lines"
         elif structured:
             if with_origins:
                 origins.append((pending_size,lineno,base_col))
@@ -273,6 +296,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             heredoc = literal_heredoc(logical)
             if heredoc is None and may_open_multiline_data(logical):
                 active = False
+                inactive_reason="suppressed-shell-lines"
         else:
             if cmd.endswith(chr(92)) and bash_continues("".join([*pending,cmd])):
                 pending.append(cmd[:-1]);pending_size+=len(cmd)
@@ -284,21 +308,29 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             heredoc = literal_heredoc(logical)
             if heredoc is None and may_open_multiline_data(logical):
                 active = False
+                inactive_reason="suppressed-shell-lines"
         pending = []
         origins,pending_size=[],0
 
+    if pending:excluded("abandoned-continuations")
 
-def tokenize(line):
+def tokenize(line, *, reasons=None):
     # Skip expansions and shell control syntax rather than guessing their meaning.
-    if len(line)>16_384 or any(marker in line for marker in ("$", chr(96), "\0")) or "\r" in line:
+    def reject(reason):
+        if reasons is not None:
+            reasons.append(reason)
         return []
+    if len(line)>16_384 or "\0" in line or "\r" in line:
+        return reject("input-limit-or-control-character")
+    if "$" in line or chr(96) in line:
+        return reject("conservative-expansion-marker")
     parser = shlex.shlex(line, posix=True, punctuation_chars=True)
     parser.whitespace_split = True
     try:
         tokens = list(parser)
     except ValueError:
-        return []
-    return [] if any(re.fullmatch(r"[();<>|&]+", t) for t in tokens) else tokens
+        return reject("malformed-quoting-or-escape")
+    return reject("unsupported-shell-operator") if any(re.fullmatch(r"[();<>|&]+", t) for t in tokens) else tokens
 
 
 def normalize_catalog(catalog_file):
@@ -365,8 +397,12 @@ def _scan_plan(specs,shell_mode,scan_plan):
     return scan_plan
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None):
-    """Yield (line, words, catalog key); empty words mark unsupported input."""
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None):
+    """Yield (line, words, catalog key); empty words mark unsupported input.
+
+    Audit callers may request a fourth field with a bounded reason code.
+    No token content is copied into the reason.
+    """
     from docflags_io import validate_document_shape
     validate_document_shape(text)
     plan=_scan_plan(specs,shell_mode,scan_plan)
@@ -378,24 +414,39 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
     from docflags_documents import document_shell_lines
     structured = shell_mode == "structured"
     usage = shell_mode == "usage"
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured):
+    def describe(lineno, tokens, key, reason=None):
+        if not with_diagnostics:
+            return lineno, tokens, key
+        if key is not None:
+            reason = None
+        elif tokens:
+            from docflags_shell import OPAQUE
+            reason = ("opaque-executable" if OPAQUE in tokens[0] else
+                      "unmatched-command-prefix" if tokens[0] in plan.lengths else "uncatalogued-executable")
+        else:
+            reason = reason or "empty-or-unparsed-record"
+        return lineno, tokens, key, reason
+
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events):
         lineno, line = record[:2]
         if usage:
             from docflags_shell import usage_words
             # This mode is dedicated to explicitly labelled shell templates,
             # never PowerShell, console sessions, or prompted output.
             if record[-1] not in SHELL or record[-1] in {"console", "shell-session"}:
+                if scope_events is not None:scope_events["usage-excluded-records"] += 1
                 continue
             prefix, options = usage_words(line, record[2])
             key = tuple(prefix)
-            yield lineno, prefix + options, key if key in specs else None
+            yield describe(lineno, prefix + options, key if key in specs else None, "not-supported-usage-template")
             continue
+        reasons = [] if with_diagnostics else None
         if record[-1] in POWERSHELL_LANGUAGES:
             from docflags_powershell import tokens as ps_tokens
-            segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None)]
+            segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
-            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2]) if structured else [tokenize(line)]
-        for tokens in segments or [[]]:
+            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons) if structured else [tokenize(line, reasons=reasons)]
+        for index, tokens in enumerate(segments or [[]]):
             # Terraform consumes one literal attached working-directory option
             # before its subcommand; never treat it as a leaf flag.
             if (plan.terraform_prefix and len(tokens)>2 and tokens[0]=="terraform"
@@ -407,10 +458,10 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             key=plan.lookup(tokens)
             if structured and tokens and tokens[0] in plan.lengths:
                 tokens, key = route_words(tokens, plan.routing, key)
-            yield lineno, tokens, key
+            yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
 
-def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None):
+def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None):
     if shell_mode == "structured":
         from docflags_shell import short_cluster
     from docflags_shell import OPAQUE
@@ -431,6 +482,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         if npm_flags:
             from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
+        status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
         def strict_finding(name, kind, token):
             location = dict(getattr(token,"location",{}))
@@ -439,23 +491,27 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                              "flag": name, "suggestion": None, "kind": kind, **location})
         for token in args:
             if token == "--":
+                status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
             # Opaque quoted variables can be consumed as a known option value,
             # but an unknown option name or positional word can change arity.
             if OPAQUE in name:
+                status = "opaque-argument"
                 break
             if name in flags:
                 if shell_mode != "usage" and flags[name][1] and not sep:
                     value = next(args, None)
-                    if strict_options and value is None:
-                        strict_finding(name, "missing-option-value",token)
+                    if value is None:
+                        status = "missing-terminal-value"
+                        if strict_options:strict_finding(name, "missing-option-value",token)
             elif npm_flags and name in NPM_REJECTED_SINGLE_HYPHEN:
                 findings.append({"line": lineno, "command": " ".join(key), "flag": name,
                                  "suggestion": "-" + name if "-" + name in flags else None,
                                  **getattr(token,"location",{})})
                 if shell_mode == "usage":
                     continue
+                status = "unknown-option"
                 break
             elif (npm_flags or owners.get(key, "").startswith("pnpm-")) and name.startswith("--no-no-"):
                 base_name = name[2:]
@@ -465,12 +521,14 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     findings.append({"line": lineno, "command": " ".join(key), "flag": name,
                                      "suggestion": None, **getattr(token,"location",{})})
                     if shell_mode != "usage":
+                        status = "unknown-option"
                         break
             elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-", "azure-cli-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
                 # invent the resolved option or its argument arity.
+                status = "abbreviated-option" if shell_mode != "usage" else "unresolved-usage-option"
                 if shell_mode == "usage":
                     continue
                 break
@@ -502,6 +560,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 # stops ordinary invocation analysis.
                 if shell_mode == "usage":
                     continue
+                status = "unknown-option"
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
@@ -512,17 +571,22 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     # clusters of unknown arity and positional payloads aren't.
                     if strict_options and re.fullmatch(r"-[A-Za-z]", token):
                         strict_finding(str(token), "unknown-short-option",token)
+                    status = "unresolved-short-option" if shell_mode != "usage" else "unresolved-usage-option"
                     if shell_mode == "usage":
                         continue
                     break
                 if consume and shell_mode != "usage":
                     value = next(args, None)
-                    if strict_options and value is None:
-                        strict_finding("-" + token[-1], "missing-option-value",token)
+                    if value is None:
+                        status = "missing-terminal-value"
+                        if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
             elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags:
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
+                status = "positional-payload-boundary"
                 break
+        if on_check_status is not None:
+            on_check_status(lineno, status)
     return findings, matched
 
 

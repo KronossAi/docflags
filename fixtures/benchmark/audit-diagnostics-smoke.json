@@ -1,0 +1,279 @@
+{
+  "previous_commit": "8297b79f45d794f35211ec8716c0a1f00b79cd0d",
+  "presets": [
+    "gh-2.108.0",
+    "kubectl-1.35",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "git-2.56.1",
+    "azure-cli-2.94.1",
+    "gcloud-596.0.2",
+    "pip-26.3",
+    "uv-0.13.15",
+    "npm-12.2.3",
+    "pnpm-11.25.0",
+    "yarn-4.19.0",
+    "awscli-2.44.8",
+    "ansible-core-2.21.7",
+    "go-1.27.5",
+    "cargo-1.101.0",
+    "compose-2.39.4",
+    "terraform-1.11.4",
+    "ripgrep-15.2.0"
+  ],
+  "scope": "Same candidate document inputs were supplied to both engines. No examples executed. Purposeful repository docs and deterministic generated shell examples; not a representative accuracy benchmark.",
+  "repository_docs": [
+    {
+      "mode": "conservative",
+      "summary": {
+        "files": 21,
+        "read": 81,
+        "checked": 9,
+        "uncatalogued": 56,
+        "ignored": 16,
+        "coverage_percent": 11.11,
+        "findings": 0,
+        "new_findings": 0,
+        "baseline_findings": 0
+      },
+      "record_reasons": {
+        "conservative-expansion-marker": 4,
+        "uncatalogued-executable": 47,
+        "unmatched-command-prefix": 9,
+        "unsupported-powershell-syntax": 3,
+        "unsupported-shell-operator": 9
+      },
+      "check_outcomes": {
+        "positional-payload-boundary": 1,
+        "scanned-to-parser-end": 8
+      },
+      "scope_events": {
+        "multiline-data-lines": 112,
+        "unsupported-fence-lines": 124
+      },
+      "previous_report_unchanged": true
+    },
+    {
+      "mode": "structured",
+      "summary": {
+        "files": 21,
+        "read": 81,
+        "checked": 8,
+        "uncatalogued": 54,
+        "ignored": 19,
+        "coverage_percent": 9.88,
+        "findings": 0,
+        "new_findings": 0,
+        "baseline_findings": 0
+      },
+      "record_reasons": {
+        "uncatalogued-executable": 46,
+        "unmatched-command-prefix": 8,
+        "unresolved-expansion": 2,
+        "unsupported-glob-or-tilde-marker": 4,
+        "unsupported-powershell-syntax": 3,
+        "unsupported-shell-operator": 10
+      },
+      "check_outcomes": {
+        "positional-payload-boundary": 1,
+        "scanned-to-parser-end": 7
+      },
+      "scope_events": {
+        "multiline-data-lines": 112,
+        "unsupported-fence-lines": 124
+      },
+      "previous_report_unchanged": true
+    },
+    {
+      "mode": "usage",
+      "summary": {
+        "files": 21,
+        "read": 76,
+        "checked": 1,
+        "uncatalogued": 2,
+        "ignored": 73,
+        "coverage_percent": 1.32,
+        "findings": 0,
+        "new_findings": 0,
+        "baseline_findings": 0
+      },
+      "record_reasons": {
+        "not-supported-usage-template": 73,
+        "uncatalogued-executable": 2
+      },
+      "check_outcomes": {
+        "scanned-to-parser-end": 1
+      },
+      "scope_events": {
+        "multiline-data-lines": 112,
+        "unsupported-fence-lines": 124,
+        "usage-excluded-records": 5
+      },
+      "previous_report_unchanged": true
+    }
+  ],
+  "generated": {
+    "seed": 92173,
+    "fences": 2500,
+    "modes": [
+      {
+        "mode": "conservative",
+        "summary": {
+          "files": 1,
+          "read": 2220,
+          "checked": 1285,
+          "uncatalogued": 0,
+          "ignored": 935,
+          "coverage_percent": 57.88,
+          "findings": 757,
+          "new_findings": 757,
+          "baseline_findings": 0
+        },
+        "record_reasons": {
+          "conservative-expansion-marker": 163,
+          "unresolved-expansion": 22,
+          "unsupported-powershell-syntax": 388,
+          "unsupported-shell-operator": 362
+        },
+        "check_outcomes": {
+          "explicit-end-of-options": 102,
+          "missing-terminal-value": 26,
+          "positional-payload-boundary": 26,
+          "scanned-to-parser-end": 282,
+          "unknown-option": 757,
+          "unresolved-short-option": 92
+        },
+        "scope_events": {
+          "console-output-lines": 280
+        },
+        "previous_report_unchanged": true
+      },
+      {
+        "mode": "structured",
+        "summary": {
+          "files": 1,
+          "read": 2491,
+          "checked": 1552,
+          "uncatalogued": 176,
+          "ignored": 763,
+          "coverage_percent": 62.3,
+          "findings": 757,
+          "new_findings": 757,
+          "baseline_findings": 0
+        },
+        "record_reasons": {
+          "uncatalogued-executable": 176,
+          "unresolved-expansion": 22,
+          "unsupported-glob-or-tilde-marker": 167,
+          "unsupported-powershell-syntax": 388,
+          "unsupported-shell-operator": 91,
+          "unsupported-wrapper-or-control-flow": 95
+        },
+        "check_outcomes": {
+          "explicit-end-of-options": 102,
+          "missing-terminal-value": 26,
+          "positional-payload-boundary": 33,
+          "scanned-to-parser-end": 542,
+          "unknown-option": 757,
+          "unresolved-short-option": 92
+        },
+        "scope_events": {
+          "console-output-lines": 280
+        },
+        "previous_report_unchanged": true
+      },
+      {
+        "mode": "usage",
+        "summary": {
+          "files": 1,
+          "read": 1263,
+          "checked": 66,
+          "uncatalogued": 3,
+          "ignored": 1194,
+          "coverage_percent": 5.23,
+          "findings": 0,
+          "new_findings": 0,
+          "baseline_findings": 0
+        },
+        "record_reasons": {
+          "not-supported-usage-template": 1194,
+          "unmatched-command-prefix": 3
+        },
+        "check_outcomes": {
+          "scanned-to-parser-end": 66
+        },
+        "scope_events": {
+          "console-output-lines": 280,
+          "usage-excluded-records": 957
+        },
+        "previous_report_unchanged": true
+      }
+    ],
+    "input_sha256": "738128e6574664ce7fb480a4c8631034e0c673851d1b2f26d684451506b10584",
+    "generator": {
+      "order": [
+        "language",
+        "prompt",
+        "prefix",
+        "suffix"
+      ],
+      "languages": [
+        "bash",
+        "azurecli",
+        "powershell",
+        "console"
+      ],
+      "prompts": [
+        "",
+        "$ "
+      ],
+      "prefixes": [
+        "gh pr list",
+        "kubectl get pods",
+        "helm list",
+        "docker run",
+        "git status",
+        "az group list",
+        "gcloud projects list",
+        "pip install",
+        "uv sync",
+        "npm install",
+        "pnpm add",
+        "yarn add",
+        "aws s3 ls",
+        "ansible-playbook",
+        "go build",
+        "cargo build",
+        "docker compose up",
+        "terraform plan",
+        "rg"
+      ],
+      "suffixes": [
+        "--docflags-invalid",
+        "--help",
+        "--unknown --other",
+        "-Z",
+        "--output",
+        "--output json",
+        "-- --payload",
+        "\"\\$UNKNOWN\"",
+        "\\$UNKNOWN",
+        "> /dev/null",
+        "&& echo done",
+        "| cat",
+        "; sudo -u root echo test",
+        "--foo=\"a;b\"",
+        "--foo=a",
+        "*",
+        "[--help]",
+        "--state open",
+        "--state"
+      ],
+      "algorithm": "For each fence, choose one value from each list in order using random.Random(seed).choice; compose ~~~LANGUAGE newline PROMPT+PREFIX+space+SUFFIX newline ~~~. Join fences with newline, no terminal newline."
+    }
+  },
+  "repository_doc_paths": [
+    "README.md",
+    "docs"
+  ]
+}

@@ -70,15 +70,20 @@ class LocatedWord(str):
         return result
 
 
-def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None):
+def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None):
     """Return decoded words per segment; return [] for unsupported syntax.
 
     No expansion is attempted. Redirections, grouping, expansions, globbing,
     unsupported operators, and malformed logical lines are rejected atomically.
     Quoted operator characters are preserved as literal word content.
     """
-    if len(line) > _MAX_LINE or any(c in line for c in "\r\0"):
+    def reject(reason):
+        if reasons is not None:
+            reasons[:] = [reason]
         return []
+
+    if len(line) > _MAX_LINE or any(c in line for c in "\r\0"):
+        return reject("input-limit-or-control-character")
     segments, words = [], []
     word = None
     word_start = 0
@@ -100,7 +105,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         char = line[i]
         following = line[i + 1:i + 2]
         if char == "\n":
-            return []
+            return reject("unsupported-multiline-syntax")
         if quote != "'" and char == "\\" and following == "\n":
             # Actual Bash line splicing removes both characters completely.
             i += 2
@@ -118,14 +123,14 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             elif char == "$" and (quoted_variables or literal_variables):
                 match = _SIMPLE_VARIABLE.match(line, i)
                 if match is None or (not quoted_variables and match[0][1:].strip('{}') not in literal_variables):
-                    return []
+                    return reject("unresolved-expansion")
                 if not quoted_variables:
                     used_literal = True
                 word.append(OPAQUE)
                 i = match.end()
                 continue
             elif char in "`$":
-                return []
+                return reject("unresolved-expansion")
             elif char == "\\" and following and following in '"\\`$':
                 word.append(following)
                 i += 1
@@ -136,7 +141,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
 
         if char in " \t":
             if not flush():
-                return []
+                return reject("input-limit-or-control-character")
             i += 1
             continue
         if char == "#" and word is None:
@@ -144,7 +149,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         if char == "$" and literal_variables:
             match = _SIMPLE_VARIABLE.match(line, i)
             if match is None or match[0][1:].strip('{}') not in literal_variables:
-                return []
+                return reject("unresolved-expansion")
             if word is None:
                 word, word_start, assignment = [], i, False
             word.append(OPAQUE)
@@ -152,12 +157,12 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             i = match.end()
             continue
         if char in "`$<>(){}*?[]~":
-            return []
+            return reject("unresolved-expansion" if char in "`$" else "unsupported-glob-or-tilde-marker" if char in "*?[]~" else "unsupported-shell-operator")
         if char in ";|&":
             separator = char + following if char in "|&" and following == char else char
             if (separator not in {";", "|", "||", "&&"} or not flush()
                     or not words or len(segments) >= _MAX_SEGMENTS):
-                return []
+                return reject("unsupported-shell-operator-or-limit")
             segments.append(words)
             words = []
             last_separator = separator
@@ -172,7 +177,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             quote = char
         elif char == "\\":
             if not following:
-                return []
+                return reject("malformed-quoting-or-escape")
             word.append(following)
             i += 1
         else:
@@ -180,16 +185,16 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         i += 1
 
     if quote or not flush():
-        return []
+        return reject("malformed-quoting-or-limit")
     if words:
         segments.append(words)
     elif last_separator not in {None, ";"}:
-        return []
+        return reject("unsupported-shell-operator")
     if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)):
-        return []
+        return reject("unsupported-shell-operator-or-limit")
     if used_literal and any(word.startswith('-') and OPAQUE in word.partition('=')[0]
                             for word,_,_,_ in segments[0]):
-        return []
+        return reject("unresolved-expansion")
 
     source=(line,origins,[item[0] for item in origins]) if positions and origins else None
     output = []
@@ -197,8 +202,12 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         # Keep unsupported reserved-word syntax from being split into apparently
         # independent simple commands.
         if segment[0][0] in _RESERVED:
-            return []
-        output.append(_unwrap(segment, positions,source))
+            return reject("unsupported-shell-control-flow")
+        result = _unwrap(segment, positions, source)
+        output.append(result)
+        if reasons is not None:
+            reasons.append(None if result else "noncommand-assignment" if all(w[1] for w in segment)
+                           else "unsupported-wrapper-or-control-flow")
     return output
 
 

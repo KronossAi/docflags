@@ -12,8 +12,13 @@ HERE_HEADER=re.compile(r'@([\'\"])[ \t]*$')
 MAX_LINE=16384
 
 
-def tokens(logical,*,positions=False,origins=None):
-    if len(logical)>MAX_LINE or any(c in logical for c in '\0\r\u2018\u2019\u201c\u201d'):return []
+def tokens(logical,*,positions=False,origins=None, reasons=None):
+    def reject(reason):
+        if reasons is not None:
+            reasons.append(reason)
+        return []
+
+    if len(logical)>MAX_LINE or any(c in logical for c in '\0\r\u2018\u2019\u201c\u201d'):return reject('powershell-limit-or-unsupported-character')
     words=[];word=None;start=0;quote=None;i=0
     source=(logical,origins,[x[0] for x in origins]) if positions and origins else None
     def flush(end):
@@ -30,19 +35,20 @@ def tokens(logical,*,positions=False,origins=None):
             if c==quote:
                 if nextchar==quote:word.append(c);i+=2;continue
                 quote=None;i+=1;continue
-            if quote=='"' and c in '$`':return []
-            if c=='\n':return []
+            if quote=='"' and c in '$`':return reject('unresolved-expansion')
+            if c=='\n':return reject('unsupported-multiline-syntax')
             word.append(c);i+=1;continue
         if c in ' \t':
-            if not flush(i):return []
+            if not flush(i):return reject('powershell-stop-parsing-or-limit')
             i+=1;continue
         if c=='#' and word is None:break
-        if c in '\n`$|&;<>()[]{}' or (c=='@' and word is None):return []
+        if c in '\n`$|&;<>()[]{}' or (c=='@' and word is None):return reject('unsupported-powershell-syntax')
         if word is None:start=i;word=[]
         if c in "'\"":quote=c
         else:word.append(c)
         i+=1
-    if quote or not flush(i):return []
+    if quote:return reject('malformed-quoting-or-escape')
+    if not flush(i):return reject('powershell-stop-parsing-or-limit')
     return words
 
 

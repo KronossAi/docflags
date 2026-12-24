@@ -26,6 +26,26 @@ DEFINITION = ("Read = nonblank, noncomment shell records emitted from explicitly
               "every argument was checked or that the example runs.")
 
 
+DIAGNOSTICS_DEFINITION = (
+    "Record reasons partition uncatalogued and ignored records; check outcomes partition "
+    "checked records. A scan reaching its parser end does not prove validity. "
+    "Scope events count selected excluded physical lines or extraction events separately, "
+    "not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc "
+    "blocks and prose are not inventoried. Logical limit events may also yield an ignored "
+    "record. Up to three source locations per reason are retained without command text."
+)
+
+
+def diagnostics_rows(counts):
+    return dict(sorted(counts.items()))
+
+
+def coverage_diagnostics(reasons, outcomes, events):
+    return {"record_reasons": diagnostics_rows(reasons),
+            "check_outcomes": diagnostics_rows(outcomes),
+            "scope_events": diagnostics_rows(events)}
+
+
 def coverage(counts):
     return round(100 * counts["checked"] / counts["read"], 2) if counts["read"] else None
 
@@ -113,6 +133,8 @@ def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences
 def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope, strict_options=False, prompted_fences=False, quoted_variables=False):
     files, findings, summary = [], [], Counter()
     all_prefixes = {}
+    all_reasons, all_outcomes, all_events = Counter(), Counter(), Counter()
+    samples = {}
     from docflags import compile_scan
     scan_plan = compile_scan(specs,shell_mode)
     for path in paths:
@@ -125,24 +147,36 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
         validate_document_shape(text)
         lines = text.splitlines()
         counts, prefixes = Counter(), {}
+        reasons, outcomes, events = Counter(), Counter(), Counter()
+        def observe(collection, reason, lineno):
+            collection[reason] += 1
+            locations = samples.setdefault(reason, [])
+            if len(locations) < 3:
+                locations.append({"file": file, "line": lineno})
+        def checked_status(lineno, status):
+            observe(outcomes, status, lineno)
         from docflags_documents import format_for_path
         document_format = format_for_path(path)
         def observed_records():
             # Inventory and lint share the same streaming parse; don't read
             # or tokenize each document twice and don't retain its token lists.
-            for lineno, tokens, key in command_records(text, specs, shell_mode=shell_mode, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables, scan_plan=scan_plan):
+            for lineno, tokens, key, reason in command_records(text, specs, shell_mode=shell_mode, document_format=document_format, prompted_fences=prompted_fences, quoted_variables=quoted_variables, scan_plan=scan_plan, with_diagnostics=True, scope_events=events):
                 if not tokens and comment_or_blank(lines[lineno - 1]):
                     continue
                 status = "checked" if key else "uncatalogued" if tokens else "ignored"
                 counts[status] += 1
+                if status != "checked":observe(reasons, reason, lineno)
                 if status != "ignored":
                     name = bucket(tokens, key)
                     for collection in (prefixes, all_prefixes):
                         collection.setdefault(name, Counter())[status] += 1
                 yield lineno, tokens, key
-        unknown, matched = source_lint(text, specs, shell_mode=shell_mode, records=observed_records(), strict_options=strict_options, scan_plan=scan_plan)
+        unknown, matched = source_lint(text, specs, shell_mode=shell_mode, records=observed_records(), strict_options=strict_options, scan_plan=scan_plan, on_check_status=checked_status)
         if matched != counts["checked"]:
             raise ValueError(f"{file}: coverage count differs from the linter; cannot report reliable totals")
+        if sum(reasons.values()) != counts["uncatalogued"] + counts["ignored"] or sum(outcomes.values()) != matched:
+            raise ValueError(f"{file}: coverage diagnostics do not reconcile with record counts")
+        all_reasons.update(reasons); all_outcomes.update(outcomes); all_events.update(events)
         n_new = 0
         for item in unknown:
             oldkey = fingerprint(file, item, logical_context(lines, item["line"]))
@@ -157,12 +191,15 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
         numbers = count_shape(counts)
         files.append({"file": file, "document_format": document_format, **numbers, "coverage_percent": coverage(numbers),
                       "findings": len(unknown), "new_findings": n_new,
-                      "prefixes": prefix_rows(prefixes)})
+                      "prefixes": prefix_rows(prefixes),
+                      "coverage_diagnostics": coverage_diagnostics(reasons, outcomes, events)})
     numbers = count_shape(summary)
     new = sum(item["baseline_state"] == "new" for item in findings)
     return {
         "schema_version": SCHEMA_VERSION, "shell_mode": shell_mode, "strict_options": strict_options, "prompted_fences": prompted_fences, "quoted_variables": quoted_variables, "catalog_scope": scope,
         "coverage_definition": DEFINITION,
+        "coverage_diagnostics": {**coverage_diagnostics(all_reasons, all_outcomes, all_events),
+                                 "definition": DIAGNOSTICS_DEFINITION, "sample_locations": dict(sorted(samples.items()))},
         "summary": {"files": len(files), **numbers, "coverage_percent": coverage(numbers),
                     "findings": len(findings), "new_findings": new,
                     "baseline_findings": len(findings) - new},
@@ -205,6 +242,14 @@ def markdown(report):
         else:out += ["",scope["definition"]]
     if report["checks"]["failures"]:
         out += ["", "Coverage gates: " + "; ".join(report["checks"]["failures"])]
+    if diagnostics := report.get("coverage_diagnostics"):
+        out += ["", "## Coverage diagnostics", "", DIAGNOSTICS_DEFINITION]
+        for heading, key in (("Uncatalogued / ignored records", "record_reasons"),
+                             ("Checked record outcomes", "check_outcomes"),
+                             ("Separate scope events", "scope_events")):
+            out += ["", f"### {heading}", "", "| Reason | Count |", "| --- | ---: |"]
+            out += [f"| {cell(reason)} | {count} |" for reason, count in diagnostics[key].items()] or ["| None | 0 |"]
+        out += ["", "See JSON for per-file counts and bounded source locations."]
     out += ["", "## Files", "", "| File | Read | Checked | Uncatalogued | Ignored | Findings | New |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in report["files"]:
@@ -250,6 +295,7 @@ def sarif(report):
             "rules": rules,
         }}, "results": results, "properties": {"docflagsCoverage": report["summary"],
                                                "docflagsCoverageGates": report["checks"],
+                                               **({"docflagsCoverageDiagnostics":report["coverage_diagnostics"]} if report.get("coverage_diagnostics") else {}),
                                                "docflagsCatalogScope": report["catalog_scope"],
                                                **({"docflagsScanScope":report["scan_scope"]} if report.get("scan_scope") else {})}}],
     }
@@ -267,6 +313,14 @@ def github(report):
         print('DocFlags: no selected documentation files in scope.')
     else:
         print(f"DocFlags: {report['summary']['checked']} examples checked; {report['summary']['new_findings']} new findings.")
+        if diagnostics := report.get("coverage_diagnostics"):
+            counts = report["summary"]
+            print(f"DocFlags: {counts['uncatalogued']} uncatalogued; {counts['ignored']} ignored. "
+                  "Checked does not imply runtime validity.")
+            for key, label in (("record_reasons", "Record reasons"), ("check_outcomes", "Check outcomes"),
+                               ("scope_events", "Separate scope events")):
+                if diagnostics[key]:
+                    print(f"DocFlags {label}: " + "; ".join(f"{reason}={count}" for reason, count in diagnostics[key].items()))
 
 
 def percentage(text):

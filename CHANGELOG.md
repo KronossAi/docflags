@@ -7,6 +7,7 @@
 - Optimize identical sibling routing scopes: one parse and direct prefix lookup instead of per-leaf scans, with the old resolver retained for heterogeneous scopes. Verify matching output and a targeted 500-record AWS benchmark.
 - Add compact, filtered CLI and MCP preset inventories so agents can discover relevant versions without loading thousands of unrelated command names; preserve the no-argument full inventory response.
 - Recognize Microsoft Learn Azure CLI/PowerShell fence labels and bounded initial literal scalar bindings in structured mode, preserving source coordinates and skipping unresolved dynamic syntax. Six-page documentation smoke: 0 to 20 checked records.
+- Add reconciled audit diagnostics for ignored and uncatalogued records, matched-record stop reasons, and separate extraction events, with bounded source locations and unchanged coverage gates and finding fingerprints.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

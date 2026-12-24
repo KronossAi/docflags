@@ -77,10 +77,10 @@ def asciidoc_blocks(text, with_indent=False):
         i+=1
 
 
-def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False):
+def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None):
     """Reuse Markdown shell logic with original line coordinates for other formats."""
     if document_format=='markdown':
-        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals)
+        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events)
         return
     if document_format not in FORMAT_EXTENSIONS:
         raise ValueError(f'unsupported document format {document_format!r}')
@@ -95,7 +95,7 @@ def document_shell_lines(text, document_format, structured, markdown_shell_lines
             language = 'console'
         fence=marker*max(3,longest+1)
         artificial=fence+language+'\n'+'\n'.join(lines)+'\n'+fence
-        for record in markdown_shell_lines(artificial,structured=structured,with_origins=with_origins,with_language=with_language,with_literals=with_literals):
+        for record in markdown_shell_lines(artificial,structured=structured,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events):
             lineno,command=record[:2]
             if with_origins:
                 origins=[(offset,start+line-2,column+indent) for offset,line,column in record[2]]
