@@ -8,7 +8,7 @@ CLI options change. A README may be perfectly formatted and still tell users to 
 
 ## Try it in your browser — no installation
 
-**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.4.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation and select the CLI version it targets. Nothing from your document is uploaded or executed.
+**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.4.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation or import the default-branch README of a public GitHub repository. Choose the documented CLI version; it is not inferred. Imported README paths generate a targeted CI starter only after a supported match. Nothing from your document is uploaded or executed.
 
 | Outdated for Helm 3.17.3 | Corrected |
 | --- | --- |

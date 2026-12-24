@@ -1,3 +1,4 @@
+import {fetchPublicReadme,readmePathFormat} from './github-readme.mjs';
 const PYODIDE_BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 export const MAX_INPUT=50000;
 export const hex = bytes => Array.from(new Uint8Array(bytes), x=>x.toString(16).padStart(2,'0')).join('');
@@ -118,12 +119,16 @@ async function loadBrowserEngine(){
 }
 // Only generate commands for the published, reviewed release. A development
 // playground can still run local checks, but must not advertise unreleased CLI behavior.
-export function starterSnippets(preset,version,shellMode='structured'){
+export function starterSnippets(preset,version,shellMode='structured',documentPath=null){
  if(!Object.hasOwn(REVIEWED_RELEASES,version)||!Object.hasOwn(SAMPLES,preset)||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
- const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags --preset '+preset+' --shell-mode '+shellMode+' --require-match README.md'].join('\n');
+ const path=documentPath??'README.md';
+ if(!readmePathFormat(path))return null;
+ const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags --preset '+preset+' --shell-mode '+shellMode+' --require-match -- '+path].join('\n');
+ const triggers=documentPath===null?['on: [pull_request, push]']:['on:','  pull_request:','    paths:',"      - '"+path+"'","      - '.github/workflows/docflags.yml'",'  push:','    paths:',"      - '"+path+"'","      - '.github/workflows/docflags.yml'",'  workflow_dispatch:'];
+
  const workflow=[
   'name: Check CLI examples',
-  'on: [pull_request, push]',
+  ...triggers,
   'permissions:',
   '  contents: read',
   'jobs:',
@@ -139,45 +144,76 @@ export function starterSnippets(preset,version,shellMode='structured'){
   '      - uses: KronossAi/docflags@'+REVIEWED_RELEASES[version]+' # v'+version,
   '        with:',
   '          preset: '+preset,
-  '          files: README.md',
+  '          files: '+path,
   '          shell-mode: '+shellMode,
   "          require-match: 'true'"
  ].join('\n');
  return {cli,workflow};
 }
-export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||''}={}){
- const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run'].map(el);
- const result=el('result');let engine,metadata,patch='',starter=null;
+export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme}={}){
+ const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run','repo-url','repo-load'].map(el);
+ const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null;
  const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
- const stale=()=>{clearPatch();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';};
+ const stale=()=>{lastMatch=null;clearPatch();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
  const copy=async(button,value,label)=>{try{await clipboard.writeText(value);button.textContent='Copied';}catch{button.textContent='Select the text to copy';}if(!value)button.textContent=label;};
  const refreshStarter=()=>{
   const mode=el('mode').value,usage=mode==='usage';
-  const simple=['lint','usage'].includes(mode)&&el('format').value==='markdown'&&!['strict','prompts',...(usage?[]:['variables'])].some(id=>el(id).checked);
-  starter=simple?starterSnippets(el('source').value,metadata.version,usage?'usage':'structured'):null;
+  const formatMatches=repoSource?el('format').value===repoSource.format:el('format').value==='markdown';
+  const simple=['lint','usage'].includes(mode)&&formatMatches&&!['strict','prompts',...(usage?[]:['variables'])].some(id=>el(id).checked)&&(!repoSource||lastMatch>0);
+  starter=simple?starterSnippets(el('source').value,metadata.version,usage?'usage':'structured',repoSource?.path??null):null;
   el('starter-panel').hidden=!starter;
   el('starter-cli').textContent=starter?.cli||'';
   el('starter-workflow').textContent=starter?.workflow||'';
   el('copy-cli').disabled=!starter;el('copy-workflow').disabled=!starter;
   el('copy-cli').textContent='Copy CLI commands';el('copy-workflow').textContent='Copy workflow';
-  el('starter-notice').textContent=starter?'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':'Choose Markdown and an option or usage check with advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
+  el('starter-notice').textContent=starter?repoSource?'Starter targets '+repoSource.path+' using the selected versioned preset; no document commands are included.': 'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':repoSource?'Run a matching option or usage check with the imported file format and advanced options off to generate a targeted starter. Zero matches is not validation.':'Choose Markdown and an option or usage check with advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
  };
  const active=()=>{
   const mode=el('mode').value,migration=mode==='migration',review=mode==='review',usage=mode==='usage';el('target-panel').hidden=!migration;el('strict').disabled=!['lint','usage'].includes(mode);el('variables').disabled=usage;el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Try the deprecated example':'Try the broken example';
   const s=metadata.presets.find(p=>p.name===el('source').value);const set=new Set(s?.commands||[]);
   for(const option of el('target').options){const target=metadata.presets.find(p=>p.name===option.value);option.disabled=!!migration&&!target?.commands.some(command=>set.has(command));}
   if(migration&&(el('target').selectedOptions[0]?.disabled||el('target').value===el('source').value)){const options=Array.from(el('target').options).filter(o=>!o.disabled);const available=options.find(o=>o.value!==el('source').value)||options[0];if(available)el('target').value=available.value;}
+  el('repo-version').textContent='Selected preset: '+el('source').value+' — confirm the documented CLI version; DocFlags does not infer it.';
   el('coverage').textContent=s?(review?s.name+': '+s.review_commands.length+' command prefixes with attested deprecation rules'+(s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'):s.name+': '+s.commands.length+' exact command prefixes. Example: '+s.commands.slice(0,4).join(', ')+'.'):'';
   refreshStarter();
  };
  const run=()=>{stale();try{
   const p={mode:el('mode').value,format:el('format').value,source:el('source').value,target:el('target').value,document:el('document').value,strict:el('strict').checked,prompts:el('prompts').checked,variables:el('variables').checked};
-  const r=check(engine,p);el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
+  const r=check(engine,p);lastMatch=r.matched;el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
   result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+r.findings.map(renderFinding).join('\n'):'No findings in the matched scope.';
   el('quick-status').textContent=!r.matched?'No matched examples: this is not a clean check.':r.finding_count?r.matched+' matched · '+r.finding_count+' finding(s). See the results for details.':r.matched+' matched · 0 findings in the selected scope.';
   if(p.mode==='review'&&r.patch){result.textContent+='\n\nStatic patch preview ('+r.preview_edits+' edits; no files changed)'+(r.patch_truncated?' — truncated, use the local CLI':'')+':\n'+r.patch;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
- }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';}};
+  refreshStarter();return r;
+ }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';return null;}};
+ const updateRepoSource=()=>{
+  const link=el('repo-source');
+  link.hidden=!repoSource;
+  link.href=repoSource?repoSource.url:'https://github.com/';
+  link.textContent=repoSource?repoSource.owner+'/'+repoSource.repo+' · '+repoSource.path+' · blob '+repoSource.sha.slice(0,12)+(el('document').value!==repoSource.editorText?' (edited copy)':' (verified contents)'):'';
+ };
+ const cancelRepoRequest=()=>{
+  if(!repoRequest)return;
+  repoRequest.controller.abort();repoRequest=null;el('repo-load').disabled=false;
+  el('repo-status').textContent='README request cancelled; the editor is unchanged.';
+ };
+ const importRepo=async()=>{
+  cancelRepoRequest();
+  const request={controller:new AbortController()};repoRequest=request;
+  el('repo-load').disabled=true;el('repo-status').textContent='Loading the public README from GitHub…';
+  try{
+   const source=await loadReadme(el('repo-url').value,{signal:request.controller.signal});
+   if(repoRequest!==request)return;
+   repoSource={...source,editorText:source.text.replace(/\r\n?/g,'\n')};el('document').value=repoSource.editorText;el('format').value=source.format;
+   el('sample-explanation').textContent='';
+   lastMatch=null;updateRepoSource();active();const checked=run();
+   el('repo-status').textContent='Loaded '+source.path+' ('+source.text.length.toLocaleString('en-US')+' characters). '+(checked?'Checked only the selected preset and mode. Be sure you selected the documented CLI version.':'The README was loaded, but the check did not complete. See the results.');
+  }catch(err){
+   if(repoRequest!==request)return;
+   el('repo-status').textContent=(err instanceof Error?err.message:'Could not import the README.')+' The current editor is unchanged.';
+  }finally{if(repoRequest===request){repoRequest=null;el('repo-load').disabled=false;}}
+ };
  const sample=good=>{
+  cancelRepoRequest();repoSource=null;lastMatch=null;updateRepoSource();el('repo-status').textContent='';
   const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=mode==='usage'?USAGE_SAMPLES[source]:SAMPLES[source];
   if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];
   if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];
@@ -200,7 +236,9 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
  const changed=()=>{active();el('sample-explanation').textContent='';stale();};
  el('mode').onchange=()=>{if(el('mode').value==='review'&&!metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
  for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
- el('document').oninput=()=>{el('sample-explanation').textContent='';stale();};
+ el('document').oninput=()=>{cancelRepoRequest();updateRepoSource();el('sample-explanation').textContent='';stale();};
+ el('repo-url').oninput=cancelRepoRequest;
+ el('repo-load').onclick=importRepo;
  el('bad').onclick=()=>sample(false);el('good').onclick=()=>sample(true);
  el('copy-patch').onclick=()=>{if(patch)return copy(el('copy-patch'),patch,'Copy patch preview');};
  el('copy-cli').onclick=()=>{if(starter)return copy(el('copy-cli'),starter.cli,'Copy CLI commands');};

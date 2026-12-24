@@ -8,7 +8,7 @@
 - [PyPI package](https://pypi.org/project/docflags/): published release versions; install in a virtual environment with `python -m pip install docflags`.
 - [GitHub Action](https://github.com/marketplace/actions/docflags): version-pinned CI integration.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags): local stdio server discovery.
-- [Browser playground](https://kronossai.github.io/docflags/): local document input, verified engine wheel, displays its actual loaded version. The 1.4.0 engine also checks explicit bracketed usage declarations in a dedicated mode.
+- [Browser playground](https://kronossai.github.io/docflags/): local document input, verified engine wheel, displays its actual loaded version. The 1.4.0 engine also checks explicit bracketed usage declarations in a dedicated mode. The browser can import one bounded default-branch README from a public GitHub repository and generate read-only CI starter snippets for its verified path. No CLI version is inferred.
 
 ## Reference documentation
 

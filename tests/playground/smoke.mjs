@@ -44,6 +44,16 @@ r=runCheck(py,{...base,source:'pip-26.3',document:'```bash\npy -m pip download -
 r=runCheck(py,{...base,source:'terraform-1.11.4',document:'```bash\nterraform -chdir=infra plan -var-fiel settings.tfvars\n```'});assert.equal(r.matched,1);assert.equal(r.findings[0].flag,'-var-fiel');assert.equal(r.findings[0].suggestion,'-var-file');
 r=runCheck(py,{...base,mode:'review',document:'```bash\ngh repo list --private\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.matched_examples,2);assert.equal(r.scope,2);assert.equal(r.finding_count,1);assert.equal(r.preview_edits,1);assert(r.patch.includes('+gh repo list --visibility=private'));
 r=runCheck(py,{...base,mode:'review',source:'terraform-1.11.4',document:'```bash\nterraform plan -no-color\n```'});assert.equal(r.matched,0);assert.equal(r.matched_examples,1);assert.equal(r.scope,0);
+
+const imported=fixture(),imp=id=>imported.getElementById(id);
+await wirePlayground(imported,{loadEngine:async()=>({engine:py,metadata}),loadReadme:async()=>({owner:'example',repo:'demo',url:'https://github.com/example/demo',path:'.github/README.rst',format:'rst',sha:'a'.repeat(40),text:'.. code-block:: bash\n\n   helm install --name sample ./chart\n'})});
+imp('repo-url').value='https://github.com/example/demo';imp('source').value='helm-3.17.3';imp('source').onchange();await imp('repo-load').onclick();
+assert.equal(imp('matched').textContent,1);assert.equal(imp('findings').textContent,1);assert.match(imp('result').textContent,/--name/);
+if(metadata.version==='1.4.0'){assert.match(imp('starter-workflow').textContent,/files: \.github\/README.rst/);assert.match(imp('starter-workflow').textContent,/workflow_dispatch:/);}
+imp('document').value='.. code-block:: bash\n\n   helm install sample ./chart\n';imp('document').oninput();imp('run').onclick();
+assert.equal(imp('matched').textContent,1);assert.equal(imp('findings').textContent,0);assert.match(imp('repo-source').textContent,/edited copy/);
+console.log('repository import wiring with real WASM engine passed');
+
 assert.equal(py.globals.has('_df_text'),false);assert.equal(py.globals.has('_df_settings'),false);assert.equal(py.globals.has('_df_check'),false);
 const badProxy=py.runPython(`import io,zipfile
 _df_bad=io.BytesIO()

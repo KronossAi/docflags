@@ -62,3 +62,29 @@ test('usage mode preserves text, generates exact release starter and runs bracke
  el('good').onclick();assert.match(last.document,/\[--namespace namespace\]/);assert.equal(el('findings').textContent,0);
  el('mode').value='lint';el('mode').onchange();assert.equal(el('variables').disabled,false);
 });
+
+test('public README import shows exact source, preserves selected preset and targets verified path',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);let last;
+ const released={version:'1.4.0',presets:[...metadata.presets,{name:'helm-3.17.3',commands:['helm install'],review_commands:[]}]};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),loadReadme:async()=>({owner:'example',repo:'project',url:'https://github.com/example/project',path:'.github/README.rst',format:'rst',sha:'a'.repeat(40),text:'.. code-block:: bash\r\n\r\n   helm install --name sample ./chart\r\n'}),check:(_engine,p)=>{last=p;const n=p.document.includes('helm install')?1:0;return {matched:n,scope:1,finding_count:n,findings:n?[{line:3,command:'helm install',flag:'--name'}]:[]};}});
+ el('source').value='helm-3.17.3';el('source').onchange();el('repo-url').value='https://github.com/example/project';
+ await el('repo-load').onclick();
+ assert.equal(last.source,'helm-3.17.3');assert.equal(last.format,'rst');assert.equal(el('matched').textContent,1);
+ assert.match(el('repo-source').textContent,/\.github\/README.rst.*verified contents/);
+ assert.match(el('starter-workflow').textContent,/files: \.github\/README.rst/);assert.match(el('starter-workflow').textContent,/paths:/);
+ el('document').value='edited copy';el('document').oninput();assert.match(el('repo-source').textContent,/edited copy/);assert.equal(el('starter-panel').hidden,true);
+ el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);assert.equal(el('starter-panel').hidden,true);
+ el('bad').onclick();assert.equal(el('repo-source').hidden,true);
+});
+test('failed or late import cannot overwrite edited text',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);let resolve;
+ const released={version:'1.4.0',presets:metadata.presets};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata:released}),loadReadme:async url=>{
+  if(url==='bad')throw Error('Missing README');
+  return new Promise(r=>{resolve=r;});
+ },check:()=>({matched:1,scope:1,finding_count:0,findings:[]})});
+ el('document').value='keep my text';el('document').oninput();el('repo-url').value='bad';await el('repo-load').onclick();assert.equal(el('document').value,'keep my text');assert.match(el('repo-status').textContent,/Missing README/);
+ el('repo-url').value='https://github.com/example/project';const pending=el('repo-load').onclick();
+ el('document').value='new text typed while fetching';el('document').oninput();resolve({owner:'example',repo:'project',url:'https://github.com/example/project',text:'late README',path:'README.md',format:'markdown',sha:'a'.repeat(40)});await pending;
+ assert.equal(el('document').value,'new text typed while fetching');assert.match(el('repo-status').textContent,/cancelled/);
+});
