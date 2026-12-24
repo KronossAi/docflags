@@ -12,6 +12,7 @@
 - Add opt-in single-file JSON coverage diagnostics without altering default CLI output; VS Code extension 0.4.0 surfaces them for saved local files, clears stale state on edits/config changes, and retains legacy 1.4.0 lint support.
 - Add pnpm 12.30.1 native help, source-attested bare settings, version-specific strict long flags and script payload boundaries. Replay the six pinned pnpm documents from the public benchmark against both versions.
 - Recognize explicitly introduced, single-command AWS CLI RST examples in structured mode with an explicit AWS catalog. Preserve original coordinates and exclude output, ambiguous literal blocks, shell compounds and Windows continuations; seven upstream files replay at 0 to 38 checked records.
+- Add read-only `suggest-presets` discovery from bounded, explicit project version declarations. Report exact catalog matches, conflicts, unavailable versions and existing configuration mismatches without executing tools or writing configuration.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
 ## 1.4.0

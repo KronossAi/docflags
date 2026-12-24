@@ -182,3 +182,18 @@ accuracy estimate. No examples were executed.
 
 Use the same pinned corpus directory described above and run
 `python tools/evaluate_aws_rst_examples.py --manifest fixtures/benchmark/public-docs-manifest.json --corpus /path/to/corpus --mutate --output /tmp/aws-rst-after.json`. For the earlier candidate, pass its checkout to `--engine-root` and omit `--mutate`.
+
+### Exact project version-declaration suggestions
+
+The [pinned metadata smoke](fixtures/benchmark/preset-suggestions-smoke.json)
+contains five retrieved public project files and one failed retrieval. Vite's
+packageManager declaration matches pnpm 12.30.1; the pnpm documentation site
+declares 12.18.0 and Yarn Berry declares 4.2.1, both absent from this catalog.
+The Go website supplies a language minimum, not a selected toolchain; npm's
+manifest supplies no supported pin in this sample. The tool does not guess
+adjacent versions or infer which version a documentation example describes.
+
+Retrieve each successful source from the exact revision and verify its SHA-256
+in a separate corpus directory at `{repo}/{path}`, then run
+`python tools/replay_preset_suggestions.py --evidence fixtures/benchmark/preset-suggestions-smoke.json --corpus /path/to/corpus`.
+No scripts, dependency installers or CLI executables run.

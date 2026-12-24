@@ -31,6 +31,11 @@ authorization.
    docflags --list-presets --summary-only --format json
    ```
 
+   In a local checkout, `docflags suggest-presets --root . --format json` can
+   report exact version declarations and catalog candidates. Treat these as
+   advisory: a project build-tool version may differ from the documented CLI,
+   and missing, conflicting or ranged declarations are not guessed.
+
    When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
    If missing or a different version is installed, stop and explain the
    prerequisite. The pinned release is `docflags==1.5.0`; offer the documented

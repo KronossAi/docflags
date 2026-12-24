@@ -45,3 +45,17 @@ The Action's optional config input replaces catalog, preset, files and scan over
 To check explicitly selected files (such as staged pre-commit filenames), use `docflags check -- README.md docs/guide.md`. The scan intersects these paths with the config's declared folders, extensions and exclusions; no selected files within policy is a successful no-op. The `docflags-project` pre-commit hook uses this mode automatically.
 
 Use `docflags --version` to identify the installed CLI and `docflags --list-presets --format json` for machine-readable command coverage, counts and source provenance. The text preset listing remains compatible.
+
+## Discover declared tool versions
+
+Before choosing presets for a checkout, run the read-only suggestion command:
+
+~~~bash
+docflags suggest-presets --root . --format json
+~~~
+
+Supported root files are `package.json` (packageManager, devEngines.packageManager, Volta and engines), `.tool-versions` (recognized tool names), `.terraform-version`, `.go-version`, `go.mod` (explicit preferred toolchain and minimum language version), and `requirements.txt`, `requirements-dev.txt`, `requirements-ci.txt` (direct pinned pip, uv, ansible-core, awscli and azure-cli package versions). Existing `.docflags.json` preset names are compared with the declaration; custom catalog references are not followed. Select the relevant subproject as `--root` in a monorepo. The command does not walk directories, follow symlinks, read arbitrary tool configs, execute project scripts, install dependencies, or make network requests. At most 256 KiB and 128 declarations per recognized file are accepted; malformed, excessive or unreadable files are reported without exposing their contents.
+
+The `docflags-preset-suggestions/v1` JSON report contains source status, per-tool evidence (file and field or line), exact declared versions, available catalog names, and `suggested_presets`. A suggestion is made only for a matching exact pin or explicit preferred toolchain. Package engine constraints and the Go language minimum are not pins; conflicting exact declarations, unresolved version specifiers, and unavailable versions are not guessed. A known two-component pip release is accepted as exact; a minor-only kubectl declaration is not. `kubectl-1.35` is the recorded exact 1.35.0 snapshot. Corepack integrity suffixes are recognized as syntax but not verified; no package is downloaded. Only safe normalized versions and known field names are printed. The text format lists copyable `--preset` arguments for review. Exit 0 means the discovery report was produced, not that every version was resolved; an inaccessible root returns 2.
+
+**A declaration is not runtime verification and does not prove which version a documentation example describes.** Inspect the evidence and choose explicit presets yourself, then use `docflags init-config --preset NAME`. Existing files are never changed by the suggestion command. The [pinned metadata smoke sample](../fixtures/benchmark/preset-suggestions-smoke.json) includes a real exact match, unsupported declared versions, a language-minimum-only declaration and a missing source.

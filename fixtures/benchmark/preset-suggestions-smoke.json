@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed example of exact, pinned public project metadata; suggestions are based on declarations, not installed versions or a general accuracy measure. No project commands, dependency installers or scripts executed. Retrieval failures excluded.",
+  "sources": [
+    {
+      "path": "package.json",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "f1b707a4efd447cf8154f6fcece1b5d22192ab797419eb6e1781d5106b8979c3",
+      "size": 1858,
+      "suggested_presets": [],
+      "tools": [
+        {
+          "available_presets": [
+            "pnpm-11.25.0",
+            "pnpm-12.30.1"
+          ],
+          "configured_presets": [],
+          "declared_versions": [
+            "12.18.0"
+          ],
+          "evidence": [
+            {
+              "family": "pnpm",
+              "field": "packageManager",
+              "file": "package.json",
+              "kind": "pin",
+              "version": "12.18.0"
+            }
+          ],
+          "family": "pnpm",
+          "status": "catalog-unavailable",
+          "suggested_preset": null
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "repo": "vitejs/vite",
+      "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+      "sha256": "c1b62ff6adbf2cedd78d9e8a7983247810f838d34c18c124c1d7934ee8df2d7e",
+      "size": 3028,
+      "suggested_presets": [
+        "pnpm-12.30.1"
+      ],
+      "tools": [
+        {
+          "available_presets": [
+            "pnpm-11.25.0",
+            "pnpm-12.30.1"
+          ],
+          "command_count": 105,
+          "configured_presets": [],
+          "declared_versions": [
+            "12.30.1"
+          ],
+          "evidence": [
+            {
+              "family": "pnpm",
+              "field": "packageManager",
+              "file": "package.json",
+              "kind": "pin",
+              "version": "12.30.1"
+            }
+          ],
+          "family": "pnpm",
+          "status": "exact-declaration",
+          "suggested_preset": "pnpm-12.30.1"
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "repo": "yarnpkg/berry",
+      "revision": "195744d1cae6ff97a12374f0d8c1694f6b7ef8a5",
+      "sha256": "67bdee074c7971b5b8b1ce6ab08660664a46a616baa3f15e184127b969919f24",
+      "size": 3475,
+      "suggested_presets": [],
+      "tools": [
+        {
+          "available_presets": [
+            "yarn-4.19.0"
+          ],
+          "configured_presets": [],
+          "declared_versions": [
+            "4.2.1"
+          ],
+          "evidence": [
+            {
+              "family": "yarn",
+              "field": "packageManager",
+              "file": "package.json",
+              "kind": "pin",
+              "version": "4.2.1"
+            }
+          ],
+          "family": "yarn",
+          "status": "catalog-unavailable",
+          "suggested_preset": null
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "3505d44ebff0d0a0eac3372a0b3bd61d7278e4dab0b5af84c310fe23a8c627cd",
+      "size": 6860,
+      "suggested_presets": [],
+      "tools": []
+    },
+    {
+      "path": "go.mod",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5",
+      "sha256": "803aa733c808bce76a49842e184f1e4d4553af172b13ca7c40b3948c3f942216",
+      "size": 3688,
+      "suggested_presets": [],
+      "tools": [
+        {
+          "available_presets": [
+            "go-1.27.5"
+          ],
+          "configured_presets": [],
+          "declared_versions": [],
+          "evidence": [
+            {
+              "family": "go",
+              "field": "go",
+              "file": "go.mod",
+              "kind": "minimum",
+              "line": 3,
+              "version": "1.26.0"
+            }
+          ],
+          "family": "go",
+          "status": "constraint-only",
+          "suggested_preset": null
+        }
+      ]
+    },
+    {
+      "path": ".tool-versions",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "status": "retrieval-failed"
+    }
+  ]
+}
