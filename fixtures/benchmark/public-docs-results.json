@@ -1,0 +1,2148 @@
+{
+  "candidate": {
+    "modes": {
+      "structured": {
+        "coverage_diagnostics": {
+          "check_outcomes": {
+            "explicit-end-of-options": 16,
+            "positional-payload-boundary": 92,
+            "scanned-to-parser-end": 548,
+            "unknown-option": 3
+          },
+          "definition": "Record reasons partition uncatalogued and ignored records; check outcomes partition checked records. A scan reaching its parser end does not prove validity. Scope events count selected excluded physical lines or extraction events separately, not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc blocks and prose are not inventoried. Logical limit events may also yield an ignored record. Up to three source locations per reason are retained without command text.",
+          "record_reasons": {
+            "noncommand-assignment": 3,
+            "uncatalogued-executable": 217,
+            "unmatched-command-prefix": 95,
+            "unresolved-expansion": 23,
+            "unsupported-glob-or-tilde-marker": 44,
+            "unsupported-shell-operator": 56
+          },
+          "sample_locations": {
+            "explicit-end-of-options": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-run.md",
+                "line": 26
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+                "line": 366
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+                "line": 373
+              }
+            ],
+            "noncommand-assignment": [
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 256
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 257
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 258
+              }
+            ],
+            "positional-payload-boundary": [
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 97
+              },
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 105
+              },
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 248
+              }
+            ],
+            "scanned-to-parser-end": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 69
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 70
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 87
+              }
+            ],
+            "uncatalogued-executable": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 366
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 367
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 368
+              }
+            ],
+            "unknown-option": [
+              {
+                "file": "pnpm/pnpm.io/docs/cli/add.md",
+                "line": 151
+              },
+              {
+                "file": "pnpm/pnpm.io/docs/cli/install.md",
+                "line": 213
+              },
+              {
+                "file": "pnpm/pnpm.io/docs/cli/update.md",
+                "line": 256
+              }
+            ],
+            "unmatched-command-prefix": [
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 555
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 570
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 580
+              }
+            ],
+            "unresolved-expansion": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 381
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-ci.md",
+                "line": 58
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+                "line": 339
+              }
+            ],
+            "unsupported-glob-or-tilde-marker": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 34
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 36
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 48
+              }
+            ],
+            "unsupported-shell-operator": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 229
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-publish.md",
+                "line": 26
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-run.md",
+                "line": 39
+              }
+            ]
+          },
+          "scope_events": {
+            "console-output-lines": 211,
+            "multiline-data-lines": 43,
+            "suppressed-shell-lines": 54,
+            "unsupported-fence-lines": 2344
+          }
+        },
+        "findings": [
+          {
+            "column": 18,
+            "command": "pnpm add",
+            "file": "pnpm/pnpm.io/docs/cli/add.md",
+            "flag": "--save-types",
+            "flag_line": 151,
+            "line": 151,
+            "suggestion": null
+          },
+          {
+            "column": 14,
+            "command": "pnpm install",
+            "file": "pnpm/pnpm.io/docs/cli/install.md",
+            "flag": "--minimum-release-age",
+            "flag_line": 213,
+            "line": 213,
+            "suggestion": null
+          },
+          {
+            "column": 27,
+            "command": "pnpm update",
+            "file": "pnpm/pnpm.io/docs/cli/update.md",
+            "flag": "--long",
+            "flag_line": 256,
+            "line": 256,
+            "suggestion": null
+          }
+        ],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 659,
+          "coverage_percent": 60.07,
+          "files": 76,
+          "findings": 3,
+          "ignored": 126,
+          "new_findings": 3,
+          "read": 1097,
+          "uncatalogued": 312
+        }
+      },
+      "structured-prompted": {
+        "coverage_diagnostics": {
+          "check_outcomes": {
+            "explicit-end-of-options": 19,
+            "positional-payload-boundary": 103,
+            "scanned-to-parser-end": 588,
+            "unknown-option": 3,
+            "unresolved-short-option": 2
+          },
+          "definition": "Record reasons partition uncatalogued and ignored records; check outcomes partition checked records. A scan reaching its parser end does not prove validity. Scope events count selected excluded physical lines or extraction events separately, not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc blocks and prose are not inventoried. Logical limit events may also yield an ignored record. Up to three source locations per reason are retained without command text.",
+          "record_reasons": {
+            "noncommand-assignment": 3,
+            "uncatalogued-executable": 239,
+            "unmatched-command-prefix": 95,
+            "unresolved-expansion": 24,
+            "unsupported-glob-or-tilde-marker": 44,
+            "unsupported-shell-control-flow": 4,
+            "unsupported-shell-operator": 58
+          },
+          "sample_locations": {
+            "explicit-end-of-options": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-run.md",
+                "line": 26
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-exec.md",
+                "line": 73
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-exec.md",
+                "line": 85
+              }
+            ],
+            "noncommand-assignment": [
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 256
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 257
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 258
+              }
+            ],
+            "positional-payload-boundary": [
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 97
+              },
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 105
+              },
+              {
+                "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+                "line": 248
+              }
+            ],
+            "scanned-to-parser-end": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 69
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 70
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 87
+              }
+            ],
+            "uncatalogued-executable": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 366
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 367
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 368
+              }
+            ],
+            "unknown-option": [
+              {
+                "file": "pnpm/pnpm.io/docs/cli/add.md",
+                "line": 151
+              },
+              {
+                "file": "pnpm/pnpm.io/docs/cli/install.md",
+                "line": 213
+              },
+              {
+                "file": "pnpm/pnpm.io/docs/cli/update.md",
+                "line": 256
+              }
+            ],
+            "unmatched-command-prefix": [
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 555
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 570
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+                "line": 580
+              }
+            ],
+            "unresolved-expansion": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 381
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-ci.md",
+                "line": 58
+              },
+              {
+                "file": "kubernetes/website/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+                "line": 339
+              }
+            ],
+            "unresolved-short-option": [
+              {
+                "file": "BurntSushi/ripgrep/GUIDE.md",
+                "line": 297
+              },
+              {
+                "file": "BurntSushi/ripgrep/GUIDE.md",
+                "line": 311
+              }
+            ],
+            "unsupported-glob-or-tilde-marker": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 34
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 36
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+                "line": 48
+              }
+            ],
+            "unsupported-shell-control-flow": [
+              {
+                "file": "BurntSushi/ripgrep/GUIDE.md",
+                "line": 861
+              },
+              {
+                "file": "BurntSushi/ripgrep/GUIDE.md",
+                "line": 870
+              },
+              {
+                "file": "BurntSushi/ripgrep/GUIDE.md",
+                "line": 962
+              }
+            ],
+            "unsupported-shell-operator": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 229
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-publish.md",
+                "line": 26
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-run.md",
+                "line": 39
+              }
+            ]
+          },
+          "scope_events": {
+            "console-output-lines": 839,
+            "multiline-data-lines": 43,
+            "suppressed-shell-lines": 54,
+            "unsupported-fence-lines": 1632
+          }
+        },
+        "findings": [
+          {
+            "column": 18,
+            "command": "pnpm add",
+            "file": "pnpm/pnpm.io/docs/cli/add.md",
+            "flag": "--save-types",
+            "flag_line": 151,
+            "line": 151,
+            "suggestion": null
+          },
+          {
+            "column": 14,
+            "command": "pnpm install",
+            "file": "pnpm/pnpm.io/docs/cli/install.md",
+            "flag": "--minimum-release-age",
+            "flag_line": 213,
+            "line": 213,
+            "suggestion": null
+          },
+          {
+            "column": 27,
+            "command": "pnpm update",
+            "file": "pnpm/pnpm.io/docs/cli/update.md",
+            "flag": "--long",
+            "flag_line": 256,
+            "line": 256,
+            "suggestion": null
+          }
+        ],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 715,
+          "coverage_percent": 60.49,
+          "files": 76,
+          "findings": 3,
+          "ignored": 133,
+          "new_findings": 3,
+          "read": 1182,
+          "uncatalogued": 334
+        }
+      },
+      "usage": {
+        "coverage_diagnostics": {
+          "check_outcomes": {},
+          "definition": "Record reasons partition uncatalogued and ignored records; check outcomes partition checked records. A scan reaching its parser end does not prove validity. Scope events count selected excluded physical lines or extraction events separately, not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc blocks and prose are not inventoried. Logical limit events may also yield an ignored record. Up to three source locations per reason are retained without command text.",
+          "record_reasons": {
+            "not-supported-usage-template": 737
+          },
+          "sample_locations": {
+            "not-supported-usage-template": [
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 69
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 70
+              },
+              {
+                "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+                "line": 87
+              }
+            ]
+          },
+          "scope_events": {
+            "console-output-lines": 211,
+            "multiline-data-lines": 43,
+            "suppressed-shell-lines": 54,
+            "unsupported-fence-lines": 2344,
+            "usage-excluded-records": 355
+          }
+        },
+        "findings": [],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 0,
+          "coverage_percent": 0.0,
+          "files": 76,
+          "findings": 0,
+          "ignored": 737,
+          "new_findings": 0,
+          "read": 737,
+          "uncatalogued": 0
+        }
+      }
+    },
+    "presets": [
+      "kubectl-1.35",
+      "gh-2.108.0",
+      "helm-3.17.3",
+      "docker-27.5.1",
+      "compose-2.39.4",
+      "pip-26.3",
+      "uv-0.13.15",
+      "ripgrep-15.2.0",
+      "terraform-1.11.4",
+      "git-2.56.1",
+      "awscli-2.44.8",
+      "ansible-core-2.21.7",
+      "pnpm-11.25.0",
+      "go-1.27.5",
+      "cargo-1.101.0",
+      "yarn-4.19.0",
+      "npm-12.2.3",
+      "gcloud-596.0.2",
+      "azure-cli-2.94.1"
+    ],
+    "version": "1.5.0"
+  },
+  "engine_candidate_commit": "75fbabd93e27653aeb8df68b00bdc97be108cc3d",
+  "excluded_count": 33,
+  "finding_review": [
+    {
+      "classification": "version-mismatch",
+      "command": "pnpm add",
+      "file": "pnpm/pnpm.io/docs/cli/add.md",
+      "flag": "--save-types",
+      "help_sha256": "9ead7dbd084cc2b60891003128d79ce46ff07e9f40e3ff506e9921310ab010ac",
+      "line": 151,
+      "selected_preset": "pnpm-11.25.0",
+      "verification": "Present in the exact SHA-verified pnpm 12.30.1 native binary command help; command examples were not executed.",
+      "verified_newer_version": "12.30.1"
+    },
+    {
+      "classification": "version-mismatch",
+      "command": "pnpm install",
+      "evidence": [
+        {
+          "sha256": "6794bd4a0f47b46a9c4cfc32f77609a8f4c98a1507042c3c72094fd9f2fac013",
+          "url": "https://github.com/pnpm/pnpm/blob/10cf4b1edaee08df8578e4fe84a60e9a42dfcd12/pnpm/crates/cli/src/config_overrides/tables.rs#L127-L138"
+        },
+        {
+          "sha256": "e247aaeb7b03b531e6fcb849d4ad259041c1b69490187894afb2bcaa0a284802",
+          "url": "https://github.com/pnpm/pnpm/blob/10cf4b1edaee08df8578e4fe84a60e9a42dfcd12/pnpm/crates/cli/src/config_overrides/tests/bare_flags.rs#L68-L72"
+        }
+      ],
+      "file": "pnpm/pnpm.io/docs/cli/install.md",
+      "flag": "--minimum-release-age",
+      "line": 213,
+      "selected_preset": "pnpm-11.25.0",
+      "verification": "Exact source registers the bare config override and upstream parser test includes the flag; not visible in standard install help. The upstream test was read, not executed.",
+      "verified_newer_version": "12.30.1"
+    },
+    {
+      "classification": "version-mismatch",
+      "command": "pnpm update",
+      "file": "pnpm/pnpm.io/docs/cli/update.md",
+      "flag": "--long",
+      "help_sha256": "d019e703bbb8061f1c75a9e20f3bc2f84bc39479b733921cd9c3a1e4f04b5e1a",
+      "line": 256,
+      "selected_preset": "pnpm-11.25.0",
+      "verification": "Present in the exact SHA-verified pnpm 12.30.1 native binary command help; command examples were not executed.",
+      "verified_newer_version": "12.30.1"
+    }
+  ],
+  "manifest_sha256": "abb165ff94e1f59e3c68efa869a7c3a4ca7ac5b134ea0f577e339fcda76906ce",
+  "mutation_controls": {
+    "controls": [
+      {
+        "column": 13,
+        "command": "npm publish",
+        "detected_exactly": true,
+        "file": "npm/cli/docs/lib/content/commands/npm-publish.md",
+        "finding_count": 1,
+        "line": 32,
+        "original_flag": "--workspace"
+      },
+      {
+        "column": 13,
+        "command": "npm audit",
+        "detected_exactly": true,
+        "file": "npm/cli/docs/lib/content/commands/npm-audit.md",
+        "finding_count": 1,
+        "line": 201,
+        "original_flag": "--json"
+      },
+      {
+        "column": 17,
+        "command": "kubectl replace",
+        "detected_exactly": true,
+        "file": "kubernetes/website/content/en/docs/reference/kubectl/quick-reference.md",
+        "finding_count": 1,
+        "line": 287,
+        "original_flag": "--force"
+      },
+      {
+        "column": 14,
+        "command": "docker run",
+        "detected_exactly": true,
+        "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+        "finding_count": 1,
+        "line": 97,
+        "original_flag": "--mount"
+      },
+      {
+        "column": 14,
+        "command": "docker run",
+        "detected_exactly": true,
+        "file": "docker/docs/content/manuals/engine/storage/volumes.md",
+        "finding_count": 1,
+        "line": 151,
+        "original_flag": "--mount"
+      },
+      {
+        "column": 24,
+        "command": "docker compose up",
+        "detected_exactly": true,
+        "file": "docker/docs/content/manuals/compose/gettingstarted.md",
+        "finding_count": 1,
+        "line": 297,
+        "original_flag": "--watch"
+      },
+      {
+        "column": 14,
+        "command": "docker run",
+        "detected_exactly": true,
+        "file": "docker/docs/content/manuals/build/building/best-practices.md",
+        "finding_count": 1,
+        "line": 577,
+        "original_flag": "--rm"
+      },
+      {
+        "column": 11,
+        "command": "uv lock",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/guides/projects.md",
+        "finding_count": 1,
+        "line": 174,
+        "original_flag": "--upgrade-package"
+      },
+      {
+        "column": 10,
+        "command": "uv run",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/guides/scripts.md",
+        "finding_count": 1,
+        "line": 86,
+        "original_flag": "--no-project"
+      },
+      {
+        "column": 7,
+        "command": "uvx",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/guides/tools.md",
+        "finding_count": 1,
+        "line": 72,
+        "original_flag": "--from"
+      },
+      {
+        "column": 10,
+        "command": "uv add",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/concepts/projects/dependencies.md",
+        "finding_count": 1,
+        "line": 259,
+        "original_flag": "--preview-features"
+      },
+      {
+        "column": 10,
+        "command": "uv run",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/concepts/projects/sync.md",
+        "finding_count": 1,
+        "line": 17,
+        "original_flag": "--locked"
+      },
+      {
+        "column": 11,
+        "command": "uv venv",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/pip/environments.md",
+        "finding_count": 1,
+        "line": 27,
+        "original_flag": "--python"
+      },
+      {
+        "column": 18,
+        "command": "uv pip install",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/pip/packages.md",
+        "finding_count": 1,
+        "line": 114,
+        "original_flag": "--group"
+      },
+      {
+        "column": 18,
+        "command": "uv pip compile",
+        "detected_exactly": true,
+        "file": "astral-sh/uv/docs/pip/compile.md",
+        "finding_count": 1,
+        "line": 67,
+        "original_flag": "--group"
+      },
+      {
+        "column": 5,
+        "command": "az group delete",
+        "detected_exactly": true,
+        "file": "MicrosoftDocs/azure-docs/articles/app-service/quickstart-python.md",
+        "finding_count": 1,
+        "line": 441,
+        "original_flag": "--name"
+      },
+      {
+        "column": 27,
+        "command": "az ad signed-in-user show",
+        "detected_exactly": true,
+        "file": "MicrosoftDocs/azure-docs/articles/storage/blobs/storage-quickstart-blobs-cli.md",
+        "finding_count": 1,
+        "line": 77,
+        "original_flag": "--query"
+      },
+      {
+        "column": 10,
+        "command": "pnpm run",
+        "detected_exactly": true,
+        "file": "pnpm/pnpm.io/docs/cli/run.md",
+        "finding_count": 1,
+        "line": 117,
+        "original_flag": "--silent"
+      },
+      {
+        "column": 22,
+        "command": "ansible-playbook",
+        "detected_exactly": true,
+        "file": "ansible/ansible-documentation/docs/docsite/rst/playbook_guide/playbooks_intro.rst",
+        "finding_count": 1,
+        "line": 114,
+        "original_flag": "--check"
+      },
+      {
+        "column": 12,
+        "command": "ansible",
+        "detected_exactly": true,
+        "file": "ansible/ansible-documentation/docs/docsite/rst/network/getting_started/first_playbook.rst",
+        "finding_count": 1,
+        "line": 32,
+        "original_flag": "--version"
+      },
+      {
+        "column": 29,
+        "command": "python -m pip install",
+        "detected_exactly": true,
+        "file": "pypa/pip/docs/html/user_guide.rst",
+        "finding_count": 1,
+        "line": 289,
+        "original_flag": "--build-constraint"
+      },
+      {
+        "column": 15,
+        "command": "npm install",
+        "detected_exactly": true,
+        "file": "vitejs/vite/docs/guide/static-deploy.md",
+        "finding_count": 1,
+        "line": 180,
+        "original_flag": "--save-dev"
+      },
+      {
+        "column": 10,
+        "command": "uv add",
+        "detected_exactly": true,
+        "file": "astral-sh/ruff/docs/installation.md",
+        "finding_count": 1,
+        "line": 19,
+        "original_flag": "--dev"
+      },
+      {
+        "column": 11,
+        "command": "uv init",
+        "detected_exactly": true,
+        "file": "astral-sh/ruff/docs/tutorial.md",
+        "finding_count": 1,
+        "line": 11,
+        "original_flag": "--lib"
+      }
+    ],
+    "definition": "One deterministic known-option replacement per finding-free eligible document; synthetic mutation of real text, not an independent accuracy sample.",
+    "detected_exactly": 24,
+    "sentinel": "--docflags-benchmark-unknown-option",
+    "tested": 24
+  },
+  "pnpm_native_verification": {
+    "archive_sha256": "a380c12cb70d0f40b1e632ca1d19d9c1be6b95bfa885df284e11b3e04c9eeeef",
+    "archive_url": "https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.30.1.tgz",
+    "binary_sha256": "290f96d4f3d789084fac82d9d5e48d7572bc68c3dfffca2480b974a25672e67c",
+    "operation": "--version and command --help only in isolated HOME; source-only inspection of exact upstream override registration and tests.",
+    "source_commit": "10cf4b1edaee08df8578e4fe84a60e9a42dfcd12",
+    "version": "12.30.1"
+  },
+  "repository_count": 17,
+  "schema_version": 1,
+  "scope": "Fixed purposive sample; no runtime validation, no population precision/recall estimate. Catalog versions explicitly selected, not inferred. No examples executed. All alerts in this sample were manually reviewed. Mutation controls are synthetic substitutions in actual documents, not independent ground truth. Unlabelled AWS RST examples remain out of scope. Usage mode has zero matching templates in this sample.",
+  "source_count": 76,
+  "stable": {
+    "modes": {
+      "structured": {
+        "findings": [],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 513,
+          "coverage_percent": 47.32,
+          "files": 76,
+          "findings": 0,
+          "ignored": 117,
+          "new_findings": 0,
+          "read": 1084,
+          "uncatalogued": 454
+        }
+      },
+      "structured-prompted": {
+        "findings": [],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 551,
+          "coverage_percent": 47.13,
+          "files": 76,
+          "findings": 0,
+          "ignored": 124,
+          "new_findings": 0,
+          "read": 1169,
+          "uncatalogued": 494
+        }
+      },
+      "usage": {
+        "findings": [],
+        "summary": {
+          "baseline_findings": 0,
+          "checked": 0,
+          "coverage_percent": 0.0,
+          "files": 76,
+          "findings": 0,
+          "ignored": 725,
+          "new_findings": 0,
+          "read": 725,
+          "uncatalogued": 0
+        }
+      }
+    },
+    "presets": [
+      "kubectl-1.35",
+      "gh-2.108.0",
+      "helm-3.17.3",
+      "docker-27.5.1",
+      "compose-2.39.4",
+      "pip-26.3",
+      "uv-0.13.15",
+      "ripgrep-15.2.0",
+      "terraform-1.11.4"
+    ],
+    "version": "1.4.0"
+  },
+  "stable_wheel_sha256": "8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65",
+  "structured_file_comparison": [
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/ec2/describe-instances.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/ec2/run-instances.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/ec2/create-tags.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/s3api/list-buckets.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/s3/cp.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/iam/list-users.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "aws/aws-cli/awscli/examples/lambda/create-function.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 38,
+        "findings": 0,
+        "ignored": 2,
+        "read": 47,
+        "uncatalogued": 7
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-install.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 47,
+        "uncatalogued": 45
+      }
+    },
+    {
+      "candidate": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 1,
+        "read": 12,
+        "uncatalogued": 9
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-ci.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 1,
+        "read": 12,
+        "uncatalogued": 11
+      }
+    },
+    {
+      "candidate": {
+        "checked": 3,
+        "findings": 0,
+        "ignored": 1,
+        "read": 4,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-publish.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 1,
+        "read": 4,
+        "uncatalogued": 3
+      }
+    },
+    {
+      "candidate": {
+        "checked": 10,
+        "findings": 0,
+        "ignored": 0,
+        "read": 10,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-audit.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 10,
+        "uncatalogued": 10
+      }
+    },
+    {
+      "candidate": {
+        "checked": 1,
+        "findings": 0,
+        "ignored": 2,
+        "read": 3,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-run.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 3,
+        "uncatalogued": 1
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-exec.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 4,
+        "findings": 0,
+        "ignored": 4,
+        "read": 8,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-link.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 4,
+        "read": 8,
+        "uncatalogued": 4
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-update.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "npm/cli/docs/lib/content/commands/npm-pack.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-add.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-clone.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-commit.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-fetch.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-push.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-status.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "git/git/Documentation/git-switch.adoc",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 1,
+        "read": 9,
+        "uncatalogued": 0
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/run-application/run-stateless-application-deployment.md",
+      "stable": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 1,
+        "read": 9,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 36,
+        "findings": 0,
+        "ignored": 7,
+        "read": 60,
+        "uncatalogued": 17
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+      "stable": {
+        "checked": 36,
+        "findings": 0,
+        "ignored": 7,
+        "read": 60,
+        "uncatalogued": 17
+      }
+    },
+    {
+      "candidate": {
+        "checked": 13,
+        "findings": 0,
+        "ignored": 0,
+        "read": 14,
+        "uncatalogued": 1
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/access-application-cluster/port-forward-access-application-cluster.md",
+      "stable": {
+        "checked": 13,
+        "findings": 0,
+        "ignored": 0,
+        "read": 14,
+        "uncatalogued": 1
+      }
+    },
+    {
+      "candidate": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 1,
+        "read": 9,
+        "uncatalogued": 1
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/access-application-cluster/service-access-application-cluster.md",
+      "stable": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 1,
+        "read": 9,
+        "uncatalogued": 1
+      }
+    },
+    {
+      "candidate": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 4,
+        "read": 17,
+        "uncatalogued": 5
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/configure-pod-container/configure-service-account.md",
+      "stable": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 4,
+        "read": 17,
+        "uncatalogued": 5
+      }
+    },
+    {
+      "candidate": {
+        "checked": 27,
+        "findings": 0,
+        "ignored": 5,
+        "read": 41,
+        "uncatalogued": 9
+      },
+      "file": "kubernetes/website/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+      "stable": {
+        "checked": 27,
+        "findings": 0,
+        "ignored": 5,
+        "read": 41,
+        "uncatalogued": 9
+      }
+    },
+    {
+      "candidate": {
+        "checked": 93,
+        "findings": 0,
+        "ignored": 10,
+        "read": 153,
+        "uncatalogued": 50
+      },
+      "file": "kubernetes/website/content/en/docs/reference/kubectl/quick-reference.md",
+      "stable": {
+        "checked": 93,
+        "findings": 0,
+        "ignored": 10,
+        "read": 153,
+        "uncatalogued": 50
+      }
+    },
+    {
+      "candidate": {
+        "checked": 9,
+        "findings": 0,
+        "ignored": 11,
+        "read": 20,
+        "uncatalogued": 0
+      },
+      "file": "docker/docs/content/manuals/engine/storage/bind-mounts.md",
+      "stable": {
+        "checked": 9,
+        "findings": 0,
+        "ignored": 11,
+        "read": 20,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 25,
+        "findings": 0,
+        "ignored": 10,
+        "read": 53,
+        "uncatalogued": 18
+      },
+      "file": "docker/docs/content/manuals/engine/storage/volumes.md",
+      "stable": {
+        "checked": 25,
+        "findings": 0,
+        "ignored": 10,
+        "read": 53,
+        "uncatalogued": 18
+      }
+    },
+    {
+      "candidate": {
+        "checked": 15,
+        "findings": 0,
+        "ignored": 0,
+        "read": 18,
+        "uncatalogued": 3
+      },
+      "file": "docker/docs/content/manuals/compose/gettingstarted.md",
+      "stable": {
+        "checked": 15,
+        "findings": 0,
+        "ignored": 0,
+        "read": 18,
+        "uncatalogued": 3
+      }
+    },
+    {
+      "candidate": {
+        "checked": 10,
+        "findings": 0,
+        "ignored": 0,
+        "read": 10,
+        "uncatalogued": 0
+      },
+      "file": "docker/docs/content/manuals/compose/how-tos/profiles.md",
+      "stable": {
+        "checked": 10,
+        "findings": 0,
+        "ignored": 0,
+        "read": 10,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "file": "docker/docs/content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+      "stable": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 4,
+        "uncatalogued": 4
+      },
+      "file": "docker/docs/content/manuals/build/building/multi-stage.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 4,
+        "uncatalogued": 4
+      }
+    },
+    {
+      "candidate": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 3,
+        "read": 14,
+        "uncatalogued": 4
+      },
+      "file": "docker/docs/content/manuals/build/building/best-practices.md",
+      "stable": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 3,
+        "read": 14,
+        "uncatalogued": 4
+      }
+    },
+    {
+      "candidate": {
+        "checked": 15,
+        "findings": 0,
+        "ignored": 0,
+        "read": 28,
+        "uncatalogued": 13
+      },
+      "file": "astral-sh/uv/docs/guides/projects.md",
+      "stable": {
+        "checked": 15,
+        "findings": 0,
+        "ignored": 0,
+        "read": 28,
+        "uncatalogued": 13
+      }
+    },
+    {
+      "candidate": {
+        "checked": 16,
+        "findings": 0,
+        "ignored": 1,
+        "read": 19,
+        "uncatalogued": 2
+      },
+      "file": "astral-sh/uv/docs/guides/scripts.md",
+      "stable": {
+        "checked": 16,
+        "findings": 0,
+        "ignored": 1,
+        "read": 19,
+        "uncatalogued": 2
+      }
+    },
+    {
+      "candidate": {
+        "checked": 31,
+        "findings": 0,
+        "ignored": 0,
+        "read": 33,
+        "uncatalogued": 2
+      },
+      "file": "astral-sh/uv/docs/guides/tools.md",
+      "stable": {
+        "checked": 31,
+        "findings": 0,
+        "ignored": 0,
+        "read": 33,
+        "uncatalogued": 2
+      }
+    },
+    {
+      "candidate": {
+        "checked": 29,
+        "findings": 0,
+        "ignored": 1,
+        "read": 30,
+        "uncatalogued": 0
+      },
+      "file": "astral-sh/uv/docs/concepts/projects/dependencies.md",
+      "stable": {
+        "checked": 29,
+        "findings": 0,
+        "ignored": 1,
+        "read": 30,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 13,
+        "findings": 0,
+        "ignored": 2,
+        "read": 15,
+        "uncatalogued": 0
+      },
+      "file": "astral-sh/uv/docs/concepts/projects/sync.md",
+      "stable": {
+        "checked": 13,
+        "findings": 0,
+        "ignored": 2,
+        "read": 15,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 5,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 6
+      },
+      "file": "astral-sh/uv/docs/pip/environments.md",
+      "stable": {
+        "checked": 5,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 6
+      }
+    },
+    {
+      "candidate": {
+        "checked": 21,
+        "findings": 0,
+        "ignored": 0,
+        "read": 21,
+        "uncatalogued": 0
+      },
+      "file": "astral-sh/uv/docs/pip/packages.md",
+      "stable": {
+        "checked": 21,
+        "findings": 0,
+        "ignored": 0,
+        "read": 21,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 17,
+        "findings": 0,
+        "ignored": 1,
+        "read": 20,
+        "uncatalogued": 2
+      },
+      "file": "astral-sh/uv/docs/pip/compile.md",
+      "stable": {
+        "checked": 17,
+        "findings": 0,
+        "ignored": 1,
+        "read": 20,
+        "uncatalogued": 2
+      }
+    },
+    {
+      "candidate": {
+        "checked": 1,
+        "findings": 0,
+        "ignored": 2,
+        "read": 16,
+        "uncatalogued": 13
+      },
+      "file": "MicrosoftDocs/azure-docs/articles/app-service/quickstart-python.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 13,
+        "uncatalogued": 13
+      }
+    },
+    {
+      "candidate": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 7,
+        "read": 13,
+        "uncatalogued": 4
+      },
+      "file": "MicrosoftDocs/azure-docs/articles/storage/blobs/storage-quickstart-blobs-cli.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 3,
+        "uncatalogued": 3
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "golang/website/_content/doc/tutorial/workspaces.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "golang/website/_content/doc/tutorial/govulncheck.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 11,
+        "findings": 1,
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 1
+      },
+      "file": "pnpm/pnpm.io/docs/cli/add.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 12
+      }
+    },
+    {
+      "candidate": {
+        "checked": 2,
+        "findings": 1,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "file": "pnpm/pnpm.io/docs/cli/install.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 2
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "pnpm/pnpm.io/docs/cli/fetch.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 1,
+        "read": 11,
+        "uncatalogued": 3
+      },
+      "file": "pnpm/pnpm.io/docs/cli/run.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 1,
+        "read": 11,
+        "uncatalogued": 10
+      }
+    },
+    {
+      "candidate": {
+        "checked": 8,
+        "findings": 1,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 0
+      },
+      "file": "pnpm/pnpm.io/docs/cli/update.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 8
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "file": "pnpm/pnpm.io/docs/cli/deploy.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 20,
+        "findings": 0,
+        "ignored": 2,
+        "read": 22,
+        "uncatalogued": 0
+      },
+      "file": "ansible/ansible-documentation/docs/docsite/rst/command_guide/intro_adhoc.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 22,
+        "uncatalogued": 20
+      }
+    },
+    {
+      "candidate": {
+        "checked": 9,
+        "findings": 0,
+        "ignored": 1,
+        "read": 15,
+        "uncatalogued": 5
+      },
+      "file": "ansible/ansible-documentation/docs/docsite/rst/command_guide/cheatsheet.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 1,
+        "read": 15,
+        "uncatalogued": 14
+      }
+    },
+    {
+      "candidate": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 1,
+        "read": 6,
+        "uncatalogued": 3
+      },
+      "file": "ansible/ansible-documentation/docs/docsite/rst/playbook_guide/playbooks_intro.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 1,
+        "read": 6,
+        "uncatalogued": 5
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "ansible/ansible-documentation/docs/docsite/rst/playbook_guide/playbooks_checkmode.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 5,
+        "findings": 0,
+        "ignored": 29,
+        "read": 42,
+        "uncatalogued": 8
+      },
+      "file": "ansible/ansible-documentation/docs/docsite/rst/network/getting_started/first_playbook.rst",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 29,
+        "read": 42,
+        "uncatalogued": 13
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "hashicorp/terraform/README.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 11
+      },
+      "file": "cli/cli/README.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 11
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 3,
+        "read": 68,
+        "uncatalogued": 65
+      },
+      "file": "cli/cli/docs/install_linux.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 3,
+        "read": 68,
+        "uncatalogued": 65
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 11
+      },
+      "file": "cli/cli/docs/install_windows.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 11,
+        "uncatalogued": 11
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "cli/cli/docs/gh-vs-hub.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 87,
+        "findings": 0,
+        "ignored": 4,
+        "read": 93,
+        "uncatalogued": 2
+      },
+      "file": "pypa/pip/docs/html/user_guide.rst",
+      "stable": {
+        "checked": 87,
+        "findings": 0,
+        "ignored": 4,
+        "read": 93,
+        "uncatalogued": 2
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 1,
+        "uncatalogued": 1
+      },
+      "file": "yarnpkg/berry/README.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 1,
+        "uncatalogued": 1
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "yarnpkg/berry/packages/docusaurus/docs/features/workspaces.mdx",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "BurntSushi/ripgrep/README.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "BurntSushi/ripgrep/GUIDE.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 18,
+        "findings": 0,
+        "ignored": 0,
+        "read": 34,
+        "uncatalogued": 16
+      },
+      "file": "vitejs/vite/docs/guide/index.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 34,
+        "uncatalogued": 34
+      }
+    },
+    {
+      "candidate": {
+        "checked": 3,
+        "findings": 0,
+        "ignored": 0,
+        "read": 3,
+        "uncatalogued": 0
+      },
+      "file": "vitejs/vite/docs/guide/static-deploy.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 3,
+        "uncatalogued": 3
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 4,
+        "read": 4,
+        "uncatalogued": 0
+      },
+      "file": "vitejs/vite/docs/guide/cli.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 4,
+        "read": 4,
+        "uncatalogued": 0
+      }
+    },
+    {
+      "candidate": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 0,
+        "read": 23,
+        "uncatalogued": 15
+      },
+      "file": "astral-sh/ruff/docs/installation.md",
+      "stable": {
+        "checked": 8,
+        "findings": 0,
+        "ignored": 0,
+        "read": 23,
+        "uncatalogued": 15
+      }
+    },
+    {
+      "candidate": {
+        "checked": 11,
+        "findings": 0,
+        "ignored": 0,
+        "read": 12,
+        "uncatalogued": 1
+      },
+      "file": "astral-sh/ruff/docs/tutorial.md",
+      "stable": {
+        "checked": 11,
+        "findings": 0,
+        "ignored": 0,
+        "read": 12,
+        "uncatalogued": 1
+      }
+    },
+    {
+      "candidate": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "file": "astral-sh/ruff/docs/integrations.md",
+      "stable": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    }
+  ]
+}

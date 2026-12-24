@@ -119,3 +119,51 @@ Generated robustness check: `python tools/fuzz_static.py --cases 5000 --noise 10
 Docker source-backed follow-up: 30 additional pinned public Markdown documents selected for Docker container/image aliases and root-context examples. Before source corrections, the candidate matched 86 examples and flagged two options; afterward it matched 110 examples and flagged one. Tagged Docker CLI source confirms the hidden `docker run --net` spelling is valid, and confirms that restart policy belongs to `docker update --restart …`, not `docker start --restart …`. New source-scoped guidance explains the distinction without running either command. The labeled corpus now contains 114 cases. No target-version or adoption claims are inferred from these public docs.
 
 Final convergence validation: 181 distinct previously pinned public documentation files (deduplicated by content hash), 1,030 matched examples with the nine current-version families and enhanced static parsing. Four version-scoped findings all correspond to previously verified source-backed incompatibilities; there were no additional findings or unexpected coverage changes in the final checks. A second deterministic robustness run used seed `40261223` with 10,000 valid commands, 10,000 mutations, 1,000 ignored-data cases and 20,000 random syntax probes (41,000 cases), with zero invariant failures. A separate 15,000-case deprecation review property check confirmed only exact, conflict-free supported replacements received previews, and that applying suggested literal edits did not create further preview edits. These tests are regression and coverage evidence, not a random accuracy estimate or proof of CLI execution.
+
+## Pinned public documentation coverage comparison (1.5.0 candidate)
+
+A predetermined purposive sample contains 76 retrieved documents from 17 public
+repositories; 33 retrievals or repository-resolution attempts failed and are
+excluded. The actual 1.4.0 wheel and candidate 1.5.0 checked identical source
+bytes. Sources and SHA-256 digests are recorded in the
+[manifest](fixtures/benchmark/public-docs-manifest.json); summaries, per-document
+counts, mutation outcomes and reviewed alert evidence are in the
+[results](fixtures/benchmark/public-docs-results.json).
+
+| Mode | 1.4.0 checked / emitted | 1.5.0 checked / emitted |
+| --- | ---: | ---: |
+| Structured | 513 / 1084 (47.32%) | 659 / 1097 (60.07%) |
+| Structured with prompt-only fences | 551 / 1169 (47.13%) | 715 / 1182 (60.49%) |
+| Bracketed usage templates | 0 / 725 | 0 / 737 |
+
+The three unique alerts in the expanded run occur in current pnpm documentation
+scanned with the **11.25.0** preset; all three options are supported in pnpm
+**12.30.1**, verified against the versioned native help or source override
+registration and upstream parser test. These are version mismatches, not
+evidence of upstream documentation bugs. Select the version that the documentation
+actually describes; the native pnpm 12 parser is not covered by the pnpm 11
+catalog. This also illustrates why a warning cannot be treated as a confirmed
+defect in a repository with an unspecified CLI version.
+
+A separate deterministic positive-control check replaced one known literal
+first option in each of 24 eligible finding-free documents with an absent
+synthetic option. All 24 were detected at the exact physical source location.
+This is not a statistical precision or recall estimate, nor does it mean every
+argument was scanned. Unlabelled reStructuredText literal blocks (including AWS
+CLI examples) remain outside scope, and unsupported command families are not
+validated. No source example was executed and no external repository was
+modified or contacted.
+
+To reproduce, retrieve each manifest source from
+`https://raw.githubusercontent.com/{repo}/{revision}/{path}` into a separate
+corpus directory at `{repo}/{path}`. The offline evaluator verifies every hash
+and never runs documented commands:
+
+~~~bash
+python tools/evaluate_public_docs.py --manifest fixtures/benchmark/public-docs-manifest.json --corpus /path/to/corpus --output /tmp/docflags-candidate.json
+~~~
+
+For the released baseline, download the DocFlags 1.4.0 wheel separately, verify
+its SHA-256 from the results file, extract it, and repeat the evaluator with
+`--engine-root /path/to/extracted-wheel`. No source code or document contents are
+included in the stored benchmark.

@@ -1,0 +1,736 @@
+{
+  "excluded": [
+    {
+      "path": "awscli/examples/logs/filter-log-events.rst",
+      "reason": "CalledProcessError",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-add.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-build.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-install.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-run.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-publish.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-update.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-check.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "src/doc/src/commands/cargo-clean.md",
+      "reason": "CalledProcessError",
+      "repo": "rust-lang/cargo",
+      "revision": "6b5fa4792519f6f5da5af5cc67d7f00ae8170532"
+    },
+    {
+      "path": "content/manuals/engine/containers/run.md",
+      "reason": "CalledProcessError",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60"
+    },
+    {
+      "path": "articles/aks/learn/quick-kubernetes-deploy-cli.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "path": "articles/container-instances/container-instances-quickstart.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "path": "articles/key-vault/secrets/quick-create-cli.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "path": "articles/virtual-machines/linux/quick-create-cli.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "path": "articles/azure-functions/create-first-function-cli-python.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "path": "articles/container-registry/container-registry-quickstart-task-cli.md",
+      "reason": "CalledProcessError",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2"
+    },
+    {
+      "reason": "TimeoutExpired",
+      "repo": "GoogleCloudPlatform/python-docs-samples"
+    },
+    {
+      "path": "_content/doc/tutorial/getting-started.md",
+      "reason": "CalledProcessError",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5"
+    },
+    {
+      "path": "_content/doc/tutorial/create-module.md",
+      "reason": "CalledProcessError",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5"
+    },
+    {
+      "path": "_content/doc/tutorial/compile-install.md",
+      "reason": "CalledProcessError",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5"
+    },
+    {
+      "path": "website/docs/cli/commands/init.mdx",
+      "reason": "CalledProcessError",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008"
+    },
+    {
+      "path": "website/docs/cli/commands/plan.mdx",
+      "reason": "CalledProcessError",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008"
+    },
+    {
+      "path": "website/docs/cli/commands/apply.mdx",
+      "reason": "CalledProcessError",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008"
+    },
+    {
+      "path": "website/docs/cli/commands/state/list.mdx",
+      "reason": "CalledProcessError",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008"
+    },
+    {
+      "path": "website/docs/cli/commands/import.mdx",
+      "reason": "CalledProcessError",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008"
+    },
+    {
+      "path": "content/en/docs/intro/using_helm.md",
+      "reason": "CalledProcessError",
+      "repo": "helm/helm-www",
+      "revision": "25911ba879bbdc9f5329a2b185d5aa92127290a3"
+    },
+    {
+      "path": "content/en/docs/intro/quickstart.md",
+      "reason": "CalledProcessError",
+      "repo": "helm/helm-www",
+      "revision": "25911ba879bbdc9f5329a2b185d5aa92127290a3"
+    },
+    {
+      "path": "content/en/docs/chart_template_guide/getting_started.md",
+      "reason": "CalledProcessError",
+      "repo": "helm/helm-www",
+      "revision": "25911ba879bbdc9f5329a2b185d5aa92127290a3"
+    },
+    {
+      "path": "content/en/docs/howto/charts_tips_and_tricks.md",
+      "reason": "CalledProcessError",
+      "repo": "helm/helm-www",
+      "revision": "25911ba879bbdc9f5329a2b185d5aa92127290a3"
+    },
+    {
+      "path": "docs/html/topics/dependency-resolution.rst",
+      "reason": "CalledProcessError",
+      "repo": "pypa/pip",
+      "revision": "4a58567566995695d5b3ca5c7699316cc92a30c0"
+    },
+    {
+      "path": "docs/html/topics/repeatable-installs.rst",
+      "reason": "CalledProcessError",
+      "repo": "pypa/pip",
+      "revision": "4a58567566995695d5b3ca5c7699316cc92a30c0"
+    },
+    {
+      "path": "packages/docusaurus/docs/getting-started/install.mdx",
+      "reason": "CalledProcessError",
+      "repo": "yarnpkg/berry",
+      "revision": "195744d1cae6ff97a12374f0d8c1694f6b7ef8a5"
+    },
+    {
+      "path": "packages/docusaurus/docs/features/pnp.mdx",
+      "reason": "CalledProcessError",
+      "repo": "yarnpkg/berry",
+      "revision": "195744d1cae6ff97a12374f0d8c1694f6b7ef8a5"
+    }
+  ],
+  "schema_version": 1,
+  "selection": "Purposive predetermined paths across upstream CLI documentation and representative public project documentation. Missing paths/retrieval failures are excluded, not counted as clean. Exact version source only where the manifest revision is the reviewed catalog source; other documentation versions are not inferred.",
+  "sources": [
+    {
+      "path": "awscli/examples/ec2/describe-instances.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "68bc086b3e8a08af5a2ba50538727efcbbc243aa5cf1ba2c3adc0d3819fc1aa6",
+      "size": 64799
+    },
+    {
+      "path": "awscli/examples/ec2/run-instances.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "36269312bff87fda71ae26f3ccce7096ca80c4a1d3b969975b0a94c28c4d5a5a",
+      "size": 30903
+    },
+    {
+      "path": "awscli/examples/ec2/create-tags.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "33cbe1fd6009bb36f6dec45d41a5cacad91ded7a676abe8f437de64b04332a33",
+      "size": 2464
+    },
+    {
+      "path": "awscli/examples/s3api/list-buckets.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "05bd73bf4883ff190c165f282bf95885a69014e7cdc5705a791e7fb232553752",
+      "size": 571
+    },
+    {
+      "path": "awscli/examples/s3/cp.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "1ee78f7535a45fe3aac4e5f7273f2687d6ffb33a4855b831e4aa1b76cef60fda",
+      "size": 8192
+    },
+    {
+      "path": "awscli/examples/iam/list-users.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "202ea7e0781fca2e6b9a9b957c14010499b4a20662b012ab56ec5df6902f1aa2",
+      "size": 849
+    },
+    {
+      "path": "awscli/examples/lambda/create-function.rst",
+      "repo": "aws/aws-cli",
+      "revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+      "sha256": "f9c8a2ee753b23295e00eb1d1e5adc38e9484abad9aa5dd5e45a82e6b9c0a2b8",
+      "size": 1410
+    },
+    {
+      "path": "docs/lib/content/commands/npm-install.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "9d1a1cfa7b77d9fd654840f50671af0cd986c9407e32930d766ef074f6edca76",
+      "size": 17997
+    },
+    {
+      "path": "docs/lib/content/commands/npm-ci.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "427ed7df532e1bf75ef23c286c539bc481d83e2157a7a4e56b2a9d77ff101221",
+      "size": 2086
+    },
+    {
+      "path": "docs/lib/content/commands/npm-publish.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "ab866e75de2374706027cca75c5dff2987f37da14f4123c8b108e296504e2d8c",
+      "size": 4173
+    },
+    {
+      "path": "docs/lib/content/commands/npm-audit.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "7d56d8b897729b83245e3b6a3b628fb7e2b18d87508a945b1995f14ddc19cb83",
+      "size": 9496
+    },
+    {
+      "path": "docs/lib/content/commands/npm-run.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "b657280f4a310318235699a764b9d591b79f92588078a7b13a8542008657184b",
+      "size": 4241
+    },
+    {
+      "path": "docs/lib/content/commands/npm-exec.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "eb323f1ee0974b41e5ea0f13bfde810f75570e1d8e40498f88bc427c2ab89a60",
+      "size": 9087
+    },
+    {
+      "path": "docs/lib/content/commands/npm-link.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "376039d5f6f3f6e3e4e98cca144eec3d70505c581fbfd65a6b85e0e7f90fd679",
+      "size": 4036
+    },
+    {
+      "path": "docs/lib/content/commands/npm-update.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "121f76e02e435e9748a7541437d5bb230f85f72bf3b1ddb48e83bc19a7e4dd96",
+      "size": 3773
+    },
+    {
+      "path": "docs/lib/content/commands/npm-pack.md",
+      "repo": "npm/cli",
+      "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+      "sha256": "50802d81981773b3d162e0c818ef6e78d0646fb222f5d0203b6495b2db8ebc0d",
+      "size": 948
+    },
+    {
+      "path": "Documentation/git-add.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "42089b80b378a7e9711dde024b7ec94a6863378164ea434a34c6af07632e65db",
+      "size": 16586
+    },
+    {
+      "path": "Documentation/git-clone.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "3116cc9ee8d1c7bbd12649e7203e813d2e4335b9bc9dd76d20ec87ce5f430123",
+      "size": 16868
+    },
+    {
+      "path": "Documentation/git-commit.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717",
+      "size": 21772
+    },
+    {
+      "path": "Documentation/git-fetch.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "fd225a09cb7bdb687cff4ba161cb1f337f2523eac5f83db5dbbbb1ef216fa41e",
+      "size": 11825
+    },
+    {
+      "path": "Documentation/git-push.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "b68851f83be3624cba85e8e620e6271b566c4d5d818d44b4b59eb3335e6ec64c",
+      "size": 32212
+    },
+    {
+      "path": "Documentation/git-status.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f",
+      "size": 20045
+    },
+    {
+      "path": "Documentation/git-switch.adoc",
+      "repo": "git/git",
+      "revision": "03b41523c576f26ad34085378717a0c1b287470f",
+      "sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+      "size": 9124
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/run-stateless-application-deployment.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "acff7e08d666bc0f1bcb6585536ddeb99f8e2e6f304ec7e11f16cf2085704502",
+      "size": 4894
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "7d9679531fda13c00956f049d70c1c90efc474cd76415147a3e2103b0d0e76f5",
+      "size": 28884
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/port-forward-access-application-cluster.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "33e9df9fb28e1e5462bda9dd43ddc6a218dd6abaee2da2fafde8a304f7ab72cd",
+      "size": 5837
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/service-access-application-cluster.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "9c8de41335f99bbc612898d64c9a1410b7802f3731be8e89c5673143a88b6ffe",
+      "size": 4858
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-service-account.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "9cc24fc1b3a992d13362bd66789bb15454651edb16bfdc49650968163deff260",
+      "size": 20655
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "dee562baffe542d8c6db7bb85b2f4bef247ede19e0a4ec0bd02ff78867693e88",
+      "size": 31245
+    },
+    {
+      "path": "content/en/docs/reference/kubectl/quick-reference.md",
+      "repo": "kubernetes/website",
+      "revision": "7420e6bb42351bac86b577b41cf0aa54e28a4e1a",
+      "sha256": "26be2bc44e26accc738c1bc689a3f372d1582de9d61a01b545ed1abfaef16056",
+      "size": 25496
+    },
+    {
+      "path": "content/manuals/engine/storage/bind-mounts.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "651f8809346e68188f8ac83ddff9c54d49ff0d89ae6f250910e963ee8e40104e",
+      "size": 20302
+    },
+    {
+      "path": "content/manuals/engine/storage/volumes.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "f0a89fa0a6e7082633692f5962f790db8540a1cc1f1e547b632bcc84a8ea56b7",
+      "size": 29022
+    },
+    {
+      "path": "content/manuals/compose/gettingstarted.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "b16a6efb0b82dd5efbf719dd88055c59367802885d606085bc827a2bfaf94edd",
+      "size": 17548
+    },
+    {
+      "path": "content/manuals/compose/how-tos/profiles.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "293dd268cdf9c035bdd6059dbe095866fa6622af346b807a7fa07640ba739077",
+      "size": 5858
+    },
+    {
+      "path": "content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "023e2c8d5b1ebb054b6e98eb57225d32ef6bcdff3ab7f0ba38b2299836c42b48",
+      "size": 5203
+    },
+    {
+      "path": "content/manuals/build/building/multi-stage.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "bda7aa16965c8b0570682dbf75628a302dcbc0d6d4e4fbacf5dc0e9b3c028fd1",
+      "size": 7868
+    },
+    {
+      "path": "content/manuals/build/building/best-practices.md",
+      "repo": "docker/docs",
+      "revision": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
+      "sha256": "349577b488b7867670ac6264908303ba748bcc81682bdf33ef802d4e2e35ad6e",
+      "size": 32993
+    },
+    {
+      "path": "docs/guides/projects.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "502ab9d11db2d4de3338de660475406d5a03a735bf91b9e3f0a7cd7edacd7b07",
+      "size": 8126
+    },
+    {
+      "path": "docs/guides/scripts.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "00e5cc2a8e153af25875079f0b30e8e56732dc0ba09445e23c19588b6f974f54",
+      "size": 10941
+    },
+    {
+      "path": "docs/guides/tools.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "0e5358dcdaa06ce17759d4aa4799cdd249871ae6269feb4d1e29c311ad12bd6a",
+      "size": 7999
+    },
+    {
+      "path": "docs/concepts/projects/dependencies.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "f87ee49d204f17519a41a1af986e2f49ada2870ac77120d8b0034d71bb877109",
+      "size": 29320
+    },
+    {
+      "path": "docs/concepts/projects/sync.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "9234662b504ae6dab479d089c24d371c956028dc462a9f789f5d8a7fb5dfde50",
+      "size": 8396
+    },
+    {
+      "path": "docs/pip/environments.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "97d62357d34b85c217bc1b907bde390f53c56249093d57e0bfb47d451e2ebdc7",
+      "size": 6689
+    },
+    {
+      "path": "docs/pip/packages.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "b250a5a5c9265ec3d174db1778143025474ae2c5dfaf50a14f7a62f23678e6a0",
+      "size": 3304
+    },
+    {
+      "path": "docs/pip/compile.md",
+      "repo": "astral-sh/uv",
+      "revision": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+      "sha256": "76924e722ca9016131092a22eaad93824c4f1fc21542465e860b9b2af168535e",
+      "size": 8105
+    },
+    {
+      "path": "articles/app-service/quickstart-python.md",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+      "sha256": "3eb0abfe4df58974fc7458d6d4f4e615a8b9c786789e00bee30a248dc2f2627e",
+      "size": 29320
+    },
+    {
+      "path": "articles/storage/blobs/storage-quickstart-blobs-cli.md",
+      "repo": "MicrosoftDocs/azure-docs",
+      "revision": "2b343c0d3a7f0d91e6e4794313f8c995ea1a18b2",
+      "sha256": "e7a170e607ad561db8b0b6f9435cb52862dababde1efcdc2e3f1cb69f45c8dd6",
+      "size": 9011
+    },
+    {
+      "path": "_content/doc/tutorial/workspaces.md",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5",
+      "sha256": "4991323de780ed74be6286cb07f2b1cfae1c03d27aa80ff864a151782bd293de",
+      "size": 8019
+    },
+    {
+      "path": "_content/doc/tutorial/govulncheck.md",
+      "repo": "golang/website",
+      "revision": "821928b3a84aa6ec1bfe648cbfe1c27f556515a5",
+      "sha256": "6517f5eb2bc73ca2e1befbb643fcc5cd4d381dbbf404acf03bc12395393809f9",
+      "size": 8727
+    },
+    {
+      "path": "docs/cli/add.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "25fe3a7d46e5bf8e37b0424b1486e2a8afba1adf9299d06371b1f57567e19abb",
+      "size": 11476
+    },
+    {
+      "path": "docs/cli/install.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "8685f76928e2f9b23da77cb6d2b201957f86844f09c6ae78f6b79097f163e46e",
+      "size": 13934
+    },
+    {
+      "path": "docs/cli/fetch.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "7dcbcd9c936a850a8f6ae0868672fcf860a5b2a690efa3b66e5f791644be025b",
+      "size": 4702
+    },
+    {
+      "path": "docs/cli/run.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "6c7a6b3cfe63bbc646ad37b60a355cdc0b7c311494c6d580c4ea52f1a3446e67",
+      "size": 11082
+    },
+    {
+      "path": "docs/cli/update.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "0c4ddcffb50da4903860ef9dfb094d5d5f4877ea07c33f1a36feadb139b18870",
+      "size": 17054
+    },
+    {
+      "path": "docs/cli/deploy.md",
+      "repo": "pnpm/pnpm.io",
+      "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+      "sha256": "8df233206e13201acec671878bc46859feee77eac988dd17e95d9c9911ab1b32",
+      "size": 8579
+    },
+    {
+      "path": "docs/docsite/rst/command_guide/intro_adhoc.rst",
+      "repo": "ansible/ansible-documentation",
+      "revision": "afba30b48ee611aa9cfe2709ff173490c246b92d",
+      "sha256": "89b5f1ef4a8320027b7b8b166e8885b3950ecbc796fadb72324b1db426e030da",
+      "size": 9377
+    },
+    {
+      "path": "docs/docsite/rst/command_guide/cheatsheet.rst",
+      "repo": "ansible/ansible-documentation",
+      "revision": "afba30b48ee611aa9cfe2709ff173490c246b92d",
+      "sha256": "3ee4ea02284fa57b1f986101512575de8a28d53653a7950d77e18b3b8908384c",
+      "size": 3321
+    },
+    {
+      "path": "docs/docsite/rst/playbook_guide/playbooks_intro.rst",
+      "repo": "ansible/ansible-documentation",
+      "revision": "afba30b48ee611aa9cfe2709ff173490c246b92d",
+      "sha256": "92e7c408330bc8c591f7496f147b217eebe75568fb128aa1320aa7bbd041420a",
+      "size": 8915
+    },
+    {
+      "path": "docs/docsite/rst/playbook_guide/playbooks_checkmode.rst",
+      "repo": "ansible/ansible-documentation",
+      "revision": "afba30b48ee611aa9cfe2709ff173490c246b92d",
+      "sha256": "1a83460cac278eb17c44d6f6b0477dca8ebc92115aa3cac1a1335c2076c70935",
+      "size": 4792
+    },
+    {
+      "path": "docs/docsite/rst/network/getting_started/first_playbook.rst",
+      "repo": "ansible/ansible-documentation",
+      "revision": "afba30b48ee611aa9cfe2709ff173490c246b92d",
+      "sha256": "288515fe3ba682f27948fc92510f3d96ac8df49e0aeb2a7c9b9f85638c1c5e43",
+      "size": 9484
+    },
+    {
+      "path": "README.md",
+      "repo": "hashicorp/terraform",
+      "revision": "ff79b3b490ca06ec4acc0003212f46a0e89c9008",
+      "sha256": "d40d35d459d5590bf6cc94559ea65e6f55c2e034b9f5fb9cadf16fc0b224f79a",
+      "size": 3935
+    },
+    {
+      "path": "README.md",
+      "repo": "cli/cli",
+      "revision": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "sha256": "840224f6be5a70cae5bf32739de3e5995d8898e8d0ecd03ff53d281058493791",
+      "size": 6294
+    },
+    {
+      "path": "docs/install_linux.md",
+      "repo": "cli/cli",
+      "revision": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "sha256": "0c82a22fa9a76a466736acc0f4dbee4d0b5b4e25323107961111304a8f9e5ef8",
+      "size": 15380
+    },
+    {
+      "path": "docs/install_windows.md",
+      "repo": "cli/cli",
+      "revision": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "sha256": "260380113cbbf697f6ff96e4dbac6f5fc8400551b31e5399fc0cac05a0decc59",
+      "size": 3307
+    },
+    {
+      "path": "docs/gh-vs-hub.md",
+      "repo": "cli/cli",
+      "revision": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "sha256": "d95917e620e2da4064cdfa665026624bb2b4c4ded73d4bae513181b95086f365",
+      "size": 2763
+    },
+    {
+      "path": "docs/html/user_guide.rst",
+      "repo": "pypa/pip",
+      "revision": "4a58567566995695d5b3ca5c7699316cc92a30c0",
+      "sha256": "cf05cdb818b8117c2e61d4d0668c05d35bc0b5ad401ed7c526cb06dcc9aa8ad8",
+      "size": 54569
+    },
+    {
+      "path": "README.md",
+      "repo": "yarnpkg/berry",
+      "revision": "195744d1cae6ff97a12374f0d8c1694f6b7ef8a5",
+      "sha256": "67c93fc2af0b3248e537a222f5c8633b3b3382e36f778207bfa646d4b1915ec0",
+      "size": 17475
+    },
+    {
+      "path": "packages/docusaurus/docs/features/workspaces.mdx",
+      "repo": "yarnpkg/berry",
+      "revision": "195744d1cae6ff97a12374f0d8c1694f6b7ef8a5",
+      "sha256": "e9ba5787dea679461fc14db39112238ec77480327eebc05e82b8a28dda848a30",
+      "size": 6674
+    },
+    {
+      "path": "README.md",
+      "repo": "BurntSushi/ripgrep",
+      "revision": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "sha256": "d447f5df7240510e16d4c2d539bcc1d4c74441a33fd0fd2f6d9704691ee31264",
+      "size": 21517
+    },
+    {
+      "path": "GUIDE.md",
+      "repo": "BurntSushi/ripgrep",
+      "revision": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "sha256": "97b449c077d11ffbbcf33dae3449850fec880004179ccd5e0468c92ac4b5e911",
+      "size": 41258
+    },
+    {
+      "path": "docs/guide/index.md",
+      "repo": "vitejs/vite",
+      "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+      "sha256": "6a66574988783e1057b1d73ee4ed23a02e5f0e67b041ac4105fb930b5431194a",
+      "size": 11552
+    },
+    {
+      "path": "docs/guide/static-deploy.md",
+      "repo": "vitejs/vite",
+      "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+      "sha256": "d2de45903bdc6d2ecbb82e05234d7bcd012e062f40cea96e8107ab118aec30e6",
+      "size": 14478
+    },
+    {
+      "path": "docs/guide/cli.md",
+      "repo": "vitejs/vite",
+      "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+      "sha256": "482584490aaafad7dbd26b06a74d883baa3b34ab1d03cab897fca77cb111cb96",
+      "size": 15517
+    },
+    {
+      "path": "docs/installation.md",
+      "repo": "astral-sh/ruff",
+      "revision": "c43b2afd786a3169a2dae50238f41932bfa81474",
+      "sha256": "701b5c37e74bf74907b4402b995500800d8c60e8f283c305c92db3dc74eacfe0",
+      "size": 2705
+    },
+    {
+      "path": "docs/tutorial.md",
+      "repo": "astral-sh/ruff",
+      "revision": "c43b2afd786a3169a2dae50238f41932bfa81474",
+      "sha256": "c894857532c827f534030de4ee6e7743a85d75395b5c5d9e131f030d4a3fbb06",
+      "size": 10925
+    },
+    {
+      "path": "docs/integrations.md",
+      "repo": "astral-sh/ruff",
+      "revision": "c43b2afd786a3169a2dae50238f41932bfa81474",
+      "sha256": "8c3e6215ecd8fbb454359221ff81dc70b8463fd3143486fd862d300a41c32587",
+      "size": 5460
+    }
+  ]
+}
