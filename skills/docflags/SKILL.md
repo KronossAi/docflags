@@ -31,7 +31,7 @@ authorization.
    docflags --list-presets --summary-only --format json
    ```
 
-   For an authorized whole-repository inventory, `docflags discover --root . --format json` can identify literal documented executables, known prefixes, project entrypoints, declared scripts and uncovered scopes without executing code. Do not treat discovery as validation or automatically broaden a narrower user-approved scope. With `--source-options`, discovery can inspect Python CLI source registrations as well; only the narrow exportable argparse or closed literal Click subset may be used for a reviewed source catalog. Partial evidence never proves an option is absent.
+   For an authorized whole-repository inventory, `docflags discover --root . --format json` can identify literal documented executables, known prefixes, project entrypoints, declared scripts and uncovered scopes without executing code. Do not treat discovery as validation or automatically broaden a narrower user-approved scope. With `--source-options`, discovery can inspect Python CLI source registrations as well; only the narrow exportable argparse or closed literal Click/Typer subset may be used for a reviewed source catalog. Partial evidence never proves an option is absent.
 
    In a local checkout, `docflags suggest-presets --root . --format json` can
    report exact version declarations and catalog candidates. Treat these as

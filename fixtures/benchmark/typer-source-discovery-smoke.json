@@ -1,0 +1,35 @@
+{
+  "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+  "definition": "Pinned Typer source parsed as text only. Positive evidence for a dynamic CLI wrapper, not a complete audit catalog. No upstream import or execution.",
+  "entrypoints": [
+    {
+      "entrypoint": "typer",
+      "framework": "typer",
+      "issues": [
+        "dynamic-typer-decorator",
+        "typer-completion-arity-unresolved",
+        "unrecognized-typer-module-setup",
+        "unverified-helper-signature",
+        "unverified-import"
+      ],
+      "source": {
+        "bytes": 10270,
+        "file": "typer/cli.py",
+        "sha256": "f4fde64d4e5e9c8109b0af4b6272e6ae7897947a7404933c8953fe4c135b2515"
+      },
+      "status": "partial-evidence"
+    }
+  ],
+  "repository": "https://github.com/fastapi/typer",
+  "scope_spellings": {
+    "typer": 6,
+    "typer utils": 1,
+    "typer utils docs": 4
+  },
+  "summary": {
+    "entrypoints": 1,
+    "exportable_prefixes": 0,
+    "option_spellings": 11,
+    "scopes": 3
+  }
+}

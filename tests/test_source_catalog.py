@@ -249,3 +249,122 @@ if __name__ == "__main__":
         self.assertEqual(c["commands"]["demo"]["options"],{"--help":["--help",False],**{f:[f,True] for f in ("--mode","--size","--file","--color")}})
         for old,new in (('["fast","slow"]','choices'),('1,10','1,max_size'),('exists=True','exists=check()'),('main()\n','main("--mode")\n')):
             orig=p.read_text();p.write_text(orig.replace(old,new));self.assertEqual(analyze(self.root)[1]["commands"],{});p.write_text(orig)
+
+    def typer_source(self,code,target="app"):
+        self.put("setup.cfg",f"[options.entry_points]\nconsole_scripts =\n  demo = cli:{target}\n")
+        return self.put("cli.py",code)
+
+    def test_typer_flatten_and_catalog(self):
+        self.typer_source('''import typer as t
+from typing import Annotated, Optional
+app=t.Typer(add_completion=False,context_settings={"help_option_names":["-h","--help"]})
+@app.command("ignored-name")
+def run(path: str, force: bool=False, qty: int=1, output: Annotated[str,t.Option("-o","--output")]="x", limit: Optional[int]=None, debug: bool=t.Option(False,"--debug"), mode: str=t.Option("normal","--mode")):
+    pass
+''')
+        r,c=analyze(self.root)
+        self.assertEqual(r["entrypoints"][0]["framework"],"typer")
+        self.assertEqual(r["entrypoints"][0]["status"],"exportable-static-subset")
+        self.assertEqual(set(c["commands"]),{"demo"})
+        self.assertEqual(c["commands"]["demo"]["options"],{
+            "--help":["--help",False],"-h":["--help",False],"--force":["--force",False],"--no-force":["--no-force",False],
+            "--qty":["--qty",True],"-o":["--output",True],"--output":["--output",True],
+            "--limit":["--limit",True],"--debug":["--debug",False],"--mode":["--mode",True]})
+        path=self.put("catalog.json",json.dumps(c))
+        specs=normalize_catalog(path)
+        findings,n=source_lint("```bash\ndemo input --output result --no-force\ndemo input --out result\n```",specs,shell_mode="structured")
+        self.assertEqual(n,2)
+        self.assertEqual([(x["line"],x["flag"]) for x in findings],[(3,"--out")])
+
+    def typer_group_fixture(self):
+        return self.typer_source('''import typer
+from typing import Annotated
+app=typer.Typer(add_completion=False,context_settings={"help_option_names":["-h","--help"]})
+admin=typer.Typer()
+@app.callback()
+def root(ctx: typer.Context, verbose: bool=False):
+    pass
+@app.command("show")
+def show(format: str="text"):
+    pass
+@admin.command("run")
+def run(name: Annotated[str,typer.Option("-n","--name")], enabled: bool=typer.Option(True,"--enable/--disable"), repeats: int=typer.Option(0,"-v",count=True), tags: Annotated[list[str],typer.Option("--tag")]=[]):
+    pass
+app.add_typer(admin,name="admin")
+def main():
+    app()
+''',"main")
+
+    def test_typer_nested_group_wrapper_and_oracle(self):
+        p=self.typer_group_fixture()
+        report,c=analyze(self.root)
+        self.assertEqual(report["entrypoints"][0]["status"],"exportable-static-subset")
+        self.assertEqual(set(c["commands"]),{"demo","demo show","demo admin","demo admin run"})
+        self.assertEqual(c["commands"]["demo admin run"]["options"],{
+            "-h":["--help",False],"--help":["--help",False],
+            "-n":["--name",True],"--name":["--name",True],"--enable":["--enable",False],"--disable":["--disable",False],"-v":["-v",False],"--tag":["--tag",True]})
+        path=self.put("catalog.json",json.dumps(c));specs=normalize_catalog(path)
+        doc="```bash\ndemo --verbose admin run --name x --disable -v\ndemo admin run --verbose\ndemo admin run --not-real\n```"
+        findings,n=source_lint(doc,specs,shell_mode="structured")
+        self.assertEqual(n,3)
+        self.assertEqual([(x["line"],x["flag"]) for x in findings],[(3,"--verbose"),(4,"--not-real")])
+        p.write_text(p.read_text()+"\n# source edited\n")
+        with self.assertRaises(ValueError):normalize_catalog(path)
+
+    def test_typer_direct_run_wrapper(self):
+        self.typer_source('''import typer
+def run(path: str, count: int=3, force: bool=False):
+    pass
+def main():
+    typer.run(run)
+''',"main")
+        r,c=analyze(self.root)
+        self.assertEqual(r["entrypoints"][0]["status"],"exportable-static-subset")
+        self.assertEqual(c["commands"]["demo"]["options"],{"--help":["--help",False],"--count":["--count",True],"--force":["--force",False],"--no-force":["--no-force",False]})
+
+    def test_typer_dynamic_and_completion_fail_closed(self):
+        p=self.typer_group_fixture();original=p.read_text()
+        variants=[
+            original.replace("add_completion=False,",""),
+            original.replace("def root(ctx: typer.Context, verbose: bool=False):\n    pass","def root(ctx: typer.Context, verbose: bool=False):\n    mutate()"),
+            original.replace('name="admin"','name=dynamic'),
+            original.replace('format: str="text"','format: tuple[str,int]=("text",2)'),
+            original.replace('format: str="text"','format: str=typer.Option("text",callback=custom)'),
+            original.replace('format: str="text"','format: str=dynamic()'),
+            original+'\napp.command()(external)\n',
+            original+'\nadmin.add_typer(app,name="cycle")\n',
+            original.replace('app=typer.Typer(','app=typer.Typer(cls=Custom,'),
+            original.replace('def main():\n    app()','def main():\n    configure()\n    app()'),
+        ]
+        for variant in variants:
+            with self.subTest(variant=variant):
+                p.write_text(variant)
+                self.assertEqual(analyze(self.root)[1]["commands"],{})
+        p.write_text(variants[0]);r,_=analyze(self.root)
+        self.assertEqual(r["entrypoints"][0]["status"],"partial-evidence")
+        self.assertIn("typer-completion-arity-unresolved",r["entrypoints"][0]["issues"])
+
+    def test_typer_native_oracle(self):
+        try:
+            import typer
+            from typer.main import get_command
+            from typer.testing import CliRunner
+        except ImportError:
+            self.skipTest("optional native Typer oracle not installed")
+        p=self.typer_group_fixture()
+        ns={};exec(compile(p.read_text(),"<controlled test fixture>","exec"),ns)
+        _,catalog=analyze(self.root)
+        root=get_command(ns["app"])
+        for prefix,item in catalog["commands"].items():
+            cmd=root;ctx=cmd.context_class(cmd,info_name="demo",**cmd.context_settings)
+            for name in prefix.split()[1:]:
+                cmd=cmd.get_command(ctx,name)
+                ctx=cmd.context_class(cmd,info_name=name,parent=ctx,**cmd.context_settings)
+            actual={}
+            for parameter in cmd.get_params(ctx):
+                if hasattr(parameter, "is_flag"):
+                    actual.update({flag:not (parameter.is_flag or parameter.count) for flag in [*parameter.opts,*parameter.secondary_opts]})
+            self.assertEqual({flag:value[1] for flag,value in item["options"].items()},actual,prefix)
+        runner=CliRunner()
+        self.assertEqual(runner.invoke(ns["app"],["--verbose","admin","run","--name","x","--disable","-v"]).exit_code,0)
+        self.assertNotEqual(runner.invoke(ns["app"],["admin","run","--verbose"]).exit_code,0)

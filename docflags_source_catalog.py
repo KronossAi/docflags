@@ -2,7 +2,7 @@
 
 Never import a project module, evaluate AST expressions, execute a CLI, or
 infer options from documentation. Literal registrations are positive evidence;
-only restricted argparse and Click registrations are eligible for catalog export.
+only restricted argparse, Click and Typer registrations are eligible for catalog export.
 """
 import argparse
 import ast
@@ -21,7 +21,7 @@ from docflags_routes import RoutedCatalog
 REPORT_SCHEMA = "docflags-python-source-discovery/v1"
 CATALOG_SCHEMA = "docflags-python-source-catalog/v1"
 DEFINITION = ("Literal source registrations are not runtime validation. Only fully understood "
-              "straight-line argparse and closed literal Click registrations are eligible for audit "
+              "straight-line argparse and closed literal Click/Typer registrations are eligible for audit "
               "export; incomplete declarations are evidence only. No project code or CLI is executed.")
 MAX_SOURCE_BYTES = 512 * 1024
 MAX_MANIFEST_BYTES = 256 * 1024
@@ -570,6 +570,260 @@ def extract_click(tree, function, command):
     return [scope],issues
 
 
+def extract_typer(tree, target, command):
+    """Statically inspect literal Typer apps without importing project code.
+
+    Single commands flatten to the executable; a callback, mounted app, or
+    multiple commands makes a group. Completion arity depends on the Typer
+    version/environment, so only explicit completion-disabled roots qualify.
+    """
+    aliases=imports(tree.body,"typer")
+    if not aliases:return None
+    typing_aliases=imports(tree.body,"typing")|imports(tree.body,"typing_extensions")
+    path_aliases=imports(tree.body,"pathlib")
+    all_aliases=aliases|typing_aliases|path_aliases
+    funcs={};apps={};issues=set();mounts=[]
+    def is_call(node,name):
+        return isinstance(node,ast.Call) and framework_name(node.func,aliases)==name
+    def scalar(node):
+        if node is None:return "str"
+        if isinstance(node,ast.Name) and node.id in {"str","int","float","bool"} and node.id not in all_aliases and node.id not in funcs and node.id not in apps:return node.id
+        if framework_name(node,path_aliases)=="pathlib.Path":return "path"
+        if isinstance(node,ast.Subscript) and framework_name(node.value,typing_aliases) in {"typing.Optional","typing_extensions.Optional"}:
+            return scalar(node.slice)
+        if isinstance(node,ast.BinOp) and isinstance(node.op,ast.BitOr):
+            if literal(node.right) is None:return scalar(node.left)
+            if literal(node.left) is None:return scalar(node.right)
+        return None
+    def list_element(node):
+        if isinstance(node,ast.Subscript):
+            if (isinstance(node.value,ast.Name) and node.value.id=="list" and "list" not in all_aliases and "list" not in funcs and "list" not in apps) or framework_name(node.value,typing_aliases) in {"typing.List","typing_extensions.List"}:
+                element=scalar(node.slice)
+                return element if element in {"str","int","float","path"} else None
+            if framework_name(node.value,typing_aliases) in {"typing.Optional","typing_extensions.Optional"}:return list_element(node.slice)
+        if isinstance(node,ast.BinOp) and isinstance(node.op,ast.BitOr):
+            if literal(node.right) is None:return list_element(node.left)
+            if literal(node.left) is None:return list_element(node.right)
+        return None
+    def context_names(value,default):
+        if value is None:return default
+        if not isinstance(value,ast.Dict) or len(value.keys)!=1 or literal(value.keys[0])!="help_option_names":raise ValueError("dynamic Typer context")
+        names=literal(value.values[0])
+        if not isinstance(names,list) or len(names)>8 or len(set(str(x) for x in names))!=len(names) or not all(valid_flag(n) for n in names):raise ValueError("invalid help names")
+        return names
+    def check_settings(kw,allowed):
+        return kw is not None and not set(kw)-allowed and all(isinstance(literal(v),(str,bool,type(None))) for k,v in kw.items() if k!="context_settings")
+    app_settings={"name","help","short_help","epilog","hidden","deprecated","add_help_option","context_settings","no_args_is_help","add_completion","pretty_exceptions_enable","pretty_exceptions_show_locals","pretty_exceptions_short","rich_markup_mode"}
+    decorator_settings=app_settings-{"add_completion","pretty_exceptions_enable","pretty_exceptions_show_locals","pretty_exceptions_short","rich_markup_mode"}
+    def inert_body(f):
+        return all(isinstance(s,ast.Pass) or isinstance(s,ast.Expr) and isinstance(s.value,ast.Constant) and isinstance(s.value.value,str) or isinstance(s,ast.Return) and (s.value is None or literal(s.value) is None) for s in f.body)
+    def single_call(f):
+        body=[s for s in f.body if not (isinstance(s,ast.Expr) and isinstance(s.value,ast.Constant) and isinstance(s.value.value,str))]
+        if len(body)!=1 or f.decorator_list or f.args.args or f.args.posonlyargs or f.args.kwonlyargs or f.args.vararg or f.args.kwarg:return None
+        call=body[0].value if isinstance(body[0],(ast.Expr,ast.Return)) else None
+        return call if isinstance(call,ast.Call) else None
+
+    # Collect declarations, never evaluate assignments or registrations.
+    bindings={}
+    for stmt in tree.body:
+        if isinstance(stmt,(ast.Import,ast.ImportFrom)):
+            for item in stmt.names:
+                mod=item.name if isinstance(stmt,ast.Import) else stmt.module
+                if mod not in {"typer","typing","typing_extensions","pathlib","__future__"} or getattr(stmt,"level",0) or item.name=="*":
+                    issues.add("unverified-import")
+                name=item.asname or item.name.split(".")[0]
+                value=(getattr(stmt,"module",None),item.name if getattr(stmt,"module",None) or item.asname else item.name.split(".")[0])
+                if name in bindings and bindings[name]!=value:issues.add("shadowed-typer-import")
+                bindings[name]=value
+        elif isinstance(stmt,ast.FunctionDef):
+            if stmt.name in funcs or stmt.name in all_aliases or stmt.name in apps:issues.add("shadowed-typer-name")
+            funcs[stmt.name]=stmt
+        elif isinstance(stmt,ast.Assign) and len(stmt.targets)==1 and isinstance(stmt.targets[0],ast.Name) and is_call(stmt.value,"typer.Typer"):
+            key=stmt.targets[0].id
+            if key in apps or key in funcs or key in all_aliases:issues.add("shadowed-typer-name")
+            kw=kwargs(stmt.value)
+            if stmt.value.args or not check_settings(kw,app_settings):issues.add("dynamic-typer-settings")
+            apps[key]={"call":stmt.value,"kw":kw or {},"commands":[],"callback":None,"mounts":[]}
+        elif isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Call) and isinstance(stmt.value.func,ast.Attribute) and stmt.value.func.attr=="add_typer" and isinstance(stmt.value.func.value,ast.Name):
+            mounts.append(stmt.value)
+        elif isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Constant) and isinstance(stmt.value.value,str):
+            continue
+        elif isinstance(stmt,ast.If) and isinstance(stmt.test,ast.Compare) and isinstance(stmt.test.left,ast.Name) and stmt.test.left.id=="__name__" and len(stmt.test.ops)==1 and isinstance(stmt.test.ops[0],ast.Eq) and len(stmt.test.comparators)==1 and literal(stmt.test.comparators[0])=="__main__" and not stmt.orelse and len(stmt.body)==1:
+            body=stmt.body[0];call=body.value if isinstance(body,ast.Expr) else None
+            if not isinstance(call,ast.Call) or not isinstance(call.func,ast.Name) or call.func.id not in {target,*apps.keys()} or call.args or call.keywords:issues.add("dynamic-script-guard")
+        else:issues.add("unrecognized-typer-module-setup")
+    # Resolve exact root app or a direct entrypoint wrapper.
+    root=target if target in apps else None
+    single=None
+    if root is None and target in funcs:
+        call=single_call(funcs[target])
+        if call is not None and not call.args and not call.keywords and isinstance(call.func,ast.Name) and call.func.id in apps:
+            root=call.func.id
+        elif is_call(call,"typer.run") and len(call.args)==1 and isinstance(call.args[0],ast.Name) and not call.keywords:
+            single=funcs.get(call.args[0].id)
+    if root is None and single is None:return None
+    for f in funcs.values():
+        if not f.decorator_list:
+            # Arbitrary defaults or annotations of other functions can be
+            # evaluated while importing the module. Do not certify them.
+            if f is not single and (any(literal(v) is MISSING for v in f.args.defaults) or any(v is not None and literal(v) is MISSING for v in f.args.kw_defaults) or any(a.annotation is not None and scalar(a.annotation) is None for a in [*f.args.args,*f.args.posonlyargs,*f.args.kwonlyargs]) or f.returns is not None and scalar(f.returns) is None and literal(f.returns) is not None):
+                issues.add("unverified-helper-signature")
+            continue
+        if len(f.decorator_list)!=1:
+            issues.add("dynamic-typer-decorator");continue
+        d=f.decorator_list[0]
+        if not isinstance(d,ast.Call) or not isinstance(d.func,ast.Attribute) or not isinstance(d.func.value,ast.Name) or d.func.value.id not in apps or d.func.attr not in ("command","callback"):
+            issues.add("dynamic-typer-decorator");continue
+        kw=kwargs(d)
+        if not check_settings(kw,decorator_settings) or len(d.args)>1 or (d.args and kw and "name" in kw):
+            issues.add("dynamic-typer-decorator")
+        kw=kw or {}
+        name=literal(d.args[0]) if len(d.args)==1 else literal(kw["name"]) if "name" in kw else f.name.lower().replace("_","-")
+        if not safe_name(name):
+            issues.add("invalid-typer-command-name");continue
+        app=apps[d.func.value.id]
+        rec=(name,f,kw)
+        if d.func.attr=="callback":
+            if app["callback"] is not None:issues.add("duplicate-typer-callback")
+            app["callback"]=rec
+        else:app["commands"].append(rec)
+    for call in mounts:
+        kw=kwargs(call)
+        parent=call.func.value.id
+        if parent not in apps or len(call.args)!=1 or not isinstance(call.args[0],ast.Name) or call.args[0].id not in apps or not check_settings(kw,{"name"}):
+            issues.add("dynamic-typer-mount");continue
+        name=literal(kw.get("name"))
+        if not safe_name(name):
+            issues.add("dynamic-typer-mount-name");continue
+        apps[parent]["mounts"].append((name,call.args[0].id))
+    scopes=[];reached=set()
+
+    def options(scope,f,group=False):
+        if f is None:return
+        if f.returns is not None and scalar(f.returns) is None and literal(f.returns) is not None:scope["issues"].add("unsupported-typer-return-annotation")
+        if f.args.posonlyargs or f.args.vararg or f.args.kwarg:scope["issues"].add("unsupported-typer-signature")
+        args=f.args.args; defaults=[None]*(len(args)-len(f.args.defaults))+list(f.args.defaults)
+        for arg,default in zip([*args,*f.args.kwonlyargs],[*defaults,*f.args.kw_defaults]):
+            annotation=arg.annotation;meta=None;annotated=False;kind=None
+            if isinstance(annotation,ast.Subscript) and framework_name(annotation.value,typing_aliases) in {"typing.Annotated","typing_extensions.Annotated"}:
+                if isinstance(annotation.slice,ast.Tuple) and len(annotation.slice.elts)==2:
+                    annotation,meta=annotation.slice.elts;annotated=True
+                else:
+                    scope["issues"].add("unsupported-typer-annotation");continue
+            if meta is not None and (is_call(default,"typer.Option") or is_call(default,"typer.Argument")):
+                scope["issues"].add("conflicting-typer-parameter");continue
+            if meta is None and (is_call(default,"typer.Option") or is_call(default,"typer.Argument")):
+                meta=default
+            if meta is not None:
+                if is_call(meta,"typer.Option"):kind="option"
+                elif is_call(meta,"typer.Argument"):kind="argument"
+                else:scope["issues"].add("unsupported-typer-annotation");continue
+            else:kind="argument" if default is None or literal(default) is Ellipsis else "option"
+            if framework_name(annotation,aliases)=="typer.Context":
+                if default is not None or meta is not None:scope["issues"].add("unsupported-typer-context-parameter")
+                # Context is injected by Typer, not parsed from argv.
+                continue
+            repeated=list_element(annotation)
+            type_name=repeated or scalar(annotation)
+            if type_name is None:
+                scope["issues"].add("unsupported-typer-parameter-type")
+            kw=kwargs(meta) if meta else {}
+            raw=list(meta.args) if meta else []
+            if meta and not annotated:
+                if raw:
+                    initial=literal(raw.pop(0))
+                    if initial is MISSING or not isinstance(initial,(str,int,float,bool,type(None),type(Ellipsis))) and not (repeated and isinstance(initial,list) and all(isinstance(v,(str,int,float)) for v in initial)):scope["issues"].add("dynamic-typer-default")
+                elif kw is None or "default" not in kw:
+                    scope["issues"].add("dynamic-typer-default")
+            elif default is not None and literal(default) is MISSING:
+                scope["issues"].add("dynamic-typer-default")
+            allowed={"help","show_default","hidden","metavar","show_choices","show_envvar","rich_help_panel","min","max","clamp","exists","file_okay","dir_okay","writable","readable","resolve_path","allow_dash","count","default"}
+            if kw is None or set(kw)-allowed or any(not isinstance(literal(v),(str,int,float,bool,type(None),type(Ellipsis))) for v in (kw or {}).values()):
+                scope["issues"].add("dynamic-typer-parameter-settings")
+            kw=kw or {}
+            if annotated and "default" in kw:scope["issues"].add("unsupported-annotated-default")
+            if kind=="argument":
+                if group or raw or "count" in kw or repeated:scope["issues"].add("unsupported-typer-positional")
+                scope["positional"]=True
+                continue
+            count=literal(kw["count"]) if "count" in kw else False
+            if type(count) is not bool or count and (type_name!="int" or repeated):scope["issues"].add("unsupported-typer-count")
+            if arg.annotation is None:scope["issues"].add("untyped-typer-option")
+            flags=[literal(x) for x in raw]
+            if not flags:
+                flag="--"+arg.arg.lower().replace("_","-")
+                flags=[flag+"/--no-"+flag[2:]] if type_name=="bool" else [flag]
+            if not all(isinstance(x,str) for x in flags):
+                scope["issues"].add("dynamic-typer-option-spelling");continue
+            line=meta.lineno if meta else arg.lineno
+            takes=None if type_name is None else not (type_name=="bool" or count is True)
+            pair=[x for x in flags if "/" in x]
+            if pair:
+                if len(flags)!=1 or len(pair[0].split("/"))!=2 or type_name!="bool":
+                    scope["issues"].add("unsupported-typer-switch-pair");continue
+                for flag in pair[0].split("/"):add_options(scope,[flag],False,line,"typer")
+            else:add_options(scope,flags,takes,line,"typer")
+    def make_scope(prefix, f, parent, settings, inherited_help, group=False):
+        line=f.lineno if f else apps[root]["call"].lineno
+        scope=new_scope(prefix,line,parent,help_flag=False,abbrev=False)
+        try:
+            names=context_names(settings.get("context_settings"),inherited_help)
+            enabled=default_bool(settings,"add_help_option",True)
+        except ValueError:
+            names=[];enabled=False;scope["issues"].add("dynamic-typer-context")
+        options(scope,f,group)
+        if enabled:
+            names=[n for n in names if n not in scope["options"]]
+            if names:add_options(scope,names,False,line,"typer-default-help")
+        # Child contexts inherit the actual configured list, not the
+        # filtered set of noncolliding default help options.
+        try:scope["typer_help_names"]=context_names(settings.get("context_settings"),inherited_help)
+        except ValueError:scope["typer_help_names"]=[]
+        if f and group and not inert_body(f):scope["issues"].add("active-typer-group-callback")
+        scopes.append(scope)
+        if parent:parent["children"].append(scope)
+        return scope
+    def visit(appname,prefix,parent=None,active=()):
+        if appname in active or appname in reached or len(scopes)>=MAX_SCOPES or len(active)>=8:
+            issues.add("ambiguous-or-cyclic-typer-mount");return
+        reached.add(appname);app=apps[appname];kw=app["kw"]
+        callback=app["callback"];commands=app["commands"];children=app["mounts"]
+        if not commands and not children:issues.add("empty-typer-app")
+        group=bool(parent or callback or children or len(commands)>1)
+        inherited=parent["typer_help_names"] if parent else ["--help"]
+        if not group and len(commands)==1:
+            _,f,settings=commands[0]
+            # Typer flattens the sole command, forwarding only the app's
+            # context settings when the command has none of its own.
+            inherited_settings={"context_settings":kw["context_settings"]} if "context_settings" in kw else {}
+            scope=make_scope(prefix,f,parent,inherited_settings|settings,inherited)
+        else:
+            f=callback[1] if callback else None
+            scope=make_scope(prefix,f,parent,kw|(callback[2] if callback else {}),inherited,True)
+            names=set()
+            for name,func,settings in commands:
+                if name in names or len(scopes)>=MAX_SCOPES:issues.add("duplicate-or-excess-typer-command");continue
+                names.add(name);make_scope(prefix+(name,),func,scope,settings,scope["typer_help_names"])
+            for name,child in children:
+                if name in names:issues.add("duplicate-typer-mount");continue
+                names.add(name);visit(child,prefix+(name,),scope,active+(appname,))
+        if parent is None:
+            completion=literal(kw["add_completion"]) if "add_completion" in kw else True
+            if completion is not False:
+                # The flags are declared by Typer, but shell detection may
+                # change their argument arity. Never invent a complete scope.
+                issues.add("typer-completion-arity-unresolved")
+                if completion is True:
+                    for flag in ("--install-completion","--show-completion"):add_options(scope,[flag],None,scope["line"],"typer-completion")
+    if single is not None:
+        if single.decorator_list:issues.add("decorated-typer-run-target")
+        make_scope((command,),single,None,{},["--help"])
+    elif root is not None:visit(root,(command,))
+    # Unattached registered apps may be unused, but are not part of this root.
+    if root is not None and set(apps)-reached:issues.add("unresolved-typer-app")
+    return scopes,issues,bool(scopes) and not issues and not any(s["issues"] for s in scopes)
+
+
 def display_scope(scope):
     return {"command":" ".join(scope["prefix"]),"aliases":list(scope["aliases"]),"line":scope["line"],
             "allow_abbrev":scope["allow_abbrev"],"is_parent":bool(scope["children"]),
@@ -598,20 +852,24 @@ def analyze(root):
                     raise ValueError("combined source limit")
                 total_bytes+=source["bytes"];modules[module]=(tree,source)
             tree,source=modules[module];row["source"]=source
-            matches=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==target[2]]
-            if len(matches)!=1:raise ValueError("missing or ambiguous entry function")
-            function=matches[0]
-            scopes,issues,eligible=extract_argparse(tree,function,command)
-            if scopes:
-                row["framework"]="argparse"
+            typer_result=extract_typer(tree,target[2],command)
+            if typer_result is not None:
+                scopes,issues,eligible=typer_result;row["framework"]="typer"
             else:
-                complete=export_click(tree,function,command)
-                if complete:
-                    scopes=complete;row["framework"]="click";issues=set();eligible=True
+                matches=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==target[2]]
+                if len(matches)!=1:raise ValueError("missing or ambiguous entry function")
+                function=matches[0]
+                scopes,issues,eligible=extract_argparse(tree,function,command)
+                if scopes:
+                    row["framework"]="argparse"
                 else:
-                    scopes,click_issues=extract_click(tree,function,command)
-                    if scopes:
-                        row["framework"]="click";issues=click_issues;eligible=False
+                    complete=export_click(tree,function,command)
+                    if complete:
+                        scopes=complete;row["framework"]="click";issues=set();eligible=True
+                    else:
+                        scopes,click_issues=extract_click(tree,function,command)
+                        if scopes:
+                            row["framework"]="click";issues=click_issues;eligible=False
             option_count=sum(len(s["options"]) for s in scopes)
             if total_options+option_count>MAX_TOTAL_OPTIONS or total_scopes+len(scopes)>MAX_TOTAL_SCOPES:
                 manifest_issues.append("source-discovery-limit")
