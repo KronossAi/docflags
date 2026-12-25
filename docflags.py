@@ -730,6 +730,9 @@ def main(argv=None):
     if argv[:1] == ["check"]:
         from docflags_config import check_main
         return check_main(argv[1:],main)
+    if argv[:1] == ["discover"]:
+        from docflags_discovery import main as discover_main
+        return discover_main(argv[1:])
     if argv[:1] == ["suggest-presets"]:
         from docflags_suggest import main as suggest_main
         return suggest_main(argv[1:])
@@ -766,7 +769,7 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset, preset_inventory
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
+        description=__doc__, epilog="Setup: docflags discover --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")

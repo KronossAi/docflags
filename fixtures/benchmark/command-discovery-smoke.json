@@ -1,0 +1,55 @@
+{
+  "definition": "Two fixed public source checkouts analyzed by docflags discover, with no example execution or installation. A purposive smoke test, not a coverage or accuracy benchmark. Reproduce from the exact commits using docflags discover --root CHECKOUT --format json.",
+  "repositories": [
+    {
+      "commit": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "documents_read": 22,
+      "partial": false,
+      "project_declarations": [
+        {
+          "file": "Cargo.toml",
+          "kind": "project-cli",
+          "name": "rg"
+        }
+      ],
+      "records": 104,
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "status_counts": {
+        "known-executable-unmatched": 1,
+        "known-prefix-version-unresolved": 1,
+        "project-cli": 51,
+        "uncovered-executable": 14
+      }
+    },
+    {
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "documents_read": 33,
+      "partial": false,
+      "project_declarations": [
+        {
+          "file": "pyproject.toml",
+          "kind": "project-cli",
+          "name": "black"
+        },
+        {
+          "file": "pyproject.toml",
+          "kind": "project-cli",
+          "name": "blackd"
+        },
+        {
+          "file": "pyproject.toml",
+          "kind": "project-cli",
+          "name": "blackd-format"
+        }
+      ],
+      "records": 75,
+      "repo": "https://github.com/psf/black",
+      "status_counts": {
+        "known-executable-unmatched": 2,
+        "known-prefix-version-unresolved": 11,
+        "project-cli": 29,
+        "uncovered-executable": 10
+      }
+    }
+  ]
+}

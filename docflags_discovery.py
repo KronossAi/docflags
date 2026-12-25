@@ -1,0 +1,369 @@
+"""Read-only discovery of documented executables and project CLI declarations.
+
+The inventory is not a validity check: never execute examples, import project
+Python modules, run package scripts, invoke help, or infer arbitrary arguments
+as subcommands. Exact catalog versions are suggested from literal metadata.
+"""
+import argparse
+from collections import Counter, defaultdict
+from fnmatch import fnmatchcase
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+from docflags_documents import FORMAT_EXTENSIONS, format_for_path
+from docflags_io import read_text, safe_path_text, workspace_path
+from docflags_onboarding import IGNORED, MARKDOWN, merge_presets
+from docflags_presets import PRESETS, load_preset
+from docflags_suggest import decode_json, scan as suggest
+
+SCHEMA = "docflags-command-discovery/v1"
+DEFINITION = ("Observed names are literal executable candidates in supported documentation blocks. "
+              "Declared project scripts and entrypoints are metadata, not proof they are installed or executable. "
+              "Catalog matches identify a known prefix, not command or flag validity. "
+              "Unknown positional words and option values are never reported as subcommands. "
+              "No project code, examples, help commands, installations or network requests run.")
+MAX_FILES = 1000
+MAX_ENTRIES = 30000
+MAX_FILE_BYTES = 2 * 1024 * 1024
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_RECORDS = 100000
+MAX_ROWS = 1000
+MAX_DECLARATIONS = 256
+MAX_SAMPLES = 3
+NAME = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}\Z")
+# Reject common credential-like literal executable tokens and long opaque
+# hexadecimal identifiers; never include command arguments or script bodies.
+OPAQUE_NAME = re.compile(r"(?:[a-fA-F0-9]{24,}|(?:sk|ghp|gho|ghu|ghs|ghr|xox[baprs])[-_].+|AKIA[A-Z0-9]{16})\Z")
+SCRIPT = re.compile(r"[A-Za-z][A-Za-z0-9._:-]{0,63}\Z")
+RUNNERS = {"npm", "pnpm", "yarn"}
+MANIFESTS = ("package.json", "pyproject.toml", "Cargo.toml", "setup.cfg")
+
+
+def safe_name(name, *, script=False):
+    return isinstance(name,str) and bool((SCRIPT if script else NAME).fullmatch(name)) and not OPAQUE_NAME.fullmatch(name)
+
+
+def _manifest(root, name):
+    path=root/name
+    if path.is_symlink():
+        raise ValueError("symbolic link")
+    if not path.exists():
+        return None
+    return read_text(workspace_path(root,path,file=True), 256*1024)
+
+
+def project_declarations(root):
+    """Report only validated names and fixed declaration kinds, never targets."""
+    declarations=set()
+    sources=[]
+    def add(name,kind,file,script=False):
+        if safe_name(name,script=script):
+            if len(declarations)>=MAX_DECLARATIONS and (name,kind,file) not in declarations:
+                raise ValueError("declaration limit")
+            declarations.add((name,kind,file))
+    for file in MANIFESTS:
+        # A malformed or excessive manifest must not leak a partial inventory.
+        previous=declarations.copy()
+        try:
+            text=_manifest(root,file)
+            if text is None:
+                continue
+            if file=="package.json":
+                value=decode_json(text)
+                scripts=value.get("scripts")
+                if isinstance(scripts,dict):
+                    for name,body in scripts.items():
+                        if isinstance(body,str):add(name,"package-script",file,True)
+                bins=value.get("bin")
+                if isinstance(bins,dict):
+                    for name,target in bins.items():
+                        if isinstance(target,str) and target: add(name,"project-cli",file)
+                elif isinstance(bins,str) and bins:
+                    name=value.get("name")
+                    if isinstance(name,str):add(name.rsplit("/",1)[-1],"project-cli",file)
+            elif file=="setup.cfg":
+                import configparser
+                parser=configparser.ConfigParser(interpolation=None,strict=True)
+                parser.optionxform=str
+                parser.read_string(text)
+                entries=parser.get("options.entry_points","console_scripts",fallback="")
+                for line in entries.splitlines():
+                    name,sep,target=line.partition("=")
+                    if sep and target.strip():add(name.strip(),"project-cli",file)
+            else:
+                try:
+                    import tomllib
+                except ImportError:
+                    # Python 3.10 is still supported; avoid installing/importing
+                    # anything from the repository to parse TOML.
+                    sources.append({"file":file,"status":"toml-reader-unavailable"})
+                    continue
+                value=tomllib.loads(text)
+                if file=="pyproject.toml":
+                    project=value.get("project")
+                    if isinstance(project,dict) and isinstance(project.get("scripts"),dict):
+                        for name,target in project["scripts"].items():
+                            if isinstance(target,str) and target:add(name,"project-cli",file)
+                else:
+                    bins=value.get("bin")
+                    if isinstance(bins,list):
+                        for entry in bins:
+                            if isinstance(entry,dict):add(entry.get("name"),"project-cli",file)
+                    package=value.get("package")
+                    main=root/"src"/"main.rs"
+                    if (isinstance(package,dict) and package.get("autobins",True) is True
+                            and not (root/"src").is_symlink() and not main.is_symlink() and main.is_file()):
+                        workspace_path(root,main,file=True)
+                        add(package.get("name"),"project-cli",file)
+            sources.append({"file":file,"status":"read","declarations":len(declarations-previous)})
+        except (ValueError,OSError,RuntimeError,TypeError,KeyError,RecursionError):
+            declarations=previous
+            sources.append({"file":file,"status":"skipped-invalid-or-unreadable"})
+        except Exception as exc:
+            # configparser errors are not ValueError subclasses. Suppress only
+            # that parser's expected error family, never disclose source values.
+            import configparser
+            if not isinstance(exc,configparser.Error):
+                raise
+            declarations=previous
+            sources.append({"file":file,"status":"skipped-invalid-or-unreadable"})
+    return [{"name":n,"kind":k,"file":f} for n,k,f in sorted(declarations)],sources
+
+
+def select_presets(version_report, explicit):
+    """Use only exact declared/configured versions, never newest-by-default."""
+    if explicit:
+        return list(dict.fromkeys(explicit)),[]
+    groups=defaultdict(set)
+    for name in version_report["suggested_presets"]+version_report["configured_presets"]:
+        groups[name.rsplit("-",1)[0]].add(name)
+    blocked={row["family"] for row in version_report["tools"]
+             if row["status"]=="conflicting-versions" or row.get("configured_version_mismatch")}
+    selected=[]
+    for family,names in sorted(groups.items()):
+        if family in blocked or len(names)!=1:
+            blocked.add(family)
+            continue
+        selected.append(next(iter(names)))
+    return selected,sorted(blocked)
+
+
+def catalog_index():
+    """Index literal prefixes, not option arities from unselected versions."""
+    prefixes=defaultdict(set)
+    lengths=defaultdict(set)
+    roots=defaultdict(set)
+    for preset,doc in PRESETS.items():
+        for command in doc["commands"]:
+            key=tuple(command.split())
+            prefixes[key].add(preset)
+            lengths[key[0]].add(len(key))
+            roots[key[0]].add(preset)
+    return prefixes,{root:sorted(ns,reverse=True) for root,ns in lengths.items()},roots
+
+
+def local_file(root, token):
+    """Recognize only bounded explicit ./ paths that exist inside the root."""
+    if not isinstance(token,str) or not token.startswith("./"):
+        return False
+    parts=token[2:].split("/")
+    if not 1<=len(parts)<=4 or not all(safe_name(x) for x in parts):
+        return False
+    candidate=root
+    try:
+        for part in parts:
+            candidate=candidate/part
+            if candidate.is_symlink():return False
+        return candidate.is_file() and workspace_path(root,candidate,file=True).is_relative_to(root)
+    except (OSError,ValueError,RuntimeError):
+        return False
+
+
+def documents(root, exclusions, counts):
+    """Bound traversal and skip symlink files/directories and hidden directories."""
+    extensions=MARKDOWN|set().union(*FORMAT_EXTENSIONS.values())
+    stack=[root]
+    while stack:
+        folder=stack.pop()
+        try:
+            with os.scandir(folder) as iterator:
+                entries=[]
+                for entry in iterator:
+                    counts["visited_entries"]+=1
+                    if counts["visited_entries"]>MAX_ENTRIES:
+                        counts["traversal_limit"]=1
+                        return
+                    entries.append(entry)
+            for entry in sorted(entries,key=lambda e:e.name,reverse=True):
+                path=Path(entry.path)
+                relative=path.relative_to(root).as_posix()
+                if any(fnmatchcase(relative,x) or ("/" not in x and fnmatchcase(entry.name,x)) for x in exclusions):
+                    continue
+                try:
+                    if entry.is_symlink():
+                        counts["skipped_symlinks"]+=1
+                        continue
+                    if entry.is_dir(follow_symlinks=False):
+                        if entry.name not in IGNORED and not entry.name.startswith("."):
+                            stack.append(path)
+                    elif entry.is_file(follow_symlinks=False) and path.suffix.casefold() in extensions and not entry.name.startswith("."):
+                        safe_path_text(relative)
+                        yield path
+                except (OSError,ValueError):
+                    counts["skipped_unreadable"]+=1
+        except OSError:
+            counts["skipped_unreadable"]+=1
+
+
+def discover(root, *, presets=(), exclusions=()):
+    from docflags import command_records, compile_scan
+    root=Path(root)
+    if root.is_symlink():
+        raise ValueError("root must not be a symlink")
+    root=root.resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("root must be a directory")
+    if len(presets)>32 or len(exclusions)>128:
+        raise ValueError("too many selections")
+    version_report=suggest(root)
+    selected,blocked=select_presets(version_report,presets)
+    specs=merge_presets(selected,load_preset)
+    plan=compile_scan(specs,"structured")
+    prefixes,lengths,roots=catalog_index()
+    selected_set=set(selected)
+    local_files={}
+    declarations,sources=project_declarations(root)
+    local={x["name"] for x in declarations if x["kind"]=="project-cli"}
+    scripts={x["name"] for x in declarations if x["kind"]=="package-script"}
+    counts=Counter()
+    rows={}
+    status_counts=Counter()
+    ignored=Counter()
+    for path in documents(root,exclusions,counts):
+        if counts["documents_read"]>=MAX_FILES:
+            counts["file_limit"]=1
+            break
+        try:
+            real=workspace_path(root,path,file=True)
+            size=real.stat().st_size
+            if size>MAX_FILE_BYTES:
+                counts["skipped_oversized"]+=1
+                continue
+            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:
+                counts["byte_limit"]=1
+                break
+            text=read_text(real,MAX_FILE_BYTES)
+            if path.is_symlink():
+                counts["skipped_symlinks"]+=1
+                continue
+            actual=len(text.encode("utf-8"))
+            if counts["bytes_read"]+actual>MAX_TOTAL_BYTES:
+                counts["byte_limit"]=1
+                break
+            counts["bytes_read"]+=actual
+            counts["documents_read"]+=1
+            relative=real.relative_to(root).as_posix()
+            for line,words,key,reason in command_records(text,specs,shell_mode="structured",
+                    document_format=format_for_path(real),scan_plan=plan,prompted_fences=True,with_diagnostics=True):
+                if counts["records"]>=MAX_RECORDS:
+                    counts["record_limit"]=1
+                    break
+                counts["records"]+=1
+                if not words:
+                    ignored[reason or "nonliteral-executable"]+=1
+                    continue
+                exe=str(words[0])
+                if not safe_name(exe):
+                    if exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
+                        if exe not in local_files:local_files[exe]=local_file(root,exe)
+                    if not local_files.get(exe,False):
+                        ignored[reason or "nonliteral-executable"]+=1
+                        continue
+                # Only expose a script argument if it exactly matches a
+                # manifest-declared name in an explicit runner invocation.
+                if exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
+                    name=f"{exe} {words[1]} {words[2]}"
+                    status="project-script"
+                    available=[]
+                elif exe in local:
+                    name=exe;status="project-cli"
+                    available=[]
+                elif local_files.get(exe,False):
+                    name=exe;status="project-local-file"
+                    available=[]
+                elif key is not None:
+                    name=" ".join(key);status="selected-catalog-prefix"
+                    available=[specs.owners[key]]
+                else:
+                    # Exact known literal prefixes are safe to expose. A
+                    # singleton root is not proof of a nested command.
+                    match=next((tuple(words[:n]) for n in lengths.get(exe,())
+                                if n<=len(words) and tuple(words[:n]) in prefixes),None)
+                    if match and len(match)>1:
+                        name=" ".join(match)
+                        available=sorted(prefixes[match])
+                        status=("known-prefix-other-catalog" if roots[exe]&selected_set and not prefixes[match]&selected_set
+                                else "known-prefix-version-unresolved")
+                    elif exe in lengths:
+                        name=exe
+                        available=sorted(roots[exe])
+                        status="uncovered-in-selected-catalog" if roots[exe]&selected_set else "known-executable-unmatched"
+                    else:
+                        name=exe;status="uncovered-executable"
+                        available=[]
+                status_counts[status]+=1
+                group=(name,status,tuple(available))
+                if group not in rows:
+                    if len(rows)>=MAX_ROWS:
+                        counts["unlisted_records"]+=1
+                        continue
+                    rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
+                row=rows[group];row["occurrences"]+=1
+                location={"file":relative,"line":line}
+                if len(row["locations"])<MAX_SAMPLES and location not in row["locations"]:
+                    row["locations"].append(location)
+            if counts["record_limit"]:
+                break
+        except (OSError,ValueError,RuntimeError):
+            counts["skipped_unreadable"]+=1
+    partial=any(counts[x] for x in ("traversal_limit","file_limit","byte_limit","record_limit","unlisted_records",
+                                   "skipped_unreadable","skipped_oversized"))
+    partial = partial or any(row["status"]!="read" for row in sources+version_report["sources"])
+    return {"schema":SCHEMA,"definition":DEFINITION,"partial":partial,
+            "selected_presets":selected,"blocked_families":blocked,"version_suggestions":version_report,
+            "project_declarations":declarations,"manifest_sources":sources,
+            "summary":dict(sorted(counts.items())),"status_counts":dict(sorted(status_counts.items())),
+            "ignored_reasons":dict(sorted(ignored.items())),
+            "commands":sorted(rows.values(),key=lambda x:(-x["occurrences"],x["name"],x["status"]))}
+
+
+def main(argv):
+    parser=argparse.ArgumentParser(prog="docflags discover",description=DEFINITION)
+    parser.add_argument("--root",type=Path,default=Path("."))
+    parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
+    parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
+    parser.add_argument("--format",choices=("text","json"),default="text")
+    args=parser.parse_args(argv)
+    try:
+        report=discover(args.root,presets=args.preset,exclusions=args.exclude)
+    except (OSError,ValueError,RuntimeError):
+        print("docflags discover: invalid root or overlapping catalog selection",file=sys.stderr)
+        return 2
+    if args.format=="json":
+        print(json.dumps(report,indent=2))
+    else:
+        print(DEFINITION)
+        print("Selected catalogs: "+(", ".join(report["selected_presets"]) or "none"))
+        for row in report["commands"]:
+            print(f"{row['occurrences']:>5}  {row['name']}  [{row['status']}]"
+                  + (" — "+", ".join(row["catalogs"]) if row["catalogs"] else ""))
+        print("Project declarations:")
+        for row in report["project_declarations"]:
+            print(f"  {row['name']} [{row['kind']}, {row['file']}]")
+        print(f"Documents read: {report['summary'].get('documents_read',0)}; records: {report['summary'].get('records',0)}")
+        if report["partial"]:
+            print("Partial inventory: inspect skipped inputs and limits in JSON output.")
+    return 0

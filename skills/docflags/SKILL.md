@@ -31,6 +31,8 @@ authorization.
    docflags --list-presets --summary-only --format json
    ```
 
+   For an authorized whole-repository inventory, `docflags discover --root . --format json` can identify literal documented executables, known prefixes, project entrypoints, declared scripts and uncovered scopes without executing code. Do not treat discovery as validation or automatically broaden a narrower user-approved scope.
+
    In a local checkout, `docflags suggest-presets --root . --format json` can
    report exact version declarations and catalog candidates. Treat these as
    advisory: a project build-tool version may differ from the documented CLI,
