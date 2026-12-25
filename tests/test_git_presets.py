@@ -42,7 +42,7 @@ class GitPresetTests(unittest.TestCase):
     def test_root_scope_and_unsupported_commands(self):
         sample = fenced('git -C repo -c core.quotepath=false status --short',
                         'git --no-pager -C repo branch --not-a-docflags-option-xyz',
-                        'git stash list --unknown', 'git log --unknown',
+                        'git stash list --unknown', 'git reflog show --unknown',
                         'git clone --git-dir=wrong example')
         rows, n = source_lint(sample, self.specs, shell_mode='structured')
         self.assertEqual(n,3)

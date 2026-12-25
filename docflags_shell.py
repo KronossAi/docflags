@@ -156,6 +156,25 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             used_literal = True
             i = match.end()
             continue
+        # Literal Git revision suffixes are not shell expansions: HEAD~1,
+        # HEAD^{tree}, and HEAD@{1} are ordinary arguments. Admit only these
+        # narrow shapes inside an already identified Git command. Home-directory
+        # tilde expansion, brace lists/ranges and other globbing remain rejected.
+        if char in "~{" and word and len(word) <= 512 and not assignment and words:
+            prefix = _unwrap(words)
+            left = "".join(word)
+            if prefix and prefix[0] == "git" and re.fullmatch(r"[A-Za-z0-9_@][A-Za-z0-9_./@^~{}-]*", left):
+                if char == "~" and (not following or following.isascii() and following.isdigit() or following in " \t;|&^~."):
+                    word.append(char)
+                    i += 1
+                    continue
+                if char == "{" and left.endswith(("^", "@")):
+                    pattern = r"\{(?:commit|tree|blob|tag|object)?\}" if left.endswith("^") else r"\{(?:-?[0-9]+|upstream|u|push)\}"
+                    match = re.match(pattern, line[i:])
+                    if match:
+                        word.append(match[0])
+                        i += len(match[0])
+                        continue
         if char in "`$<>(){}*?[]~":
             return reject("unresolved-expansion" if char in "`$" else "unsupported-glob-or-tilde-marker" if char in "*?[]~" else "unsupported-shell-operator")
         if char in ";|&":
@@ -258,11 +277,12 @@ def continues(line):
         i+=1
     return False
 
-def short_cluster(token, flags):
+def short_cluster(token, flags, optional_attached=()):
     """Return whether a known short cluster consumes the next word, or None.
 
     Stop at the first value-taking alias: any remaining letters are its
-    attached value. Unknown aliases before that boundary are not guessed.
+    attached value. Optional-attached aliases also end a cluster without
+    consuming another word. Unknown aliases before that boundary are not guessed.
     """
     if len(token) < 3 or token.startswith("--"):
         return None
@@ -272,6 +292,8 @@ def short_cluster(token, flags):
         spec = flags.get("-" + letter)
         if spec is None:
             return None
+        if "-" + letter in optional_attached:
+            return False  # optional value, attached only, ends the cluster
         if spec[1]:
             return index == len(token)
     return False

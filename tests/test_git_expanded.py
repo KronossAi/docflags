@@ -17,9 +17,9 @@ class GitExpandedTests(unittest.TestCase):
         cls.git=load_preset('git-2.56.1')
 
     def test_inventory_and_independent_declarations(self):
-        self.assertEqual(len(self.git),152)
+        self.assertEqual(len(self.git),155)
         self.assertEqual(len(GIT_EXPANDED['commands']),113)
-        self.assertEqual(sum(map(len,self.git.values())),3178)
+        self.assertEqual(sum(map(len,self.git.values())),3970)
         for command, item in self.proof['commands'].items():
             flags=self.git[tuple(command.split())]
             self.assertEqual(len(flags),item['option_spellings'])
@@ -27,7 +27,7 @@ class GitExpandedTests(unittest.TestCase):
                 for name,spec in decl['spellings'].items():
                     self.assertEqual(flags[name],tuple(spec),(command,name))
         self.assertEqual(self.git[('git','remote','rm')],self.git[('git','remote','remove')])
-        for command in ('git log','git diff','git stash list','git stash show','git update-index','git reflog show','git bisect start','git backfill'):
+        for command in ('git stash list','git stash show','git update-index','git reflog show','git bisect start','git backfill'):
             self.assertNotIn(tuple(command.split()),self.git)
         self.assertEqual(self.git[('git','cat-file')]['--path'],('--path',True))
         self.assertEqual(self.git[('git','cat-file')]['--batch'],('--batch',False))
@@ -57,7 +57,7 @@ class GitExpandedTests(unittest.TestCase):
                    'git merge-tree --write-tree branch1 branch2 --payload',
                    'git stash save --keep-index sample',
                    'git sparse-checkout add --skip-checks path',
-                   'git log --oneline --not-real')
+                   'git reflog show --oneline --not-real')
         findings,count=source_lint(doc,self.git,shell_mode='structured')
         self.assertEqual(count,15)
         self.assertEqual([(x['line'],x['flag']) for x in findings],[(4,'--not-real'),(5,'--ref'),(6,'--verbose'),(10,'--not-real'),(11,'--not-real')])

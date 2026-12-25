@@ -49,6 +49,7 @@ PAYLOAD_BOUNDARIES = {
     ("yarn","workspaces","foreach"), ("yarn","config"),
 }
 from docflags_git_expanded_presets import GIT_EXPANDED_PAYLOAD
+from docflags_git_revision_presets import GIT_REVISION_NO_INDEX, GIT_REVISION_SHORT_OPTIONAL
 PAYLOAD_BOUNDARIES.update(tuple(name.split()) for name in GIT_EXPANDED_PAYLOAD)
 
 
@@ -486,6 +487,24 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         if key is None:
             continue
         flags = specs[key]
+        git_revision = owners.get(key) == "git-2.56.1" and key in {
+            ("git","log"), ("git","show"), ("git","diff")}
+        git_no_index = False
+        if git_revision and key == ("git","diff") and shell_mode != "usage":
+            # Git chooses the no-index parser only when the literal switch
+            # precedes its first non-option word (builtin/diff.c).
+            for initial in tokens[len(key):]:
+                if initial == "--" or not initial.startswith("-"):
+                    break
+                if initial == "--no-index":
+                    git_no_index = True
+                    break
+            if git_no_index:
+                flags = {name:flags[name] for name in GIT_REVISION_NO_INDEX if name in flags}
+            else:
+                # Normal git diff does not dispatch internal --help-all.
+                flags = {name:spec for name,spec in flags.items() if name != "--help-all"}
+        optional_shorts = GIT_REVISION_SHORT_OPTIONAL if git_revision else ()
         go_flags = owners.get(key, "").startswith("go-")
         npm_flags = owners.get(key, "").startswith("npm-")
         pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
@@ -501,7 +520,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             findings.append({"line": lineno, "command": " ".join(key),
                              "flag": name, "suggestion": None, "kind": kind, **location})
         for token in args:
-            if token == "--":
+            if token == "--" or (git_revision and shell_mode != "usage" and token == "--end-of-options"):
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
@@ -517,6 +536,9 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             if OPAQUE in name:
                 status = "opaque-argument"
                 break
+            if git_revision and not git_no_index and re.fullmatch(r"-[0-9]+",token):
+                # Git revision parser accepts -<count> as shorthand for -n.
+                continue
             if name in flags:
                 if shell_mode != "usage" and flags[name][1] and not sep:
                     value = next(args, None)
@@ -551,7 +573,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     continue
                 break
             elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
-                    and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags) is not None)))):
+                    and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags, optional_shorts) is not None)))):
                 positive = name.removeprefix("--no-")
                 case_matches=[f for f in flags if f.casefold()==name.casefold()]
                 if len(case_matches)==1:
@@ -582,7 +604,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 break
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
-                consume = short_cluster(token, flags) if shell_mode == "structured" and not go_flags else None
+                consume = short_cluster(token, flags, optional_shorts) if shell_mode == "structured" and not go_flags else None
                 if consume is None:
                     # In strict mode only a literal single alphabetic short
                     # spelling is certain enough to report. Negative numbers,

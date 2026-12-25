@@ -67,14 +67,14 @@ Docker CLI 27.5.1 supplements its original generated-reference capture with [tag
 
 | Preset | Exact command prefixes | Evidence |
 | --- | ---: | --- |
-| Git 2.56.1 | 152 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
+| Git 2.56.1 | 155 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
 | AWS CLI v1 1.46.3 | 1,807 | [Registered argparse actions](aws-provenance.json), official SHA-verified PyPI wheel, 13 API services and nine high-level `aws s3` commands. |
 | ansible-core 2.21.7 | 34 | [Registered argparse actions](ansible-provenance.json), official SHA-verified PyPI wheel, nine CLI executables including explicit Galaxy/Config/Vault subcommands. |
 | pnpm 11.25.0 | 43 | [Registered nopt options and aliases](pnpm-provenance.json), official SHA-verified npm tarball. |
 
 Regenerate these factual catalogs using the developer-only `tools/capture_*_catalog.py` scripts. Use trusted versions, isolated HOME, no credentials and no network at capture time. The AWS and Ansible tools construct argument parsers only; the pnpm tool replaces the entrypoint in a disposable copy so that it initializes metadata without executing handlers. The Git tool calls help only in a temporary empty repository. The public README [smoke sample](coverage-expansion-smoke.json) is deliberately small and chosen to exercise related tools; it is not representative of the internet or a correctness benchmark for version-unspecified documents.
 
-The Git inventory excludes commands whose full flags depend on secondary revision parsers (e.g. `git log`/`diff`/`show`) and does not infer aliases from Git configuration. AWS support is explicitly **v1 only**, with registered operations for the listed services, not v2 or every AWS service. Some nonstandard AWS operations are intentionally skipped. Ansible checks CLI flags, not playbook YAML or modules. pnpm checks the registered options for explicitly selected prefixes, including the combined `install`/`add` registration scope; custom scripts, arbitrary config keys, version switches, values, runtime behavior and mode-specific option combinations are outside scope. Child executable/script flags are not interpreted as pnpm flags. For these parsers, abbreviated long-option prefixes conservatively stop ordinary invocation checking, rather than invent a resolution or arity. Prefix matching is not a guarantee of accepted values, unambiguous abbreviations, or successful execution.
+The original Git inventory excluded secondary revision and diff parsers; log/show/diff now have separate verified parser evidence. Aliases from Git configuration are not inferred. AWS support is explicitly **v1 only**, with registered operations for the listed services, not v2 or every AWS service. Some nonstandard AWS operations are intentionally skipped. Ansible checks CLI flags, not playbook YAML or modules. pnpm checks the registered options for explicitly selected prefixes, including the combined `install`/`add` registration scope; custom scripts, arbitrary config keys, version switches, values, runtime behavior and mode-specific option combinations are outside scope. Child executable/script flags are not interpreted as pnpm flags. For these parsers, abbreviated long-option prefixes conservatively stop ordinary invocation checking, rather than invent a resolution or arity. Prefix matching is not a guarantee of accepted values, unambiguous abbreviations, or successful execution.
 
 
 ### Additional cloud and language ecosystems
@@ -227,9 +227,39 @@ from leaf options, as are shared commit-graph/multi-pack-index options.
 For bundle commands, `ls-remote` and `merge-tree`, the first positional
 ends the local parser; subsequent arguments are not claimed checked.
 
-`git log`, `show`, `diff`, `reflog show`, `stash list/show`, `backfill` and
-other secondary revision/diff dispatchers require additional parser evidence.
+`git log`, `show` and `diff` have since received the additional parser evidence below. `reflog show`, `stash list/show`, `backfill` and other secondary dispatchers remain outside the checked scope.
 `update-index` uses a custom multi-token `--cacheinfo` callback, and bisect
 uses custom parsers; they remain excluded. Legacy config syntax, arbitrary
 command forwarding, unregistered aliases, and runtime validity of values
 are not inferred. No documented example or command handler is executed.
+
+### Git log, show and diff secondary parsers
+
+[Revision/diff provenance](git-revision-provenance.json) and
+`tools/capture_git_revision_catalog.py` pin the same exact Git 2.56.1 source
+commit and previously captured binary SHA-256. `git diff --no-index --help-all`
+exposes the shared `add_diff_options` table from `diff.c`, including nested
+optional metavars and explicit negations. `git log --help-all` and
+`git show --help-all` attest their local parser. The manual option names and
+separate/attached arities are extracted from `handle_revision_opt`,
+`handle_revision_pseudo_opt`, `setup_revisions` and `diff_merges_parse_opts`;
+ordinary diff dispatch options come from `builtin/diff.c`. The source-gated
+`--exclude-promisor-objects` is not present for these commands.
+
+The three explicit prefixes contribute 267, 267 and 258 option spellings
+respectively (792 additional spellings; total Git inventory 155 entries,
+3,970 per-entry spellings). The exact registered diff subset is used when
+explicit `--no-index` occurs before the first non-option word; implicit
+filesystem no-index mode is not inferred. `git diff --help-all` is checked
+only in the explicit no-index mode. Bare `-<digits>` and attached optional
+short values (`-U3`, `-M90%`, etc.) are recognized only for these preset
+commands. `--end-of-options` ends ordinary invocation scanning. Literal
+Git revision suffixes such as `HEAD~1`, `HEAD^{tree}` and `HEAD@{1}` are
+accepted by the structured shell lexer only in a recognized Git command;
+`~/…`, brace lists, variable expressions and globbing remain rejected.
+
+Fixed read-only parser probes use a disposable two-commit repository with
+no credentials, signing, hooks or external helpers. For example, the pinned
+binary accepts `--max-count-oldest=1` but not the detached form, so the
+catalog does not consume a separate word for it. Flag combinations,
+values, repository state and implicit no-index mode are not validated.
