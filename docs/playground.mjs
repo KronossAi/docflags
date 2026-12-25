@@ -179,6 +179,7 @@ const SAMPLES={
  'pip-26.3':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
  'terraform-1.11.4':['terraform -chdir=infra plan -var-fiel settings.tfvars','terraform -chdir=infra plan -var-file=settings.tfvars'],
  'compose-2.39.4':['docker compose up --file compose.yml','docker compose -f compose.yml up -d'],
+ 'buildx-0.20.1':['docker buildx build --platforms linux/amd64 .','docker buildx build --platform linux/amd64 .'],
  'git-2.56.1':["git clone --depth-typo 1 sample", "git clone --depth 1 sample"],
  'awscli-1.46.3':["aws s3 cp data s3://sample --dry-run", "aws s3 cp data s3://sample --dryrun"],
  'awscli-2.44.8':["aws s3 cp data s3://sample --dry-run", "aws s3 cp data s3://sample --dryrun"],
@@ -207,6 +208,7 @@ const USAGE_SAMPLES={
  'pip-26.3':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
  'terraform-1.11.4':['terraform plan [--var-fiel settings]','terraform plan [--var-file settings]'],
  'compose-2.39.4':['docker compose up [--file compose]','docker compose up [--detach]'],
+ 'buildx-0.20.1':['docker buildx build [--platforms PLATFORM]','docker buildx build [--platform PLATFORM]'],
  'git-2.56.1':["git clone [--depth-typo N] [URL]", "git clone [--depth N] [URL]"],
  'awscli-1.46.3':["aws s3 cp [--dry-run]", "aws s3 cp [--dryrun]"],
  'awscli-2.44.8':["aws s3 cp [--dry-run]", "aws s3 cp [--dryrun]"],
@@ -220,7 +222,7 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
-const CANDIDATE_PRESETS=new Set(["git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
+const CANDIDATE_PRESETS=new Set(["buildx-0.20.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
  '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb'

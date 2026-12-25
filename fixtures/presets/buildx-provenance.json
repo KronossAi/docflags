@@ -1,0 +1,534 @@
+{
+  "binary_sha256": "8c38f60308a895fa570f1410e453c5de11aafd65a99fa99965d96d24b6225a78",
+  "callable_parents": [
+    "history inspect"
+  ],
+  "canonical_leaves": [
+    "bake",
+    "build",
+    "create",
+    "dial-stdio",
+    "du",
+    "history inspect attachment",
+    "history logs",
+    "history ls",
+    "history open",
+    "history rm",
+    "imagetools create",
+    "imagetools inspect",
+    "inspect",
+    "ls",
+    "prune",
+    "rm",
+    "stop",
+    "use",
+    "version"
+  ],
+  "checksum_url": "https://github.com/docker/buildx/releases/download/v0.20.1/checksums.txt",
+  "commands": {
+    "bake": {
+      "declarations": [
+        "--allow stringArray",
+        "--call string",
+        "--check",
+        "-f, --file stringArray",
+        "-h, --help",
+        "--list string",
+        "--load",
+        "--metadata-file string",
+        "--no-cache",
+        "--print",
+        "--progress string",
+        "--provenance string",
+        "--pull",
+        "--push",
+        "--sbom string",
+        "--set stringArray",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "58c2a43ddfe6687caee2bf6c39bce09d284021c7c4e263d1d9a41a7aecf36640",
+      "hidden": {
+        "--list-targets": [
+          "--list-targets",
+          false,
+          "false"
+        ],
+        "--list-variables": [
+          "--list-variables",
+          false,
+          "false"
+        ]
+      },
+      "option_spellings": 23,
+      "paths": [
+        "docker buildx bake",
+        "docker buildx f"
+      ]
+    },
+    "build": {
+      "declarations": [
+        "--add-host strings",
+        "--allow strings",
+        "--annotation stringArray",
+        "--attest stringArray",
+        "--build-arg stringArray",
+        "--build-context stringArray",
+        "--cache-from stringArray",
+        "--cache-to stringArray",
+        "--call string",
+        "--cgroup-parent string",
+        "--check",
+        "-f, --file string",
+        "-h, --help",
+        "--iidfile string",
+        "--label stringArray",
+        "--load",
+        "--metadata-file string",
+        "--network string",
+        "--no-cache",
+        "--no-cache-filter stringArray",
+        "-o, --output stringArray",
+        "--platform stringArray",
+        "--progress string",
+        "--provenance string",
+        "--pull",
+        "--push",
+        "-q, --quiet",
+        "--sbom string",
+        "--secret stringArray",
+        "--shm-size bytes",
+        "--ssh stringArray",
+        "-t, --tag stringArray",
+        "--target string",
+        "--ulimit ulimit",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "24364ec35e2ca7956016f0216c9760bfe581de289a079ca0f0d23608994e01ea",
+      "hidden": {
+        "--compress": [
+          "--compress",
+          false,
+          "false"
+        ],
+        "--cpu-period": [
+          "--cpu-period",
+          true,
+          "100000"
+        ],
+        "--cpu-quota": [
+          "--cpu-quota",
+          true,
+          "100000"
+        ],
+        "--cpu-shares": [
+          "--cpu-shares",
+          true,
+          "1024"
+        ],
+        "--cpuset-cpus": [
+          "--cpuset-cpus",
+          true,
+          "0"
+        ],
+        "--cpuset-mems": [
+          "--cpuset-mems",
+          true,
+          "0"
+        ],
+        "--force-rm": [
+          "--force-rm",
+          false,
+          "false"
+        ],
+        "--isolation": [
+          "--isolation",
+          true,
+          "default"
+        ],
+        "--memory": [
+          "--memory",
+          true,
+          "1g"
+        ],
+        "--memory-swap": [
+          "--memory-swap",
+          true,
+          "2g"
+        ],
+        "--print": [
+          "--print",
+          true,
+          "outline"
+        ],
+        "--rm": [
+          "--rm",
+          false,
+          "false"
+        ],
+        "--security-opt": [
+          "--security-opt",
+          true,
+          "sample"
+        ],
+        "--squash": [
+          "--squash",
+          false,
+          "false"
+        ],
+        "-c": [
+          "--cpu-shares",
+          true,
+          "1024"
+        ],
+        "-m": [
+          "--memory",
+          true,
+          "1g"
+        ]
+      },
+      "option_spellings": 58,
+      "paths": [
+        "docker buildx build",
+        "docker buildx b",
+        "docker build",
+        "docker image build",
+        "docker builder build"
+      ]
+    },
+    "create": {
+      "declarations": [
+        "--append",
+        "--bootstrap",
+        "--buildkitd-config string",
+        "--buildkitd-flags string",
+        "--driver string",
+        "--driver-opt stringArray",
+        "-h, --help",
+        "--leave",
+        "--name string",
+        "--node string",
+        "--platform stringArray",
+        "--use",
+        "-D, --debug"
+      ],
+      "help_sha256": "dfdf6811e529da6427a26dcdb05f7496d2c49646744cb46a295990af2adf1b97",
+      "hidden": {
+        "--builder": [
+          "--builder",
+          true,
+          "sample"
+        ],
+        "--config": [
+          "--buildkitd-config",
+          true,
+          "sample.toml"
+        ]
+      },
+      "option_spellings": 17,
+      "paths": [
+        "docker buildx create"
+      ]
+    },
+    "dial-stdio": {
+      "declarations": [
+        "-h, --help",
+        "--platform string",
+        "--progress string",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "01329ab3480f1c24b7612f3197a811da16254028894f3d04d6fb423c05eef240",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx dial-stdio"
+      ]
+    },
+    "du": {
+      "declarations": [
+        "--filter filter",
+        "-h, --help",
+        "--verbose",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "9ce4baf8263e24d49607365d4dff54c779bd92fbd1ffc0ba499333a79471a419",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx du"
+      ]
+    },
+    "history inspect": {
+      "declarations": [
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "417ef28901d3304ca740825e2eea4d90366cb75a0631f4035b2c1baa78b53032",
+      "hidden": {},
+      "option_spellings": 5,
+      "paths": [
+        "docker buildx history inspect"
+      ]
+    },
+    "history inspect attachment": {
+      "declarations": [
+        "-h, --help",
+        "--platform string",
+        "--type string",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "39cec94c65df1bf77f8b4de65ad6ec2bbbb5d8541bb13c0137156994cdcecf15",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx history inspect attachment"
+      ]
+    },
+    "history logs": {
+      "declarations": [
+        "-h, --help",
+        "--progress string",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "69afc6390606cab518931f77314e6d74a7b0d7387a7234fda75279557818d7be",
+      "hidden": {},
+      "option_spellings": 6,
+      "paths": [
+        "docker buildx history logs"
+      ]
+    },
+    "history ls": {
+      "declarations": [
+        "--format string",
+        "-h, --help",
+        "--no-trunc",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "05bbc699a78766c031b6850c3a639cfb8e9bc4002bea3b9dd92f1824e57e5aa7",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx history ls"
+      ]
+    },
+    "history open": {
+      "declarations": [
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "2ce5523833399ac2ecce9eaadfd2c847db6fcc2245a55d8e7beb4a8ce6e322fe",
+      "hidden": {},
+      "option_spellings": 5,
+      "paths": [
+        "docker buildx history open"
+      ]
+    },
+    "history rm": {
+      "declarations": [
+        "--all",
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "4dc2cef47df7507333b1adcc2f9bb9e21297e3e9d0c42148a910a27738045c2c",
+      "hidden": {},
+      "option_spellings": 6,
+      "paths": [
+        "docker buildx history rm"
+      ]
+    },
+    "imagetools create": {
+      "declarations": [
+        "--annotation stringArray",
+        "--append",
+        "--dry-run",
+        "-f, --file stringArray",
+        "-h, --help",
+        "--prefer-index",
+        "--progress string",
+        "-t, --tag stringArray",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "9768deba7cd6c71b39c6440cbad4757267b51195cddb922eefb9ca16588263a1",
+      "hidden": {},
+      "option_spellings": 14,
+      "paths": [
+        "docker buildx imagetools create"
+      ]
+    },
+    "imagetools inspect": {
+      "declarations": [
+        "--format string",
+        "-h, --help",
+        "--raw",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "91f851b5dc896bdd02fba17a5f82567ddbe81ac7d1bbc6322cbd43c06498a0f9",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx imagetools inspect"
+      ]
+    },
+    "inspect": {
+      "declarations": [
+        "--bootstrap",
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "6188bda00c1f0f6a6d81c280b39903c0fb0fe75d7632c9b10f3d0b2c479ca200",
+      "hidden": {},
+      "option_spellings": 6,
+      "paths": [
+        "docker buildx inspect"
+      ]
+    },
+    "ls": {
+      "declarations": [
+        "--format string",
+        "-h, --help",
+        "--no-trunc",
+        "-D, --debug"
+      ],
+      "help_sha256": "f1505f965e41e8689de76373dd4447eda2322b7a55b64f7751da5b9c74be01cc",
+      "hidden": {
+        "--builder": [
+          "--builder",
+          true,
+          "sample"
+        ]
+      },
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx ls"
+      ]
+    },
+    "prune": {
+      "declarations": [
+        "-a, --all",
+        "--filter filter",
+        "-f, --force",
+        "-h, --help",
+        "--max-used-space bytes",
+        "--min-free-space bytes",
+        "--reserved-space bytes",
+        "--verbose",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "9f9ffabab02890aba034c3a1c5c73f62276f72281be3a216c70474814c1c163a",
+      "hidden": {
+        "--keep-storage": [
+          "--reserved-space",
+          true,
+          "1gb"
+        ]
+      },
+      "option_spellings": 15,
+      "paths": [
+        "docker buildx prune",
+        "docker builder prune"
+      ]
+    },
+    "rm": {
+      "declarations": [
+        "--all-inactive",
+        "-f, --force",
+        "-h, --help",
+        "--keep-daemon",
+        "--keep-state",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "5527297f6308dbdae6c0e6cd2d403d958ab1cfc622bc2ad7e11e2c59aeb156e6",
+      "hidden": {},
+      "option_spellings": 10,
+      "paths": [
+        "docker buildx rm"
+      ]
+    },
+    "stop": {
+      "declarations": [
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "31b1246277f335ba85e4c2936550f5aec0379ffb01b19c887fb8a5fd7822528c",
+      "hidden": {},
+      "option_spellings": 5,
+      "paths": [
+        "docker buildx stop"
+      ]
+    },
+    "use": {
+      "declarations": [
+        "--default",
+        "--global",
+        "-h, --help",
+        "--builder string",
+        "-D, --debug"
+      ],
+      "help_sha256": "1c16ed1e2db3c206f825117b18946c117b5e9348b157bf2c3c54602a5d4020ee",
+      "hidden": {},
+      "option_spellings": 7,
+      "paths": [
+        "docker buildx use"
+      ]
+    },
+    "version": {
+      "declarations": [
+        "-h, --help",
+        "-D, --debug"
+      ],
+      "help_sha256": "2a7bd23a3f1aaa92db8e5b93906fd033f9658032abcdb95add109ea6b725e075",
+      "hidden": {
+        "--builder": [
+          "--builder",
+          true,
+          "sample"
+        ]
+      },
+      "option_spellings": 5,
+      "paths": [
+        "docker buildx version"
+      ]
+    }
+  },
+  "forwarding_source": "https://github.com/docker/cli/blob/v27.5.1/cmd/docker/builder.go",
+  "group_help_sha256": {
+    "": "d34adeae9852ed51c82f3c1ec1e7d3694d37c078e08550e450b06124de5454a8",
+    "history": "44665095bc208bd0126639e590f18141d76cc904e27162ab58c1beb70a26bcb5",
+    "history inspect": "417ef28901d3304ca740825e2eea4d90366cb75a0631f4035b2c1baa78b53032",
+    "imagetools": "456b7886daab28d9c326410cf3b010481c110077bc6bde5af16f17109c209f0b"
+  },
+  "root_declarations": [
+    "--builder string",
+    "-D, --debug",
+    "-h, --help"
+  ],
+  "source_commit": "245093b99ab74aa2c729a496759afca0704d6470",
+  "source_registration_sha256": {
+    "cmd/buildx/main.go": "c8dab5c9afabf7cf56e5b47aa44835532ed28c442111ef278ba091834c292a43",
+    "commands/bake.go": "df276f9f1a3e42b4d69c930ba41a6698d7587da8a03f7974e65446c7c66e83f3",
+    "commands/build.go": "3c107e8a2295b0d21aa9dedddc0e153f06b4de94efd1e2db1b56cc26ebfefc91",
+    "commands/create.go": "83e2a12ba967195c58ed7510f92999454d90b1c0faa946649814075af65ea735",
+    "commands/history/inspect.go": "3b27bc14f8ae4e2c8fc1127f3724084b49fcb4636f32e85c3368614f8d0fa9d1",
+    "commands/ls.go": "3a53f6371a0f3b98b3884c550d4e31b4068b22a878c3c25e2e46680443b7de70",
+    "commands/prune.go": "e28630ffebea4d05589d3c3a2b952153bc58ca73c2e17a1d798b141a158617f1",
+    "commands/root.go": "0ab6af24347bae39763f03637320448fde19272b0d9fecd2793b9b9977734300",
+    "commands/version.go": "356044a6ede685a99788efec95f6efe59ce807fed2aff8ed88ff35f7bdf64795",
+    "util/cobrautil/cobrautil.go": "6bceb86d900aabdd3d994edbee50be97ea718d33315796618d8358798cd64fad"
+  },
+  "version": "0.20.1"
+}

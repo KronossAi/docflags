@@ -16,7 +16,7 @@ FILES = ("package.json", ".tool-versions", ".terraform-version", ".go-version",
          "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json")
 FAMILIES = {name.rsplit("-", 1)[0] for name in PRESETS}
 TOOL_NAMES = {name:name for name in FAMILIES} | {
-    "golang":"go", "github-cli":"gh", "docker-compose":"compose",
+    "golang":"go", "github-cli":"gh", "docker-compose":"compose", "docker-buildx":"buildx",
     "google-cloud-sdk":"gcloud", "aws-cli":"awscli", "rg":"ripgrep",
 }
 EXACT = re.compile(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){1,2}\Z")

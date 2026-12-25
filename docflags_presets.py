@@ -1326,6 +1326,10 @@ for command, encoded in COMPOSE_EXPANDED_COMMANDS.items():
         'https://github.com/docker/compose/blob/v2.39.4/cmd/compose/compose.go',
     )
 
+from docflags_buildx_presets import BUILDX_PRESETS, BUILDX_ROUTES
+
+PRESETS.update(BUILDX_PRESETS)
+
 from docflags_git_presets import GIT_PRESETS, GIT_ROOT_OPTIONS
 
 PRESETS.update(GIT_PRESETS)
@@ -1433,6 +1437,8 @@ def _routing(name, result):
                           "--workspace-root", "--yes", "--fail-if-no-match", "--recursive",
                           "-C", "-F", "-w", "-y", "-r"}
             positions = {1: candidates}
+        elif name in BUILDX_PRESETS:
+            positions = BUILDX_ROUTES.get(" ".join(key), {})
         elif name == "compose-2.39.4":
             positions = {i: {"--dry-run"} for i in range(2 if key[0] == "docker" else 1, len(key))}
         elif name == "docker-27.5.1" and key[:2] == ("docker", "stack"):

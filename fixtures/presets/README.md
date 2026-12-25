@@ -181,3 +181,28 @@ precede a nested subcommand. `-f` on `bridge transformations create` is local
 `--from`, not root `--file`. Docker `service create`, `commit`, `top`, and `tag`
 respect their source-attested first positional stop. No service is contacted or
 command example executed.
+
+### Docker Buildx 0.20.1
+
+[Buildx provenance](buildx-provenance.json) and `tools/capture_buildx_catalog.py`
+record official release Linux amd64 binary SHA-256
+`8c38f60308a895fa570f1410e453c5de11aafd65a99fa99965d96d24b6225a78`, independently
+verified against the release checksum file, and source tag commit
+`245093b99ab74aa2c729a496759afca0704d6470`. The capture runs version and help
+only in an empty HOME and Docker config with a nonexistent daemon socket,
+experimental mode disabled; it does not dispatch builds, push/pull, pruning or
+other handlers. The 19 exposed leaf paths and callable `history inspect` parent
+are represented under `docker buildx`. The help-attested `b` and `f` aliases
+and four Docker 27.5.1 source-attested forwarding paths add six entries
+(26 explicit prefixes and 494 per-entry spellings). Those forwarded paths
+are valid only when Buildx handles them, not the native legacy builder.
+
+Source-attested hidden compatibility flags are tested with help-short-circuit
+probes; hidden `--builder` on create/ls/version parses but is not claimed to
+change behavior. `--check` is optional/attached-value only; `--config` on
+create aliases `--buildkitd-config`, whereas Docker root `--config` is
+prefix-local. The deprecated prune `--keep-storage` uses the reserved-space
+parser. Explicit Buildx root persistent flags route through advertised nested
+commands; Docker root-local flags require selecting both versioned catalogs.
+Experimental-only command registrations, hidden install/uninstall and external
+plugins are excluded.

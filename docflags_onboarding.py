@@ -119,12 +119,13 @@ def merge_presets(names, load_preset):
             specs.owners[command] = name
         specs.routes.update(getattr(catalog, "routes", {}))
         specs.drop_routes.update(getattr(catalog,"drop_routes",{}))
-    # Compose is invoked through the Docker root only when the caller
+    # Docker plugins are invoked through the Docker root only when the caller
     # explicitly selects both versioned catalogs. Root-local flags have
-    # different semantics from Compose project-local flags.
+    # different semantics from plugin-local and inherited flags.
     if "docker-27.5.1" in owners.values():
         from docflags_docker_source_presets import DOCKER_ROOT_OPTIONS
         for key,name in owners.items():
-            if name=="compose-2.39.4" and key[:2]==("docker","compose"):
+            if ((name=="compose-2.39.4" and key[:2]==("docker","compose"))
+                    or (name.startswith("buildx-") and key[0]=="docker")):
                 specs.drop_routes.setdefault(key,{})[1]=DOCKER_ROOT_OPTIONS.copy()
     return specs
