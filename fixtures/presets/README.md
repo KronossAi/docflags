@@ -124,3 +124,32 @@ rows, exact help hashes, and per-leaf routing. The old 40 entries were compared
 with the same release help: only the six prior source-attested hidden spellings
 (`gh repo create` and `gh repo list`) are additional. No runtime validity or
 option-value validation is implied.
+
+### kubectl 1.35.0 and Helm 3.17.3 documented leaf expansion
+
+Recursively enumerate static `--help` from the exact checksum-verified Linux
+amd64 binaries, in an isolated empty home with plugins disabled and no
+cluster credentials. Capture 95 kubectl and 48 Helm canonical leaves; add
+66 and 27 entries respectively (3,538 option spellings counted per entry, plus seven verified hidden spellings on existing entries),
+preserving 30 earlier kubectl prefixes (including callable `apply`) and 21
+Helm leaves. Other parent-only scopes and aliases are not represented.
+`kubectl options` supplies independently documented global flags; local
+long-name overrides remove shadowed inherited aliases (`config set-cluster
+--server` has no `-s`). The optional string values `dry-run`, `validate`,
+`cascade` are independently attested in v0.35.0 kubectl source (SHA-256
+`40095e9b68f1733b2f7b2d7971dc6289d93659d2a5b0008c9aa715701e0cbc90`
+for `pkg/cmd/util/helpers.go`;
+`49c581fc844a22d1ef5e82552226a195eb2f4d7f29e33a56bf37f1694cf144e8`
+for `pkg/cmd/delete/delete_flags.go`). The parser does not claim that
+valid option values or runtime conditions are checked.
+
+Reproduce with `python tools/capture_kubehelm_catalog.py /path/to/kubectl
+/path/to/helm`. [Recorded evidence](kubehelm-expanded-provenance.json)
+retains declarations, canonical inventories, and normalized help hashes
+(temporary home paths replaced with `<HOME>`). No examples are executed.
+
+Source-backed hidden flag probes (flag before `--help`) confirm `--record`
+on the explicitly registered commands, `kubectl autoscale --cpu-percent`,
+`helm version --client`/`-c`, and `helm upgrade --recreate-pods`. `kubectl
+replace --record` is rejected by the binary and not added. The hidden
+Helm klog infrastructure flags are not included in this documented-leaf scope.

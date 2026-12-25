@@ -2,8 +2,9 @@
 
 ## 1.5.0
 
-- Expand from 501 to 10,891 explicit command/version prefixes across 26 presets and 19 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
+- Expand from 501 to 10,984 explicit command/version prefixes across 26 presets and 19 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
 - Extend GitHub CLI 2.108.0 from 40 to 205 documented canonical leaf commands (1,330 added option spellings); exclude Copilot and extension dispatch, preserve existing hidden flags and verify inherited routing.
+- Expand kubectl 1.35.0 to 95 advertised leaves plus existing apply parent, Helm 3.17.3 to 48 leaves, adding 3,545 per-entry spellings. Preserve historical catalogs; check optional values and shadowed inherited flags, and preserve source-attested hidden deprecated flags accepted by help-only probes.
 - Capture exact upstream source registries and SHA-verified binary/distribution help without running documentation examples. Add explicit scoped globals, aliases, conservative payload boundaries, Go single-dash word flags, and npm 12 strict abbreviated/multi-hyphen flag behavior.
 - Optimize identical sibling routing scopes: one parse and direct prefix lookup instead of per-leaf scans, with the old resolver retained for heterogeneous scopes. Verify matching output and a targeted 500-record AWS benchmark.
 - Add compact, filtered CLI and MCP preset inventories so agents can discover relevant versions without loading thousands of unrelated command names; preserve the no-argument full inventory response.

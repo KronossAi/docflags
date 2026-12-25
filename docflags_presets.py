@@ -1241,6 +1241,30 @@ for command, options in GH_EXPANDED_COMMANDS.items():
         'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
     )
 
+from docflags_kubehelm_presets import KUBEHELM_COMMANDS, KUBEHELM_ROUTES, KUBEHELM_HIDDEN_EXISTING
+
+for _name, _hidden in KUBEHELM_HIDDEN_EXISTING.items():
+    for _command, _options in _hidden.items():
+        PRESETS[_name]['commands'][_command] += " " + _options
+        PRESETS[_name]['sources'][_command] += (
+            ('https://github.com/kubernetes/cli-runtime/blob/v0.35.0/pkg/genericclioptions/record_flags.go',)
+            if _name=='kubectl-1.35' else ('https://github.com/helm/helm/blob/v3.17.3/cmd/helm/upgrade.go',))
+
+for _name, _commands in KUBEHELM_COMMANDS.items():
+    _target=PRESETS[_name]
+    for _command, _options in _commands.items():
+        _target['commands'][_command]=_options
+        _target['sources'][_command]=(
+            ('https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl',
+             'https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256',
+             'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/util/helpers.go',
+             'https://github.com/kubernetes/kubectl/blob/v0.35.0/pkg/cmd/delete/delete_flags.go',
+             'https://github.com/kubernetes/cli-runtime/blob/v0.35.0/pkg/genericclioptions/record_flags.go')
+            if _name=='kubectl-1.35' else
+            ('https://github.com/helm/helm/releases/tag/v3.17.3',
+             'https://get.helm.sh/helm-v3.17.3-linux-amd64.tar.gz.sha256sum',
+             'https://github.com/helm/helm/blob/v3.17.3/cmd/helm/version.go'))
+
 from docflags_legacy_presets import LEGACY_PRESETS, LEGACY_GLOBALS
 
 PRESETS.update(LEGACY_PRESETS)
@@ -1360,7 +1384,10 @@ def _routing(name, result):
     routes = {}
     for key, flags in result.items():
         positions = {}
-        if name == "kubectl-1.35" or name in LEGACY_GLOBALS:
+        if name in KUBEHELM_ROUTES and " ".join(key) in KUBEHELM_ROUTES[name]:
+            candidates = KUBEHELM_ROUTES[name][" ".join(key)].split()
+            positions = {i: candidates for i in range(1, len(key))}
+        elif name == "kubectl-1.35" or name in LEGACY_GLOBALS:
             candidates = _names(LEGACY_GLOBALS.get(name, _KUBECTL_GLOBAL))
             # kubectl options are persistent, including on nested commands.
             positions = {i: candidates for i in range(1, len(key))}
