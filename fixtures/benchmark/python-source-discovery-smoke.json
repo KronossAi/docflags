@@ -1,0 +1,50 @@
+{
+  "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+  "definition": "Pinned Black source parsed as text only. Positive decorator evidence, intentionally not exported as a complete catalog. No project import or execution.",
+  "entrypoints": [
+    {
+      "entrypoint": "black",
+      "framework": "click",
+      "issues": [
+        "click-evidence-only",
+        "wrapper-unverified"
+      ],
+      "source": {
+        "bytes": 71948,
+        "file": "src/black/__init__.py",
+        "sha256": "92b53297451d9c43cb84592315f65d5ce6c338a789547b2f16242cd0ac83eb70"
+      },
+      "status": "partial-evidence"
+    },
+    {
+      "entrypoint": "blackd",
+      "framework": null,
+      "issues": [
+        "unsupported-or-conflicting-entrypoint"
+      ],
+      "source": null,
+      "status": "unresolved"
+    },
+    {
+      "entrypoint": "blackd-format",
+      "framework": null,
+      "issues": [
+        "no-direct-parse-args",
+        "nonlinear-or-unrecognized-setup"
+      ],
+      "source": {
+        "bytes": 13466,
+        "file": "src/blackd_format/__init__.py",
+        "sha256": "40a9a4b33f8624c33d216fad213d1d3651c40073e5c00068a7f9ca1130f82dc7"
+      },
+      "status": "unsupported-parser"
+    }
+  ],
+  "repository": "https://github.com/psf/black",
+  "summary": {
+    "entrypoints": 3,
+    "exportable_prefixes": 0,
+    "option_spellings": 45,
+    "scopes": 1
+  }
+}

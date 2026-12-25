@@ -345,6 +345,9 @@ def tokenize(line, *, reasons=None):
 def normalize_catalog(catalog_file):
     from docflags_io import read_text, MAX_CATALOG_BYTES, MAX_HELP_BYTES, reject_duplicate_keys
     catalog = json.loads(read_text(catalog_file, MAX_CATALOG_BYTES), object_pairs_hook=reject_duplicate_keys)
+    if isinstance(catalog,dict) and catalog.get("schema") == "docflags-python-source-catalog/v1":
+        from docflags_source_catalog import load_verified
+        return load_verified(catalog_file,catalog)
     if isinstance(catalog, dict) and (catalog.get("schema") == "docflags-help-catalog/v1"
             or isinstance(catalog.get("commands"), dict)):
         from docflags_catalog import parse_manifest
@@ -625,7 +628,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
+            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and (getattr(flags,"allows_abbrev",False) or owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-"))) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -690,7 +693,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif getattr(flags,"source_parent",False) or git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"
@@ -730,6 +733,9 @@ def main(argv=None):
     if argv[:1] == ["check"]:
         from docflags_config import check_main
         return check_main(argv[1:],main)
+    if argv[:1] == ["source-catalog"]:
+        from docflags_source_catalog import main as source_main
+        return source_main(argv[1:])
     if argv[:1] == ["discover"]:
         from docflags_discovery import main as discover_main
         return discover_main(argv[1:])
@@ -769,7 +775,7 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset, preset_inventory
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags discover --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
+        description=__doc__, epilog="Setup: docflags discover --help; docflags source-catalog --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")

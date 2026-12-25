@@ -141,6 +141,9 @@ def catalog_scope(specs, shell_mode="conservative"):
             ordered = {"options": ordered, "routes": routes}
             if prefix_only:ordered["prefix_only"] = prefix_only
             if drops:ordered["drop_routes"]=drops
+    source_parser_semantics = [[list(prefix), flags.allows_abbrev, flags.source_parent] for prefix,flags in sorted(specs.items()) if hasattr(flags,"source_parent")]
+    if source_parser_semantics:
+        ordered = {"effective_catalog": ordered, "source_parser_semantics": source_parser_semantics}
     canonical = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
     return {"digest": "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "prefixes": [" ".join(prefix) for prefix in sorted(specs)]}

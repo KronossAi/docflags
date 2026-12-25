@@ -71,6 +71,24 @@ docflags discover --root . --format json
 
 Discovery inventories literal executable and known command-prefix occurrences from Markdown, reStructuredText and AsciiDoc shell blocks (including explicit dollar prompts), and reports up to three source locations per group. It recognizes root-manifest project CLI declarations in package.json bin, Python project.scripts/setup.cfg console scripts, Cargo binary declarations and explicit package scripts, plus bounded existing local `./` files. It previews exact declared/configured catalog matches or accepts explicit `--preset` selections. Unresolved versions and uncovered executables are reported separately; a known prefix is not a validated command. No document example, project code, help command, package install, remote request or configuration write is performed. Unknown positional words and option values are not copied into the inventory. TOML declarations require Python 3.11+ with its standard reader; the rest of discovery supports Python 3.10. Skipped inputs and limits are visible in JSON. See the [pinned ripgrep and Black discovery smoke test](fixtures/benchmark/command-discovery-smoke.json).
 
+### Discover CLI source registrations
+
+```bash
+docflags discover --root . --source-options --format json
+docflags source-catalog --root . --format json
+```
+
+The Python source reader follows only literal root console-script declarations into unambiguous in-repository Python modules. AST parsing extracts literal argparse options, groups, mutually exclusive groups, subcommands and aliases; Click decorators (including a simple final-call wrapper) provide positive evidence only. No imports, builds or command execution occur. Dynamic branches, custom arities, escaped parser objects and unsupported wrappers are explicitly partial. TOML entrypoint metadata needs Python 3.11+; setup.cfg entrypoints also work on 3.10.
+
+For the narrow supported straight-line argparse subset, review the report, then explicitly export a source-hashed catalog at the repository root:
+
+```bash
+docflags source-catalog --root . --format catalog > source-catalog.json
+docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
+```
+
+The catalog loader reconstructs the static evidence and rejects stale or altered JSON. Partial scopes are **never** exported for unknown-option findings. Source-derived catalogs establish literal registrations, not runtime interoperability; review settings and source before using them as CI policy.
+
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 

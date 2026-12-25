@@ -218,7 +218,7 @@ def documents(root, exclusions, counts):
             counts["skipped_unreadable"]+=1
 
 
-def discover(root, *, presets=(), exclusions=()):
+def discover(root, *, presets=(), exclusions=(), include_source=False):
     from docflags import command_records, compile_scan
     root=Path(root)
     if root.is_symlink():
@@ -332,12 +332,16 @@ def discover(root, *, presets=(), exclusions=()):
     partial=any(counts[x] for x in ("traversal_limit","file_limit","byte_limit","record_limit","unlisted_records",
                                    "skipped_unreadable","skipped_oversized"))
     partial = partial or any(row["status"]!="read" for row in sources+version_report["sources"])
-    return {"schema":SCHEMA,"definition":DEFINITION,"partial":partial,
+    report={"schema":SCHEMA,"definition":DEFINITION,"partial":partial,
             "selected_presets":selected,"blocked_families":blocked,"version_suggestions":version_report,
             "project_declarations":declarations,"manifest_sources":sources,
             "summary":dict(sorted(counts.items())),"status_counts":dict(sorted(status_counts.items())),
             "ignored_reasons":dict(sorted(ignored.items())),
             "commands":sorted(rows.values(),key=lambda x:(-x["occurrences"],x["name"],x["status"]))}
+    if include_source:
+        from docflags_source_catalog import analyze
+        report["source_discovery"] = analyze(root)[0]
+    return report
 
 
 def main(argv):
@@ -345,10 +349,11 @@ def main(argv):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
+    parser.add_argument("--source-options",action="store_true",help="also extract static Python CLI declarations")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
-        report=discover(args.root,presets=args.preset,exclusions=args.exclude)
+        report=discover(args.root,presets=args.preset,exclusions=args.exclude,include_source=args.source_options)
     except (OSError,ValueError,RuntimeError):
         print("docflags discover: invalid root or overlapping catalog selection",file=sys.stderr)
         return 2
@@ -364,6 +369,9 @@ def main(argv):
         for row in report["project_declarations"]:
             print(f"  {row['name']} [{row['kind']}, {row['file']}]")
         print(f"Documents read: {report['summary'].get('documents_read',0)}; records: {report['summary'].get('records',0)}")
+        if "source_discovery" in report:
+            ss=report["source_discovery"]["summary"]
+            print(f"Static Python source: {ss['entrypoints']} entrypoints, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0
