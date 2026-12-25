@@ -1346,6 +1346,10 @@ from docflags_git_forward_presets import GIT_FORWARD_PRESET
 for section, values in GIT_FORWARD_PRESET.items():
     PRESETS['git-2.56.1'][section].update(values)
 
+from docflags_git_config_submodule_presets import GIT_CONFIG_SUBMODULE_PRESET
+for section, values in GIT_CONFIG_SUBMODULE_PRESET.items():
+    PRESETS['git-2.56.1'][section].update(values)
+
 from docflags_aws_presets import AWS_PRESETS, AWS_GLOBALS
 
 PRESETS.update(AWS_PRESETS)
@@ -1509,6 +1513,13 @@ def load_preset(name):
             if key[:2] == ("git", "remote") and len(key) > 2:
                 # Git's remote -v/--verbose is prefix-local before a subcommand.
                 drops[key][2] = GIT_EXPANDED_DROPS['git remote get-url'][2].copy()
+            if key[:2] == ("git", "submodule") and len(key) == 3:
+                # The wrapper consumes quiet before selecting the subcommand.
+                # Cached is legal before status/summary only; it is not legal
+                # on arbitrary sibling subcommands.
+                drops[key][2] = {"-q": ("--quiet", False), "--quiet": ("--quiet", False)}
+                if key[2] in {"status", "summary"}:
+                    drops[key][2]["--cached"] = ("--cached", False)
             for pos, flags in GIT_EXPANDED_DROPS.get(" ".join(key), {}).items():
                 drops[key][pos] = flags.copy()
     if name in ANSIBLE_PRESETS:

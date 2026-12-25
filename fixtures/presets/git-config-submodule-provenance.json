@@ -1,0 +1,1063 @@
+{
+  "binary_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
+  "counts": {
+    "git config": 60,
+    "git submodule": 5,
+    "git submodule absorbgitdirs": 5,
+    "git submodule add": 14,
+    "git submodule deinit": 7,
+    "git submodule foreach": 5,
+    "git submodule init": 4,
+    "git submodule set-branch": 8,
+    "git submodule set-url": 4,
+    "git submodule status": 6,
+    "git submodule summary": 7,
+    "git submodule sync": 5,
+    "git submodule update": 32
+  },
+  "legacy_config": [
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--global": [
+          "--global",
+          false
+        ],
+        "--no-global": [
+          "--no-global",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--no-system": [
+          "--no-system",
+          false
+        ],
+        "--system": [
+          "--system",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--local": [
+          "--local",
+          false
+        ],
+        "--no-local": [
+          "--no-local",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--no-worktree": [
+          "--no-worktree",
+          false
+        ],
+        "--worktree": [
+          "--worktree",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_STRING",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--file": [
+          "--file",
+          true
+        ],
+        "--no-file": [
+          "--no-file",
+          false
+        ],
+        "-f": [
+          "--file",
+          true
+        ]
+      }
+    },
+    {
+      "macro": "OPT_STRING",
+      "section": "CONFIG_LOCATION_OPTIONS",
+      "spellings": {
+        "--blob": [
+          "--blob",
+          true
+        ],
+        "--no-blob": [
+          "--no-blob",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_DISPLAY_OPTIONS",
+      "spellings": {
+        "--no-null": [
+          "--no-null",
+          false
+        ],
+        "--null": [
+          "--null",
+          false
+        ],
+        "-z": [
+          "--null",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_DISPLAY_OPTIONS",
+      "spellings": {
+        "--name-only": [
+          "--name-only",
+          false
+        ],
+        "--no-name-only": [
+          "--no-name-only",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_DISPLAY_OPTIONS",
+      "spellings": {
+        "--no-show-origin": [
+          "--no-show-origin",
+          false
+        ],
+        "--show-origin": [
+          "--show-origin",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_DISPLAY_OPTIONS",
+      "spellings": {
+        "--no-show-scope": [
+          "--no-show-scope",
+          false
+        ],
+        "--show-scope": [
+          "--show-scope",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "CONFIG_DISPLAY_OPTIONS",
+      "spellings": {
+        "--no-show-names": [
+          "--no-show-names",
+          false
+        ],
+        "--show-names": [
+          "--show-names",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--no-type": [
+          "--no-type",
+          false
+        ],
+        "--type": [
+          "--type",
+          true
+        ],
+        "-t": [
+          "--type",
+          true
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--bool": [
+          "--bool",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--int": [
+          "--int",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--bool-or-int": [
+          "--bool-or-int",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--bool-or-str": [
+          "--bool-or-str",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--path": [
+          "--path",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CALLBACK_VALUE",
+      "section": "CONFIG_TYPE_OPTIONS",
+      "spellings": {
+        "--expiry-date": [
+          "--expiry-date",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get": [
+          "--get",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get-all": [
+          "--get-all",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get-regexp": [
+          "--get-regexp",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get-urlmatch": [
+          "--get-urlmatch",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--replace-all": [
+          "--replace-all",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--add": [
+          "--add",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--unset": [
+          "--unset",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--unset-all": [
+          "--unset-all",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--rename-section": [
+          "--rename-section",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--remove-section": [
+          "--remove-section",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--list": [
+          "--list",
+          false
+        ],
+        "-l": [
+          "--list",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--edit": [
+          "--edit",
+          false
+        ],
+        "-e": [
+          "--edit",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get-color": [
+          "--get-color",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_CMDMODE",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--get-colorbool": [
+          "--get-colorbool",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_STRING",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--default": [
+          "--default",
+          true
+        ],
+        "--no-default": [
+          "--no-default",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_STRING",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--comment": [
+          "--comment",
+          true
+        ],
+        "--no-comment": [
+          "--no-comment",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BIT",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--fixed-value": [
+          "--fixed-value",
+          false
+        ],
+        "--no-fixed-value": [
+          "--no-fixed-value",
+          false
+        ]
+      }
+    },
+    {
+      "macro": "OPT_BOOL",
+      "section": "cmd_config_actions",
+      "spellings": {
+        "--includes": [
+          "--includes",
+          false
+        ],
+        "--no-includes": [
+          "--no-includes",
+          false
+        ]
+      }
+    }
+  ],
+  "native_absorbgitdirs_declarations": [
+    {
+      "declaration": "--[no-]super-prefix <prefix>",
+      "spellings": {
+        "--no-super-prefix": [
+          "--no-super-prefix",
+          false
+        ],
+        "--super-prefix": [
+          "--super-prefix",
+          true
+        ]
+      }
+    }
+  ],
+  "native_absorbgitdirs_help_sha256": "f63b429abbdf576b488df751e1e9e8f44871739dd30319693de1f178d624da23",
+  "probes": [
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--get",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "-f",
+        "fixture.cfg",
+        "--get-all",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "--file=fixture.cfg",
+        "--no-show-origin",
+        "--get",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--type=bool-or-str",
+        "--get",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--no-type",
+        "--get",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--list",
+        "--show-names"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "get",
+        "--file",
+        "fixture.cfg",
+        "user.name"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--docflags-invalid",
+        "user.name"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "config",
+        "--file",
+        "fixture.cfg",
+        "--no-get",
+        "user.name"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "submodule"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "--cached"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "--quiet",
+        "status",
+        "--recursive"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "--cached",
+        "status"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "--cached",
+        "init"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "--recursive"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "update",
+        "--init",
+        "--jobs=2",
+        "--recursive",
+        "--no-fetch"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "update",
+        "--require-init",
+        "--no-recommend-shallow",
+        "--no-fetch"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "update",
+        "--recur"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "status",
+        "--recursiv"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "status",
+        "--no-recursive"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "status",
+        "-h"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "sync",
+        "--recursive"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "foreach",
+        "--recursive",
+        "true"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "submodule",
+        "foreach",
+        "--",
+        "true"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "submodule",
+        "absorbgitdirs"
+      ],
+      "exit_status": 0
+    }
+  ],
+  "source_commit": "03b41523c576f26ad34085378717a0c1b287470f",
+  "source_sha256": {
+    "Documentation/git-config.adoc": "655541c20fe58e30c2e45803df422a5a1ed3658bf025ceaed6c1764089edcd27",
+    "Documentation/git-submodule.adoc": "763887b64fe2f27ff69b77f89c57fbc999cca8b529838daf7bf9fcd2fa1630d3",
+    "builtin/config.c": "9360f89a1ab3a451cc0be20c2eaa520dbcb5ef10345fada3fdc05c0c169765ad",
+    "builtin/submodule--helper.c": "94082d8b4bb1c97d9fbf476fe22355ae5bf8761369f6eb3763c260c13c36c324",
+    "git-sh-setup.sh": "42476ea2da7bcfcd3f6515d204432303f2b7eb3e0b2354b8f3d7a424d0c3854a",
+    "git-submodule.sh": "55a1a450b48fb98cc8c3f5745c411e3391ac7659f46eb4b7eef9053aa3614353",
+    "parse-options.h": "87e2be30e54631812165cf2e489116fe476e5edce7b92221dd1f4cdfa0e2d6d1"
+  },
+  "wrapper": {
+    "git submodule add": {
+      "attached_shorts": [
+        "-b"
+      ],
+      "spellings": {
+        "--branch": [
+          "--branch",
+          true
+        ],
+        "--depth": [
+          "--depth",
+          true
+        ],
+        "--dissociate": [
+          "--dissociate",
+          false
+        ],
+        "--force": [
+          "--force",
+          false
+        ],
+        "--name": [
+          "--name",
+          true
+        ],
+        "--progress": [
+          "--progress",
+          false
+        ],
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "--ref-format": [
+          "--ref-format",
+          true
+        ],
+        "--reference": [
+          "--reference",
+          true
+        ],
+        "-b": [
+          "--branch",
+          true
+        ],
+        "-f": [
+          "--force",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule deinit": {
+      "attached_shorts": [],
+      "spellings": {
+        "--all": [
+          "--all",
+          false
+        ],
+        "--force": [
+          "--force",
+          false
+        ],
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "-f": [
+          "--force",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule foreach": {
+      "attached_shorts": [],
+      "spellings": {
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "--recursive": [
+          "--recursive",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule init": {
+      "attached_shorts": [],
+      "spellings": {
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule set-branch": {
+      "attached_shorts": [
+        "-b"
+      ],
+      "spellings": {
+        "--branch": [
+          "--branch",
+          true
+        ],
+        "--default": [
+          "--default",
+          false
+        ],
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "-b": [
+          "--branch",
+          true
+        ],
+        "-d": [
+          "--default",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule set-url": {
+      "attached_shorts": [],
+      "spellings": {
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule status": {
+      "attached_shorts": [],
+      "spellings": {
+        "--cached": [
+          "--cached",
+          false
+        ],
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "--recursive": [
+          "--recursive",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule summary": {
+      "attached_shorts": [
+        "-n"
+      ],
+      "spellings": {
+        "--cached": [
+          "--cached",
+          false
+        ],
+        "--files": [
+          "--files",
+          false
+        ],
+        "--for-status": [
+          "--for-status",
+          false
+        ],
+        "--summary-limit": [
+          "--summary-limit",
+          true
+        ],
+        "-n": [
+          "--summary-limit",
+          true
+        ]
+      }
+    },
+    "git submodule sync": {
+      "attached_shorts": [],
+      "spellings": {
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "--recursive": [
+          "--recursive",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ]
+      }
+    },
+    "git submodule update": {
+      "attached_shorts": [
+        "-j"
+      ],
+      "spellings": {
+        "--checkout": [
+          "--checkout",
+          false
+        ],
+        "--depth": [
+          "--depth",
+          true
+        ],
+        "--dissociate": [
+          "--dissociate",
+          false
+        ],
+        "--filter": [
+          "--filter",
+          true
+        ],
+        "--force": [
+          "--force",
+          false
+        ],
+        "--init": [
+          "--init",
+          false
+        ],
+        "--jobs": [
+          "--jobs",
+          true
+        ],
+        "--merge": [
+          "--merge",
+          false
+        ],
+        "--no-fetch": [
+          "--no-fetch",
+          false
+        ],
+        "--no-recommend-shallow": [
+          "--no-recommend-shallow",
+          false
+        ],
+        "--no-single-branch": [
+          "--no-single-branch",
+          false
+        ],
+        "--progress": [
+          "--progress",
+          false
+        ],
+        "--quiet": [
+          "--quiet",
+          false
+        ],
+        "--rebase": [
+          "--rebase",
+          false
+        ],
+        "--recommend-shallow": [
+          "--recommend-shallow",
+          false
+        ],
+        "--recursive": [
+          "--recursive",
+          false
+        ],
+        "--ref-format": [
+          "--ref-format",
+          true
+        ],
+        "--reference": [
+          "--reference",
+          true
+        ],
+        "--remote": [
+          "--remote",
+          false
+        ],
+        "--require-init": [
+          "--require-init",
+          false
+        ],
+        "--single-branch": [
+          "--single-branch",
+          false
+        ],
+        "--verbose": [
+          "--verbose",
+          false
+        ],
+        "-N": [
+          "--no-fetch",
+          false
+        ],
+        "-f": [
+          "--force",
+          false
+        ],
+        "-i": [
+          "--init",
+          false
+        ],
+        "-j": [
+          "--jobs",
+          true
+        ],
+        "-m": [
+          "--merge",
+          false
+        ],
+        "-q": [
+          "--quiet",
+          false
+        ],
+        "-r": [
+          "--rebase",
+          false
+        ],
+        "-v": [
+          "--verbose",
+          false
+        ]
+      }
+    }
+  }
+}

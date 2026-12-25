@@ -17,9 +17,9 @@ class GitExpandedTests(unittest.TestCase):
         cls.git=load_preset('git-2.56.1')
 
     def test_inventory_and_independent_declarations(self):
-        self.assertEqual(len(self.git),160)
+        self.assertEqual(len(self.git),173)
         self.assertEqual(len(GIT_EXPANDED['commands']),113)
-        self.assertEqual(sum(map(len,self.git.values())),5241)
+        self.assertEqual(sum(map(len,self.git.values())),5403)
         for command, item in self.proof['commands'].items():
             flags=self.git[tuple(command.split())]
             self.assertEqual(len(flags),item['option_spellings'])

@@ -51,6 +51,7 @@ PAYLOAD_BOUNDARIES = {
 from docflags_git_expanded_presets import GIT_EXPANDED_PAYLOAD
 from docflags_git_revision_presets import GIT_REVISION_NO_INDEX, GIT_REVISION_SHORT_OPTIONAL
 from docflags_git_forward_presets import GIT_STASH_SHOW_ATTACHED_SHORTS, GIT_STASH_SHOW_REQUIRED_ATTACHED
+from docflags_git_config_submodule_presets import GIT_SUBMODULE_ATTACHED_SHORTS
 PAYLOAD_BOUNDARIES.update(tuple(name.split()) for name in GIT_EXPANDED_PAYLOAD)
 
 
@@ -491,6 +492,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         git_revision = owners.get(key) == "git-2.56.1" and key in {
             ("git","log"), ("git","show"), ("git","diff"), ("git","rev-list"),
             ("git","stash","list"), ("git","stash","show"), ("git","reflog"), ("git","reflog","show")}
+        git_shell_wrapper = owners.get(key) == "git-2.56.1" and key[:2] == ("git", "submodule") and key[-1] != "absorbgitdirs"
+        git_legacy_config = owners.get(key) == "git-2.56.1" and key == ("git", "config")
         git_no_index = False
         if git_revision and key == ("git","diff") and shell_mode != "usage":
             # Git chooses the no-index parser only when the literal switch
@@ -573,7 +576,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
+            elif not git_shell_wrapper and owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -615,6 +618,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
                 consume = short_cluster(token, flags, optional_shorts) if shell_mode == "structured" and not go_flags else None
+                if git_shell_wrapper:
+                    # Shell case arms accept only explicitly attached value
+                    # aliases; unlike parse-options, they do not split clusters.
+                    attached = GIT_SUBMODULE_ATTACHED_SHORTS.get(" ".join(key), ())
+                    consume = False if len(token) > 2 and token[:2] in attached else None
                 if consume is None:
                     # In strict mode only a literal single alphabetic short
                     # spelling is certain enough to report. Negative numbers,
@@ -630,7 +638,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif git_shell_wrapper or git_legacy_config or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"
