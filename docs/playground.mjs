@@ -1,4 +1,5 @@
 import {fetchPublicReadme,readmePathFormat} from './github-readme.mjs';
+import {createPlaygroundReport,serializePlaygroundReport,downloadPlaygroundReport,MAX_EXPORT_FINDINGS} from './playground-report.mjs';
 const PYODIDE_BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 export const MAX_INPUT=50000;
 export const hex = bytes => Array.from(new Uint8Array(bytes), x=>x.toString(16).padStart(2,'0')).join('');
@@ -30,6 +31,7 @@ with zipfile.ZipFile(io.BytesIO(bytes(_df_wheel_bytes.to_py()))) as _df_zip:
   py.unpackArchive(bytes,'zip',{extractDir:purelib});
   const metadata=JSON.parse(py.runPython('import json, docflags\nfrom docflags_presets import PRESETS, load_preset\nfrom docflags_review import review_scope\njson.dumps({"version":docflags.__version__,"presets":[{"name":name,"commands":sorted(data["commands"]),"review_commands":review_scope(load_preset(name))} for name,data in sorted(PRESETS.items())]})'));
   if(metadata.version!==config.version)throw Error('Engine version mismatch.');
+  metadata.wheelSha256=config.sha256;
   // Feature detection retains compatibility with the published 1.4 engine.
   metadata.presetSuggestions=Boolean(py.runPython(`import importlib.util
 def _df_has_suggestions():
@@ -103,6 +105,7 @@ def _df_check(text,cfg):
             rows,count=source_lint(text,source,strict_options=bool(cfg.get('strict')),**args)
             out={'matched':count,'scope':len(source),'findings':rows}
     out['finding_count']=len(out['findings'])
+    out['export_findings']=out['findings'][:${MAX_EXPORT_FINDINGS}]
     out['findings']=out['findings'][:100]
     return out
 json.dumps(_df_check(_df_text,json.loads(_df_settings)))`));
@@ -348,15 +351,30 @@ export function starterSnippets(preset,version,shellMode='structured',documentPa
  ].join('\n');
  return {cli,workflow};
 }
-export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme,suggest=runPresetSuggestions}={}){
+export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme,suggest=runPresetSuggestions,download=file=>downloadPlaygroundReport(document,file)}={}){
  const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run','repo-url','repo-load'].map(el);
- const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null;
+ const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null,exportReport=null,editorOrigin='pasted-document';
  const extras=new Set();
  const selectedNames=()=>[el('source').value,...(metadata?.multiPresets&&multiMode(el('mode').value)?extras:[])];
  const selectionError=()=>presetConflict(selectedNames(),metadata.presets);
  const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
  const clearDiagnostics=()=>{el('diagnostics-panel').hidden=true;el('diagnostics-summary').textContent='';el('diagnostics-detail').textContent='';};
- const stale=()=>{lastMatch=null;clearPatch();clearDiagnostics();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
+ const clearExport=()=>{exportReport=null;el('export-json').disabled=true;el('export-markdown').disabled=true;el('export-status').textContent='Run a check to export its current results.';};
+ const refreshExport=(params,r)=>{
+  try{
+   const origin=repoSource?{kind:'github-readme',url:repoSource.url,path:repoSource.path,sha:repoSource.sha,edited:params.document!==repoSource.editorText}:{kind:editorOrigin};
+   exportReport=createPlaygroundReport(metadata,params,r,origin);
+   el('export-json').disabled=false;el('export-markdown').disabled=false;
+   const s=exportReport.summary;
+   el('export-status').textContent=s.exported_findings+' of '+s.finding_count+' findings included'+(s.findings_truncated?' (export limit reached; use local CLI).':'.');
+  }catch{clearExport();el('export-status').textContent='Report export is unavailable for this result.';}
+ };
+ const saveExport=format=>{
+  if(!exportReport)return;
+  try{const file=serializePlaygroundReport(exportReport,format);download(file);el('export-status').textContent='Download requested: '+file.filename+'.'+(exportReport.summary.findings_truncated?' Findings are truncated.':'');}
+  catch{el('export-status').textContent='Could not start the local download.';}
+ };
+ const stale=()=>{lastMatch=null;clearPatch();clearDiagnostics();clearExport();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
  const copy=async(button,value,label)=>{try{await clipboard.writeText(value);button.textContent='Copied';}catch{button.textContent='Select the text to copy';}if(!value)button.textContent=label;};
  const refreshStarter=()=>{
   const mode=el('mode').value,usage=mode==='usage';
@@ -418,7 +436,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
    el('quick-status').textContent+=diagnostics.notice;
   }
   if(p.mode==='review'&&r.patch){result.textContent+='\n\nStatic patch preview ('+r.preview_edits+' edits; no files changed)'+(r.patch_truncated?' — truncated, use the local CLI':'')+':\n'+r.patch;if(!r.patch_truncated){patch=r.patch;el('copy-patch').hidden=false;el('copy-patch').disabled=false;el('copy-patch').textContent='Copy patch preview';}}
-  refreshStarter();return r;
+  refreshStarter();refreshExport(p,r);return r;
  }catch{result.textContent='The check could not complete. Confirm the selected versions share command coverage and the input is supported.';el('quick-status').textContent='The check could not complete. See the results.';return null;}};
  const updateRepoSource=()=>{
   const link=el('repo-source');
@@ -434,12 +452,12 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
  const importRepo=async()=>{
   if(selectionError())return;
   cancelRepoRequest();
-  const request={controller:new AbortController()};repoRequest=request;
+  const request={controller:new AbortController()};repoRequest=request;clearExport();
   el('repo-load').disabled=true;el('repo-status').textContent='Loading the public README from GitHub…';
   try{
    const source=await loadReadme(el('repo-url').value,{signal:request.controller.signal});
    if(repoRequest!==request)return;
-   repoSource={...source,editorText:source.text.replace(/\r\n?/g,'\n')};el('document').value=repoSource.editorText;el('format').value=source.format;
+   editorOrigin='github-readme';repoSource={...source,editorText:source.text.replace(/\r\n?/g,'\n')};el('document').value=repoSource.editorText;el('format').value=source.format;
    el('sample-explanation').textContent='';
    lastMatch=null;updateRepoSource();active();const checked=run();
    el('repo-status').textContent='Loaded '+source.path+' ('+source.text.length.toLocaleString('en-US')+' characters). '+(checked?'Checked only the selected catalogs and mode. Confirm the documented CLI versions.':'The README was loaded, but the check did not complete. See the results.');
@@ -450,7 +468,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
  };
  const sample=good=>{
   if(selectionError())return;
-  cancelRepoRequest();repoSource=null;lastMatch=null;updateRepoSource();el('repo-status').textContent='';
+  cancelRepoRequest();repoSource=null;editorOrigin='sample';lastMatch=null;updateRepoSource();el('repo-status').textContent='';
   const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=mode==='usage'?USAGE_SAMPLES[source]:SAMPLES[source];
   if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];
   if(mode==='review'&&source==='compose-2.39.4')examples=['docker compose up --y','docker compose up --yes'];
@@ -537,13 +555,14 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
 
  el('mode').onchange=()=>{if(el('mode').value==='review'&&!metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
  for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
- el('document').oninput=()=>{cancelRepoRequest();updateRepoSource();el('sample-explanation').textContent='';stale();};
+ el('document').oninput=()=>{cancelRepoRequest();if(!repoSource)editorOrigin='pasted-document';updateRepoSource();el('sample-explanation').textContent='';stale();};
  el('repo-url').oninput=cancelRepoRequest;
  el('repo-load').onclick=importRepo;
  el('bad').onclick=()=>sample(false);el('good').onclick=()=>sample(true);
  el('copy-patch').onclick=()=>{if(patch)return copy(el('copy-patch'),patch,'Copy patch preview');};
  el('copy-cli').onclick=()=>{if(starter)return copy(el('copy-cli'),starter.cli,'Copy CLI commands');};
  el('copy-workflow').onclick=()=>{if(starter)return copy(el('copy-workflow'),starter.workflow,'Copy workflow');};
+ el('export-json').onclick=()=>saveExport('json');el('export-markdown').onclick=()=>saveExport('md');
  el('run').onclick=run;
  // The initial result is based on the real verified engine, not a hardcoded animation.
  sample(false);

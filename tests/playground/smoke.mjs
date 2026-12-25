@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';import path from 'node:path';import {pathToFileURL} from 'node:url';
 import {initializeEngine,runCheck,runPresetSuggestions,validateConfig,wirePlayground} from '../../docs/playground.mjs';
 import {fixture} from './dom-fixture.mjs';
+import {createPlaygroundReport,serializePlaygroundReport,MAX_EXPORT_FINDINGS} from '../../docs/playground-report.mjs';
 const [preview,pyodideModule]=process.argv.slice(2);if(!preview||!pyodideModule)throw Error('Usage: smoke.mjs PREVIEW_DIR PYODIDE_MODULE_DIR');
 const {loadPyodide}=await import(pathToFileURL(path.resolve(pyodideModule,'pyodide.mjs')));
 const config=JSON.parse(await readFile(path.resolve(preview,'playground-config.json'),'utf8'));const bytes=await readFile(path.resolve(preview,config.wheel.slice(2)));const py=await loadPyodide();
@@ -14,6 +15,18 @@ if(['1.3.0','1.4.0'].includes(metadata.version)) {await el('copy-workflow').oncl
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
+if(['1.4.0','1.5.0'].includes(metadata.version)){
+ const opts={mode:'usage',format:'markdown',source:'gh-2.108.0',document:'~~~bash\n'+('gh pr list [--zz] [--yy]\n'.repeat(1100))+'~~~'};
+ const checked=runCheck(py,opts);
+ assert.equal(checked.finding_count,2200);assert.equal(checked.findings.length,100);
+ assert.equal(checked.export_findings.length,MAX_EXPORT_FINDINGS);
+ const report=createPlaygroundReport(metadata,opts,checked,{kind:'pasted-document'});
+ assert.equal(report.summary.findings_truncated,true);assert.equal(report.summary.finding_count,2200);
+ assert.equal(report.findings.length,MAX_EXPORT_FINDINGS);assert.equal(report.engine.wheel_sha256,config.sha256);
+ assert(!serializePlaygroundReport(report,'json').text.includes(opts.document));
+ console.log('real WASM export: 2200 total, 100 preview, 2000 exported, explicit truncation');
+}
+
 if(metadata.multiPresets){
  const names=['helm-3.17.3','gh-2.108.0','docker-27.5.1','compose-2.39.4'];
  const base={mode:'lint',format:'markdown',source:names[0],presets:names};
@@ -128,11 +141,20 @@ r=runCheck(py,{...base,source:'helm-3.17.3',document:'```bash\nhelm install --na
 r=runCheck(py,{...base,source:'helm-3.17.3',document:'```bash\nhelm install sample ./chart\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);
 
 r=runCheck(py,{...base,mode:'migration',source:'kubectl-1.17.17',target:'kubectl-1.35',document:'```bash\nkubectl run test --image=nginx --generator=run-pod/v1\n```'});assert.equal(r.finding_count,1);assert.equal(r.findings[0].kind,'missing-in-target');
+const migrationReport=createPlaygroundReport(metadata,{...base,mode:'migration',source:'kubectl-1.17.17',target:'kubectl-1.35'},r,{kind:'sample'});
+assert.equal(migrationReport.mode_summary.shared_matched,1);assert.equal(migrationReport.check.target_preset,'kubectl-1.35');
+assert.equal(migrationReport.findings[0].option,'--generator');
+
 r=runCheck(py,{...base,format:'rst',document:'.. code-block:: bash\n\n   gh pr list --reviewers\n'});assert.equal(r.findings[0].flag_line,3);
 r=runCheck(py,{...base,source:'uv-0.13.15',document:'```bash\nuv run ruff --fix\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);
 r=runCheck(py,{...base,source:'pip-26.3',document:'```bash\npy -m pip download --destination-directory DIR -r requirements.txt\n```'});assert.equal(r.matched,1);assert.equal(r.finding_count,0);
 r=runCheck(py,{...base,source:'terraform-1.11.4',document:'```bash\nterraform -chdir=infra plan -var-fiel settings.tfvars\n```'});assert.equal(r.matched,1);assert.equal(r.findings[0].flag,'-var-fiel');assert.equal(r.findings[0].suggestion,'-var-file');
 r=runCheck(py,{...base,mode:'review',document:'```bash\ngh repo list --private\ngh pr list --state open\n```'});assert.equal(r.matched,1);assert.equal(r.matched_examples,2);assert.equal(r.scope,2);assert.equal(r.finding_count,1);assert.equal(r.preview_edits,1);assert(r.patch.includes('+gh repo list --visibility=private'));
+const reviewReport=createPlaygroundReport(metadata,{...base,mode:'review'},r,{kind:'sample'});
+assert.equal(reviewReport.mode_summary.preview_edits,1);assert.equal(reviewReport.mode_summary.matched_examples,2);
+assert.equal(reviewReport.findings[0].preview_replacement,'--visibility=private');
+assert(!Object.hasOwn(reviewReport,'patch'));
+
 r=runCheck(py,{...base,mode:'review',source:'terraform-1.11.4',document:'```bash\nterraform plan -no-color\n```'});assert.equal(r.matched,0);assert.equal(r.matched_examples,1);assert.equal(r.scope,0);
 
 if(metadata.presets.some(p=>p.name==='awscli-2.44.8')) {

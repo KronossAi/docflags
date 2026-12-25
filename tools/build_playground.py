@@ -21,7 +21,7 @@ def main():
  dest=a.output_dir;dest.mkdir(parents=True,exist_ok=True)
  source=Path(__file__).resolve().parents[1]/'docs'
  if source.resolve()!=dest.resolve():
-  for name in ('index.html','playground.mjs','github-readme.mjs','llms.txt','sitemap.xml'):shutil.copy2(source/name,dest/name)
+  for name in ('index.html','playground.mjs','playground-report.mjs','github-readme.mjs','llms.txt','sitemap.xml'):shutil.copy2(source/name,dest/name)
  if a.wheel_url:
   if not re.fullmatch(r'https://files\.pythonhosted\.org/packages/[A-Za-z0-9/_.-]+\.whl',a.wheel_url) or not a.wheel_url.endswith('/'+wheel.name):p.error('wheel URL must be the exact Python-hosted package file')
   url=a.wheel_url
