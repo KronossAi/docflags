@@ -341,6 +341,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
     if include_source:
         from docflags_source_catalog import analyze
         report["source_discovery"] = analyze(root)[0]
+        if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
+            from docflags_cobra import analyze as analyze_go
+            report["go_source_discovery"] = analyze_go(root)[0]
     return report
 
 
@@ -349,7 +352,7 @@ def main(argv):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
-    parser.add_argument("--source-options",action="store_true",help="also extract static Python CLI declarations")
+    parser.add_argument("--source-options",action="store_true",help="also extract static Python and Go CLI declarations")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
@@ -372,6 +375,9 @@ def main(argv):
         if "source_discovery" in report:
             ss=report["source_discovery"]["summary"]
             print(f"Static Python source: {ss['entrypoints']} entrypoints, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
+        if "go_source_discovery" in report:
+            ss=report["go_source_discovery"]["summary"]
+            print(f"Static Go source: {ss['commands']} declarations, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

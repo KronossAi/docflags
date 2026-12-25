@@ -1,0 +1,73 @@
+{
+  "commit": "43148c1fec2af063ee09e65622600c2548988487",
+  "declarations": [
+    {
+      "aliases": [
+        "command"
+      ],
+      "file": "cmd/add.go",
+      "line": 28,
+      "name": "add",
+      "option_spellings": 4
+    },
+    {
+      "aliases": [
+        "initialize",
+        "initialise",
+        "create"
+      ],
+      "file": "cmd/init.go",
+      "line": 30,
+      "name": "init",
+      "option_spellings": 0
+    },
+    {
+      "aliases": [],
+      "file": "cmd/root.go",
+      "line": 30,
+      "name": "cobra-cli",
+      "option_spellings": 6
+    }
+  ],
+  "definition": "Pinned source parsed as text only. Cross-file links are positive evidence, not an authoritative catalog. No upstream import, build or execution.",
+  "links": [
+    {
+      "child": "add",
+      "child_file": "cmd/add.go",
+      "file": "cmd/root.go",
+      "line": 56,
+      "parent": "cobra-cli"
+    },
+    {
+      "child": "init",
+      "child_file": "cmd/init.go",
+      "file": "cmd/root.go",
+      "line": 57,
+      "parent": "cobra-cli"
+    }
+  ],
+  "manifest": {
+    "cobra_version": "v1.6.1",
+    "file": "go.mod",
+    "sha256": "bad044bb7af060990e487300217570acc5f1f285867e938bb63d163b159693da"
+  },
+  "native_oracle": {
+    "cobra_versions": [
+      "v1.6.1",
+      "v1.8.1",
+      "v1.9.1",
+      "v1.10.2"
+    ],
+    "fixture": "tests/test_cobra_source_catalog.py",
+    "go_archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "go_version": "go1.27.5",
+    "scope": "Controlled test-only CLI; exact help and accepted inherited flags; parent-local flag rejected."
+  },
+  "repository": "https://github.com/spf13/cobra-cli",
+  "summary": {
+    "commands": 3,
+    "exportable_prefixes": 0,
+    "files": 15,
+    "option_spellings": 10
+  }
+}

@@ -934,11 +934,17 @@ def load_verified(catalog_file,document):
 
 
 def main(argv):
-    parser=argparse.ArgumentParser(prog="docflags source-catalog",description=DEFINITION)
+    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python or Go CLI registrations without executing project code.")
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--format",choices=("json","catalog"),default="json")
+    parser.add_argument("--language",choices=("python","go"),default=None,help="select Python or Go (auto-select Go in Go-only modules)")
     args=parser.parse_args(argv)
-    try:report,catalog=analyze(args.root)
+    language=args.language or ("go" if (args.root/"go.mod").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")) else "python")
+    try:
+        if language=="go":
+            from docflags_cobra import analyze as analyze_go
+            report,catalog=analyze_go(args.root)
+        else:report,catalog=analyze(args.root)
     except (OSError,ValueError,RuntimeError):
         print("docflags source-catalog: invalid root",file=sys.stderr);return 2
     if args.format=="catalog" and not catalog["commands"]:

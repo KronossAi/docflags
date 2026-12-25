@@ -89,6 +89,16 @@ docflags audit --root . --catalog source-catalog.json --shell-mode structured --
 
 The catalog loader reconstructs the static evidence and rejects stale or altered JSON. Partial scopes are **never** exported for unknown-option findings. Click export requires same-module registrations, inert group callbacks, no arbitrary import-time setup, and known single-value or switch arity; unrelated or dynamic setup falls back to evidence only. Typer export requires a closed same-module tree, understood scalar or repeated single-value option arity, and an inert group callback; automatic completion must be explicitly disabled (or use direct `typer.run`), since completion options may depend on the Typer version and shell. Source-derived catalogs establish literal registrations, not runtime interoperability; review settings and source before using them as CI policy.
 
+Go modules can be inspected with the same command:
+
+```bash
+docflags source-catalog --root . --language go --format json
+docflags source-catalog --root . --language go --format catalog > source-catalog.json
+docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
+```
+
+The dependency-free Go scanner reads a bounded set of root, `cmd/`, `pkg/cmd/` and `internal/cmd/` source files, ignoring strings and comments as executable syntax. It discovers literal Cobra command structs, aliases, local/persistent flag registrations and uniquely resolved package-scope parent/child links, including across files. Discovery is **not** runtime validation. It does not invoke Go or import, install, or execute a target repository. Strict export is limited to isolated, closed `main.go` registration chains with a matching binary name and a verified declared Cobra version (1.6.1, 1.8.1, 1.9.1, 1.10.2). It includes proven persistent flag inheritance, never treats parent-local flags as child flags, and refuses custom callbacks, dynamic registrations, build constraints, module replacements, ambiguous graphs and unknown arity. Multi-file projects remain positive evidence only. Go-only modules are automatically selected; `--language go` selects Go in mixed repositories, and `discover --source-options` reports both. Exported catalogs are re-extracted from their original workspace and rejected if stale or altered. See [pinned Cobra CLI evidence](fixtures/benchmark/cobra-source-discovery-smoke.json).
+
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 
