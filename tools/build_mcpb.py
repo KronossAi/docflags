@@ -14,6 +14,7 @@ TOOLS={
     'lint_markdown_with_presets':'Check Markdown against selected versioned presets.',
     'compare_cli_versions':'Compare supported CLI versions and locate migration findings.',
     'lint_document_with_presets':'Check Markdown, reStructuredText or AsciiDoc with presets.',
+    'suggest_presets_from_metadata':'Suggest exact versioned catalogs from supplied literal project metadata.',
     'review_deprecated_options':'Review attested deprecated options and static preview replacements.',
 }
 

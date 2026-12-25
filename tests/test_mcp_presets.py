@@ -51,7 +51,7 @@ class PresetToolsTests(unittest.TestCase):
                 lint_markdown_with_presets("", SELECTION)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
-    def test_actual_mcp_stdio_all_six_tools(self):
+    def test_actual_mcp_stdio_all_seven_tools(self):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
 
@@ -62,10 +62,23 @@ class PresetToolsTests(unittest.TestCase):
                     await session.initialize()
                     tools = {tool.name: tool for tool in (await session.list_tools()).tools}
                     self.assertEqual(set(tools), {"lint_markdown", "list_presets",
-                                                 "lint_markdown_with_presets", "compare_cli_versions", "lint_document_with_presets", "review_deprecated_options"})
+                                                 "lint_markdown_with_presets", "compare_cli_versions", "lint_document_with_presets", "review_deprecated_options", "suggest_presets_from_metadata"})
                     for tool in tools.values():
                         self.assertTrue(tool.annotations.readOnlyHint)
                         self.assertFalse(tool.annotations.openWorldHint)
+                    metadata = {"package.json": '{"packageManager":"pnpm@12.30.1","scripts":{"postinstall":"DO_NOT_EXECUTE"}}',
+                                ".tool-versions": "aws-cli 2.44.8\n", "go.mod": "go 1.27\n"}
+                    suggestions = await session.call_tool("suggest_presets_from_metadata", {"metadata": metadata})
+                    self.assertFalse(suggestions.isError)
+                    from docflags_suggest import suggest_from_metadata
+                    self.assertEqual(suggestions.structuredContent, suggest_from_metadata(metadata))
+                    self.assertEqual(suggestions.structuredContent["suggested_presets"], ["awscli-2.44.8", "pnpm-12.30.1"])
+                    self.assertNotIn("DO_NOT_EXECUTE", str(suggestions.structuredContent))
+                    self.assertEqual(tools["suggest_presets_from_metadata"].inputSchema["properties"]["metadata"]["additionalProperties"], {"type": "string"})
+                    self.assertIsNotNone(tools["suggest_presets_from_metadata"].outputSchema)
+                    for bad in ({"../package.json": "secret"}, {"package.json": "é" * 131073}):
+                        rejected = await session.call_tool("suggest_presets_from_metadata", {"metadata": bad})
+                        self.assertTrue(rejected.isError)
                     listing = await session.call_tool("list_presets", {})
                     self.assertFalse(listing.isError)
                     names = {entry["name"]: entry["commands"] for entry in listing.structuredContent["presets"]}

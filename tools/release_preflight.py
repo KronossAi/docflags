@@ -118,7 +118,7 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
             manifest=json.loads(z.read('manifest.json'));evidence=json.loads(z.read('bundle-provenance.json'))
             require(manifest['name']=='docflags' and manifest['version']==version.replace('.dev','-dev.') and manifest['server']['type']=='uv','MCPB manifest mismatch')
             require(manifest['server']['entry_point']=='src/docflags_mcp.py' and manifest['server']['mcp_config']=={'command':'uv','args':['run','--directory','${__dirname}','src/docflags_mcp.py']},'MCPB launch configuration mismatch')
-            require({t['name'] for t in manifest['tools']}=={'lint_markdown','list_presets','lint_markdown_with_presets','compare_cli_versions','lint_document_with_presets','review_deprecated_options'},'MCPB tool inventory mismatch')
+            require({t['name'] for t in manifest['tools']}=={'lint_markdown','list_presets','lint_markdown_with_presets','compare_cli_versions','lint_document_with_presets','review_deprecated_options','suggest_presets_from_metadata'},'MCPB tool inventory mismatch')
             require(evidence['wheel_sha256']==wheel_hash and evidence['version']==version and evidence['modules']==modules,'MCPB wheel provenance mismatch')
             require(all(sha(z.read('src/'+name))==digest for name,digest in modules.items()),'MCPB source bytes mismatch')
             allowed={'manifest.json','pyproject.toml','LICENSE','bundle-provenance.json','.mcpbignore'}|{'src/'+n for n in modules}

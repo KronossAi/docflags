@@ -97,6 +97,8 @@ def package_evidence(text, file):
         elif isinstance(manager,list):
             for value in manager:
                 if isinstance(value,dict) and value.get("name") in ("npm","pnpm","yarn"):
+                    if len(rows) >= MAX_EVIDENCE_PER_FILE:
+                        raise ValueError("too many version declarations")
                     rows.append(evidence(value["name"],None,file,"devEngines.packageManager"))
     volta=doc.get("volta")
     if isinstance(volta,dict):
@@ -156,6 +158,58 @@ def line_evidence(text,file):
     return rows
 
 
+def extract_metadata(text, file):
+    """Parse one supported literal document without touching the filesystem."""
+    configured = []
+    if file == ".docflags.json":
+        doc = decode_json(text)
+        if doc.get("schema") != "docflags-project/v1":
+            raise ValueError("unrecognized project configuration schema")
+        values = doc.get("presets", [])
+        if not isinstance(values, list) or len(values) > MAX_EVIDENCE_PER_FILE:
+            raise ValueError("invalid configured presets")
+        configured = sorted({x for x in values if isinstance(x, str) and x in PRESETS})
+        extracted = []
+    else:
+        extracted = package_evidence(text, file) if file == "package.json" else line_evidence(text, file)
+    if len(extracted) > MAX_EVIDENCE_PER_FILE:
+        raise ValueError("too many version declarations")
+    return extracted, configured
+
+
+def suggest_from_metadata(metadata):
+    """Accept only literal, allowlisted metadata; never resolve a supplied path."""
+    if not isinstance(metadata, dict) or not 1 <= len(metadata) <= len(FILES):
+        raise ValueError("provide a nonempty mapping of supported metadata filenames to text")
+    if any(not isinstance(file, str) or file not in FILES for file in metadata):
+        raise ValueError("unsupported metadata filename; use only the fixed root filenames")
+    total = 0
+    for value in metadata.values():
+        if not isinstance(value, str) or len(value) > MAX_BYTES:
+            raise ValueError("metadata must be bounded UTF-8 text")
+        try:
+            size = len(value.encode("utf-8"))
+        except UnicodeError:
+            raise ValueError("metadata must be valid UTF-8 text") from None
+        total += size
+        if total > MAX_BYTES:
+            raise ValueError(f"combined metadata must not exceed {MAX_BYTES} UTF-8 bytes")
+    rows = []
+    sources = []
+    configured = []
+    for file in FILES:
+        if file not in metadata:
+            continue
+        try:
+            extracted, selected = extract_metadata(metadata[file], file)
+            rows.extend(extracted)
+            configured.extend(selected)
+            sources.append({"file": file, "status": "read", "declarations": len(extracted)})
+        except (ValueError, TypeError, RecursionError, RuntimeError):
+            sources.append({"file": file, "status": "skipped-invalid-or-unreadable"})
+    return summarize(rows, sources, configured)
+
+
 def scan(root):
     root=Path(root).resolve(strict=True)
     if not root.is_dir():
@@ -173,21 +227,9 @@ def scan(root):
             text=read_text(resolved,MAX_BYTES)
             if path.is_symlink():
                 raise ValueError("symbolic link input")
-            if file==".docflags.json":
-                doc=decode_json(text)
-                if doc.get("schema")!="docflags-project/v1":
-                    raise ValueError("unrecognized project configuration schema")
-                values=doc.get("presets",[])
-                if not isinstance(values,list) or len(values)>MAX_EVIDENCE_PER_FILE:
-                    raise ValueError("invalid configured presets")
-                # Only echo preset names already known to the bundled catalog.
-                configured=sorted({x for x in values if isinstance(x,str) and x in PRESETS})
-                extracted=[]
-            else:
-                extracted=package_evidence(text,file) if file=="package.json" else line_evidence(text,file)
-            if len(extracted)>MAX_EVIDENCE_PER_FILE:
-                raise ValueError("too many version declarations")
+            extracted, selected = extract_metadata(text, file)
             rows.extend(extracted)
+            configured.extend(selected)
             sources.append({"file":file,"status":"read","declarations":len(extracted)})
         except (OSError,ValueError,TypeError,RecursionError,RuntimeError):
             # Never disclose arbitrary malformed fields, credentials, absolute

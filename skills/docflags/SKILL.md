@@ -34,7 +34,10 @@ authorization.
    In a local checkout, `docflags suggest-presets --root . --format json` can
    report exact version declarations and catalog candidates. Treat these as
    advisory: a project build-tool version may differ from the documented CLI,
-   and missing, conflicting or ranged declarations are not guessed.
+   and missing, conflicting or ranged declarations are not guessed. An MCP
+   client may instead call `suggest_presets_from_metadata` with literal
+   authorized version declarations, if that tool is exposed. Never send secrets
+   or paths in place of contents; review suggestions before linting.
 
    When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
    If missing or a different version is installed, stop and explain the

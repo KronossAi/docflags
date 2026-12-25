@@ -105,6 +105,33 @@ def list_presets(preset_name: str | None = None, command_prefix: str | None = No
                           for name, _, matches in preset_inventory(preset_name, command_prefix)])
 
 
+@dataclass
+class PresetSuggestionsReport:
+    schema: str
+    definition: str
+    sources: list[dict[str, object]]
+    tools: list[dict[str, object]]
+    suggested_presets: list[str]
+    configured_presets: list[str]
+
+
+def suggest_presets_from_metadata(metadata: dict[str, str]) -> PresetSuggestionsReport:
+    """Suggest exact catalog versions from supplied literal project metadata.
+
+    Map only these fixed root filenames to their TEXT CONTENTS: package.json,
+    .tool-versions, .terraform-version, .go-version, go.mod, requirements.txt,
+    requirements-dev.txt, requirements-ci.txt, .docflags.json. Send only necessary
+    version declarations, not secrets. Combined UTF-8 input limit: 262144 bytes;
+    at most 128 recognized declarations per file. No paths, URLs, file access,
+    network, execution or changes. Invalid documents are explicitly marked skipped.
+    Exact declarations are advisory, not proof of installed or documented versions.
+    Conflicts, ranges and missing catalogs are never guessed. Review the suggestions
+    before passing explicit preset names to the lint tools.
+    """
+    from docflags_suggest import suggest_from_metadata
+    return PresetSuggestionsReport(**suggest_from_metadata(metadata))
+
+
 def _validate_presets(presets):
     if not isinstance(presets, list) or not 1 <= len(presets) <= len(PRESETS):
         raise ValueError(f"provide 1–{len(PRESETS)} distinct versioned preset names")
@@ -322,7 +349,7 @@ def create_server():
     from mcp.types import ToolAnnotations
 
     server = FastMCP("DocFlags")
-    for tool in (lint_markdown, list_presets, lint_markdown_with_presets, compare_cli_versions, lint_document_with_presets, review_deprecated_options):
+    for tool in (lint_markdown, list_presets, lint_markdown_with_presets, compare_cli_versions, lint_document_with_presets, review_deprecated_options, suggest_presets_from_metadata):
         server.add_tool(
             tool,
             annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

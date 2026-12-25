@@ -64,6 +64,30 @@ Markdown/result limits as `lint_markdown`. Unknown presets and command-prefix
 overlap between selected versions produce an error. For another version or an
 uncatalogued command, pass captured help to `lint_markdown` instead. The three lint tools accept optional `shell_mode: "structured"` for supported simple command chains and pipelines or `shell_mode: "usage"` for bracketed option declarations only. Use a separate invocation-mode scan for actual commands. The default is conservative. Neither tool executes examples, opens files or makes network calls.
 
+## Tool: suggest_presets_from_metadata
+
+Provide literal contents of selected, authorized version declarations (not
+paths or URLs). For example:
+
+```json
+{"metadata":{"package.json":"{\"packageManager\":\"pnpm@12.30.1\"}",".tool-versions":"aws-cli 2.44.8\n"}}
+```
+
+The suggested presets are `awscli-2.44.8` and `pnpm-12.30.1`. The report uses
+the same version-declaration parser and schema as `docflags suggest-presets`.
+It explains the evidence, conflicts, unavailable versions and existing
+configured mismatches. Review the suggestions and the documentation target
+before passing them to a lint tool. No settings are changed automatically.
+
+Allowed filenames are `package.json`, `.tool-versions`,
+`.terraform-version`, `.go-version`, `go.mod`, `requirements.txt`,
+`requirements-dev.txt`, `requirements-ci.txt` and `.docflags.json`.
+Send only necessary metadata; omit unrelated confidential fields. Combined
+UTF-8 input is capped at 256 KiB and each file at 128 declarations.
+Unsupported names or oversized inputs are rejected; malformed documents
+are reported as skipped. The server never opens these files, resolves paths,
+runs commands or makes network calls. Client logging is outside its control.
+
 ## Maintainers: registry listing is not automatic
 
 The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.KronossAi/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
@@ -80,4 +104,4 @@ npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb validate mcpb-stage/manifest.j
 npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb pack mcpb-stage DocFlags-VERSION.mcpb
 ```
 
-Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and six read-only tools, with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
+Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and seven read-only tools, with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
