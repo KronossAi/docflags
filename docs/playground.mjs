@@ -30,6 +30,15 @@ with zipfile.ZipFile(io.BytesIO(bytes(_df_wheel_bytes.to_py()))) as _df_zip:
   py.unpackArchive(bytes,'zip',{extractDir:purelib});
   const metadata=JSON.parse(py.runPython('import json, docflags\nfrom docflags_presets import PRESETS, load_preset\nfrom docflags_review import review_scope\njson.dumps({"version":docflags.__version__,"presets":[{"name":name,"commands":sorted(data["commands"]),"review_commands":review_scope(load_preset(name))} for name,data in sorted(PRESETS.items())]})'));
   if(metadata.version!==config.version)throw Error('Engine version mismatch.');
+  // Feature detection retains compatibility with the published 1.4 engine.
+  metadata.presetSuggestions=Boolean(py.runPython(`import importlib.util
+def _df_has_suggestions():
+    if importlib.util.find_spec("docflags_suggest") is None:
+        return False
+    import docflags_suggest
+    return callable(getattr(docflags_suggest,"suggest_from_metadata",None))
+_df_has_suggestions()`));
+  py.globals.delete('_df_has_suggestions');
   return metadata;
 }
 export function runCheck(py, params){
@@ -79,6 +88,40 @@ def _df_check(text,cfg):
 json.dumps(_df_check(_df_text,json.loads(_df_settings)))`));
   } finally {for(const key of ['_df_text','_df_settings','_df_cfg','_df_out','_df_rows','_df_check'])try{py.globals.delete(key);}catch{}}
 }
+export const SUGGESTION_FILES=['package.json','.tool-versions','.terraform-version','.go-version','go.mod','requirements.txt','requirements-dev.txt','requirements-ci.txt','.docflags.json'];
+export const MAX_METADATA_BYTES=256*1024;
+export function runPresetSuggestions(py,metadata){
+ if(!metadata||typeof metadata!=='object'||Array.isArray(metadata))throw Error('Supply literal metadata.');
+ const entries=Object.entries(metadata);
+ if(!entries.length||entries.length>SUGGESTION_FILES.length||entries.some(([file,value])=>!SUGGESTION_FILES.includes(file)||typeof value!=='string'))throw Error('Use only the supported metadata filenames and text.');
+ let bytes=0;
+ for(const [,value] of entries){
+  if(value.length>MAX_METADATA_BYTES)throw Error('Metadata exceeds the 256 KiB combined limit.');
+  bytes+=new TextEncoder().encode(value).length;
+  if(bytes>MAX_METADATA_BYTES)throw Error('Metadata exceeds the 256 KiB combined limit.');
+ }
+ py.globals.set('_df_suggestion_input',JSON.stringify(metadata));
+ try{
+  return JSON.parse(py.runPython(`from docflags_suggest import suggest_from_metadata
+import json
+json.dumps(suggest_from_metadata(json.loads(_df_suggestion_input)))`));
+ }finally{py.globals.delete('_df_suggestion_input');}
+}
+export function formatPresetSuggestions(report,presets){
+ if(report?.schema!=='docflags-preset-suggestions/v1'||!Array.isArray(report.tools)||!Array.isArray(report.sources)||!Array.isArray(report.suggested_presets))throw Error('Unexpected suggestion report.');
+ const names=new Set(presets.map(p=>p.name));
+ const labels={'exact-declaration':'Exact declared version','catalog-unavailable':'No exact bundled catalog','conflicting-versions':'Conflicting declarations','constraint-only':'Only a compatibility constraint','unresolved-version':'Version could not be resolved'};
+ const lines=[];
+ for(const row of report.tools){
+  lines.push(row.family+': '+(row.declared_versions.join(', ')||'no exact pin')+' — '+(labels[row.status]||'Unresolved'));
+  if(row.suggested_preset)lines.push('  Suggested: '+row.suggested_preset+(row.configured_version_mismatch?' (differs from configured preset)':''));
+  for(const entry of row.evidence)lines.push('  '+entry.file+(entry.line?':'+entry.line:'')+' · '+entry.field+' · '+(entry.version??'no exact version'));
+ }
+ for(const source of report.sources)if(source.status!=='read')lines.push(source.file+': skipped (invalid or too many declarations)');
+ const selectable=report.tools.filter(row=>row.status==='exact-declaration'&&names.has(row.suggested_preset)&&report.suggested_presets.includes(row.suggested_preset)).map(row=>row.suggested_preset);
+ return {text:lines.join('\n')||'No recognized version declarations.',choices:[...new Set(selectable)].sort()};
+}
+
 const SAMPLES={
  'gh-2.46.0':['gh ruleset view --no-parents','gh ruleset view --parents=false'],
  'gh-2.108.0':['gh pr list --reviewer @me','gh pr list --search "review-requested:@me"'],
@@ -230,7 +273,7 @@ export function starterSnippets(preset,version,shellMode='structured',documentPa
  ].join('\n');
  return {cli,workflow};
 }
-export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme}={}){
+export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme,suggest=runPresetSuggestions}={}){
  const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run','repo-url','repo-load'].map(el);
  const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null;
  const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
@@ -322,6 +365,54 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   controls.forEach(c=>c.disabled=false);el('engine-version').textContent='Engine v'+metadata.version+' · '+metadata.presets.length+' presets';
  }catch{result.textContent='The verified engine could not load. Use the local CLI or try again with network access.';el('engine-version').textContent='Engine unavailable';el('quick-status').textContent='The browser engine is unavailable. Use the local CLI walkthrough below.';return;}
  const changed=()=>{active();el('sample-explanation').textContent='';stale();};
+ // Metadata is held only in this page's memory. It never uses the README
+ // network import, local storage or an execution path.
+ if(metadata.presetSuggestions){
+  const files=new Map();let current=SUGGESTION_FILES[0],choices=[];
+  const file=el('metadata-file'),input=el('metadata-text'),pick=el('metadata-preset');
+  const status=el('metadata-status'),details=el('metadata-result'),apply=el('metadata-apply');
+  const resetReport=()=>{
+   choices=[];pick.replaceChildren();pick.value='';pick.disabled=true;apply.disabled=true;
+   details.textContent='';details.hidden=true;
+   status.textContent=files.size+' metadata file(s) ready. Analyze to see suggestions.';
+  };
+  const saveDraft=()=>{
+   if(input.value.trim())files.set(current,input.value);else files.delete(current);
+  };
+  file.replaceChildren();
+  for(const name of SUGGESTION_FILES){const o=document.createElement('option');o.value=name;o.textContent=name;file.append(o);}
+  file.value=current;input.value='';
+  el('metadata-panel').hidden=false;
+  for(const id of ['metadata-file','metadata-text','metadata-analyze','metadata-clear'])el(id).disabled=false;
+  resetReport();
+  input.oninput=()=>{saveDraft();resetReport();};
+  file.onchange=()=>{
+   saveDraft();
+   current=SUGGESTION_FILES.includes(file.value)?file.value:SUGGESTION_FILES[0];file.value=current;
+   input.value=files.get(current)||'';resetReport();
+  };
+  el('metadata-clear').onclick=()=>{files.clear();input.value='';resetReport();};
+  el('metadata-analyze').onclick=()=>{
+   saveDraft();resetReport();
+   if(!files.size){status.textContent='Paste at least one version declaration file first.';return;}
+   try{
+    const report=suggest(engine,Object.fromEntries(files));
+    const formatted=formatPresetSuggestions(report,metadata.presets);
+    choices=formatted.choices;details.hidden=false;details.textContent=formatted.text;
+    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an exact suggestion';pick.append(placeholder);
+    for(const name of choices){const option=document.createElement('option');option.value=name;option.textContent=name;pick.append(option);}
+    pick.value='';pick.disabled=!choices.length;
+    status.textContent=choices.length?choices.length+' exact suggestion(s). Choose one after confirming the documented version.':'No exact suggestion. Review the evidence and choose a version manually.';
+   }catch{status.textContent='Could not analyze metadata. Check the supported filenames and 256 KiB combined limit.';}
+  };
+  pick.onchange=()=>{apply.disabled=!choices.includes(pick.value);};
+  el('metadata-apply').onclick=()=>{
+   if(!choices.includes(pick.value)||!metadata.presets.some(p=>p.name===pick.value))return;
+   cancelRepoRequest();el('source').value=pick.value;changed();
+   status.textContent='Selected '+pick.value+'. Documentation unchanged; run Check documentation when ready.';
+  };
+ }
+
  el('mode').onchange=()=>{if(el('mode').value==='review'&&!metadata.presets.find(p=>p.name===el('source').value)?.review_commands.length){const p=metadata.presets.find(p=>p.review_commands.length);if(p)el('source').value=p.name;}changed();};
  for(const id of ['source','target','format','strict','prompts','variables'])el(id).onchange=changed;
  el('document').oninput=()=>{cancelRepoRequest();updateRepoSource();el('sample-explanation').textContent='';stale();};

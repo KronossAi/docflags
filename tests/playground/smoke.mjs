@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';import path from 'node:path';import {pathToFileURL} from 'node:url';
-import {initializeEngine,runCheck,validateConfig,wirePlayground} from '../../docs/playground.mjs';
+import {initializeEngine,runCheck,runPresetSuggestions,validateConfig,wirePlayground} from '../../docs/playground.mjs';
 import {fixture} from './dom-fixture.mjs';
 const [preview,pyodideModule]=process.argv.slice(2);if(!preview||!pyodideModule)throw Error('Usage: smoke.mjs PREVIEW_DIR PYODIDE_MODULE_DIR');
 const {loadPyodide}=await import(pathToFileURL(path.resolve(pyodideModule,'pyodide.mjs')));
@@ -14,6 +14,30 @@ if(['1.3.0','1.4.0'].includes(metadata.version)) {await el('copy-workflow').oncl
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
+if(metadata.presetSuggestions){
+ assert.equal(el('metadata-panel').hidden,false);
+ el('metadata-text').value='{"packageManager":"pnpm@12.30.1","scripts":{"install":"DO_NOT_EXECUTE"}}';el('metadata-text').oninput();
+ el('metadata-file').value='.tool-versions';el('metadata-file').onchange();
+ el('metadata-text').value='aws-cli 2.44.8\n';el('metadata-text').oninput();
+ el('metadata-file').value='go.mod';el('metadata-file').onchange();
+ el('metadata-text').value='go 1.27\n';el('metadata-text').oninput();el('metadata-analyze').onclick();
+ assert.match(el('metadata-result').textContent,/pnpm-12.30.1/);assert.match(el('metadata-result').textContent,/awscli-2.44.8/);assert.match(el('metadata-result').textContent,/compatibility constraint/);
+ assert(!el('metadata-result').textContent.includes('DO_NOT_EXECUTE'));
+ assert.equal(el('source').value,'helm-3.17.3');assert.equal(el('metadata-apply').disabled,true);
+ el('document').value='~~~bash\npnpm add demo --save-type\n~~~';el('document').oninput();
+ el('metadata-preset').value='pnpm-12.30.1';el('metadata-preset').onchange();el('metadata-apply').onclick();
+ assert.equal(el('matched').textContent,'—');assert.match(el('document').value,/--save-type/);
+ const suggested=el('run').onclick();assert.equal(suggested.finding_count,1);assert.equal(suggested.findings[0].flag,'--save-type');
+ el('metadata-file').value='.tool-versions';el('metadata-file').onchange();
+ el('metadata-text').value='pnpm 11.25.0';el('metadata-text').oninput();el('metadata-analyze').onclick();
+ assert.match(el('metadata-result').textContent,/Conflicting declarations/);assert.equal(el('metadata-preset').disabled,true);
+ el('metadata-clear').onclick();assert.equal(el('metadata-result').hidden,true);
+ assert.equal(py.globals.has('_df_suggestion_input'),false);
+ const direct=runPresetSuggestions(py,{'.tool-versions':'kubectl 1.35\n'});
+ assert.equal(direct.suggested_presets.length,0);
+ console.log('real WASM metadata suggestions, conflicting versions, explicit selection and subsequent lint passed');
+}else assert.equal(el('metadata-panel').hidden,true);
+
 
 if(['1.4.0','1.5.0'].includes(metadata.version)){
  el('mode').value='usage';el('mode').onchange();

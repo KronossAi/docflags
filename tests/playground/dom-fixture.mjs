@@ -4,7 +4,8 @@ export function fixture(){
  const make=()=>({value:'',checked:false,disabled:true,hidden:false,textContent:'',options:[],
    get selectedOptions(){return this.options.filter(x=>x.value===this.value);},
    replaceChildren(){this.options=[];},append(x){this.options.push(x);}});
- for(const id of ['mode','format','source','target','strict','prompts','variables','bad','good','document','run','result','target-panel','coverage','engine-version','matched','findings','scope','copy-patch','match-label','scope-label','quick-status','sample-explanation','starter-panel','starter-cli','starter-workflow','starter-notice','copy-cli','copy-workflow','repo-url','repo-load','repo-status','repo-source','repo-version','diagnostics-panel','diagnostics-summary','diagnostics-detail'])nodes.set(id,make());
+ for(const id of ['mode','format','source','target','strict','prompts','variables','bad','good','document','run','result','target-panel','coverage','engine-version','matched','findings','scope','copy-patch','match-label','scope-label','quick-status','sample-explanation','starter-panel','starter-cli','starter-workflow','starter-notice','copy-cli','copy-workflow','repo-url','repo-load','repo-status','repo-source','repo-version','diagnostics-panel','diagnostics-summary','diagnostics-detail','metadata-panel','metadata-file','metadata-text','metadata-preset','metadata-status','metadata-result','metadata-apply','metadata-analyze','metadata-clear'])nodes.set(id,make());
+ nodes.get('metadata-panel').hidden=true;
  nodes.get('mode').value='lint';nodes.get('format').value='markdown';
  return {getElementById:id=>nodes.get(id),createElement:()=>make()};
 }
