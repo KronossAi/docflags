@@ -1,0 +1,7986 @@
+{
+  "compose": {
+    "binary_sha256": "7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114ddb7d4",
+    "canonical_leaves": [
+      "attach",
+      "bridge convert",
+      "bridge transformations create",
+      "bridge transformations list",
+      "build",
+      "commit",
+      "config",
+      "cp",
+      "create",
+      "down",
+      "events",
+      "exec",
+      "export",
+      "images",
+      "kill",
+      "logs",
+      "ls",
+      "pause",
+      "port",
+      "ps",
+      "publish",
+      "pull",
+      "push",
+      "restart",
+      "rm",
+      "run",
+      "scale",
+      "start",
+      "stats",
+      "stop",
+      "top",
+      "unpause",
+      "up",
+      "version",
+      "volumes",
+      "wait",
+      "watch"
+    ],
+    "group_help_sha256": {
+      "": "32ec52e75e3be1b4c7c93f079093b3737fff933e1123c8ef6977090495914a61",
+      "bridge": "921572ed7f1ed2b38f87a62c4cf5be9a634c259b217801814ce588da02ae745c",
+      "bridge transformations": "c94bbc895224af50247df64e1afd22264555c9662c367f1dabf12a7e5348311f"
+    },
+    "new_commands": {
+      "attach": {
+        "alias": null,
+        "declarations": [
+          "--detach-keys string",
+          "--dry-run",
+          "--index int",
+          "--no-stdin",
+          "--sig-proxy"
+        ],
+        "help_sha256": "6d1e8244f8206f8f829156f822a491fe33987e9961841e2ba1bc75f0a944376e",
+        "registered_option_spellings": 7
+      },
+      "bridge convert": {
+        "alias": null,
+        "declarations": [
+          "--dry-run",
+          "-o, --output string",
+          "--templates string",
+          "-t, --transformation stringArray"
+        ],
+        "help_sha256": "de261152668a1507b3a13308efff9f007da41c5b0cd95b77c64c172a93b09b92",
+        "registered_option_spellings": 8
+      },
+      "bridge transformations create": {
+        "alias": null,
+        "declarations": [
+          "--dry-run",
+          "-f, --from string"
+        ],
+        "help_sha256": "1bf0d5a9b28808a1adcc04219a05fefc1029429bb54b275dc17e42ea454faea4",
+        "registered_option_spellings": 5
+      },
+      "bridge transformations list": {
+        "alias": "bridge transformations ls",
+        "declarations": [
+          "--dry-run",
+          "--format string",
+          "-q, --quiet"
+        ],
+        "help_sha256": "c34ce3e4055b597938909377aefc9c5a53fe708776bb4fd1e1a8a380e9c68e94",
+        "registered_option_spellings": 6
+      },
+      "commit": {
+        "alias": null,
+        "declarations": [
+          "-a, --author string",
+          "-c, --change list",
+          "--dry-run",
+          "--index int",
+          "-m, --message string",
+          "-p, --pause"
+        ],
+        "help_sha256": "38d0946946e52bcccfa0a3ca0eb319b1977400e5c9151b92c7e088deae140761",
+        "registered_option_spellings": 12
+      }
+    }
+  },
+  "docker": {
+    "builder_forwarding_source": "https://github.com/docker/cli/blob/v27.5.1/cmd/docker/builder.go",
+    "commit": "9f9e4058019a37304dc6572ffcbb409d529b59d8",
+    "documented_alias_paths": [
+      "docker checkpoint list",
+      "docker checkpoint remove",
+      "docker config list",
+      "docker config remove",
+      "docker container list",
+      "docker container ps",
+      "docker container remove",
+      "docker context list",
+      "docker context remove",
+      "docker image list",
+      "docker image remove",
+      "docker network list",
+      "docker network remove",
+      "docker node list",
+      "docker node remove",
+      "docker plugin list",
+      "docker plugin remove",
+      "docker secret list",
+      "docker secret remove",
+      "docker service list",
+      "docker service remove",
+      "docker stack down",
+      "docker stack list",
+      "docker stack remove",
+      "docker stack up",
+      "docker volume list",
+      "docker volume remove"
+    ],
+    "documented_leaf_paths": [
+      "docker attach",
+      "docker build",
+      "docker builder build",
+      "docker builder prune",
+      "docker checkpoint create",
+      "docker checkpoint ls",
+      "docker checkpoint rm",
+      "docker commit",
+      "docker config create",
+      "docker config inspect",
+      "docker config ls",
+      "docker config rm",
+      "docker container attach",
+      "docker container commit",
+      "docker container cp",
+      "docker container create",
+      "docker container diff",
+      "docker container exec",
+      "docker container export",
+      "docker container inspect",
+      "docker container kill",
+      "docker container logs",
+      "docker container ls",
+      "docker container pause",
+      "docker container port",
+      "docker container prune",
+      "docker container rename",
+      "docker container restart",
+      "docker container rm",
+      "docker container run",
+      "docker container start",
+      "docker container stats",
+      "docker container stop",
+      "docker container top",
+      "docker container unpause",
+      "docker container update",
+      "docker container wait",
+      "docker context create",
+      "docker context export",
+      "docker context import",
+      "docker context inspect",
+      "docker context ls",
+      "docker context rm",
+      "docker context show",
+      "docker context update",
+      "docker context use",
+      "docker cp",
+      "docker create",
+      "docker diff",
+      "docker events",
+      "docker exec",
+      "docker export",
+      "docker history",
+      "docker image build",
+      "docker image history",
+      "docker image import",
+      "docker image inspect",
+      "docker image load",
+      "docker image ls",
+      "docker image prune",
+      "docker image pull",
+      "docker image push",
+      "docker image rm",
+      "docker image save",
+      "docker image tag",
+      "docker images",
+      "docker import",
+      "docker info",
+      "docker inspect",
+      "docker kill",
+      "docker load",
+      "docker login",
+      "docker logout",
+      "docker logs",
+      "docker manifest annotate",
+      "docker manifest create",
+      "docker manifest inspect",
+      "docker manifest push",
+      "docker manifest rm",
+      "docker network connect",
+      "docker network create",
+      "docker network disconnect",
+      "docker network inspect",
+      "docker network ls",
+      "docker network prune",
+      "docker network rm",
+      "docker node demote",
+      "docker node inspect",
+      "docker node ls",
+      "docker node promote",
+      "docker node ps",
+      "docker node rm",
+      "docker node update",
+      "docker pause",
+      "docker plugin create",
+      "docker plugin disable",
+      "docker plugin enable",
+      "docker plugin inspect",
+      "docker plugin install",
+      "docker plugin ls",
+      "docker plugin push",
+      "docker plugin rm",
+      "docker plugin set",
+      "docker plugin upgrade",
+      "docker port",
+      "docker ps",
+      "docker pull",
+      "docker push",
+      "docker rename",
+      "docker restart",
+      "docker rm",
+      "docker rmi",
+      "docker run",
+      "docker save",
+      "docker search",
+      "docker secret create",
+      "docker secret inspect",
+      "docker secret ls",
+      "docker secret rm",
+      "docker service create",
+      "docker service inspect",
+      "docker service logs",
+      "docker service ls",
+      "docker service ps",
+      "docker service rm",
+      "docker service rollback",
+      "docker service scale",
+      "docker service update",
+      "docker stack config",
+      "docker stack deploy",
+      "docker stack ls",
+      "docker stack ps",
+      "docker stack rm",
+      "docker stack services",
+      "docker start",
+      "docker stats",
+      "docker stop",
+      "docker swarm ca",
+      "docker swarm init",
+      "docker swarm join",
+      "docker swarm join-token",
+      "docker swarm leave",
+      "docker swarm unlock",
+      "docker swarm unlock-key",
+      "docker swarm update",
+      "docker system df",
+      "docker system events",
+      "docker system info",
+      "docker system prune",
+      "docker tag",
+      "docker top",
+      "docker trust inspect",
+      "docker trust key generate",
+      "docker trust key load",
+      "docker trust revoke",
+      "docker trust sign",
+      "docker trust signer add",
+      "docker trust signer remove",
+      "docker unpause",
+      "docker update",
+      "docker version",
+      "docker volume create",
+      "docker volume inspect",
+      "docker volume ls",
+      "docker volume prune",
+      "docker volume rm",
+      "docker volume update",
+      "docker wait"
+    ],
+    "excluded_forwarded_paths": [
+      "docker build",
+      "docker builder build",
+      "docker builder prune",
+      "docker image build"
+    ],
+    "reference_evidence": {
+      "docker attach": {
+        "aliases": [
+          "docker attach",
+          "docker container attach"
+        ],
+        "options": [
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-stdin"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--sig-proxy"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "9f536bd303a691111821ad621518156a7fb4fef10ff4213b701171af1eea14e6"
+      },
+      "docker checkpoint create": {
+        "aliases": [
+          "docker checkpoint create"
+        ],
+        "options": [
+          [
+            [
+              "--checkpoint-dir"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--leave-running"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a5dac224ae11e041de68e2cdc007814a868968f8e359274b0328d0d20469d892"
+      },
+      "docker checkpoint ls": {
+        "aliases": [
+          "docker checkpoint list",
+          "docker checkpoint ls"
+        ],
+        "options": [
+          [
+            [
+              "--checkpoint-dir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "06f21828261ff046c08a933bbfb28dbb5459e162930b4ba082d4253f4591a8d8"
+      },
+      "docker checkpoint rm": {
+        "aliases": [
+          "docker checkpoint remove",
+          "docker checkpoint rm"
+        ],
+        "options": [
+          [
+            [
+              "--checkpoint-dir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "21453d8efddb7ce36140adead8794238081d5df25204976be5cf79152cb50012"
+      },
+      "docker commit": {
+        "aliases": [
+          "docker commit",
+          "docker container commit"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--author"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-c",
+              "--change"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-m",
+              "--message"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-p",
+              "--pause"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "486183f43a2f117798d6ca5b28e14ad22725727edf7ec9b5b86f441ac92ca4eb"
+      },
+      "docker config create": {
+        "aliases": [
+          "docker config create"
+        ],
+        "options": [
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--template-driver"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "fb0e019ea348cf2f720d49ba73014e01a200d979901a8bc0f3de7289333d89b1"
+      },
+      "docker config inspect": {
+        "aliases": [
+          "docker config inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pretty"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "98e313b649ec2c14abf27e188601f129cf05d4cd3d3a6d4d7bee82c03c921f70"
+      },
+      "docker config ls": {
+        "aliases": [
+          "docker config list",
+          "docker config ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "ff93dbf2f1f8c8a5ddb03ac67585cac6052afe52757f71f6af55e6280929e992"
+      },
+      "docker config rm": {
+        "aliases": [
+          "docker config remove",
+          "docker config rm"
+        ],
+        "options": [],
+        "sha256": "8e60442418c837886062b73dcc557d2302be88b78f2f1d508d6c58e9edd42ede"
+      },
+      "docker container attach": {
+        "aliases": [
+          "docker attach",
+          "docker container attach"
+        ],
+        "options": [
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-stdin"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--sig-proxy"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "b6cc81ba123436ebc0d556564996470862140bbcdc4d76f487b49a323ff3c7a6"
+      },
+      "docker container commit": {
+        "aliases": [
+          "docker commit",
+          "docker container commit"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--author"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-c",
+              "--change"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-m",
+              "--message"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-p",
+              "--pause"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a319b90408fd9f138294cbafd18db0aab6389b98fea285b08898165d376bc302"
+      },
+      "docker container cp": {
+        "aliases": [
+          "docker container cp",
+          "docker cp"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--archive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-L",
+              "--follow-link"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "d2c65a05bae2a626a4c3c5fd782946547fa02da97e4a98a980b0ec9ed0c5b781"
+      },
+      "docker container create": {
+        "aliases": [
+          "docker container create",
+          "docker create"
+        ],
+        "options": [
+          [
+            [
+              "--add-host"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--annotation"
+            ],
+            "map"
+          ],
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--blkio-weight-device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cgroup-parent"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cgroupns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cidfile"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpu-count"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-percent"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-cgroup-rule"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--domainname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--expose"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--gpus"
+            ],
+            "gpu-request"
+          ],
+          [
+            [
+              "--group-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--help"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-h",
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--io-maxbandwidth"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--io-maxiops"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--ip"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ip6"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ipc"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--kernel-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link-local-ip"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--mac-address"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swappiness"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--mount"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--network"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--network-alias"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-kill-disable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--pid"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-p",
+              "--publish"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-P",
+              "--publish-all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--pull"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rm"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--runtime"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--security-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--shm-size"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--stop-timeout"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--storage-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--sysctl"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--tmpfs"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--userns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--uts"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--volume"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--volume-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--volumes-from"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "4b17719566bc8de3b3979b14a667cfa7063e2ae54a6368540282aff288447227"
+      },
+      "docker container diff": {
+        "aliases": [
+          "docker container diff",
+          "docker diff"
+        ],
+        "options": [],
+        "sha256": "3c2deaa48a6fc4e263659efbdf60582cee7b1d546d845c6e98d57f451638d3d8"
+      },
+      "docker container exec": {
+        "aliases": [
+          "docker container exec",
+          "docker exec"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "ee359ee5551a7de9940e28026623a596e77dba91ccfd1863562b404c0a385743"
+      },
+      "docker container export": {
+        "aliases": [
+          "docker container export",
+          "docker export"
+        ],
+        "options": [
+          [
+            [
+              "-o",
+              "--output"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "57a4cb43bc9e68ee834e89337a9dd89fd762a93ad1d752ed636afcb106efbf35"
+      },
+      "docker container inspect": {
+        "aliases": [
+          "docker container inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-s",
+              "--size"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "e1c0e5888e3809ef1cd543eefd1f97b8c71c155428529f232d7da6be72d6e0ce"
+      },
+      "docker container kill": {
+        "aliases": [
+          "docker container kill",
+          "docker kill"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "1f0a1eab831c7dd6a055ca9b0cc7e69470f0b2555e1074ccb6d50403ead73e19"
+      },
+      "docker container logs": {
+        "aliases": [
+          "docker container logs",
+          "docker logs"
+        ],
+        "options": [
+          [
+            [
+              "--details"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--follow"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--since"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-n",
+              "--tail"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--timestamps"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--until"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "6f5b14d71488496d25ab78728e3d657ff69890359315a35a1845e3f9f5659733"
+      },
+      "docker container ls": {
+        "aliases": [
+          "docker container list",
+          "docker container ls",
+          "docker container ps",
+          "docker ps"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-n",
+              "--last"
+            ],
+            "int"
+          ],
+          [
+            [
+              "-l",
+              "--latest"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-s",
+              "--size"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "601cf72d3d242bd56cb86c33fe58f2c22dcc78a22046d872c4cd5919e4732084"
+      },
+      "docker container pause": {
+        "aliases": [
+          "docker container pause",
+          "docker pause"
+        ],
+        "options": [],
+        "sha256": "f95ab895a700e1c0a98b56f574bbf316b9a54b9cc5400d7eca8cc61bfd4ee4d3"
+      },
+      "docker container port": {
+        "aliases": [
+          "docker container port",
+          "docker port"
+        ],
+        "options": [],
+        "sha256": "b88a29a6962211db103f7e824857d6949958fe4554fcd9b1e1516c20c68a9e08"
+      },
+      "docker container prune": {
+        "aliases": [
+          "docker container prune"
+        ],
+        "options": [
+          [
+            [
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a56f2726fa1468d3594983df5444cf7bc6e37c1f423cb416e37b083f4a35f5ca"
+      },
+      "docker container rename": {
+        "aliases": [
+          "docker container rename",
+          "docker rename"
+        ],
+        "options": [],
+        "sha256": "3ff55bcc81500601e1dc70b68e786746a657622eacaa0d948d56dda3f188b230"
+      },
+      "docker container restart": {
+        "aliases": [
+          "docker container restart",
+          "docker restart"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--time"
+            ],
+            "int"
+          ]
+        ],
+        "sha256": "8655d0662abed7bbf68c32c8d51050fbc2c45ad9f3ed1857623ae5fb7b04eb87"
+      },
+      "docker container rm": {
+        "aliases": [
+          "docker container remove",
+          "docker container rm",
+          "docker rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-l",
+              "--link"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-v",
+              "--volumes"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "28d8cfb631c87f4221084690f33dee516569e7230dc5dd75bce6ca51874355a5"
+      },
+      "docker container run": {
+        "aliases": [
+          "docker container run",
+          "docker run"
+        ],
+        "options": [
+          [
+            [
+              "--add-host"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--annotation"
+            ],
+            "map"
+          ],
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--blkio-weight-device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cgroup-parent"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cgroupns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cidfile"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpu-count"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-percent"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-cgroup-rule"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--domainname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--expose"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--gpus"
+            ],
+            "gpu-request"
+          ],
+          [
+            [
+              "--group-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--help"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-h",
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--io-maxbandwidth"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--io-maxiops"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--ip"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ip6"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ipc"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--kernel-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link-local-ip"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--mac-address"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swappiness"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--mount"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--network"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--network-alias"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-kill-disable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--pid"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-p",
+              "--publish"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-P",
+              "--publish-all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--pull"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rm"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--runtime"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--security-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--shm-size"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--sig-proxy"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--stop-timeout"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--storage-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--sysctl"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--tmpfs"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--userns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--uts"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--volume"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--volume-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--volumes-from"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "b4a4205f6d23e0d791c420d88ae0c0086befa1c32e806a6221cb3d08d027cf37"
+      },
+      "docker container start": {
+        "aliases": [
+          "docker container start",
+          "docker start"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--checkpoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--checkpoint-dir"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "abbf36609151d764a52c2fa2a7493bdb4c51795038c8c7e1a3aef475acf4e849"
+      },
+      "docker container stats": {
+        "aliases": [
+          "docker container stats",
+          "docker stats"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-stream"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "49306824313ecaacdc6e98539fdcdeda72501d794150f1ce2dc5e37a484a19fb"
+      },
+      "docker container stop": {
+        "aliases": [
+          "docker container stop",
+          "docker stop"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--time"
+            ],
+            "int"
+          ]
+        ],
+        "sha256": "f7b14d896a657efbb8e4a2ce5d62b33ed429b2b1a70c8fdcb5f70ec81c53c268"
+      },
+      "docker container top": {
+        "aliases": [
+          "docker container top",
+          "docker top"
+        ],
+        "options": [],
+        "sha256": "b5b3d3dd199ae6eff4c9ac06184ff56d65c26efabc2c897146d473563cb1eb67"
+      },
+      "docker container unpause": {
+        "aliases": [
+          "docker container unpause",
+          "docker unpause"
+        ],
+        "options": [],
+        "sha256": "d3f70bb8afde2a265f5189ab58876bab9dfcff75a4356d5b3e22b65e56a21345"
+      },
+      "docker container update": {
+        "aliases": [
+          "docker container update",
+          "docker update"
+        ],
+        "options": [
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "3564a17b27fddb2e58a6be56958a60c50e5c5f6b8da8a4e900ea68db3df61c30"
+      },
+      "docker container wait": {
+        "aliases": [
+          "docker container wait",
+          "docker wait"
+        ],
+        "options": [],
+        "sha256": "e49f4fe1d9c675fc095f6afe1fd09e3b89423c6462f761603748ee87962c9967"
+      },
+      "docker context create": {
+        "aliases": [
+          "docker context create"
+        ],
+        "options": [
+          [
+            [
+              "--description"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--docker"
+            ],
+            "stringToString"
+          ],
+          [
+            [
+              "--from"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "5610cbe5c5689e4eba995e66913f8ca9b3cceb074cf45bd31a69546eec9c08f7"
+      },
+      "docker context export": {
+        "aliases": [
+          "docker context export"
+        ],
+        "options": [],
+        "sha256": "8596587f929e1bab44441e9dd8025da263b88bb879e04ec55eb36dfc1b7737b7"
+      },
+      "docker context import": {
+        "aliases": [
+          "docker context import"
+        ],
+        "options": [],
+        "sha256": "2f5e73cb170078da82b9b9f3ea23466520dc2ebafbc2b647063255cd92f63d72"
+      },
+      "docker context inspect": {
+        "aliases": [
+          "docker context inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "1535e696a0a98e069f98b541455ff71c0dabc7d555e3d2f782e3d266fa408df6"
+      },
+      "docker context ls": {
+        "aliases": [
+          "docker context list",
+          "docker context ls"
+        ],
+        "options": [
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a214855ef8b06af9c403e8f2b8538e8e6b5fa1e04cde4fe7035b9e95ba9559e7"
+      },
+      "docker context rm": {
+        "aliases": [
+          "docker context remove",
+          "docker context rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "f3d3c21086926013796401e709cf8b59c4f9d9f107509d4aec571acdb79a13ca"
+      },
+      "docker context show": {
+        "aliases": [
+          "docker context show"
+        ],
+        "options": [],
+        "sha256": "b513294079af3ab74ecb2df078ee0c33e476324825da3eb36cd5fdc171ef6cf3"
+      },
+      "docker context update": {
+        "aliases": [
+          "docker context update"
+        ],
+        "options": [
+          [
+            [
+              "--description"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--docker"
+            ],
+            "stringToString"
+          ]
+        ],
+        "sha256": "83007b0fc20820b4e3175528d8480b2c0bbdde14b56e4d67b5d2a9c684c132ab"
+      },
+      "docker context use": {
+        "aliases": [
+          "docker context use"
+        ],
+        "options": [],
+        "sha256": "dfe7be84cb3ee83c92fead96a62c1084c3cff338884b48ca4b8c9ce55bd0e1e4"
+      },
+      "docker cp": {
+        "aliases": [
+          "docker container cp",
+          "docker cp"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--archive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-L",
+              "--follow-link"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "032c9418e9b61ba5d1c0a0b37a9727262ac49850384e7cc2af536324c98d443d"
+      },
+      "docker create": {
+        "aliases": [
+          "docker container create",
+          "docker create"
+        ],
+        "options": [
+          [
+            [
+              "--add-host"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--annotation"
+            ],
+            "map"
+          ],
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--blkio-weight-device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cgroup-parent"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cgroupns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cidfile"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpu-count"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-percent"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-cgroup-rule"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--domainname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--expose"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--gpus"
+            ],
+            "gpu-request"
+          ],
+          [
+            [
+              "--group-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--help"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-h",
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--io-maxbandwidth"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--io-maxiops"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--ip"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ip6"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ipc"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--kernel-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link-local-ip"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--mac-address"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swappiness"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--mount"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--network"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--network-alias"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-kill-disable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--pid"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-p",
+              "--publish"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-P",
+              "--publish-all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--pull"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rm"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--runtime"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--security-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--shm-size"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--stop-timeout"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--storage-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--sysctl"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--tmpfs"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--userns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--uts"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--volume"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--volume-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--volumes-from"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "5233e43b6a906cbf9491b3615c454b860b6dc3dbc23e6edd1e7c929419c1351d"
+      },
+      "docker diff": {
+        "aliases": [
+          "docker container diff",
+          "docker diff"
+        ],
+        "options": [],
+        "sha256": "ff65addf4d9d2713f5f282c5d3158f1dd6801f7edd86a5bea29bc51823c38152"
+      },
+      "docker events": {
+        "aliases": [
+          "docker events",
+          "docker system events"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--since"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--until"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "ef43b77aa560c884c8029b8fc78144bf76079fa321dd2915dc47f8857e03be65"
+      },
+      "docker exec": {
+        "aliases": [
+          "docker container exec",
+          "docker exec"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "92bfd594bdbf640fab6f9bd4ba6f7fc8c3baf317a672bd985994002d6f481d07"
+      },
+      "docker export": {
+        "aliases": [
+          "docker container export",
+          "docker export"
+        ],
+        "options": [
+          [
+            [
+              "-o",
+              "--output"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "4a34996b77aba2395be63ee32512caeadc70627439f14713d3d81c789685e7e1"
+      },
+      "docker history": {
+        "aliases": [
+          "docker history",
+          "docker image history"
+        ],
+        "options": [
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-H",
+              "--human"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "f99aae1c65a5f60f978b0b9becf60cc8658bf35e924d8076aa2eb6d53e2f158f"
+      },
+      "docker image history": {
+        "aliases": [
+          "docker history",
+          "docker image history"
+        ],
+        "options": [
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-H",
+              "--human"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "58daeeeb8b6a0ae69e4e900261563bb18ed975d7605f51d4387c1e30da6080de"
+      },
+      "docker image import": {
+        "aliases": [
+          "docker image import",
+          "docker import"
+        ],
+        "options": [
+          [
+            [
+              "-c",
+              "--change"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-m",
+              "--message"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "03d999356b1ae07e585af9c45c55bb88659f107c5c275fd02299eabb54afa25f"
+      },
+      "docker image inspect": {
+        "aliases": [
+          "docker image inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "10b6f8bc647d236be82aaa0618418732698959f8a7d6c90daf852a9b99cc3b92"
+      },
+      "docker image load": {
+        "aliases": [
+          "docker image load",
+          "docker load"
+        ],
+        "options": [
+          [
+            [
+              "-i",
+              "--input"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "769df555bf72b63603250b9a9b93de38e5cfaf6e1609b2e90f8cfc9f36f25cba"
+      },
+      "docker image ls": {
+        "aliases": [
+          "docker image list",
+          "docker image ls",
+          "docker images"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--digests"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--tree"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "5a9cb5c1728219eceb275afe33d4ad7947b9e0ceb38ae9504ed21ce96faa18d6"
+      },
+      "docker image prune": {
+        "aliases": [
+          "docker image prune"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "da293edf6839b7db49b8a2a6d36e9821a708a255da90fca4360eba74e3d3cbd6"
+      },
+      "docker image pull": {
+        "aliases": [
+          "docker image pull",
+          "docker pull"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all-tags"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "2ba034179f98529081ed420a91b8e4da82aaa6bc38a9c946adc529725706912e"
+      },
+      "docker image push": {
+        "aliases": [
+          "docker image push",
+          "docker push"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all-tags"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "b4197d7be8b1aebad0859caf1116f761c77611b8204fb08c46d56e8091d9f542"
+      },
+      "docker image rm": {
+        "aliases": [
+          "docker image remove",
+          "docker image rm",
+          "docker rmi"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-prune"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "cad8ca74290b0c1f2d602c3fd5d3081754df1c6bc8c5d2880f2381da2c893b7b"
+      },
+      "docker image save": {
+        "aliases": [
+          "docker image save",
+          "docker save"
+        ],
+        "options": [
+          [
+            [
+              "-o",
+              "--output"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "5f2a5f3bb35d66d7bc6c88b2f3e45a797756f714c9fa9cd0abb0a3876af94267"
+      },
+      "docker image tag": {
+        "aliases": [
+          "docker image tag",
+          "docker tag"
+        ],
+        "options": [],
+        "sha256": "9eb6b65621dd8836817211c086f771a71c07eadbf9e0bd8b9678aceaf93b3c55"
+      },
+      "docker images": {
+        "aliases": [
+          "docker image list",
+          "docker image ls",
+          "docker images"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--digests"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--tree"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "2ea546fca2f545ec24e21d43935280a8b063f6ad44402e902831c2c5c598a60a"
+      },
+      "docker import": {
+        "aliases": [
+          "docker image import",
+          "docker import"
+        ],
+        "options": [
+          [
+            [
+              "-c",
+              "--change"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-m",
+              "--message"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "ebdedf2de675cf9aed36d1570ff335d8a513a4727a0d39e170900dd2afa890cf"
+      },
+      "docker info": {
+        "aliases": [
+          "docker info",
+          "docker system info"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "3b18ad51fe43b2cdd149cf8dae676694735687eed9c3f66edb243c00881c1941"
+      },
+      "docker inspect": {
+        "aliases": [
+          "docker inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-s",
+              "--size"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--type"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "4671b0d30fda19e3e6ec9e0aeee5413feed9a48172663750b325ad7c91161e93"
+      },
+      "docker kill": {
+        "aliases": [
+          "docker container kill",
+          "docker kill"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "e4b9abd41ea8780da7956877ea9d6db6fc918dcce4d1f669231d6e8cf4292562"
+      },
+      "docker load": {
+        "aliases": [
+          "docker image load",
+          "docker load"
+        ],
+        "options": [
+          [
+            [
+              "-i",
+              "--input"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "d6e3091e18484b99246edbb48bbb7b716201c58a68efbf27dc93ebbe05003f8b"
+      },
+      "docker login": {
+        "aliases": [
+          "docker login"
+        ],
+        "options": [
+          [
+            [
+              "-p",
+              "--password"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--password-stdin"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-u",
+              "--username"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "7c534e9cdb3fd0c011bf075b6dc062dea05106f860a6e13359e285dcbf0f6e0c"
+      },
+      "docker logout": {
+        "aliases": [
+          "docker logout"
+        ],
+        "options": [],
+        "sha256": "37187bc64e4533fc67fdae9b874ac99c9243ab22c1cb7a3193e3b31c8218b15c"
+      },
+      "docker logs": {
+        "aliases": [
+          "docker container logs",
+          "docker logs"
+        ],
+        "options": [
+          [
+            [
+              "--details"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--follow"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--since"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-n",
+              "--tail"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--timestamps"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--until"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "aaf5756bb1a10972700ec7eba99207c1eee884ba37b5e468ca512087a6f12f5a"
+      },
+      "docker manifest annotate": {
+        "aliases": [
+          "docker manifest annotate"
+        ],
+        "options": [
+          [
+            [
+              "--arch"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--os"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--os-features"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--os-version"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--variant"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "6c0da9f6de1021fb6852e22600502c2e7b0598333c49c27d1022854140f5f14b"
+      },
+      "docker manifest create": {
+        "aliases": [
+          "docker manifest create"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--amend"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--insecure"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "56e22c2036f8c680de54ae6d690ae0bf75501a3c941c0aedaecb53ef70031802"
+      },
+      "docker manifest inspect": {
+        "aliases": [
+          "docker manifest inspect"
+        ],
+        "options": [
+          [
+            [
+              "--insecure"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-v",
+              "--verbose"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "fdef896a884b581e1ce3b484772d9b50303228e99ba39b8921a0118f89d54f1e"
+      },
+      "docker manifest push": {
+        "aliases": [
+          "docker manifest push"
+        ],
+        "options": [
+          [
+            [
+              "--insecure"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-p",
+              "--purge"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "89f12d12f87c99060996c6fb8f877639932f8385145314f6a7335e10e93c8255"
+      },
+      "docker manifest rm": {
+        "aliases": [
+          "docker manifest rm"
+        ],
+        "options": [],
+        "sha256": "4e5d21b4ec757141d14e7982b6b272b6d17cab6025d23656b6a2e55746d27e3a"
+      },
+      "docker network connect": {
+        "aliases": [
+          "docker network connect"
+        ],
+        "options": [
+          [
+            [
+              "--alias"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--driver-opt"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--ip"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ip6"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--link"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link-local-ip"
+            ],
+            "stringSlice"
+          ]
+        ],
+        "sha256": "3dbc6084abd35578502cc60e24462611664e364935ffc97156cbf3c08de7e25d"
+      },
+      "docker network create": {
+        "aliases": [
+          "docker network create"
+        ],
+        "options": [
+          [
+            [
+              "--attachable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--aux-address"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--config-from"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--config-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-d",
+              "--driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--gateway"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--ingress"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--internal"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ip-range"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--ipam-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ipam-opt"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--ipv6"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-o",
+              "--opt"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--scope"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--subnet"
+            ],
+            "stringSlice"
+          ]
+        ],
+        "sha256": "896f3c11711dd08f07f693adcd97c0c9710e8b6d0b89cd4af07b531bbafc0c4a"
+      },
+      "docker network disconnect": {
+        "aliases": [
+          "docker network disconnect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "9d96483271efc3c53df96480d9f39be70d799b88a4b5c03d69786009c2c1ec47"
+      },
+      "docker network inspect": {
+        "aliases": [
+          "docker network inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--verbose"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a56abbe7d6fa53166daa35748cb65a280e69ed86ac2d04cf6bce25d474258b0a"
+      },
+      "docker network ls": {
+        "aliases": [
+          "docker network list",
+          "docker network ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "bab60d2a68334e40bbbb266efdc4a97194d253613a94cdff3c7247e4be4b51a6"
+      },
+      "docker network prune": {
+        "aliases": [
+          "docker network prune"
+        ],
+        "options": [
+          [
+            [
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "340884d433dc1d344b1a8c1b6842fbd4535a21b176f1b76b9e02ff762f473f59"
+      },
+      "docker network rm": {
+        "aliases": [
+          "docker network remove",
+          "docker network rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "ca3f236951f0d0483ad1be297ac863a588fa749cc3c0c02cca3767421ac7a098"
+      },
+      "docker node demote": {
+        "aliases": [
+          "docker node demote"
+        ],
+        "options": [],
+        "sha256": "c7bd656c9f3efca968cbba877af41b125d9e8ee7cb123aff50ee9219e1bcac43"
+      },
+      "docker node inspect": {
+        "aliases": [
+          "docker node inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pretty"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "8f6c7e0b51d738a13e975757d9a9472d3f4cdd6888fbefe449da35c40a7ac15b"
+      },
+      "docker node ls": {
+        "aliases": [
+          "docker node list",
+          "docker node ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "850945197057a23b861d7f5f5669cb1d2222d9f2aa1e402e1e1e0c6c82a1f8f3"
+      },
+      "docker node promote": {
+        "aliases": [
+          "docker node promote"
+        ],
+        "options": [],
+        "sha256": "77b4bb470031c2beaa3030d925e6eb384baf0fdd878042ea8eaa7795eda052cd"
+      },
+      "docker node ps": {
+        "aliases": [
+          "docker node ps"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-resolve"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "bff5cdeb08f05414077eb279dd010c0462d5bff51ab4f6874aabbad92fdbcbe7"
+      },
+      "docker node rm": {
+        "aliases": [
+          "docker node remove",
+          "docker node rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "d0d408ce4fe0e04aaae60114b19191dafc9b5f8d5d9ab045525a0e1002687f80"
+      },
+      "docker node update": {
+        "aliases": [
+          "docker node update"
+        ],
+        "options": [
+          [
+            [
+              "--availability"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--label-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--role"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "c89d2a70ecd01761c00a58b0998987fb45f10a88f7be45c9de2c0a1835ee2828"
+      },
+      "docker pause": {
+        "aliases": [
+          "docker container pause",
+          "docker pause"
+        ],
+        "options": [],
+        "sha256": "d264b170560e9bb7cbe18926c45c6672619eb659edb47e5c9df2ccd4b746b0c7"
+      },
+      "docker plugin create": {
+        "aliases": [
+          "docker plugin create"
+        ],
+        "options": [
+          [
+            [
+              "--compress"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "77f35db830bbe2fa89babf0446b67552145470e3b4b59326f6368f2a83ccb687"
+      },
+      "docker plugin disable": {
+        "aliases": [
+          "docker plugin disable"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "9f16c5cd69cc10cfa97ff023c90cbb8aa184382182ae17e6ae03339e775a775a"
+      },
+      "docker plugin enable": {
+        "aliases": [
+          "docker plugin enable"
+        ],
+        "options": [
+          [
+            [
+              "--timeout"
+            ],
+            "int"
+          ]
+        ],
+        "sha256": "94c5907df9b517daa41e9d824cdd6a5c3dee502bd1d5879659fc53c5ed58d9d3"
+      },
+      "docker plugin inspect": {
+        "aliases": [
+          "docker plugin inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "48ead5e5a8cebe8ddfad21a4e642ebd185bbbe720ba8c36a67a5a6f7975d9e69"
+      },
+      "docker plugin install": {
+        "aliases": [
+          "docker plugin install"
+        ],
+        "options": [
+          [
+            [
+              "--alias"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--disable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--grant-all-permissions"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "6ff8b2c9e30cff380c9cbb82f6ab2be8222ee50fa8b1ccb1735e7eef41f3f07f"
+      },
+      "docker plugin ls": {
+        "aliases": [
+          "docker plugin list",
+          "docker plugin ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "af5fdbc73ea738aaabe745b923486a5d97bf0088e19fe88ac2a92783c882a48e"
+      },
+      "docker plugin push": {
+        "aliases": [
+          "docker plugin push"
+        ],
+        "options": [
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "188ef4db4248226b6b77d2732f1a7f4601d10e08a3631cb34c4e4f3af0cc11c6"
+      },
+      "docker plugin rm": {
+        "aliases": [
+          "docker plugin remove",
+          "docker plugin rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a1b671e7f3b053c13298b33627ab53731d609a07bfe78a6cfc0d6b75ff53871f"
+      },
+      "docker plugin set": {
+        "aliases": [
+          "docker plugin set"
+        ],
+        "options": [],
+        "sha256": "b8bd9c4737254dbef9b1e268fbbf140fccb1e02e653c2afe81e449be9990db95"
+      },
+      "docker plugin upgrade": {
+        "aliases": [
+          "docker plugin upgrade"
+        ],
+        "options": [
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--grant-all-permissions"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--skip-remote-check"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "4dd78cd58001c7dad137d3be314b7acc8b319e646572b083ad870b23f9169601"
+      },
+      "docker port": {
+        "aliases": [
+          "docker container port",
+          "docker port"
+        ],
+        "options": [],
+        "sha256": "0072bcccc9cb620f070699770040ce428b3a0c2fce0661e9eeb658c8500595fe"
+      },
+      "docker ps": {
+        "aliases": [
+          "docker container list",
+          "docker container ls",
+          "docker container ps",
+          "docker ps"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-n",
+              "--last"
+            ],
+            "int"
+          ],
+          [
+            [
+              "-l",
+              "--latest"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-s",
+              "--size"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "3d8e4d75dd657f685657c12f867b85e2043a0c3b92c553e384c823bd5b18398e"
+      },
+      "docker pull": {
+        "aliases": [
+          "docker image pull",
+          "docker pull"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all-tags"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "f2663951bbbd332fb9c66bc99f18cc9f9a43b446454dd3a6550340bd734a25d7"
+      },
+      "docker push": {
+        "aliases": [
+          "docker image push",
+          "docker push"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all-tags"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "2d3316652baa740df3489e41df5f6f6282c05eb879ed6006ed8e0be3c5e3708a"
+      },
+      "docker rename": {
+        "aliases": [
+          "docker container rename",
+          "docker rename"
+        ],
+        "options": [],
+        "sha256": "beba8d74f8f30a6f9a1dd142cd63a20cb1069a75e35c175711c0aa9eb2be432b"
+      },
+      "docker restart": {
+        "aliases": [
+          "docker container restart",
+          "docker restart"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--time"
+            ],
+            "int"
+          ]
+        ],
+        "sha256": "52cd2f8b481b647af90addd1851f71800c937ea256cfc8cc5837a340d00ab9a1"
+      },
+      "docker rm": {
+        "aliases": [
+          "docker container remove",
+          "docker container rm",
+          "docker rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-l",
+              "--link"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-v",
+              "--volumes"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "151c1d27d1993340daafde0fba89fe32e734f37fc6e99fc97f51773bd365cee1"
+      },
+      "docker rmi": {
+        "aliases": [
+          "docker image remove",
+          "docker image rm",
+          "docker rmi"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-prune"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "54e9f620470afe5bd2315f092e88d62250cf648cd903f6be368ef4b53d262b0d"
+      },
+      "docker run": {
+        "aliases": [
+          "docker container run",
+          "docker run"
+        ],
+        "options": [
+          [
+            [
+              "--add-host"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--annotation"
+            ],
+            "map"
+          ],
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--blkio-weight-device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cgroup-parent"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cgroupns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cidfile"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpu-count"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-percent"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--device"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-cgroup-rule"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-read-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-bps"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--device-write-iops"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--disable-content-trust"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--domainname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--expose"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--gpus"
+            ],
+            "gpu-request"
+          ],
+          [
+            [
+              "--group-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--help"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-h",
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--io-maxbandwidth"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--io-maxiops"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--ip"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ip6"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--ipc"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--kernel-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--link-local-ip"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--mac-address"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swappiness"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--mount"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--network"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--network-alias"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-kill-disable"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--pid"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--platform"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--privileged"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-p",
+              "--publish"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-P",
+              "--publish-all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--pull"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rm"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--runtime"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--security-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--shm-size"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--sig-proxy"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--stop-timeout"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--storage-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--sysctl"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--tmpfs"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--userns"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--uts"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--volume"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--volume-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--volumes-from"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "cf28f412890f57c631fb4bf71c1ed7f429cf044dc142aaa29893b99191ffd94a"
+      },
+      "docker save": {
+        "aliases": [
+          "docker image save",
+          "docker save"
+        ],
+        "options": [
+          [
+            [
+              "-o",
+              "--output"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "66379e9fce7db587282a4b64050cbb90af750f52964d9600b5031448da9516f9"
+      },
+      "docker search": {
+        "aliases": [
+          "docker search"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--limit"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a80ff882dde1cc3b28f577439da8e2874bc8e68695fa9cbbadb2cfba94a20abd"
+      },
+      "docker secret create": {
+        "aliases": [
+          "docker secret create"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--template-driver"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "02b0dd7157b887208592f59c4bd028a23da86bdf0056fb792bf71c1a25a905b3"
+      },
+      "docker secret inspect": {
+        "aliases": [
+          "docker secret inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pretty"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "bddfe97086a3714e94b2e18f5eb8105488098789035c50a0f22eeecbef40a5f3"
+      },
+      "docker secret ls": {
+        "aliases": [
+          "docker secret list",
+          "docker secret ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "d579bc749f7f83c8c89d92af6218ea859bd77ff8868f348050a94d28d07f5dae"
+      },
+      "docker secret rm": {
+        "aliases": [
+          "docker secret remove",
+          "docker secret rm"
+        ],
+        "options": [],
+        "sha256": "ee441009be982c6dbfe51ba4970a6dffeae69fe6a2d81348ab8a0627bdb5071c"
+      },
+      "docker service create": {
+        "aliases": [
+          "docker service create"
+        ],
+        "options": [
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--config"
+            ],
+            "config"
+          ],
+          [
+            [
+              "--constraint"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--container-label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--credential-spec"
+            ],
+            "credential-spec"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--endpoint-mode"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "command"
+          ],
+          [
+            [
+              "-e",
+              "--env"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-file"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--generic-resource"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--group"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--host"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-l",
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--limit-cpu"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--limit-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--limit-pids"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--max-concurrent"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--mode"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--mount"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--network"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-resolve-image"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--placement-pref"
+            ],
+            "pref"
+          ],
+          [
+            [
+              "-p",
+              "--publish"
+            ],
+            "port"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--replicas"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--replicas-max-per-node"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--reserve-cpu"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--reserve-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--restart-condition"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--restart-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--restart-max-attempts"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--restart-window"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback-failure-action"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rollback-max-failure-ratio"
+            ],
+            "float"
+          ],
+          [
+            [
+              "--rollback-monitor"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback-order"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rollback-parallelism"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--secret"
+            ],
+            "secret"
+          ],
+          [
+            [
+              "--stop-grace-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--sysctl"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "--update-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--update-failure-action"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--update-max-failure-ratio"
+            ],
+            "float"
+          ],
+          [
+            [
+              "--update-monitor"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--update-order"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--update-parallelism"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--with-registry-auth"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "8afa218ec01a16ae7f43f8233e1cbdbb200855af6bbcf669593138acbbb60c53"
+      },
+      "docker service inspect": {
+        "aliases": [
+          "docker service inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--pretty"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "086c619eaa56b5ec42dc1f9ba1d6e9688140e217252cefcf84390b9abf2b0e7c"
+      },
+      "docker service logs": {
+        "aliases": [
+          "docker service logs"
+        ],
+        "options": [
+          [
+            [
+              "--details"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--follow"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-resolve"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-task-ids"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--raw"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--since"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-n",
+              "--tail"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--timestamps"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "31c1283cbdf35aaa299f25d5533d8a85b3447a6be1a0aa54f84201c153143dfa"
+      },
+      "docker service ls": {
+        "aliases": [
+          "docker service list",
+          "docker service ls"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "6303dcc2ecb5bd073509c318cab3cc3492b06b405373afd6d18dc9d757a309c9"
+      },
+      "docker service ps": {
+        "aliases": [
+          "docker service ps"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-resolve"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "cd3e035d8dfc12d68c43dbb14171313a8b9704fddb6e9830c8e57dead24b6e50"
+      },
+      "docker service rm": {
+        "aliases": [
+          "docker service remove",
+          "docker service rm"
+        ],
+        "options": [],
+        "sha256": "8e171a189c21b3a60d6899bde82b261ae82e9cba888859734bcacb5042945097"
+      },
+      "docker service rollback": {
+        "aliases": [
+          "docker service rollback"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "5478c47b8fde117a40ed592a47ad624351da4a8b5c79d4cab3f5758f77cad73b"
+      },
+      "docker service scale": {
+        "aliases": [
+          "docker service scale"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a52a50a83925bfb50697d573c06dc2cca8766a3500c5759a2624ec5887b9da82"
+      },
+      "docker service update": {
+        "aliases": [
+          "docker service update"
+        ],
+        "options": [
+          [
+            [
+              "--args"
+            ],
+            "command"
+          ],
+          [
+            [
+              "--cap-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--cap-drop"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--config-add"
+            ],
+            "config"
+          ],
+          [
+            [
+              "--config-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--constraint-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--constraint-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--container-label-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--container-label-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--credential-spec"
+            ],
+            "credential-spec"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--dns-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-option-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--dns-search-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--endpoint-mode"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--entrypoint"
+            ],
+            "command"
+          ],
+          [
+            [
+              "--env-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--env-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--generic-resource-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--generic-resource-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--group-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--group-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--health-cmd"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--health-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-retries"
+            ],
+            "int"
+          ],
+          [
+            [
+              "--health-start-interval"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-start-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--health-timeout"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--host-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--host-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--hostname"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--image"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--init"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--isolation"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--label-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--label-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--limit-cpu"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--limit-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--limit-pids"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--log-driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--log-opt"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--max-concurrent"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--mount-add"
+            ],
+            "mount"
+          ],
+          [
+            [
+              "--mount-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--network-add"
+            ],
+            "network"
+          ],
+          [
+            [
+              "--network-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--no-healthcheck"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-resolve-image"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--oom-score-adj"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--placement-pref-add"
+            ],
+            "pref"
+          ],
+          [
+            [
+              "--placement-pref-rm"
+            ],
+            "pref"
+          ],
+          [
+            [
+              "--publish-add"
+            ],
+            "port"
+          ],
+          [
+            [
+              "--publish-rm"
+            ],
+            "port"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--read-only"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--replicas"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--replicas-max-per-node"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--reserve-cpu"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--reserve-memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--restart-condition"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--restart-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--restart-max-attempts"
+            ],
+            "uint"
+          ],
+          [
+            [
+              "--restart-window"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--rollback-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback-failure-action"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rollback-max-failure-ratio"
+            ],
+            "float"
+          ],
+          [
+            [
+              "--rollback-monitor"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--rollback-order"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--rollback-parallelism"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--secret-add"
+            ],
+            "secret"
+          ],
+          [
+            [
+              "--secret-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--stop-grace-period"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--stop-signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--sysctl-add"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--sysctl-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "-t",
+              "--tty"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--ulimit-add"
+            ],
+            "ulimit"
+          ],
+          [
+            [
+              "--ulimit-rm"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--update-delay"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--update-failure-action"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--update-max-failure-ratio"
+            ],
+            "float"
+          ],
+          [
+            [
+              "--update-monitor"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--update-order"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--update-parallelism"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "-u",
+              "--user"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--with-registry-auth"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-w",
+              "--workdir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "42760daff00042f67cd9f9b4a7c8866f380dd6ce9019b5a040162ce5580f0e27"
+      },
+      "docker stack config": {
+        "aliases": [
+          "docker stack config"
+        ],
+        "options": [
+          [
+            [
+              "-c",
+              "--compose-file"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "--skip-interpolation"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "abdccae3178918b4018d5f306468598f36187be23d16f61d4224b28f5b3c328e"
+      },
+      "docker stack deploy": {
+        "aliases": [
+          "docker stack deploy",
+          "docker stack up"
+        ],
+        "options": [
+          [
+            [
+              "-c",
+              "--compose-file"
+            ],
+            "stringSlice"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--prune"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--resolve-image"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--with-registry-auth"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a6cb1d450512c1d6e7c01ac0c29630bd141ae06b4bd58d1823f443e72eb3d2e1"
+      },
+      "docker stack ls": {
+        "aliases": [
+          "docker stack list",
+          "docker stack ls"
+        ],
+        "options": [
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "fb1ab41bbaa8ac91a95862f949af30d3964e10bae55bf75731295120cd1885d5"
+      },
+      "docker stack ps": {
+        "aliases": [
+          "docker stack ps"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-resolve"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "c5d91e08cbe4592358ef596544044a103bc54f9d60da399dac2a55d6fc873fc5"
+      },
+      "docker stack rm": {
+        "aliases": [
+          "docker stack down",
+          "docker stack remove",
+          "docker stack rm"
+        ],
+        "options": [
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "a62467c84174a6386eb53f7105e9a494e56683b6d3cb46f9ada8494ce3ae27ae"
+      },
+      "docker stack services": {
+        "aliases": [
+          "docker stack services"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "432a6f738486fc94fa6f9f9f0e144355e2f1556a9127d218e2f4d552c236b0be"
+      },
+      "docker start": {
+        "aliases": [
+          "docker container start",
+          "docker start"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--attach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--checkpoint"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--checkpoint-dir"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--detach-keys"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-i",
+              "--interactive"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "229fc9bad30a492e3e8e1717daee735aef4dc322ecc5e1a663fa643d6d082a0c"
+      },
+      "docker stats": {
+        "aliases": [
+          "docker container stats",
+          "docker stats"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--no-stream"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--no-trunc"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "07916c885b4356cefcb67078df1b9b9701a51230f78943a0ff4cc5ffce7a7e28"
+      },
+      "docker stop": {
+        "aliases": [
+          "docker container stop",
+          "docker stop"
+        ],
+        "options": [
+          [
+            [
+              "-s",
+              "--signal"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-t",
+              "--time"
+            ],
+            "int"
+          ]
+        ],
+        "sha256": "ae90439db6928c5f05018cef83e0dff16120ecdf770be2d2ca30ef99c6f4a1b2"
+      },
+      "docker swarm ca": {
+        "aliases": [
+          "docker swarm ca"
+        ],
+        "options": [
+          [
+            [
+              "--ca-cert"
+            ],
+            "pem-file"
+          ],
+          [
+            [
+              "--ca-key"
+            ],
+            "pem-file"
+          ],
+          [
+            [
+              "--cert-expiry"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "-d",
+              "--detach"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--external-ca"
+            ],
+            "external-ca"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--rotate"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "d8a1989983eed83d55479a93de30b7cf88db6dc400064a732b41da876ef9a800"
+      },
+      "docker swarm init": {
+        "aliases": [
+          "docker swarm init"
+        ],
+        "options": [
+          [
+            [
+              "--advertise-addr"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--autolock"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--availability"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cert-expiry"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--data-path-addr"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--data-path-port"
+            ],
+            "uint32"
+          ],
+          [
+            [
+              "--default-addr-pool"
+            ],
+            "ipNetSlice"
+          ],
+          [
+            [
+              "--default-addr-pool-mask-length"
+            ],
+            "uint32"
+          ],
+          [
+            [
+              "--dispatcher-heartbeat"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--external-ca"
+            ],
+            "external-ca"
+          ],
+          [
+            [
+              "--force-new-cluster"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--listen-addr"
+            ],
+            "node-addr"
+          ],
+          [
+            [
+              "--max-snapshots"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--snapshot-interval"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--task-history-limit"
+            ],
+            "int64"
+          ]
+        ],
+        "sha256": "912b9648838637b3f715e78e6043513ba2ff529d6dbe56b42873280be6f71f11"
+      },
+      "docker swarm join": {
+        "aliases": [
+          "docker swarm join"
+        ],
+        "options": [
+          [
+            [
+              "--advertise-addr"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--availability"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--data-path-addr"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--listen-addr"
+            ],
+            "node-addr"
+          ],
+          [
+            [
+              "--token"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "b11f4d3b76c2e590c91e776d9609f529cd2ab2f2c0654a9ab9b71606fde5a82e"
+      },
+      "docker swarm join-token": {
+        "aliases": [
+          "docker swarm join-token"
+        ],
+        "options": [
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--rotate"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "47934992090a6273132278f566d6b35845df09ca966360392206bdf5557595fc"
+      },
+      "docker swarm leave": {
+        "aliases": [
+          "docker swarm leave"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "cfb2a39fb732d11217f1ea3cefc94edd1b59dd29f29c852860cc070191c044ec"
+      },
+      "docker swarm unlock": {
+        "aliases": [
+          "docker swarm unlock"
+        ],
+        "options": [],
+        "sha256": "ad153b280625a80d0f3588faf43c8666e970bd8be8a929f6835806439527d142"
+      },
+      "docker swarm unlock-key": {
+        "aliases": [
+          "docker swarm unlock-key"
+        ],
+        "options": [
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--rotate"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "db11801fc0a2fc4cfd0e18170e880a616db157570273d368cf8d2dca11cf9661"
+      },
+      "docker swarm update": {
+        "aliases": [
+          "docker swarm update"
+        ],
+        "options": [
+          [
+            [
+              "--autolock"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--cert-expiry"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--dispatcher-heartbeat"
+            ],
+            "duration"
+          ],
+          [
+            [
+              "--external-ca"
+            ],
+            "external-ca"
+          ],
+          [
+            [
+              "--max-snapshots"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--snapshot-interval"
+            ],
+            "uint64"
+          ],
+          [
+            [
+              "--task-history-limit"
+            ],
+            "int64"
+          ]
+        ],
+        "sha256": "4aed6540d9ae90cabbf2b724a6c533ded0c0b15757f627ecd616a3ba4244c5d3"
+      },
+      "docker system df": {
+        "aliases": [
+          "docker system df"
+        ],
+        "options": [
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-v",
+              "--verbose"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "11bd402ca3e0c5ac88cdfb8888e8a9eabfaf1ff382af190438fd22cb589a30aa"
+      },
+      "docker system events": {
+        "aliases": [
+          "docker events",
+          "docker system events"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--since"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--until"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "20f9da0a68fa40a697e098d629564a3b025d6854da2b2e23583922cb3a5b7899"
+      },
+      "docker system info": {
+        "aliases": [
+          "docker info",
+          "docker system info"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "b8c5ed269862a5decf8ee40f270642d5411e10573b3e00d2a4b9ead205dccf8e"
+      },
+      "docker system prune": {
+        "aliases": [
+          "docker system prune"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--volumes"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "57276933fbc626771f16df6511ff1e8b7eacbfb6a51e1ab2b323cce4a2f009f1"
+      },
+      "docker tag": {
+        "aliases": [
+          "docker image tag",
+          "docker tag"
+        ],
+        "options": [],
+        "sha256": "f82081d385306a83d0746d50dacddc106ec26738ac6df5178f7d110e15b6fbf7"
+      },
+      "docker top": {
+        "aliases": [
+          "docker container top",
+          "docker top"
+        ],
+        "options": [],
+        "sha256": "53c9e127212a6fe717169d02b7cb02b357e7b665af8a7ce2f4e129cd677e71e2"
+      },
+      "docker trust inspect": {
+        "aliases": [
+          "docker trust inspect"
+        ],
+        "options": [
+          [
+            [
+              "--pretty"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "cf0f37dbac953dad8bdb4ab50e1d855fb47c32c67790b6bb0f345d163bcc1a7d"
+      },
+      "docker trust key generate": {
+        "aliases": [
+          "docker trust key generate"
+        ],
+        "options": [
+          [
+            [
+              "--dir"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "e604f3fc48f029f98c7125f1ea777ff236a9437542abbf4d079c56f9516df264"
+      },
+      "docker trust key load": {
+        "aliases": [
+          "docker trust key load"
+        ],
+        "options": [
+          [
+            [
+              "--name"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "f8d8caf992c7d3e54bc7b74dc88288aaaf95e3c47efd9dead4d302d82d71647d"
+      },
+      "docker trust revoke": {
+        "aliases": [
+          "docker trust revoke"
+        ],
+        "options": [
+          [
+            [
+              "-y",
+              "--yes"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "16a4e263808cac9ca5f20e595519093784b95d451b5ab0240f4081daa060b66e"
+      },
+      "docker trust sign": {
+        "aliases": [
+          "docker trust sign"
+        ],
+        "options": [
+          [
+            [
+              "--local"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "30a354c88e6cd1548dc67e8540bab24111a7d78683f27af1faaee07d7368bffa"
+      },
+      "docker trust signer add": {
+        "aliases": [
+          "docker trust signer add"
+        ],
+        "options": [
+          [
+            [
+              "--key"
+            ],
+            "list"
+          ]
+        ],
+        "sha256": "b70252416f0c25f5cff9cd960c8b823745db96caf0d1ccf08265b125cf541672"
+      },
+      "docker trust signer remove": {
+        "aliases": [
+          "docker trust signer remove"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "25a5302710192f59a72d45acc8b1004750656dffbcb1d78b6c07247f1f6b4ef6"
+      },
+      "docker unpause": {
+        "aliases": [
+          "docker container unpause",
+          "docker unpause"
+        ],
+        "options": [],
+        "sha256": "b3fb4c705c04aca3adb6eabda23bdc3e9ce532ed5c71651bf471f453453ad9b6"
+      },
+      "docker update": {
+        "aliases": [
+          "docker container update",
+          "docker update"
+        ],
+        "options": [
+          [
+            [
+              "--blkio-weight"
+            ],
+            "uint16"
+          ],
+          [
+            [
+              "--cpu-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-quota"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-period"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpu-rt-runtime"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "-c",
+              "--cpu-shares"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--cpus"
+            ],
+            "decimal"
+          ],
+          [
+            [
+              "--cpuset-cpus"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--cpuset-mems"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-m",
+              "--memory"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-reservation"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--memory-swap"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--pids-limit"
+            ],
+            "int64"
+          ],
+          [
+            [
+              "--restart"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "f369b4125692a5d7d3007b2e55ab32a736af13c6d8c0204ff9fc37e67bf473c7"
+      },
+      "docker version": {
+        "aliases": [
+          "docker version"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "8ec059ff9f6a07a5576daaa8cc5dfc6518eeb6753ad7a8a68f78ea0f02ad12f0"
+      },
+      "docker volume create": {
+        "aliases": [
+          "docker volume create"
+        ],
+        "options": [
+          [
+            [
+              "--availability"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-d",
+              "--driver"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--group"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--label"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--limit-bytes"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "-o",
+              "--opt"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--required-bytes"
+            ],
+            "bytes"
+          ],
+          [
+            [
+              "--scope"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--secret"
+            ],
+            "map"
+          ],
+          [
+            [
+              "--sharing"
+            ],
+            "string"
+          ],
+          [
+            [
+              "--topology-preferred"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--topology-required"
+            ],
+            "list"
+          ],
+          [
+            [
+              "--type"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "92f4ce4add19cfec9fd63ec6d07bd49514f5022e798620f76ccaae9e43b89acb"
+      },
+      "docker volume inspect": {
+        "aliases": [
+          "docker volume inspect"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--format"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "b378b1ee9a14e4f525fa4221b5e249a6184a5e268af54d69ae002926f2518458"
+      },
+      "docker volume ls": {
+        "aliases": [
+          "docker volume list",
+          "docker volume ls"
+        ],
+        "options": [
+          [
+            [
+              "--cluster"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "-f",
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "--format"
+            ],
+            "string"
+          ],
+          [
+            [
+              "-q",
+              "--quiet"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "9b2b7a57cbfb177319d2953af4084da73903c4289aca3f9aa9246b260075c799"
+      },
+      "docker volume prune": {
+        "aliases": [
+          "docker volume prune"
+        ],
+        "options": [
+          [
+            [
+              "-a",
+              "--all"
+            ],
+            "bool"
+          ],
+          [
+            [
+              "--filter"
+            ],
+            "filter"
+          ],
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "805acbcbc3f4a998a9183a5fd324a8286c46678fb0a090792c7394da45cd2ea0"
+      },
+      "docker volume rm": {
+        "aliases": [
+          "docker volume remove",
+          "docker volume rm"
+        ],
+        "options": [
+          [
+            [
+              "-f",
+              "--force"
+            ],
+            "bool"
+          ]
+        ],
+        "sha256": "40b7d362d549403c7973bb82753114ce0fe01f655eaee6e762cd1b2b90e05486"
+      },
+      "docker volume update": {
+        "aliases": [
+          "docker volume update"
+        ],
+        "options": [
+          [
+            [
+              "--availability"
+            ],
+            "string"
+          ]
+        ],
+        "sha256": "862176ca99ddea3c9a794af5d87ce051b1d5f79af100fa79c117458791d52fc7"
+      },
+      "docker wait": {
+        "aliases": [
+          "docker container wait",
+          "docker wait"
+        ],
+        "options": [],
+        "sha256": "7c0eb41201217dc0cb624ed3a656599bf7a8beecff85426d0438a59b7a59a1f0"
+      }
+    },
+    "reference_tree_sha256": "10dab7541ef3d8a0bc7c6be1074162e116a0c468c613ea8b98d02cd06e26195c",
+    "registration_sha256": {
+      "cli/cobra.go": "60ef9a430aaaa1b8a75d80fcb08e3c8cb5aa4cfb44db5eb0aae535c1162228cb",
+      "cli/command/container/commit.go": "45622f6f6a0a01c1a9724f5f135fd4bf67b5a26a62b1a4e4412833a706976722",
+      "cli/command/container/top.go": "072109661ddfa043c7398b8333cebedbe770ab8bd968e2c55fbcdeeace3f456d",
+      "cli/command/image/tag.go": "d33817fc24d58d37b56efcae0779e83dc00b686319a96e8d2f9b9b6c123a6eee",
+      "cli/command/service/create.go": "da7ed9817963fafea7bc7b919f19c8ca985388b050241bad9633392a15326365",
+      "cli/command/stack/cmd.go": "54ce3d56b8ef8440813f5a468689e7c3f9cd0b82e09931e2fd98e9e1abc13d94",
+      "cmd/docker/builder.go": "d8f2e3df7e74743a33dd9f7f463226e2cc3ba4bf41e7bc41bfd58224b7d50647"
+    },
+    "root_help_source": "https://github.com/docker/cli/blob/v27.5.1/cli/cobra.go",
+    "stack_hidden_source": "https://github.com/docker/cli/blob/v27.5.1/cli/command/stack/cmd.go"
+  }
+}

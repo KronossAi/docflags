@@ -11,7 +11,7 @@ def fenced(*lines):return '```bash\n'+'\n'.join(lines)+'\n```\n'
 class DockerSourcePresets(unittest.TestCase):
     def test_exact_source_aliases_and_distinct_inspect_scopes(self):
         catalog=load_preset('docker-27.5.1');meta=json.loads((ROOT/'fixtures/presets/docker-source-provenance.json').read_text())
-        self.assertEqual(len(catalog),45)
+        self.assertEqual(len(catalog),193)
         for alias,target in meta['aliases'].items():self.assertEqual(catalog[tuple(alias.split())],catalog[tuple(target.split())])
         self.assertEqual(catalog[('docker','network','create')]['--internal'],('--internal',False))
         self.assertEqual(catalog[('docker','network','create')]['--ipv6'],('--ipv6',False))

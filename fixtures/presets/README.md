@@ -153,3 +153,31 @@ on the explicitly registered commands, `kubectl autoscale --cpu-percent`,
 `helm version --client`/`-c`, and `helm upgrade --recreate-pods`. `kubectl
 replace --record` is rejected by the binary and not added. The hidden
 Helm klog infrastructure flags are not included in this documented-leaf scope.
+
+### Docker and Compose expanded command inventories
+
+[Expanded Docker/Compose evidence](docker-expanded-provenance.json) and
+`tools/capture_docker_catalog.py` record the pinned Docker CLI tag commit
+`9f9e4058019a37304dc6572ffcbb409d529b59d8`, its generated reference
+subcommand tree, typed option rows, aliases, and source registration hashes.
+Of 168 documented leaf paths, 164 are included; the four paths `docker build`,
+`docker image build`, `docker builder build`, and `docker builder prune` can
+forward to an independently versioned Buildx plugin and are excluded rather than
+pretending native builder flags cover Buildx. Hidden internal `system dial-stdio`
+is not part of the advertised reference tree. The 193 explicit prefixes count
+registered aliases; prior source-attested hidden options are preserved. Native
+`stack --orchestrator` is deprecated but still registered; the inherited help
+shorthand is preserved unless shadowed by a local option. The Docker snapshot
+is generated-reference/source evidence, not a binary or daemon test.
+
+Compose 2.39.4 uses the independently SHA-256-verified official release binary
+in an empty HOME and Docker config with a nonexistent daemon socket, running
+only help requests (including fixed help-short-circuit flag probes). All 37
+canonical leaves are represented with both `docker compose` and `docker-compose`;
+`bridge transformations ls` is an additional verified alias of `list` (76
+entries). Experimental hidden alpha commands are outside this scope. Root-local
+Compose flags belong before the first subcommand; persistent `--dry-run` may
+precede a nested subcommand. `-f` on `bridge transformations create` is local
+`--from`, not root `--file`. Docker `service create`, `commit`, `top`, and `tag`
+respect their source-attested first positional stop. No service is contacted or
+command example executed.

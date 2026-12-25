@@ -1307,6 +1307,25 @@ from docflags_compose_presets import COMPOSE_PRESETS, COMPOSE_PREFIX_ONLY
 
 PRESETS.update(COMPOSE_PRESETS)
 
+from docflags_docker_expanded_presets import (
+    DOCKER_EXPANDED_COMMANDS, DOCKER_EXPANDED_ALIASES, DOCKER_EXPANDED_SOURCES,
+    COMPOSE_EXPANDED_COMMANDS,
+)
+for command, encoded in DOCKER_EXPANDED_COMMANDS.items():
+    _docker['commands'][command] = encoded
+    _docker['sources'][command] = DOCKER_EXPANDED_SOURCES[command]
+for alias, target in DOCKER_EXPANDED_ALIASES.items():
+    _docker['commands'][alias] = _docker['commands'][target]
+    _docker['sources'][alias] = DOCKER_EXPANDED_SOURCES[alias]
+_compose = PRESETS['compose-2.39.4']
+for command, encoded in COMPOSE_EXPANDED_COMMANDS.items():
+    _compose['commands'][command] = encoded
+    _compose['aliases'][command] = {}
+    _compose['sources'][command] = (
+        'https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64',
+        'https://github.com/docker/compose/blob/v2.39.4/cmd/compose/compose.go',
+    )
+
 from docflags_git_presets import GIT_PRESETS, GIT_ROOT_OPTIONS
 
 PRESETS.update(GIT_PRESETS)
@@ -1415,7 +1434,9 @@ def _routing(name, result):
                           "-C", "-F", "-w", "-y", "-r"}
             positions = {1: candidates}
         elif name == "compose-2.39.4":
-            positions = {len(key)-1: {"--dry-run"}}
+            positions = {i: {"--dry-run"} for i in range(2 if key[0] == "docker" else 1, len(key))}
+        elif name == "docker-27.5.1" and key[:2] == ("docker", "stack"):
+            positions = {2: {"--orchestrator"}}
         elif name in PIP_GLOBALS:
             positions = {len(key)-1: _names(PIP_GLOBALS[name])}
         elif name == "uv-0.13.15" and key[0] == "uv":
@@ -1455,13 +1476,13 @@ def load_preset(name):
         for alias, canonical in PRESETS[name].get("aliases", {}).get(command, {}).items():
             flags[alias] = flags[canonical]
         if name=="docker-27.5.1":
-            flags.update(DOCKER_SOURCE_EXTRA.get(DOCKER_SOURCE_ALIASES.get(command,command),{}))
+            flags.update(DOCKER_SOURCE_EXTRA.get(DOCKER_SOURCE_ALIASES.get(command,DOCKER_EXPANDED_ALIASES.get(command,command)),{}))
         if name=="uv-0.13.15":
             for spelling,spec in UV_SOURCE_EXTRA.get(command,{}).items():
                 flags.setdefault(spelling,spec)
         result[tuple(command.split())] = flags
     from docflags_routes import RoutedCatalog
-    drops={key:{len(key)-1:COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})
+    drops={key:{(2 if key[0] == "docker" else 1):COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})
     if name in GIT_PRESETS:
         drops = {key: {1: GIT_ROOT_OPTIONS.copy()} for key in result}
     if name in ANSIBLE_PRESETS:

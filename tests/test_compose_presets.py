@@ -12,8 +12,10 @@ def fenced(*lines):return '```bash\n'+'\n'.join(lines)+'\n```\n'
 class ComposePresets(unittest.TestCase):
     def test_attested_command_and_alias_counts(self):
         data=json.loads((ROOT/'fixtures/presets/compose-provenance.json').read_text());specs=load_preset('compose-2.39.4')
-        self.assertEqual(len(specs),64)
-        for key,flags in specs.items():self.assertEqual(len(flags),data['commands'][key[-1]]['registered_option_spellings'])
+        self.assertEqual(len(specs),76)
+        original = {key:flags for key,flags in specs.items() if key[-1] in data['commands'] and len(key)==(3 if key[0]=='docker' else 2)}
+        self.assertEqual(len(original),64)
+        for key,flags in original.items():self.assertEqual(len(flags),data['commands'][key[-1]]['registered_option_spellings'])
         self.assertEqual(specs[('docker','compose','exec')]['-T'],('--no-tty',False))
         self.assertEqual(specs[('docker-compose','exec')]['--no-TTY'],('--no-tty',False))
         self.assertEqual(specs[('docker','compose','run')]['--volumes'],('--volume',True))
