@@ -17,14 +17,14 @@ class GitRevisionTests(unittest.TestCase):
         cls.git=load_preset('git-2.56.1')
 
     def test_exact_registry_and_arity(self):
-        self.assertEqual(self.proof['counts'],{'git diff':258,'git log':267,'git show':267})
+        self.assertEqual(self.proof['counts'],{'git diff':257,'git log':266,'git show':266})
         for name,count in self.proof['counts'].items():
             flags=self.git[tuple(name.split())]
             self.assertEqual(len(flags),count)
             self.assertNotIn('--exclude-promisor-objects',flags)
             for decl in self.proof['diff_table_declarations']:
                 for spelling,spec in decl['spellings'].items():
-                    if spelling=='--no-index' and name!='git diff':continue
+                    if spelling in self.proof['excluded_broken'] or (spelling=='--no-index' and name!='git diff'):continue
                     self.assertEqual(flags[spelling],tuple(spec),(name,spelling))
             for spelling,spec in self.proof['manual_revision_specs'].items():
                 self.assertEqual(flags[spelling],tuple(spec),(name,spelling))

@@ -1,9 +1,9 @@
 {
   "binary_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
   "counts": {
-    "git diff": 258,
-    "git log": 267,
-    "git show": 267
+    "git diff": 257,
+    "git log": 266,
+    "git show": 266
   },
   "diff_dispatch": {
     "--base": [
@@ -949,6 +949,12 @@
     }
   ],
   "diff_table_help_sha256": "7c5069fb579ee7a9515b5e0485c57d3d709cd89038eac2747e2265a774dfce26",
+  "excluded_broken": {
+    "--no-ignore-matching-lines": {
+      "observed_rev_list_probe_exit": -6,
+      "source": "diff.c:diff_opt_ignore_regex BUG_ON_OPT_NEG(unset)"
+    }
+  },
   "excluded_gated": [
     "--exclude-promisor-objects"
   ],
@@ -2371,7 +2377,6 @@
     "--no-follow",
     "--no-full-index",
     "--no-function-context",
-    "--no-ignore-matching-lines",
     "--no-indent-heuristic",
     "--no-index",
     "--no-patch",

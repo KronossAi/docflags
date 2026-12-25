@@ -50,6 +50,7 @@ PAYLOAD_BOUNDARIES = {
 }
 from docflags_git_expanded_presets import GIT_EXPANDED_PAYLOAD
 from docflags_git_revision_presets import GIT_REVISION_NO_INDEX, GIT_REVISION_SHORT_OPTIONAL
+from docflags_git_forward_presets import GIT_STASH_SHOW_ATTACHED_SHORTS, GIT_STASH_SHOW_REQUIRED_ATTACHED
 PAYLOAD_BOUNDARIES.update(tuple(name.split()) for name in GIT_EXPANDED_PAYLOAD)
 
 
@@ -488,7 +489,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             continue
         flags = specs[key]
         git_revision = owners.get(key) == "git-2.56.1" and key in {
-            ("git","log"), ("git","show"), ("git","diff")}
+            ("git","log"), ("git","show"), ("git","diff"), ("git","rev-list"),
+            ("git","stash","list"), ("git","stash","show"), ("git","reflog"), ("git","reflog","show")}
         git_no_index = False
         if git_revision and key == ("git","diff") and shell_mode != "usage":
             # Git chooses the no-index parser only when the literal switch
@@ -504,7 +506,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             else:
                 # Normal git diff does not dispatch internal --help-all.
                 flags = {name:spec for name,spec in flags.items() if name != "--help-all"}
-        optional_shorts = GIT_REVISION_SHORT_OPTIONAL if git_revision else ()
+        stash_show = git_revision and key == ("git","stash","show")
+        optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else ()
         go_flags = owners.get(key, "").startswith("go-")
         npm_flags = owners.get(key, "").startswith("npm-")
         pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
@@ -514,11 +517,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         before_findings = len(findings)
         status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
-        def strict_finding(name, kind, token):
+        def strict_finding(name, kind, token, extra=None):
             location = dict(getattr(token,"location",{}))
             if name != token.partition("=")[0]:location.pop("end_column",None)
             findings.append({"line": lineno, "command": " ".join(key),
-                             "flag": name, "suggestion": None, "kind": kind, **location})
+                             "flag": name, "suggestion": None, "kind": kind, **location, **(extra or {})})
         for token in args:
             if token == "--" or (git_revision and shell_mode != "usage" and token == "--end-of-options"):
                 status = "explicit-end-of-options"
@@ -540,6 +543,13 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 # Git revision parser accepts -<count> as shorthand for -n.
                 continue
             if name in flags:
+                if stash_show and strict_options and shell_mode != "usage" and not sep and name in GIT_STASH_SHOW_REQUIRED_ATTACHED:
+                    # stash show extracts non-dash words as stash references,
+                    # so a required forwarded value must be attached.
+                    syntax = name + ("=VALUE" if name.startswith("--") else "VALUE")
+                    strict_finding(name, "missing-option-value", token, {
+                        "guidance": f"Git stash show forwards only dash-prefixed arguments. Attach the required value as {syntax}; a separate word is interpreted as a stash reference.",
+                        "reference": "https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/builtin/stash.c"})
                 if shell_mode != "usage" and flags[name][1] and not sep:
                     value = next(args, None)
                     if value is None:

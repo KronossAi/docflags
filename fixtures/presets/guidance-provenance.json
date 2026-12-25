@@ -24,6 +24,21 @@
     "sha256": "e3cb17d3c1ad098e3cc04193ac4ba6b6daf50bb8a32c78b21ce1de6eb4c29bb6",
     "source": "https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/run/watch/watch.go"
   },
+  "git-broken-diff-negation": {
+    "note": "diff_opt_ignore_regex unconditionally BUG_ON_OPT_NEG(unset); isolated binary rev-list probe aborted.",
+    "sha256": "769cea2ad762799cec6dbc9ff3b82aab444b8dc263b3bf3f2f063448ef2cd27f",
+    "source": "https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/diff.c"
+  },
+  "git-rev-list-output": {
+    "note": "rev-list explicitly rejects revs.diff and revs.show_notes; isolated probes confirmed selected output switches fail.",
+    "sha256": "48fb727a83df3bf17f5cc6cc7fc9bf734766b8fd596217b7563ed033d6f31b26",
+    "source": "https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/builtin/rev-list.c"
+  },
+  "git-stash-show-attached": {
+    "note": "show_stash splits non-dash words into stash_args before parsing revision_args; detached requested values are not forwarded.",
+    "sha256": "a3de6afdd97c295f6685911176ca7beaa3c3e89c1ebfbb252dcd45b42cb51332",
+    "source": "https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/builtin/stash.c"
+  },
   "helm-install": {
     "sha256": "4092605865edda119b13b3e4edb38d741bb674d028506aa162966e8a6b777fb3",
     "source": "https://github.com/helm/helm/blob/v3.17.3/cmd/helm/install.go"

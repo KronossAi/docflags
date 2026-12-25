@@ -38,4 +38,13 @@ def lookup(owner, command, flag):
     if owner == 'ripgrep-15.2.0' and command == ('rg',) and flag == '--print0':
         return {'guidance': 'Use --null for NUL after file paths, or --null-data to treat NUL as the line terminator. These options have different semantics; select based on the pipeline.',
                 'reference': 'https://github.com/BurntSushi/ripgrep/blob/15.2.0/crates/core/flags/defs.rs'}
+    if owner == "git-2.56.1" and flag == "--no-ignore-matching-lines" and command in {
+            ("git","log"), ("git","show"), ("git","diff"), ("git","rev-list"),
+            ("git","stash","list"), ("git","stash","show"), ("git","reflog"), ("git","reflog","show")}:
+        return {'guidance': 'Git 2.56.1 advertises this negation in help, but its diff option callback aborts when negated. Review the intended filter and avoid the broken switch; the positive option is not a mechanical replacement.',
+                'reference': 'https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/diff.c'}
+    if owner == "git-2.56.1" and command == ("git","rev-list"):
+        if flag in {"--stat", "--patch", "--name-only", "--name-status", "--notes", "--show-notes"}:
+            return {'guidance': 'Git rev-list rejects patch/diff or note-display output. Review whether git log or git show better fits the intended output; do not change the command blindly.',
+                    'reference': 'https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/builtin/rev-list.c'}
     return {}

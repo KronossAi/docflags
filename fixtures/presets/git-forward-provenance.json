@@ -1,0 +1,2728 @@
+{
+  "binary_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
+  "counts": {
+    "git reflog": 266,
+    "git reflog show": 266,
+    "git rev-list": 225,
+    "git stash list": 266,
+    "git stash show": 251
+  },
+  "excluded_broken": {
+    "--no-ignore-matching-lines": {
+      "observed_rev_list_probe_exit": -6,
+      "source": "diff.c:diff_opt_ignore_regex BUG_ON_OPT_NEG(unset)"
+    }
+  },
+  "fixed_probes": [
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--count",
+        "HEAD"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--disk-usage=human",
+        "HEAD"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--objects",
+        "--filter=blob:none",
+        "HEAD"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--exclude-promisor-objects",
+        "HEAD"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": false,
+      "args": [
+        "rev-list",
+        "--stat",
+        "HEAD"
+      ],
+      "exit_status": 129
+    },
+    {
+      "accepted": false,
+      "args": [
+        "rev-list",
+        "--notes",
+        "HEAD"
+      ],
+      "exit_status": 128
+    },
+    {
+      "accepted": false,
+      "args": [
+        "rev-list",
+        "--help-all",
+        "HEAD"
+      ],
+      "exit_status": 129
+    },
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--help-all"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "rev-list",
+        "--graph",
+        "--no-graph-indent",
+        "HEAD"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "stash",
+        "list",
+        "--format=%gd",
+        "-1"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "stash",
+        "show",
+        "--diff-filter=M"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": false,
+      "args": [
+        "stash",
+        "show",
+        "--diff-filter",
+        "M"
+      ],
+      "exit_status": 128
+    },
+    {
+      "accepted": true,
+      "args": [
+        "stash",
+        "show",
+        "-M90%",
+        "--patch"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "stash",
+        "show",
+        "--only-untracked",
+        "--name-only"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": false,
+      "args": [
+        "stash",
+        "show",
+        "--no-index"
+      ],
+      "exit_status": 129
+    },
+    {
+      "accepted": false,
+      "args": [
+        "stash",
+        "show",
+        "--docflags-sentinel-unknown"
+      ],
+      "exit_status": 129
+    },
+    {
+      "accepted": false,
+      "args": [
+        "stash",
+        "list",
+        "--docflags-sentinel-unknown"
+      ],
+      "exit_status": 128
+    },
+    {
+      "accepted": true,
+      "args": [
+        "reflog",
+        "show",
+        "--format=%gs",
+        "-1"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": true,
+      "args": [
+        "reflog",
+        "--date=iso",
+        "-1"
+      ],
+      "exit_status": 0
+    },
+    {
+      "accepted": false,
+      "args": [
+        "reflog",
+        "show",
+        "--docflags-sentinel-unknown"
+      ],
+      "exit_status": 128
+    }
+  ],
+  "local_help": {
+    "reflog show": {
+      "declarations": [],
+      "help_sha256": "026be03d56e0f71760a5150c0e480a7c3b0f15698ad0f667c5961b6fe723c686"
+    },
+    "stash list": {
+      "declarations": [],
+      "help_sha256": "2b13e683d1998dd2c1584978c9a55e5b6e7a59511a5c88d5de5024d29d71cd1a"
+    },
+    "stash show": {
+      "declarations": [
+        {
+          "declaration": "-u, --[no-]include-untracked",
+          "spellings": {
+            "--include-untracked": [
+              "--include-untracked",
+              false
+            ],
+            "--no-include-untracked": [
+              "--no-include-untracked",
+              false
+            ],
+            "-u": [
+              "--include-untracked",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--only-untracked",
+          "spellings": {
+            "--only-untracked": [
+              "--only-untracked",
+              false
+            ]
+          }
+        }
+      ],
+      "help_sha256": "758f4cb28a64261008cf7acb3f78c650ba17d42ca5fe1de35af471bb63563ff9"
+    }
+  },
+  "rev_list_context_only": {
+    "--merge": "requires unmerged paths and MERGE_HEAD",
+    "--test-bitmap": "requires a suitable bitmap index"
+  },
+  "rev_list_probes": {
+    "--abbrev": {
+      "accepted": true,
+      "args": [
+        "--abbrev",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--abbrev-commit": {
+      "accepted": true,
+      "args": [
+        "--abbrev-commit",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--after": {
+      "accepted": true,
+      "args": [
+        "--after=2000-01-01",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--all": {
+      "accepted": true,
+      "args": [
+        "--all",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--all-match": {
+      "accepted": true,
+      "args": [
+        "--all-match",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--alternate-refs": {
+      "accepted": true,
+      "args": [
+        "--alternate-refs",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--always": {
+      "accepted": true,
+      "args": [
+        "--always",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ancestry-path": {
+      "accepted": true,
+      "args": [
+        "--ancestry-path",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--anchored": {
+      "accepted": true,
+      "args": [
+        "--anchored=first",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--author": {
+      "accepted": true,
+      "args": [
+        "--author=DocFlags",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--author-date-order": {
+      "accepted": true,
+      "args": [
+        "--author-date-order",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--basic-regexp": {
+      "accepted": true,
+      "args": [
+        "--basic-regexp",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--before": {
+      "accepted": true,
+      "args": [
+        "--before=2030-01-01",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--binary": {
+      "accepted": false,
+      "args": [
+        "--binary",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--bisect": {
+      "accepted": true,
+      "args": [
+        "--bisect",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--bisect-all": {
+      "accepted": true,
+      "args": [
+        "--bisect-all",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--bisect-vars": {
+      "accepted": true,
+      "args": [
+        "--bisect-vars",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--boundary": {
+      "accepted": true,
+      "args": [
+        "--boundary",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--branches": {
+      "accepted": true,
+      "args": [
+        "--branches",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--break-rewrites": {
+      "accepted": true,
+      "args": [
+        "--break-rewrites",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--cc": {
+      "accepted": false,
+      "args": [
+        "--cc",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--check": {
+      "accepted": false,
+      "args": [
+        "--check",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--cherry": {
+      "accepted": true,
+      "args": [
+        "--cherry",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--cherry-mark": {
+      "accepted": true,
+      "args": [
+        "--cherry-mark",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--cherry-pick": {
+      "accepted": true,
+      "args": [
+        "--cherry-pick",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--children": {
+      "accepted": true,
+      "args": [
+        "--children",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--color": {
+      "accepted": true,
+      "args": [
+        "--color",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--color-moved": {
+      "accepted": true,
+      "args": [
+        "--color-moved",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--color-moved-ws": {
+      "accepted": true,
+      "args": [
+        "--color-moved-ws=no",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--color-words": {
+      "accepted": true,
+      "args": [
+        "--color-words",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--combined-all-paths": {
+      "accepted": false,
+      "args": [
+        "--combined-all-paths",
+        "HEAD"
+      ],
+      "diagnostic": "fatal/error",
+      "exit_status": 128
+    },
+    "--commit-header": {
+      "accepted": true,
+      "args": [
+        "--commit-header",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--committer": {
+      "accepted": true,
+      "args": [
+        "--committer=DocFlags",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--compact-summary": {
+      "accepted": false,
+      "args": [
+        "--compact-summary",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--count": {
+      "accepted": true,
+      "args": [
+        "--count",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--cumulative": {
+      "accepted": false,
+      "args": [
+        "--cumulative",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--date": {
+      "accepted": true,
+      "args": [
+        "--date=iso",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--date-order": {
+      "accepted": true,
+      "args": [
+        "--date-order",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--dd": {
+      "accepted": false,
+      "args": [
+        "--dd",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--default": {
+      "accepted": true,
+      "args": [
+        "--default",
+        "HEAD",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--default-prefix": {
+      "accepted": true,
+      "args": [
+        "--default-prefix",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--dense": {
+      "accepted": true,
+      "args": [
+        "--dense",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--diff-algorithm": {
+      "accepted": true,
+      "args": [
+        "--diff-algorithm=myers",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--diff-filter": {
+      "accepted": false,
+      "args": [
+        "--diff-filter=M",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--diff-merges": {
+      "accepted": true,
+      "args": [
+        "--diff-merges=off",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--dirstat": {
+      "accepted": false,
+      "args": [
+        "--dirstat",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--dirstat-by-file": {
+      "accepted": false,
+      "args": [
+        "--dirstat-by-file",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--disk-usage": {
+      "accepted": true,
+      "args": [
+        "--disk-usage",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--do-walk": {
+      "accepted": true,
+      "args": [
+        "--do-walk",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--dst-prefix": {
+      "accepted": true,
+      "args": [
+        "--dst-prefix=b/",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--encode-email-headers": {
+      "accepted": true,
+      "args": [
+        "--encode-email-headers",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--encoding": {
+      "accepted": true,
+      "args": [
+        "--encoding=UTF-8",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--end-of-options": {
+      "accepted": true,
+      "args": [
+        "--end-of-options",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--exclude": {
+      "accepted": true,
+      "args": [
+        "--exclude=refs/heads/missing",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--exclude-first-parent-only": {
+      "accepted": true,
+      "args": [
+        "--exclude-first-parent-only",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--exclude-hidden": {
+      "accepted": true,
+      "args": [
+        "--exclude-hidden=fetch",
+        "--all"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--exclude-promisor-objects": {
+      "accepted": true,
+      "args": [
+        "--exclude-promisor-objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--exit-code": {
+      "accepted": true,
+      "args": [
+        "--exit-code",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--expand-tabs": {
+      "accepted": true,
+      "args": [
+        "--expand-tabs",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ext-diff": {
+      "accepted": true,
+      "args": [
+        "--ext-diff",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--extended-regexp": {
+      "accepted": true,
+      "args": [
+        "--extended-regexp",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--filter": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--filter=blob:none",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--filter-print-omitted": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--filter=blob:none",
+        "--filter-print-omitted",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--filter-provided-objects": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--filter=blob:none",
+        "--filter-provided-objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--find-copies": {
+      "accepted": true,
+      "args": [
+        "--find-copies",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--find-copies-harder": {
+      "accepted": true,
+      "args": [
+        "--find-copies-harder",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--find-object": {
+      "accepted": false,
+      "args": [
+        "--find-object=e019be006cf33489e2d0177a3837a2384eddebc5",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--find-renames": {
+      "accepted": true,
+      "args": [
+        "--find-renames",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--first-parent": {
+      "accepted": true,
+      "args": [
+        "--first-parent",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--fixed-strings": {
+      "accepted": true,
+      "args": [
+        "--fixed-strings",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--follow": {
+      "accepted": false,
+      "args": [
+        "--follow",
+        "HEAD",
+        "--",
+        "file.txt"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--format": {
+      "accepted": true,
+      "args": [
+        "--format=oneline",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--full-diff": {
+      "accepted": false,
+      "args": [
+        "--full-diff",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--full-history": {
+      "accepted": true,
+      "args": [
+        "--full-history",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--full-index": {
+      "accepted": true,
+      "args": [
+        "--full-index",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--function-context": {
+      "accepted": true,
+      "args": [
+        "--function-context",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--glob": {
+      "accepted": true,
+      "args": [
+        "--glob=refs/heads/*",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--graph": {
+      "accepted": true,
+      "args": [
+        "--graph",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--graph-indent": {
+      "accepted": true,
+      "args": [
+        "--graph",
+        "--graph-indent",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--graph-lane-limit": {
+      "accepted": true,
+      "args": [
+        "--graph",
+        "--graph-lane-limit=2",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--grep": {
+      "accepted": true,
+      "args": [
+        "--grep=first",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--grep-reflog": {
+      "accepted": true,
+      "args": [
+        "-g",
+        "--grep-reflog=first",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--header": {
+      "accepted": true,
+      "args": [
+        "--header",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--histogram": {
+      "accepted": true,
+      "args": [
+        "--histogram",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-all-space": {
+      "accepted": true,
+      "args": [
+        "--ignore-all-space",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-blank-lines": {
+      "accepted": true,
+      "args": [
+        "--ignore-blank-lines",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-cr-at-eol": {
+      "accepted": true,
+      "args": [
+        "--ignore-cr-at-eol",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-matching-lines": {
+      "accepted": true,
+      "args": [
+        "--ignore-matching-lines=first",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-missing": {
+      "accepted": true,
+      "args": [
+        "--ignore-missing",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-space-at-eol": {
+      "accepted": true,
+      "args": [
+        "--ignore-space-at-eol",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-space-change": {
+      "accepted": true,
+      "args": [
+        "--ignore-space-change",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ignore-submodules": {
+      "accepted": true,
+      "args": [
+        "--ignore-submodules",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--in-commit-order": {
+      "accepted": true,
+      "args": [
+        "--in-commit-order",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--indent-heuristic": {
+      "accepted": true,
+      "args": [
+        "--indent-heuristic",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--indexed-objects": {
+      "accepted": true,
+      "args": [
+        "--indexed-objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--inter-hunk-context": {
+      "accepted": true,
+      "args": [
+        "--inter-hunk-context=1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--invert-grep": {
+      "accepted": true,
+      "args": [
+        "--invert-grep",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--irreversible-delete": {
+      "accepted": true,
+      "args": [
+        "--irreversible-delete",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ita-invisible-in-index": {
+      "accepted": true,
+      "args": [
+        "--ita-invisible-in-index",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ita-visible-in-index": {
+      "accepted": true,
+      "args": [
+        "--ita-visible-in-index",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--left-only": {
+      "accepted": true,
+      "args": [
+        "--left-only",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--left-right": {
+      "accepted": true,
+      "args": [
+        "--left-right",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--line-prefix": {
+      "accepted": true,
+      "args": [
+        "--line-prefix=sample",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--log-size": {
+      "accepted": true,
+      "args": [
+        "--log-size",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--max-age": {
+      "accepted": true,
+      "args": [
+        "--max-age=0",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--max-count": {
+      "accepted": true,
+      "args": [
+        "--max-count=1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--max-count-oldest": {
+      "accepted": true,
+      "args": [
+        "--max-count-oldest=1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--max-depth": {
+      "accepted": true,
+      "args": [
+        "--max-depth=2",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--max-parents": {
+      "accepted": true,
+      "args": [
+        "--max-parents=1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--maximal-only": {
+      "accepted": true,
+      "args": [
+        "--maximal-only",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--merge": {
+      "source_context": "requires unmerged paths and MERGE_HEAD"
+    },
+    "--merges": {
+      "accepted": true,
+      "args": [
+        "--merges",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--min-age": {
+      "accepted": true,
+      "args": [
+        "--min-age=2000000000",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--min-parents": {
+      "accepted": true,
+      "args": [
+        "--min-parents=0",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--minimal": {
+      "accepted": true,
+      "args": [
+        "--minimal",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--missing": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--missing=print",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--missing-only": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--missing=print",
+        "--missing-only",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--name-only": {
+      "accepted": false,
+      "args": [
+        "--name-only",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--name-status": {
+      "accepted": false,
+      "args": [
+        "--name-status",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--no-abbrev": {
+      "accepted": true,
+      "args": [
+        "--no-abbrev",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-abbrev-commit": {
+      "accepted": true,
+      "args": [
+        "--no-abbrev-commit",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-color": {
+      "accepted": true,
+      "args": [
+        "--no-color",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-color-moved": {
+      "accepted": true,
+      "args": [
+        "--no-color-moved",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-color-moved-ws": {
+      "accepted": true,
+      "args": [
+        "--no-color-moved-ws",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-commit-header": {
+      "accepted": true,
+      "args": [
+        "--no-commit-header",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-commit-id": {
+      "accepted": true,
+      "args": [
+        "--no-commit-id",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-compact-summary": {
+      "accepted": true,
+      "args": [
+        "--no-compact-summary",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-diff-merges": {
+      "accepted": true,
+      "args": [
+        "--no-diff-merges",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-encode-email-headers": {
+      "accepted": true,
+      "args": [
+        "--no-encode-email-headers",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-exit-code": {
+      "accepted": true,
+      "args": [
+        "--no-exit-code",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-expand-tabs": {
+      "accepted": true,
+      "args": [
+        "--no-expand-tabs",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-ext-diff": {
+      "accepted": true,
+      "args": [
+        "--no-ext-diff",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-filter": {
+      "accepted": true,
+      "args": [
+        "--no-filter",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-find-copies-harder": {
+      "accepted": true,
+      "args": [
+        "--no-find-copies-harder",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-follow": {
+      "accepted": true,
+      "args": [
+        "--no-follow",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-full-index": {
+      "accepted": true,
+      "args": [
+        "--no-full-index",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-function-context": {
+      "accepted": true,
+      "args": [
+        "--no-function-context",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-graph": {
+      "accepted": true,
+      "args": [
+        "--no-graph",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-graph-indent": {
+      "accepted": true,
+      "args": [
+        "--graph",
+        "--no-graph-indent",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-indent-heuristic": {
+      "accepted": true,
+      "args": [
+        "--no-indent-heuristic",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-kept-objects": {
+      "accepted": true,
+      "args": [
+        "--no-kept-objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-max-parents": {
+      "accepted": true,
+      "args": [
+        "--no-max-parents",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-merges": {
+      "accepted": true,
+      "args": [
+        "--no-merges",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-min-parents": {
+      "accepted": true,
+      "args": [
+        "--no-min-parents",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-notes": {
+      "accepted": true,
+      "args": [
+        "--no-notes",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-object-names": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--no-object-names",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-patch": {
+      "accepted": true,
+      "args": [
+        "--no-patch",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-prefix": {
+      "accepted": true,
+      "args": [
+        "--no-prefix",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-quiet": {
+      "accepted": true,
+      "args": [
+        "--no-quiet",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-relative": {
+      "accepted": true,
+      "args": [
+        "--no-relative",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-rename-empty": {
+      "accepted": true,
+      "args": [
+        "--no-rename-empty",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-renames": {
+      "accepted": true,
+      "args": [
+        "--no-renames",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-show-signature": {
+      "accepted": true,
+      "args": [
+        "--no-show-signature",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-standard-notes": {
+      "accepted": true,
+      "args": [
+        "--no-standard-notes",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-text": {
+      "accepted": true,
+      "args": [
+        "--no-text",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-textconv": {
+      "accepted": true,
+      "args": [
+        "--no-textconv",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--no-walk": {
+      "accepted": true,
+      "args": [
+        "--no-walk",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--not": {
+      "accepted": true,
+      "args": [
+        "HEAD",
+        "--not",
+        "HEAD~1"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--notes": {
+      "accepted": false,
+      "args": [
+        "--notes",
+        "HEAD"
+      ],
+      "diagnostic": "fatal/error",
+      "exit_status": 128
+    },
+    "--numstat": {
+      "accepted": false,
+      "args": [
+        "--numstat",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--object-names": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "--object-names",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--objects": {
+      "accepted": true,
+      "args": [
+        "--objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--objects-edge": {
+      "accepted": true,
+      "args": [
+        "--objects-edge",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--objects-edge-aggressive": {
+      "accepted": true,
+      "args": [
+        "--objects-edge-aggressive",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--oneline": {
+      "accepted": true,
+      "args": [
+        "--oneline",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--output": {
+      "accepted": true,
+      "args": [
+        "--output=probe-output.txt",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--output-indicator-context": {
+      "accepted": true,
+      "args": [
+        "--output-indicator-context=Z",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--output-indicator-new": {
+      "accepted": true,
+      "args": [
+        "--output-indicator-new=X",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--output-indicator-old": {
+      "accepted": true,
+      "args": [
+        "--output-indicator-old=Y",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--parents": {
+      "accepted": true,
+      "args": [
+        "--parents",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--patch": {
+      "accepted": false,
+      "args": [
+        "--patch",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--patch-with-raw": {
+      "accepted": false,
+      "args": [
+        "--patch-with-raw",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--patch-with-stat": {
+      "accepted": false,
+      "args": [
+        "--patch-with-stat",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--patience": {
+      "accepted": true,
+      "args": [
+        "--patience",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--perl-regexp": {
+      "accepted": true,
+      "args": [
+        "--perl-regexp",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--pickaxe-all": {
+      "accepted": true,
+      "args": [
+        "--pickaxe-all",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--pickaxe-regex": {
+      "accepted": true,
+      "args": [
+        "--pickaxe-regex",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--pretty": {
+      "accepted": true,
+      "args": [
+        "--pretty",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--progress": {
+      "accepted": true,
+      "args": [
+        "--progress=fixture",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--quiet": {
+      "accepted": true,
+      "args": [
+        "--quiet",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--raw": {
+      "accepted": false,
+      "args": [
+        "--raw",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--reflog": {
+      "accepted": true,
+      "args": [
+        "--reflog",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--regexp-ignore-case": {
+      "accepted": true,
+      "args": [
+        "--regexp-ignore-case",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--relative": {
+      "accepted": true,
+      "args": [
+        "--relative",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--relative-date": {
+      "accepted": true,
+      "args": [
+        "--relative-date",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--remerge-diff": {
+      "accepted": false,
+      "args": [
+        "--remerge-diff",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--remotes": {
+      "accepted": true,
+      "args": [
+        "--remotes",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--remove-empty": {
+      "accepted": true,
+      "args": [
+        "--remove-empty",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--rename-empty": {
+      "accepted": true,
+      "args": [
+        "--rename-empty",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--reverse": {
+      "accepted": true,
+      "args": [
+        "--reverse",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--right-only": {
+      "accepted": true,
+      "args": [
+        "--right-only",
+        "HEAD~1...HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--root": {
+      "accepted": true,
+      "args": [
+        "--root",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--rotate-to": {
+      "accepted": true,
+      "args": [
+        "--rotate-to=file.txt",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--shortstat": {
+      "accepted": false,
+      "args": [
+        "--shortstat",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--show-linear-break": {
+      "accepted": true,
+      "args": [
+        "--show-linear-break",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--show-notes": {
+      "accepted": false,
+      "args": [
+        "--show-notes",
+        "HEAD"
+      ],
+      "diagnostic": "fatal/error",
+      "exit_status": 128
+    },
+    "--show-notes-by-default": {
+      "accepted": false,
+      "args": [
+        "--show-notes-by-default",
+        "HEAD"
+      ],
+      "diagnostic": "fatal/error",
+      "exit_status": 128
+    },
+    "--show-pulls": {
+      "accepted": true,
+      "args": [
+        "--show-pulls",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--show-signature": {
+      "accepted": true,
+      "args": [
+        "--show-signature",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--simplify-by-decoration": {
+      "accepted": true,
+      "args": [
+        "--simplify-by-decoration",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--simplify-merges": {
+      "accepted": true,
+      "args": [
+        "--simplify-merges",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--since": {
+      "accepted": true,
+      "args": [
+        "--since=2000-01-01",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--since-as-filter": {
+      "accepted": true,
+      "args": [
+        "--since-as-filter=2000-01-01",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--single-worktree": {
+      "accepted": true,
+      "args": [
+        "--single-worktree",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--skip": {
+      "accepted": true,
+      "args": [
+        "--skip=1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--skip-to": {
+      "accepted": true,
+      "args": [
+        "--skip-to=file.txt",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--sparse": {
+      "accepted": true,
+      "args": [
+        "--sparse",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--src-prefix": {
+      "accepted": true,
+      "args": [
+        "--src-prefix=a/",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--standard-notes": {
+      "accepted": true,
+      "args": [
+        "--standard-notes",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--stat": {
+      "accepted": false,
+      "args": [
+        "--stat",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--stat-count": {
+      "accepted": false,
+      "args": [
+        "--stat-count=1",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--stat-graph-width": {
+      "accepted": false,
+      "args": [
+        "--stat-graph-width=20",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--stat-name-width": {
+      "accepted": false,
+      "args": [
+        "--stat-name-width=20",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--stat-width": {
+      "accepted": false,
+      "args": [
+        "--stat-width=20",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--stdin": {
+      "accepted": true,
+      "args": [
+        "--stdin",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--submodule": {
+      "accepted": true,
+      "args": [
+        "--submodule",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--summary": {
+      "accepted": false,
+      "args": [
+        "--summary",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--tags": {
+      "accepted": true,
+      "args": [
+        "--tags",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--test-bitmap": {
+      "source_context": "requires a suitable bitmap index"
+    },
+    "--text": {
+      "accepted": true,
+      "args": [
+        "--text",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--textconv": {
+      "accepted": true,
+      "args": [
+        "--textconv",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--timestamp": {
+      "accepted": true,
+      "args": [
+        "--timestamp",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--topo-order": {
+      "accepted": true,
+      "args": [
+        "--topo-order",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--unified": {
+      "accepted": false,
+      "args": [
+        "--unified",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "--unpacked": {
+      "accepted": true,
+      "args": [
+        "--unpacked",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--until": {
+      "accepted": true,
+      "args": [
+        "--until=2030-01-01",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--use-bitmap-index": {
+      "accepted": true,
+      "args": [
+        "--use-bitmap-index",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--verify-objects": {
+      "accepted": true,
+      "args": [
+        "--verify-objects",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--walk-reflogs": {
+      "accepted": true,
+      "args": [
+        "--walk-reflogs",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--word-diff": {
+      "accepted": true,
+      "args": [
+        "--word-diff",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--word-diff-regex": {
+      "accepted": true,
+      "args": [
+        "--word-diff-regex=.",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "--ws-error-highlight": {
+      "accepted": true,
+      "args": [
+        "--ws-error-highlight=new",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-B": {
+      "accepted": true,
+      "args": [
+        "-B",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-C": {
+      "accepted": true,
+      "args": [
+        "-C",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-D": {
+      "accepted": true,
+      "args": [
+        "-D",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-E": {
+      "accepted": true,
+      "args": [
+        "-E",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-F": {
+      "accepted": true,
+      "args": [
+        "-F",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-G": {
+      "accepted": false,
+      "args": [
+        "-Gfirst",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-I": {
+      "accepted": true,
+      "args": [
+        "-Ifirst",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-M": {
+      "accepted": true,
+      "args": [
+        "-M",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-O": {
+      "accepted": true,
+      "args": [
+        "-Oorder.txt",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-P": {
+      "accepted": true,
+      "args": [
+        "-P",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-R": {
+      "accepted": true,
+      "args": [
+        "-R",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-S": {
+      "accepted": false,
+      "args": [
+        "-Sfirst",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-U": {
+      "accepted": false,
+      "args": [
+        "-U",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-W": {
+      "accepted": true,
+      "args": [
+        "-W",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-X": {
+      "accepted": false,
+      "args": [
+        "-X",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-a": {
+      "accepted": true,
+      "args": [
+        "-a",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-b": {
+      "accepted": true,
+      "args": [
+        "-b",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-c": {
+      "accepted": false,
+      "args": [
+        "-c",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-g": {
+      "accepted": true,
+      "args": [
+        "-g",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-i": {
+      "accepted": true,
+      "args": [
+        "-i",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-l": {
+      "accepted": true,
+      "args": [
+        "-l10",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-m": {
+      "accepted": true,
+      "args": [
+        "-m",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-n": {
+      "accepted": true,
+      "args": [
+        "-n1",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-p": {
+      "accepted": false,
+      "args": [
+        "-p",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-r": {
+      "accepted": false,
+      "args": [
+        "-r",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-s": {
+      "accepted": true,
+      "args": [
+        "-s",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-t": {
+      "accepted": false,
+      "args": [
+        "-t",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-u": {
+      "accepted": false,
+      "args": [
+        "-u",
+        "HEAD"
+      ],
+      "diagnostic": "usage",
+      "exit_status": 129
+    },
+    "-v": {
+      "accepted": true,
+      "args": [
+        "-v",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-w": {
+      "accepted": true,
+      "args": [
+        "-w",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    },
+    "-z": {
+      "accepted": true,
+      "args": [
+        "-z",
+        "HEAD"
+      ],
+      "diagnostic": "none",
+      "exit_status": 0
+    }
+  },
+  "rev_list_source_extras": [
+    "--bisect",
+    "--bisect-all",
+    "--bisect-vars",
+    "--commit-header",
+    "--disk-usage",
+    "--exclude-promisor-objects",
+    "--filter-print-omitted",
+    "--filter-provided-objects",
+    "--header",
+    "--missing",
+    "--missing-only",
+    "--no-commit-header",
+    "--no-object-names",
+    "--object-names",
+    "--progress",
+    "--test-bitmap",
+    "--timestamp",
+    "--use-bitmap-index",
+    "-z"
+  ],
+  "source_commit": "03b41523c576f26ad34085378717a0c1b287470f",
+  "source_sha256": {
+    "Documentation/git-reflog.adoc": "59e7f0f15204a8c9f9b058ee62cb26aa2fa726b35dc85c702b75243424d6bf54",
+    "Documentation/git-rev-list.adoc": "97636544fa129e4e5f9628d044a680b76296a6f6cb607b8c0ca2cbbe59be1dd3",
+    "Documentation/git-stash.adoc": "857d4544b700ea0eec8e98d04d90108eb9e52088281ad1d62d5415e4f8eef9f1",
+    "Documentation/rev-list-options.adoc": "8414be814954bad98c510c44a5bbf477c07072b185c0c079600fceedf5f5b371",
+    "builtin/log.c": "07009865807c78014e5d2b63538640398cf194c27c14b6b5c82db91e10176faf",
+    "builtin/reflog.c": "b0e1505af262429aab7e71cf704fb68cd6bca8bff37bc1e0126332319670776d",
+    "builtin/rev-list.c": "48fb727a83df3bf17f5cc6cc7fc9bf734766b8fd596217b7563ed033d6f31b26",
+    "builtin/stash.c": "a3de6afdd97c295f6685911176ca7beaa3c3e89c1ebfbb252dcd45b42cb51332",
+    "diff.c": "769cea2ad762799cec6dbc9ff3b82aab444b8dc263b3bf3f2f063448ef2cd27f",
+    "revision.c": "5a0a9b4de308ddf75df9c6054760acebe6227d5178f8f348df945cc406dc6dab",
+    "usage.c": "114f74835706dd8603f1f1816808955091ad6c2205dee94a9ae097f3bedaef2f"
+  },
+  "stash_show_attached_shorts": [
+    "-B",
+    "-C",
+    "-G",
+    "-I",
+    "-M",
+    "-O",
+    "-S",
+    "-U",
+    "-X",
+    "-l",
+    "-n"
+  ],
+  "stash_show_required_attached": [
+    "--after",
+    "--anchored",
+    "--author",
+    "--before",
+    "--color-moved-ws",
+    "--committer",
+    "--date",
+    "--diff-algorithm",
+    "--diff-filter",
+    "--diff-merges",
+    "--dst-prefix",
+    "--encoding",
+    "--exclude",
+    "--exclude-hidden",
+    "--filter",
+    "--find-object",
+    "--format",
+    "--glob",
+    "--graph-lane-limit",
+    "--grep",
+    "--grep-reflog",
+    "--ignore-matching-lines",
+    "--inter-hunk-context",
+    "--line-prefix",
+    "--max-age",
+    "--max-count",
+    "--max-count-oldest",
+    "--max-depth",
+    "--max-parents",
+    "--min-age",
+    "--min-parents",
+    "--output",
+    "--output-indicator-context",
+    "--output-indicator-new",
+    "--output-indicator-old",
+    "--rotate-to",
+    "--since",
+    "--since-as-filter",
+    "--skip",
+    "--skip-to",
+    "--src-prefix",
+    "--stat-count",
+    "--stat-graph-width",
+    "--stat-name-width",
+    "--stat-width",
+    "--until",
+    "--word-diff-regex",
+    "--ws-error-highlight",
+    "-G",
+    "-I",
+    "-O",
+    "-S",
+    "-l",
+    "-n"
+  ]
+}

@@ -57,3 +57,14 @@ The [six-page Microsoft Learn smoke sample](../fixtures/benchmark/cloud-document
 With an explicitly selected `awscli-1.46.3` or `awscli-2.44.8` preset and structured mode, DocFlags also recognizes the AWS CLI example-source convention: a top-level paragraph beginning with ```The following ``operation`` example``` (or `command`), ending in `::`, a blank separator and one four-space-indented literal `aws service operation` invocation whose operation matches that paragraph. Wrapped introductory paragraphs and literal Bourne backslash continuations are bounded and preserve exact physical coordinates. Generic literal blocks, output/response introductions, nested examples, unmatched operations, compound commands, detached lines, Windows/cmd and PowerShell continuations remain outside this subset. The static lexer still rejects dynamic syntax. No version is inferred, and conservative or usage mode, non-AWS presets, and custom help catalogs do not activate this recognition.
 
 The [pinned repository replay](../fixtures/benchmark/aws-rst-literal-smoke.json) covers seven exact AWS CLI v2 example files and increases matched records from 0 to 38, with no findings and seven synthetic unknown-option controls detected at the exact location. This targeted sample is not a general accuracy estimate.
+
+### Git 2.56.1 forwarding scopes
+
+The versioned Git catalog models rev-list separately from diff/log and checks
+`stash list`, `stash show`, `reflog show` and default `reflog`. In strict option
+mode, bare required forwarded values on `stash show` are reported as missing
+attached values: use `--diff-filter=M` rather than `--diff-filter M`, because
+the separate word is interpreted as a stash reference. Registered but crashing
+`--no-ignore-matching-lines` is rejected with a tagged-source explanation. Other
+combinations and value semantics are outside scope. See
+[the forwarding provenance](../fixtures/presets/git-forward-provenance.json).

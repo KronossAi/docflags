@@ -134,6 +134,13 @@ def capture(binary,source):
         diff_raw=git('diff','--no-index','--help-all');diff_help=(diff_raw.stdout+diff_raw.stderr).decode()
         if not diff_help.startswith('usage: git diff --no-index '):raise ValueError('Unexpected diff help')
         diff_flags,diff_rows,optional=help_rows(diff_help)
+        # The exact diff callback rejects negation unconditionally despite
+        # the generated help row. A previous isolated rev-list probe
+        # returned SIGABRT; do not repeat that crashing invocation.
+        callback=(source/'diff.c').read_text().split('static int diff_opt_ignore_regex(',1)[1].split('\n}',1)[0]
+        if 'BUG_ON_OPT_NEG(unset)' not in callback or '--no-ignore-matching-lines' not in diff_flags:
+            raise ValueError('Unexpected negation callback registration')
+        del diff_flags['--no-ignore-matching-lines']
         if not {'--no-index','--diff-filter','--output','--color','--word-diff','--name-only','--find-renames'}<=diff_flags.keys():raise ValueError('Partial diff table')
         local={}; local_proof={}
         for name in ('log','show'):
@@ -183,7 +190,7 @@ def capture(binary,source):
     evidence={'version':'2.56.1','binary_sha256':SHA,'source_commit':COMMIT,'source_sha256':{f:digest((source/f).read_bytes()) for f in FILES},
               'diff_table_help_sha256':digest(diff_help.encode()),'diff_table_declarations':diff_rows,'log_show_help':local_proof,
               'manual_revision_evidence':manual_proof,'manual_revision_specs':manual,'diff_dispatch':diff_dispatch,'fixture_probes':proof,
-              'counts':counts,'no_index_spellings':sorted(no_index),'optional_shorts':optional,'excluded_gated':['--exclude-promisor-objects']}
+              'counts':counts,'no_index_spellings':sorted(no_index),'optional_shorts':optional,'excluded_gated':['--exclude-promisor-objects'], 'excluded_broken':{'--no-ignore-matching-lines':{'source':'diff.c:diff_opt_ignore_regex BUG_ON_OPT_NEG(unset)','observed_rev_list_probe_exit':-6}}}
     return {'commands':commands,'aliases':aliases,'sources':sources},sorted(no_index),optional,evidence
 
 
