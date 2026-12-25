@@ -470,6 +470,10 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             key=plan.lookup(tokens)
             if structured and tokens and tokens[0] in plan.lengths:
                 tokens, key = route_words(tokens, plan.routing, key)
+            if key == ("git", "bisect") and plan.owners.get(key) == "git-2.56.1" and len(tokens) > 2 and not tokens[2].startswith("-"):
+                # State names may be configured dynamically; opaque commands
+                # (including visualize/view) are not checked by the root.
+                key = None
             yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
 
@@ -494,6 +498,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             ("git","stash","list"), ("git","stash","show"), ("git","reflog"), ("git","reflog","show")}
         git_shell_wrapper = owners.get(key) == "git-2.56.1" and key[:2] == ("git", "submodule") and key[-1] != "absorbgitdirs"
         git_legacy_config = owners.get(key) == "git-2.56.1" and key == ("git", "config")
+        git_bisect = owners.get(key) == "git-2.56.1" and key[:2] == ("git", "bisect")
+        git_update_index = owners.get(key) == "git-2.56.1" and key == ("git", "update-index")
         git_no_index = False
         if git_revision and key == ("git","diff") and shell_mode != "usage":
             # Git chooses the no-index parser only when the literal switch
@@ -520,6 +526,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         before_findings = len(findings)
         status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
+        bisect_run_first = True
         def strict_finding(name, kind, token, extra=None):
             location = dict(getattr(token,"location",{}))
             if name != token.partition("=")[0]:location.pop("end_column",None)
@@ -530,6 +537,46 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if git_bisect and key[-1] == "run":
+                # Only the very first optional reset switch belongs to the
+                # bisect parser. Everything else names an arbitrary command.
+                if bisect_run_first and name == "--reset-when-found":
+                    bisect_run_first = False
+                    continue
+                status = "positional-payload-boundary"
+                break
+            if git_update_index and shell_mode != "usage":
+                if name in {"--stdin", "--index-info", "--unresolve", "--again", "-g"}:
+                    # stdin/index-info must terminate; again/unresolve take
+                    # the remainder as filenames, not update-index switches.
+                    status = "positional-payload-boundary"
+                    break
+                if name == "--cacheinfo":
+                    # The low-level parser consumes either one comma tuple
+                    # or three separate words. Attached = syntax is forbidden.
+                    first = None if sep else next(args, None)
+                    if first is None:
+                        status = "missing-terminal-value"
+                        if strict_options:
+                            strict_finding(name, "missing-option-value", token, {
+                                "guidance": "Use a separate mode,object,path tuple or three separate arguments; --cacheinfo= is not accepted.",
+                                "reference": "https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/builtin/update-index.c"})
+                        break
+                    if re.fullmatch(r"[0-7]+,(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64}),.+", first):
+                        continue
+                    if not re.fullmatch(r"[0-7]+", first):
+                        status = "opaque-argument"
+                        break
+                    oid, path = next(args, None), next(args, None)
+                    if oid is None or path is None:
+                        status = "missing-terminal-value"
+                        if strict_options:strict_finding(name, "missing-option-value", token)
+                        break
+                    if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", oid):
+                        status = "opaque-argument"
+                        break
+                    continue
+
             # Opaque quoted variables can be consumed as a known option value,
             # but an unknown option name or positional word can change arity.
             if pnpm12_flags and name.startswith("--config."):
@@ -576,7 +623,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif not git_shell_wrapper and owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
+            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-")) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -623,6 +670,9 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     # aliases; unlike parse-options, they do not split clusters.
                     attached = GIT_SUBMODULE_ATTACHED_SHORTS.get(" ".join(key), ())
                     consume = False if len(token) > 2 and token[:2] in attached else None
+                if git_update_index and shell_mode != "usage" and consume is not None and "g" in token[1:]:
+                    status = "positional-payload-boundary"
+                    break
                 if consume is None:
                     # In strict mode only a literal single alphabetic short
                     # spelling is certain enough to report. Negative numbers,
@@ -638,7 +688,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif git_shell_wrapper or git_legacy_config or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif git_shell_wrapper or git_legacy_config or git_bisect or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"

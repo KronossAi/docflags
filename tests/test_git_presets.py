@@ -45,8 +45,8 @@ class GitPresetTests(unittest.TestCase):
                         'git backfill --unknown', 'git bisect start --unknown',
                         'git clone --git-dir=wrong example')
         rows, n = source_lint(sample, self.specs, shell_mode='structured')
-        self.assertEqual(n,3)
-        self.assertEqual([(x['line'], x['flag']) for x in rows], [(3,'--not-a-docflags-option-xyz'),(6,'--git-dir')])
+        self.assertEqual(n,4)
+        self.assertEqual([(x['line'], x['flag']) for x in rows], [(3,'--not-a-docflags-option-xyz'),(5,'--unknown'),(6,'--git-dir')])
 
     def test_abbreviated_long_option_is_not_invented(self):
         rows, n = source_lint(fenced('git clone --dep 1 example', 'git status --porcel=v2',

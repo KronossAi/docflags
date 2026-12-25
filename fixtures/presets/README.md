@@ -67,7 +67,7 @@ Docker CLI 27.5.1 supplements its original generated-reference capture with [tag
 
 | Preset | Exact command prefixes | Evidence |
 | --- | ---: | --- |
-| Git 2.56.1 | 173 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
+| Git 2.56.1 | 178 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
 | AWS CLI v1 1.46.3 | 1,807 | [Registered argparse actions](aws-provenance.json), official SHA-verified PyPI wheel, 13 API services and nine high-level `aws s3` commands. |
 | ansible-core 2.21.7 | 34 | [Registered argparse actions](ansible-provenance.json), official SHA-verified PyPI wheel, nine CLI executables including explicit Galaxy/Config/Vault subcommands. |
 | pnpm 11.25.0 | 43 | [Registered nopt options and aliases](pnpm-provenance.json), official SHA-verified npm tarball. |
@@ -229,9 +229,10 @@ ends the local parser; subsequent arguments are not claimed checked.
 
 `git log`, `show`, `diff`, `rev-list`, `reflog [show]`, and `stash list/show` have since received additional parser evidence below. `backfill` and other secondary dispatchers remain outside the checked scope.
 `update-index` uses a custom multi-token `--cacheinfo` callback, and bisect
-uses custom parsers; they remain excluded. Legacy config syntax, arbitrary
+uses custom parsers; both originally remained excluded and have since received
+separate evidence below. Legacy config syntax is also covered separately. Arbitrary
 command forwarding, unregistered aliases, and runtime validity of values
-are not inferred. No documented example or command handler is executed.
+are not inferred. No documented example or command handler was executed in this original help capture.
 
 ### Git log, show and diff secondary parsers
 
@@ -304,3 +305,7 @@ without repeating a crashing invocation.
 ### Legacy config and submodule scopes
 
 The [config/submodule capture](git-config-submodule-provenance.json) adds 13 prefixes and 162 total spellings. Legacy config uses the exact location, display, type and action registrations, not the union of modern subcommands. The submodule shell wrapper has separate exact case arms for every subcommand, with native helper metadata for absorbgitdirs. Prefix quiet and cached dispatch and the first positional boundary are modeled; arbitrary foreach commands are never interpreted as submodule flags. The fixed isolated binary probes use only a temporary empty repository and synthetic config. Option values, combinations and actual repository operations are not validated.
+
+### Advanced Git callbacks and bisect
+
+The [advanced parser capture](git-advanced-provenance.json) adds five prefixes and 72 spellings. Bisect start and terms use exact custom-parser switches (not abbreviations); start conservatively stops at the first literal revision/path. Run recognizes its optional leading reset switch without interpreting the remaining command. Update-index uses native parser help and explicit source evidence for cacheinfo's detached comma tuple or three detached words, and terminal or consuming callbacks. Fixed probes operate only on a temporary synthetic repository; no external bisect command is run. Other bisect state operations and visualization payloads and backfill remain outside the checked scope.

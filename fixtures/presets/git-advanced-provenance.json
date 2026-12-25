@@ -1,0 +1,602 @@
+{
+  "binary_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
+  "bisect_run_prefix_only": [
+    "--reset-when-found"
+  ],
+  "bisect_start_required_values": [
+    "--term-bad",
+    "--term-good",
+    "--term-new",
+    "--term-old"
+  ],
+  "bisect_start_switches": [
+    "--first-parent",
+    "--no-checkout",
+    "--reset-when-found",
+    "--term-bad",
+    "--term-good",
+    "--term-new",
+    "--term-old"
+  ],
+  "counts": {
+    "git bisect": 3,
+    "git bisect run": 1,
+    "git bisect start": 7,
+    "git bisect terms": 4,
+    "git update-index": 57
+  },
+  "probes": [
+    {
+      "args": [
+        "update-index",
+        "--cacheinfo",
+        "100644,<fixture-oid>,fixture.txt",
+        "--refresh"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--cacheinfo",
+        "100644",
+        "<fixture-oid>",
+        "fixture.txt",
+        "--refresh"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--cacheinfo=100644,<fixture-oid>,fixture.txt"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "update-index",
+        "--cacheinfo",
+        "100644"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "update-index",
+        "--chmod=+x",
+        "fixture.txt"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--chmod=-x",
+        "fixture.txt"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--stdin"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--stdin",
+        "--refresh"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "update-index",
+        "--index-info"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "update-index",
+        "--index-info",
+        "--refresh"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "update-index",
+        "fixture.txt",
+        "--definitely-invalid-docflags"
+      ],
+      "exit_status": 129
+    },
+    {
+      "args": [
+        "bisect",
+        "start",
+        "--no-checkout",
+        "--term-old=clean",
+        "--term-new=broken"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "terms",
+        "--term-old"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "terms",
+        "--term-new"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "terms",
+        "--term-good"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "terms",
+        "--term-bad"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "terms",
+        "--term-ol"
+      ],
+      "exit_status": 1
+    },
+    {
+      "args": [
+        "bisect",
+        "reset"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "start",
+        "--first-parent",
+        "--reset-when-found=original"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "reset"
+      ],
+      "exit_status": 0
+    },
+    {
+      "args": [
+        "bisect",
+        "start",
+        "--no-check"
+      ],
+      "exit_status": 1
+    }
+  ],
+  "source_commit": "03b41523c576f26ad34085378717a0c1b287470f",
+  "source_sha256": {
+    "Documentation/git-bisect.adoc": "33e3a137d1fab1b8d5223a0dec0021e129278684cb1d69d5b63edafb800e19d7",
+    "Documentation/git-update-index.adoc": "380c77e805433d759f5f4d6892a7f5b2b269287ce8ad870e643d4d1f3d25b8b9",
+    "builtin/bisect.c": "e3b5d349cfaa461266f5384c666f9b4f059c4af3b1ddc2044d46a9223f04c3d5",
+    "builtin/update-index.c": "8fef4c8b01129acf8ac421ce9ade987b0c97d40b1e483d65a55cf99889dfabe5",
+    "parse-options.c": "8ff610bf58103a838a82b8fb82f5738fc198fc83190b9b38a36b962988e25bed"
+  },
+  "update_index_declarations": [
+    {
+      "declaration": "-q",
+      "spellings": {
+        "-q": [
+          "-q",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]ignore-submodules",
+      "spellings": {
+        "--ignore-submodules": [
+          "--ignore-submodules",
+          false
+        ],
+        "--no-ignore-submodules": [
+          "--no-ignore-submodules",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]add",
+      "spellings": {
+        "--add": [
+          "--add",
+          false
+        ],
+        "--no-add": [
+          "--no-add",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]replace",
+      "spellings": {
+        "--no-replace": [
+          "--no-replace",
+          false
+        ],
+        "--replace": [
+          "--replace",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]remove",
+      "spellings": {
+        "--no-remove": [
+          "--no-remove",
+          false
+        ],
+        "--remove": [
+          "--remove",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]unmerged",
+      "spellings": {
+        "--no-unmerged": [
+          "--no-unmerged",
+          false
+        ],
+        "--unmerged": [
+          "--unmerged",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--refresh",
+      "spellings": {
+        "--refresh": [
+          "--refresh",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--really-refresh",
+      "spellings": {
+        "--really-refresh": [
+          "--really-refresh",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--cacheinfo <cacheinfo>",
+      "spellings": {
+        "--cacheinfo": [
+          "--cacheinfo",
+          true
+        ]
+      }
+    },
+    {
+      "declaration": "--chmod <mode>",
+      "spellings": {
+        "--chmod": [
+          "--chmod",
+          true
+        ]
+      }
+    },
+    {
+      "declaration": "--assume-unchanged",
+      "spellings": {
+        "--assume-unchanged": [
+          "--assume-unchanged",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--no-assume-unchanged",
+      "spellings": {
+        "--no-assume-unchanged": [
+          "--no-assume-unchanged",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--skip-worktree",
+      "spellings": {
+        "--skip-worktree": [
+          "--skip-worktree",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--no-skip-worktree",
+      "spellings": {
+        "--no-skip-worktree": [
+          "--no-skip-worktree",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]ignore-skip-worktree-entries",
+      "spellings": {
+        "--ignore-skip-worktree-entries": [
+          "--ignore-skip-worktree-entries",
+          false
+        ],
+        "--no-ignore-skip-worktree-entries": [
+          "--no-ignore-skip-worktree-entries",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]info-only",
+      "spellings": {
+        "--info-only": [
+          "--info-only",
+          false
+        ],
+        "--no-info-only": [
+          "--no-info-only",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]force-remove",
+      "spellings": {
+        "--force-remove": [
+          "--force-remove",
+          false
+        ],
+        "--no-force-remove": [
+          "--no-force-remove",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "-z",
+      "spellings": {
+        "-z": [
+          "-z",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--stdin",
+      "spellings": {
+        "--stdin": [
+          "--stdin",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--index-info",
+      "spellings": {
+        "--index-info": [
+          "--index-info",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--unresolve",
+      "spellings": {
+        "--unresolve": [
+          "--unresolve",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "-g, --again",
+      "spellings": {
+        "--again": [
+          "--again",
+          false
+        ],
+        "-g": [
+          "--again",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]ignore-missing",
+      "spellings": {
+        "--ignore-missing": [
+          "--ignore-missing",
+          false
+        ],
+        "--no-ignore-missing": [
+          "--no-ignore-missing",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]verbose",
+      "spellings": {
+        "--no-verbose": [
+          "--no-verbose",
+          false
+        ],
+        "--verbose": [
+          "--verbose",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--clear-resolve-undo",
+      "spellings": {
+        "--clear-resolve-undo": [
+          "--clear-resolve-undo",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]index-version <n>",
+      "spellings": {
+        "--index-version": [
+          "--index-version",
+          true
+        ],
+        "--no-index-version": [
+          "--no-index-version",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]show-index-version",
+      "spellings": {
+        "--no-show-index-version": [
+          "--no-show-index-version",
+          false
+        ],
+        "--show-index-version": [
+          "--show-index-version",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]split-index",
+      "spellings": {
+        "--no-split-index": [
+          "--no-split-index",
+          false
+        ],
+        "--split-index": [
+          "--split-index",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]untracked-cache",
+      "spellings": {
+        "--no-untracked-cache": [
+          "--no-untracked-cache",
+          false
+        ],
+        "--untracked-cache": [
+          "--untracked-cache",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]test-untracked-cache",
+      "spellings": {
+        "--no-test-untracked-cache": [
+          "--no-test-untracked-cache",
+          false
+        ],
+        "--test-untracked-cache": [
+          "--test-untracked-cache",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]force-untracked-cache",
+      "spellings": {
+        "--force-untracked-cache": [
+          "--force-untracked-cache",
+          false
+        ],
+        "--no-force-untracked-cache": [
+          "--no-force-untracked-cache",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]force-write-index",
+      "spellings": {
+        "--force-write-index": [
+          "--force-write-index",
+          false
+        ],
+        "--no-force-write-index": [
+          "--no-force-write-index",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--[no-]fsmonitor",
+      "spellings": {
+        "--fsmonitor": [
+          "--fsmonitor",
+          false
+        ],
+        "--no-fsmonitor": [
+          "--no-fsmonitor",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--fsmonitor-valid",
+      "spellings": {
+        "--fsmonitor-valid": [
+          "--fsmonitor-valid",
+          false
+        ]
+      }
+    },
+    {
+      "declaration": "--no-fsmonitor-valid",
+      "spellings": {
+        "--no-fsmonitor-valid": [
+          "--no-fsmonitor-valid",
+          false
+        ]
+      }
+    }
+  ],
+  "update_index_help_sha256": "78aa2166bc83556d7753bbf1ce8d4c55ea90966bae4898cddf3b676be4c4e39d"
+}

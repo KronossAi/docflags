@@ -17,9 +17,9 @@ class GitExpandedTests(unittest.TestCase):
         cls.git=load_preset('git-2.56.1')
 
     def test_inventory_and_independent_declarations(self):
-        self.assertEqual(len(self.git),173)
+        self.assertEqual(len(self.git),178)
         self.assertEqual(len(GIT_EXPANDED['commands']),113)
-        self.assertEqual(sum(map(len,self.git.values())),5403)
+        self.assertEqual(sum(map(len,self.git.values())),5475)
         for command, item in self.proof['commands'].items():
             flags=self.git[tuple(command.split())]
             self.assertEqual(len(flags),item['option_spellings'])
@@ -27,7 +27,7 @@ class GitExpandedTests(unittest.TestCase):
                 for name,spec in decl['spellings'].items():
                     self.assertEqual(flags[name],tuple(spec),(command,name))
         self.assertEqual(self.git[('git','remote','rm')],self.git[('git','remote','remove')])
-        for command in ('git update-index','git bisect start','git backfill'):
+        for command in ('git backfill', 'git bisect visualize'):
             self.assertNotIn(tuple(command.split()),self.git)
         self.assertEqual(self.git[('git','cat-file')]['--path'],('--path',True))
         self.assertEqual(self.git[('git','cat-file')]['--batch'],('--batch',False))
