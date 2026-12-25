@@ -1354,6 +1354,10 @@ from docflags_git_advanced_presets import GIT_ADVANCED_PRESET
 for section, values in GIT_ADVANCED_PRESET.items():
     PRESETS['git-2.56.1'][section].update(values)
 
+from docflags_git_inventory_presets import GIT_INVENTORY_PRESET
+for section, values in GIT_INVENTORY_PRESET.items():
+    PRESETS['git-2.56.1'][section].update(values)
+
 from docflags_aws_presets import AWS_PRESETS, AWS_GLOBALS
 
 PRESETS.update(AWS_PRESETS)

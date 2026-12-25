@@ -67,7 +67,7 @@ Docker CLI 27.5.1 supplements its original generated-reference capture with [tag
 
 | Preset | Exact command prefixes | Evidence |
 | --- | ---: | --- |
-| Git 2.56.1 | 178 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
+| Git 2.56.1 | 200 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
 | AWS CLI v1 1.46.3 | 1,807 | [Registered argparse actions](aws-provenance.json), official SHA-verified PyPI wheel, 13 API services and nine high-level `aws s3` commands. |
 | ansible-core 2.21.7 | 34 | [Registered argparse actions](ansible-provenance.json), official SHA-verified PyPI wheel, nine CLI executables including explicit Galaxy/Config/Vault subcommands. |
 | pnpm 11.25.0 | 43 | [Registered nopt options and aliases](pnpm-provenance.json), official SHA-verified npm tarball. |
@@ -309,3 +309,7 @@ The [config/submodule capture](git-config-submodule-provenance.json) adds 13 pre
 ### Advanced Git callbacks and bisect
 
 The [advanced parser capture](git-advanced-provenance.json) adds five prefixes and 72 spellings. Bisect start and terms use exact custom-parser switches (not abbreviations); start conservatively stops at the first literal revision/path. Run recognizes its optional leading reset switch without interpreting the remaining command. Update-index uses native parser help and explicit source evidence for cacheinfo's detached comma tuple or three detached words, and terminal or consuming callbacks. Fixed probes operate only on a temporary synthetic repository; no external bisect command is run. Other bisect state operations and visualization payloads and backfill remain outside the checked scope.
+
+### Advertised Git command inventory
+
+The [complete top-level inventory](git-inventory-provenance.json) distinguishes 154 command names from 19 documentation guide names in exact binary help. Before this wave, 85 command names had at least one explicit checked scope; now 102 do, with a precise list of the remaining 52 names. This is coverage of top-level families, not proof that all leaf subcommands, values or syntax combinations are checked. The 22 new prefixes (469 option spellings) use registered native parse-options help, including experimental history commands, repo and hook subcommands, range-diff, pack-objects and other plumbing. Range-diff excludes the previously identified crashing negation; for-each-repo stops at the child command. Credential helpers are queried for help only with an empty HOME; no credentials, hooks, examples, remote requests or history rewrites are executed.

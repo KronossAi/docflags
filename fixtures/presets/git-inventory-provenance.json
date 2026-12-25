@@ -1,0 +1,3446 @@
+{
+  "advertised_commands": [
+    "add",
+    "am",
+    "annotate",
+    "apply",
+    "archimport",
+    "archive",
+    "backfill",
+    "bisect",
+    "blame",
+    "branch",
+    "bugreport",
+    "bundle",
+    "cat-file",
+    "check-attr",
+    "check-ignore",
+    "check-mailmap",
+    "check-ref-format",
+    "checkout",
+    "checkout-index",
+    "cherry",
+    "cherry-pick",
+    "citool",
+    "clean",
+    "clone",
+    "column",
+    "commit",
+    "commit-graph",
+    "commit-tree",
+    "config",
+    "count-objects",
+    "credential",
+    "credential-cache",
+    "credential-store",
+    "cvsexportcommit",
+    "cvsimport",
+    "cvsserver",
+    "daemon",
+    "describe",
+    "diagnose",
+    "diff",
+    "diff-files",
+    "diff-index",
+    "diff-pairs",
+    "diff-tree",
+    "difftool",
+    "fast-export",
+    "fast-import",
+    "fetch",
+    "fetch-pack",
+    "filter-branch",
+    "fmt-merge-msg",
+    "for-each-ref",
+    "for-each-repo",
+    "format-patch",
+    "format-rev",
+    "fsck",
+    "gc",
+    "get-tar-commit-id",
+    "gitk",
+    "gitweb",
+    "grep",
+    "gui",
+    "hash-object",
+    "help",
+    "history",
+    "hook",
+    "http-backend",
+    "imap-send",
+    "index-pack",
+    "init",
+    "instaweb",
+    "interpret-trailers",
+    "last-modified",
+    "log",
+    "ls-files",
+    "ls-remote",
+    "ls-tree",
+    "mailinfo",
+    "mailsplit",
+    "maintenance",
+    "merge",
+    "merge-base",
+    "merge-file",
+    "merge-index",
+    "merge-one-file",
+    "merge-tree",
+    "mergetool",
+    "mktag",
+    "mktree",
+    "multi-pack-index",
+    "mv",
+    "name-rev",
+    "notes",
+    "p4",
+    "pack-objects",
+    "pack-redundant",
+    "pack-refs",
+    "patch-id",
+    "prune",
+    "prune-packed",
+    "pull",
+    "push",
+    "quiltimport",
+    "range-diff",
+    "read-tree",
+    "rebase",
+    "reflog",
+    "refs",
+    "remote",
+    "repack",
+    "replace",
+    "replay",
+    "repo",
+    "request-pull",
+    "rerere",
+    "reset",
+    "restore",
+    "rev-list",
+    "rev-parse",
+    "revert",
+    "rm",
+    "scalar",
+    "send-email",
+    "send-pack",
+    "sh-i18n",
+    "sh-setup",
+    "shortlog",
+    "show",
+    "show-branch",
+    "show-index",
+    "show-ref",
+    "sparse-checkout",
+    "stash",
+    "status",
+    "stripspace",
+    "submodule",
+    "svn",
+    "switch",
+    "symbolic-ref",
+    "tag",
+    "unpack-file",
+    "unpack-objects",
+    "update-index",
+    "update-ref",
+    "update-server-info",
+    "url-parse",
+    "var",
+    "verify-commit",
+    "verify-pack",
+    "verify-tag",
+    "version",
+    "whatchanged",
+    "worktree",
+    "write-tree"
+  ],
+  "binary_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
+  "covered_top_level_after": [
+    "add",
+    "am",
+    "apply",
+    "archive",
+    "bisect",
+    "branch",
+    "bugreport",
+    "bundle",
+    "cat-file",
+    "check-attr",
+    "check-ignore",
+    "check-mailmap",
+    "checkout",
+    "checkout-index",
+    "cherry-pick",
+    "clean",
+    "clone",
+    "column",
+    "commit",
+    "commit-graph",
+    "commit-tree",
+    "config",
+    "count-objects",
+    "credential-cache",
+    "credential-store",
+    "describe",
+    "diagnose",
+    "diff",
+    "fetch",
+    "fmt-merge-msg",
+    "for-each-ref",
+    "for-each-repo",
+    "fsck",
+    "gc",
+    "grep",
+    "hash-object",
+    "help",
+    "history",
+    "hook",
+    "init",
+    "interpret-trailers",
+    "log",
+    "ls-files",
+    "ls-remote",
+    "ls-tree",
+    "mailinfo",
+    "maintenance",
+    "merge",
+    "merge-base",
+    "merge-file",
+    "merge-tree",
+    "mktag",
+    "mktree",
+    "multi-pack-index",
+    "mv",
+    "name-rev",
+    "notes",
+    "pack-objects",
+    "pack-refs",
+    "patch-id",
+    "prune",
+    "prune-packed",
+    "pull",
+    "push",
+    "range-diff",
+    "read-tree",
+    "rebase",
+    "reflog",
+    "refs",
+    "remote",
+    "repack",
+    "replace",
+    "repo",
+    "rerere",
+    "reset",
+    "restore",
+    "rev-list",
+    "revert",
+    "rm",
+    "send-pack",
+    "show",
+    "show-branch",
+    "show-index",
+    "show-ref",
+    "sparse-checkout",
+    "stash",
+    "status",
+    "stripspace",
+    "submodule",
+    "switch",
+    "symbolic-ref",
+    "tag",
+    "update-index",
+    "update-ref",
+    "update-server-info",
+    "url-parse",
+    "verify-commit",
+    "verify-pack",
+    "verify-tag",
+    "version",
+    "worktree",
+    "write-tree"
+  ],
+  "covered_top_level_before": [
+    "add",
+    "am",
+    "apply",
+    "archive",
+    "bisect",
+    "branch",
+    "bugreport",
+    "bundle",
+    "cat-file",
+    "check-attr",
+    "check-ignore",
+    "check-mailmap",
+    "checkout",
+    "checkout-index",
+    "cherry-pick",
+    "clean",
+    "clone",
+    "commit",
+    "commit-graph",
+    "commit-tree",
+    "config",
+    "count-objects",
+    "describe",
+    "diagnose",
+    "diff",
+    "fetch",
+    "fmt-merge-msg",
+    "for-each-ref",
+    "fsck",
+    "gc",
+    "grep",
+    "hash-object",
+    "help",
+    "init",
+    "interpret-trailers",
+    "log",
+    "ls-files",
+    "ls-remote",
+    "ls-tree",
+    "mailinfo",
+    "maintenance",
+    "merge",
+    "merge-base",
+    "merge-file",
+    "merge-tree",
+    "mktag",
+    "mktree",
+    "multi-pack-index",
+    "mv",
+    "name-rev",
+    "notes",
+    "pack-refs",
+    "patch-id",
+    "prune",
+    "prune-packed",
+    "pull",
+    "push",
+    "rebase",
+    "reflog",
+    "refs",
+    "remote",
+    "repack",
+    "replace",
+    "reset",
+    "restore",
+    "rev-list",
+    "revert",
+    "rm",
+    "show",
+    "show-index",
+    "show-ref",
+    "sparse-checkout",
+    "stash",
+    "status",
+    "submodule",
+    "switch",
+    "symbolic-ref",
+    "tag",
+    "update-index",
+    "update-ref",
+    "verify-commit",
+    "verify-pack",
+    "verify-tag",
+    "worktree",
+    "write-tree"
+  ],
+  "excluded_broken": {
+    "git range-diff": [
+      "--no-ignore-matching-lines"
+    ]
+  },
+  "excluded_guides": [
+    "attributes",
+    "cli",
+    "format-bundle",
+    "format-chunk",
+    "format-commit-graph",
+    "format-index",
+    "format-pack",
+    "format-signature",
+    "hooks",
+    "ignore",
+    "mailmap",
+    "modules",
+    "protocol-capabilities",
+    "protocol-common",
+    "protocol-http",
+    "protocol-pack",
+    "protocol-v2",
+    "repository-layout",
+    "revisions"
+  ],
+  "inventory_help_sha256": "ecf190262e5acdb97b5145f538ee6d3356b89cf7887d168654924969d7d531b1",
+  "new_scopes": {
+    "git column": {
+      "count": 16,
+      "declarations": [
+        {
+          "declaration": "--[no-]command <name>",
+          "spellings": {
+            "--command": [
+              "--command",
+              true
+            ],
+            "--no-command": [
+              "--no-command",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]mode[=<style>]",
+          "spellings": {
+            "--mode": [
+              "--mode",
+              false
+            ],
+            "--no-mode": [
+              "--no-mode",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--raw-mode <n>",
+          "spellings": {
+            "--raw-mode": [
+              "--raw-mode",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]width <n>",
+          "spellings": {
+            "--no-width": [
+              "--no-width",
+              false
+            ],
+            "--width": [
+              "--width",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]indent <string>",
+          "spellings": {
+            "--indent": [
+              "--indent",
+              true
+            ],
+            "--no-indent": [
+              "--no-indent",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]nl <string>",
+          "spellings": {
+            "--nl": [
+              "--nl",
+              true
+            ],
+            "--no-nl": [
+              "--no-nl",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]padding <n>",
+          "spellings": {
+            "--no-padding": [
+              "--no-padding",
+              false
+            ],
+            "--padding": [
+              "--padding",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "09938bfcc24763d2c25de7db805dc1791723a43597bd74cb9e15306a3b31c5e8",
+      "optional_shorts": []
+    },
+    "git credential-cache": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "--[no-]timeout <n>",
+          "spellings": {
+            "--no-timeout": [
+              "--no-timeout",
+              false
+            ],
+            "--timeout": [
+              "--timeout",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]socket <path>",
+          "spellings": {
+            "--no-socket": [
+              "--no-socket",
+              false
+            ],
+            "--socket": [
+              "--socket",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "2fc9fcb5d518dfc983da2c1f5df55a7304a35d5daed9823cb00c73aec4142cab",
+      "optional_shorts": []
+    },
+    "git credential-store": {
+      "count": 5,
+      "declarations": [
+        {
+          "declaration": "--[no-]file <path>",
+          "spellings": {
+            "--file": [
+              "--file",
+              true
+            ],
+            "--no-file": [
+              "--no-file",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "0b129157ff94c7f7b49673da6dcb6eafbc97dc6781dec56d25a5a3c0ba64c08d",
+      "optional_shorts": []
+    },
+    "git for-each-repo": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "--[no-]config <config>",
+          "spellings": {
+            "--config": [
+              "--config",
+              true
+            ],
+            "--no-config": [
+              "--no-config",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]keep-going",
+          "spellings": {
+            "--keep-going": [
+              "--keep-going",
+              false
+            ],
+            "--no-keep-going": [
+              "--no-keep-going",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "1523ead588b9a9b0d16ce7cd1cb74a2206f2061b97c97f148ca8ab04559e9ea9",
+      "optional_shorts": []
+    },
+    "git history drop": {
+      "count": 8,
+      "declarations": [
+        {
+          "declaration": "--update-refs (branches|head)",
+          "spellings": {
+            "--update-refs": [
+              "--update-refs",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--empty (drop|keep|abort)",
+          "spellings": {
+            "--empty": [
+              "--empty",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "31f841888d5e4fe07ea318cb94f312e1252898ce246569d25344dd5a59e50666",
+      "optional_shorts": []
+    },
+    "git history fixup": {
+      "count": 10,
+      "declarations": [
+        {
+          "declaration": "--update-refs (branches|head)",
+          "spellings": {
+            "--update-refs": [
+              "--update-refs",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]reedit-message",
+          "spellings": {
+            "--no-reedit-message": [
+              "--no-reedit-message",
+              false
+            ],
+            "--reedit-message": [
+              "--reedit-message",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--empty (drop|keep|abort)",
+          "spellings": {
+            "--empty": [
+              "--empty",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "8d0ce1c44ad9a014760ffa8154295608d06f97c2db78bb2bb3c4f1d8391cd92e",
+      "optional_shorts": []
+    },
+    "git history reword": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "--update-refs (branches|head)",
+          "spellings": {
+            "--update-refs": [
+              "--update-refs",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "0af9d864965005345aec0151603f00ff0c48ae4db2cc0414b5fde706d2eaddb3",
+      "optional_shorts": []
+    },
+    "git history split": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "--update-refs (branches|head)",
+          "spellings": {
+            "--update-refs": [
+              "--update-refs",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "e93ce2121d2fa1e4c4f28dd8d3962db0d03ab2dee52d808bfcaa0bda4766b9ca",
+      "optional_shorts": []
+    },
+    "git hook list": {
+      "count": 8,
+      "declarations": [
+        {
+          "declaration": "-z",
+          "spellings": {
+            "-z": [
+              "-z",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]show-scope",
+          "spellings": {
+            "--no-show-scope": [
+              "--no-show-scope",
+              false
+            ],
+            "--show-scope": [
+              "--show-scope",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]allow-unknown-hook-name",
+          "spellings": {
+            "--allow-unknown-hook-name": [
+              "--allow-unknown-hook-name",
+              false
+            ],
+            "--no-allow-unknown-hook-name": [
+              "--no-allow-unknown-hook-name",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "29ee67a084394375c65d111e8a1da3b3a541751460aed5b3819d6211055825cc",
+      "optional_shorts": []
+    },
+    "git hook run": {
+      "count": 12,
+      "declarations": [
+        {
+          "declaration": "--[no-]allow-unknown-hook-name",
+          "spellings": {
+            "--allow-unknown-hook-name": [
+              "--allow-unknown-hook-name",
+              false
+            ],
+            "--no-allow-unknown-hook-name": [
+              "--no-allow-unknown-hook-name",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]ignore-missing",
+          "spellings": {
+            "--ignore-missing": [
+              "--ignore-missing",
+              false
+            ],
+            "--no-ignore-missing": [
+              "--no-ignore-missing",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]to-stdin <path>",
+          "spellings": {
+            "--no-to-stdin": [
+              "--no-to-stdin",
+              false
+            ],
+            "--to-stdin": [
+              "--to-stdin",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-j, --[no-]jobs <n>",
+          "spellings": {
+            "--jobs": [
+              "--jobs",
+              true
+            ],
+            "--no-jobs": [
+              "--no-jobs",
+              false
+            ],
+            "-j": [
+              "--jobs",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "a9eed4070cd8c453c2248e396ff653e06ef9cc55e23c313b3c5acdd1f7784e51",
+      "optional_shorts": []
+    },
+    "git pack-objects": {
+      "count": 90,
+      "declarations": [
+        {
+          "declaration": "-q, --[no-]quiet",
+          "spellings": {
+            "--no-quiet": [
+              "--no-quiet",
+              false
+            ],
+            "--quiet": [
+              "--quiet",
+              false
+            ],
+            "-q": [
+              "--quiet",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]progress",
+          "spellings": {
+            "--no-progress": [
+              "--no-progress",
+              false
+            ],
+            "--progress": [
+              "--progress",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]all-progress",
+          "spellings": {
+            "--all-progress": [
+              "--all-progress",
+              false
+            ],
+            "--no-all-progress": [
+              "--no-all-progress",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]all-progress-implied",
+          "spellings": {
+            "--all-progress-implied": [
+              "--all-progress-implied",
+              false
+            ],
+            "--no-all-progress-implied": [
+              "--no-all-progress-implied",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--index-version <version-offset>",
+          "spellings": {
+            "--index-version": [
+              "--index-version",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--max-pack-size <n>",
+          "spellings": {
+            "--max-pack-size": [
+              "--max-pack-size",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]local",
+          "spellings": {
+            "--local": [
+              "--local",
+              false
+            ],
+            "--no-local": [
+              "--no-local",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]incremental",
+          "spellings": {
+            "--incremental": [
+              "--incremental",
+              false
+            ],
+            "--no-incremental": [
+              "--no-incremental",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]window <n>",
+          "spellings": {
+            "--no-window": [
+              "--no-window",
+              false
+            ],
+            "--window": [
+              "--window",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--window-memory <n>",
+          "spellings": {
+            "--window-memory": [
+              "--window-memory",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]depth <n>",
+          "spellings": {
+            "--depth": [
+              "--depth",
+              true
+            ],
+            "--no-depth": [
+              "--no-depth",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]reuse-delta",
+          "spellings": {
+            "--no-reuse-delta": [
+              "--no-reuse-delta",
+              false
+            ],
+            "--reuse-delta": [
+              "--reuse-delta",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]reuse-object",
+          "spellings": {
+            "--no-reuse-object": [
+              "--no-reuse-object",
+              false
+            ],
+            "--reuse-object": [
+              "--reuse-object",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]delta-base-offset",
+          "spellings": {
+            "--delta-base-offset": [
+              "--delta-base-offset",
+              false
+            ],
+            "--no-delta-base-offset": [
+              "--no-delta-base-offset",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]threads <n>",
+          "spellings": {
+            "--no-threads": [
+              "--no-threads",
+              false
+            ],
+            "--threads": [
+              "--threads",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]non-empty",
+          "spellings": {
+            "--no-non-empty": [
+              "--no-non-empty",
+              false
+            ],
+            "--non-empty": [
+              "--non-empty",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]revs",
+          "spellings": {
+            "--no-revs": [
+              "--no-revs",
+              false
+            ],
+            "--revs": [
+              "--revs",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--unpacked",
+          "spellings": {
+            "--unpacked": [
+              "--unpacked",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--all",
+          "spellings": {
+            "--all": [
+              "--all",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--reflog",
+          "spellings": {
+            "--reflog": [
+              "--reflog",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--indexed-objects",
+          "spellings": {
+            "--indexed-objects": [
+              "--indexed-objects",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]stdin-packs[=<mode>]",
+          "spellings": {
+            "--no-stdin-packs": [
+              "--no-stdin-packs",
+              false
+            ],
+            "--stdin-packs": [
+              "--stdin-packs",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]stdout",
+          "spellings": {
+            "--no-stdout": [
+              "--no-stdout",
+              false
+            ],
+            "--stdout": [
+              "--stdout",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]include-tag",
+          "spellings": {
+            "--include-tag": [
+              "--include-tag",
+              false
+            ],
+            "--no-include-tag": [
+              "--no-include-tag",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]keep-unreachable",
+          "spellings": {
+            "--keep-unreachable": [
+              "--keep-unreachable",
+              false
+            ],
+            "--no-keep-unreachable": [
+              "--no-keep-unreachable",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]pack-loose-unreachable",
+          "spellings": {
+            "--no-pack-loose-unreachable": [
+              "--no-pack-loose-unreachable",
+              false
+            ],
+            "--pack-loose-unreachable": [
+              "--pack-loose-unreachable",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]unpack-unreachable[=<time>]",
+          "spellings": {
+            "--no-unpack-unreachable": [
+              "--no-unpack-unreachable",
+              false
+            ],
+            "--unpack-unreachable": [
+              "--unpack-unreachable",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]cruft",
+          "spellings": {
+            "--cruft": [
+              "--cruft",
+              false
+            ],
+            "--no-cruft": [
+              "--no-cruft",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]cruft-expiration[=<time>]",
+          "spellings": {
+            "--cruft-expiration": [
+              "--cruft-expiration",
+              false
+            ],
+            "--no-cruft-expiration": [
+              "--no-cruft-expiration",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]sparse",
+          "spellings": {
+            "--no-sparse": [
+              "--no-sparse",
+              false
+            ],
+            "--sparse": [
+              "--sparse",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]thin",
+          "spellings": {
+            "--no-thin": [
+              "--no-thin",
+              false
+            ],
+            "--thin": [
+              "--thin",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]path-walk",
+          "spellings": {
+            "--no-path-walk": [
+              "--no-path-walk",
+              false
+            ],
+            "--path-walk": [
+              "--path-walk",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]shallow",
+          "spellings": {
+            "--no-shallow": [
+              "--no-shallow",
+              false
+            ],
+            "--shallow": [
+              "--shallow",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]honor-pack-keep",
+          "spellings": {
+            "--honor-pack-keep": [
+              "--honor-pack-keep",
+              false
+            ],
+            "--no-honor-pack-keep": [
+              "--no-honor-pack-keep",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]keep-pack <name>",
+          "spellings": {
+            "--keep-pack": [
+              "--keep-pack",
+              true
+            ],
+            "--no-keep-pack": [
+              "--no-keep-pack",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]compression <n>",
+          "spellings": {
+            "--compression": [
+              "--compression",
+              true
+            ],
+            "--no-compression": [
+              "--no-compression",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]keep-true-parents",
+          "spellings": {
+            "--keep-true-parents": [
+              "--keep-true-parents",
+              false
+            ],
+            "--no-keep-true-parents": [
+              "--no-keep-true-parents",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]use-bitmap-index",
+          "spellings": {
+            "--no-use-bitmap-index": [
+              "--no-use-bitmap-index",
+              false
+            ],
+            "--use-bitmap-index": [
+              "--use-bitmap-index",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]write-bitmap-index",
+          "spellings": {
+            "--no-write-bitmap-index": [
+              "--no-write-bitmap-index",
+              false
+            ],
+            "--write-bitmap-index": [
+              "--write-bitmap-index",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]write-bitmap-index-quiet",
+          "spellings": {
+            "--no-write-bitmap-index-quiet": [
+              "--no-write-bitmap-index-quiet",
+              false
+            ],
+            "--write-bitmap-index-quiet": [
+              "--write-bitmap-index-quiet",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]filter <args>",
+          "spellings": {
+            "--filter": [
+              "--filter",
+              true
+            ],
+            "--no-filter": [
+              "--no-filter",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--missing <action>",
+          "spellings": {
+            "--missing": [
+              "--missing",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]exclude-promisor-objects",
+          "spellings": {
+            "--exclude-promisor-objects": [
+              "--exclude-promisor-objects",
+              false
+            ],
+            "--no-exclude-promisor-objects": [
+              "--no-exclude-promisor-objects",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]exclude-promisor-objects-best-effort",
+          "spellings": {
+            "--exclude-promisor-objects-best-effort": [
+              "--exclude-promisor-objects-best-effort",
+              false
+            ],
+            "--no-exclude-promisor-objects-best-effort": [
+              "--no-exclude-promisor-objects-best-effort",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]delta-islands",
+          "spellings": {
+            "--delta-islands": [
+              "--delta-islands",
+              false
+            ],
+            "--no-delta-islands": [
+              "--no-delta-islands",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]uri-protocol <protocol>",
+          "spellings": {
+            "--no-uri-protocol": [
+              "--no-uri-protocol",
+              false
+            ],
+            "--uri-protocol": [
+              "--uri-protocol",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]name-hash-version <n>",
+          "spellings": {
+            "--name-hash-version": [
+              "--name-hash-version",
+              true
+            ],
+            "--no-name-hash-version": [
+              "--no-name-hash-version",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "53caefc57537cbf85532739a4cc70b2d60657195af1e336b258ee96640b9568a",
+      "optional_shorts": []
+    },
+    "git range-diff": {
+      "count": 135,
+      "declarations": [
+        {
+          "declaration": "--[no-]creation-factor <n>",
+          "spellings": {
+            "--creation-factor": [
+              "--creation-factor",
+              true
+            ],
+            "--no-creation-factor": [
+              "--no-creation-factor",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--no-dual-color",
+          "spellings": {
+            "--no-dual-color": [
+              "--no-dual-color",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--dual-color",
+          "spellings": {
+            "--dual-color": [
+              "--dual-color",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]notes[=<notes>]",
+          "spellings": {
+            "--no-notes": [
+              "--no-notes",
+              false
+            ],
+            "--notes": [
+              "--notes",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]diff-merges <style>",
+          "spellings": {
+            "--diff-merges": [
+              "--diff-merges",
+              true
+            ],
+            "--no-diff-merges": [
+              "--no-diff-merges",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]max-memory <size>",
+          "spellings": {
+            "--max-memory": [
+              "--max-memory",
+              true
+            ],
+            "--no-max-memory": [
+              "--no-max-memory",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]remerge-diff",
+          "spellings": {
+            "--no-remerge-diff": [
+              "--no-remerge-diff",
+              false
+            ],
+            "--remerge-diff": [
+              "--remerge-diff",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]left-only",
+          "spellings": {
+            "--left-only": [
+              "--left-only",
+              false
+            ],
+            "--no-left-only": [
+              "--no-left-only",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]right-only",
+          "spellings": {
+            "--no-right-only": [
+              "--no-right-only",
+              false
+            ],
+            "--right-only": [
+              "--right-only",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-p, --patch",
+          "spellings": {
+            "--patch": [
+              "--patch",
+              false
+            ],
+            "-p": [
+              "--patch",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-s, --no-patch",
+          "spellings": {
+            "--no-patch": [
+              "--no-patch",
+              false
+            ],
+            "-s": [
+              "--no-patch",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-u",
+          "spellings": {
+            "-u": [
+              "-u",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-U, --unified[=<n>]",
+          "spellings": {
+            "--unified": [
+              "--unified",
+              false
+            ],
+            "-U": [
+              "--unified",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-W, --[no-]function-context",
+          "spellings": {
+            "--function-context": [
+              "--function-context",
+              false
+            ],
+            "--no-function-context": [
+              "--no-function-context",
+              false
+            ],
+            "-W": [
+              "--function-context",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--raw",
+          "spellings": {
+            "--raw": [
+              "--raw",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--patch-with-raw",
+          "spellings": {
+            "--patch-with-raw": [
+              "--patch-with-raw",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--patch-with-stat",
+          "spellings": {
+            "--patch-with-stat": [
+              "--patch-with-stat",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--numstat",
+          "spellings": {
+            "--numstat": [
+              "--numstat",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--shortstat",
+          "spellings": {
+            "--shortstat": [
+              "--shortstat",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-X, --dirstat[=<param1>,<param2>...]",
+          "spellings": {
+            "--dirstat": [
+              "--dirstat",
+              false
+            ],
+            "-X": [
+              "--dirstat",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--cumulative",
+          "spellings": {
+            "--cumulative": [
+              "--cumulative",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--dirstat-by-file[=<param1>,<param2>...]",
+          "spellings": {
+            "--dirstat-by-file": [
+              "--dirstat-by-file",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--check",
+          "spellings": {
+            "--check": [
+              "--check",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--summary",
+          "spellings": {
+            "--summary": [
+              "--summary",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--name-only",
+          "spellings": {
+            "--name-only": [
+              "--name-only",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--name-status",
+          "spellings": {
+            "--name-status": [
+              "--name-status",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--stat[=<width>[,<name-width>[,<count>]]]",
+          "spellings": {
+            "--stat": [
+              "--stat",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--stat-width <width>",
+          "spellings": {
+            "--stat-width": [
+              "--stat-width",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--stat-name-width <width>",
+          "spellings": {
+            "--stat-name-width": [
+              "--stat-name-width",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--stat-graph-width <width>",
+          "spellings": {
+            "--stat-graph-width": [
+              "--stat-graph-width",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--stat-count <count>",
+          "spellings": {
+            "--stat-count": [
+              "--stat-count",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]compact-summary",
+          "spellings": {
+            "--compact-summary": [
+              "--compact-summary",
+              false
+            ],
+            "--no-compact-summary": [
+              "--no-compact-summary",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--binary",
+          "spellings": {
+            "--binary": [
+              "--binary",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]full-index",
+          "spellings": {
+            "--full-index": [
+              "--full-index",
+              false
+            ],
+            "--no-full-index": [
+              "--no-full-index",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]color[=<when>]",
+          "spellings": {
+            "--color": [
+              "--color",
+              false
+            ],
+            "--no-color": [
+              "--no-color",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ws-error-highlight <kind>",
+          "spellings": {
+            "--ws-error-highlight": [
+              "--ws-error-highlight",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-z",
+          "spellings": {
+            "-z": [
+              "-z",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]abbrev[=<n>]",
+          "spellings": {
+            "--abbrev": [
+              "--abbrev",
+              false
+            ],
+            "--no-abbrev": [
+              "--no-abbrev",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--src-prefix <prefix>",
+          "spellings": {
+            "--src-prefix": [
+              "--src-prefix",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--dst-prefix <prefix>",
+          "spellings": {
+            "--dst-prefix": [
+              "--dst-prefix",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--line-prefix <prefix>",
+          "spellings": {
+            "--line-prefix": [
+              "--line-prefix",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--no-prefix",
+          "spellings": {
+            "--no-prefix": [
+              "--no-prefix",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--default-prefix",
+          "spellings": {
+            "--default-prefix": [
+              "--default-prefix",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--inter-hunk-context <n>",
+          "spellings": {
+            "--inter-hunk-context": [
+              "--inter-hunk-context",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--output-indicator-new <char>",
+          "spellings": {
+            "--output-indicator-new": [
+              "--output-indicator-new",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--output-indicator-old <char>",
+          "spellings": {
+            "--output-indicator-old": [
+              "--output-indicator-old",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--output-indicator-context <char>",
+          "spellings": {
+            "--output-indicator-context": [
+              "--output-indicator-context",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-B, --break-rewrites[=<n>[/<m>]]",
+          "spellings": {
+            "--break-rewrites": [
+              "--break-rewrites",
+              false
+            ],
+            "-B": [
+              "--break-rewrites",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-M, --find-renames[=<n>]",
+          "spellings": {
+            "--find-renames": [
+              "--find-renames",
+              false
+            ],
+            "-M": [
+              "--find-renames",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-D, --irreversible-delete",
+          "spellings": {
+            "--irreversible-delete": [
+              "--irreversible-delete",
+              false
+            ],
+            "-D": [
+              "--irreversible-delete",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-C, --find-copies[=<n>]",
+          "spellings": {
+            "--find-copies": [
+              "--find-copies",
+              false
+            ],
+            "-C": [
+              "--find-copies",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]find-copies-harder",
+          "spellings": {
+            "--find-copies-harder": [
+              "--find-copies-harder",
+              false
+            ],
+            "--no-find-copies-harder": [
+              "--no-find-copies-harder",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--no-renames",
+          "spellings": {
+            "--no-renames": [
+              "--no-renames",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]rename-empty",
+          "spellings": {
+            "--no-rename-empty": [
+              "--no-rename-empty",
+              false
+            ],
+            "--rename-empty": [
+              "--rename-empty",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]follow",
+          "spellings": {
+            "--follow": [
+              "--follow",
+              false
+            ],
+            "--no-follow": [
+              "--no-follow",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-l <n>",
+          "spellings": {
+            "-l": [
+              "-l",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--minimal",
+          "spellings": {
+            "--minimal": [
+              "--minimal",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-w, --ignore-all-space",
+          "spellings": {
+            "--ignore-all-space": [
+              "--ignore-all-space",
+              false
+            ],
+            "-w": [
+              "--ignore-all-space",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-b, --ignore-space-change",
+          "spellings": {
+            "--ignore-space-change": [
+              "--ignore-space-change",
+              false
+            ],
+            "-b": [
+              "--ignore-space-change",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ignore-space-at-eol",
+          "spellings": {
+            "--ignore-space-at-eol": [
+              "--ignore-space-at-eol",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ignore-cr-at-eol",
+          "spellings": {
+            "--ignore-cr-at-eol": [
+              "--ignore-cr-at-eol",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ignore-blank-lines",
+          "spellings": {
+            "--ignore-blank-lines": [
+              "--ignore-blank-lines",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-I, --[no-]ignore-matching-lines <regex>",
+          "spellings": {
+            "--ignore-matching-lines": [
+              "--ignore-matching-lines",
+              true
+            ],
+            "--no-ignore-matching-lines": [
+              "--no-ignore-matching-lines",
+              false
+            ],
+            "-I": [
+              "--ignore-matching-lines",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]indent-heuristic",
+          "spellings": {
+            "--indent-heuristic": [
+              "--indent-heuristic",
+              false
+            ],
+            "--no-indent-heuristic": [
+              "--no-indent-heuristic",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--patience",
+          "spellings": {
+            "--patience": [
+              "--patience",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--histogram",
+          "spellings": {
+            "--histogram": [
+              "--histogram",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--diff-algorithm <algorithm>",
+          "spellings": {
+            "--diff-algorithm": [
+              "--diff-algorithm",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--anchored <text>",
+          "spellings": {
+            "--anchored": [
+              "--anchored",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--word-diff[=<mode>]",
+          "spellings": {
+            "--word-diff": [
+              "--word-diff",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--word-diff-regex <regex>",
+          "spellings": {
+            "--word-diff-regex": [
+              "--word-diff-regex",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--color-words[=<regex>]",
+          "spellings": {
+            "--color-words": [
+              "--color-words",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]color-moved[=<mode>]",
+          "spellings": {
+            "--color-moved": [
+              "--color-moved",
+              false
+            ],
+            "--no-color-moved": [
+              "--no-color-moved",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]color-moved-ws <mode>",
+          "spellings": {
+            "--color-moved-ws": [
+              "--color-moved-ws",
+              true
+            ],
+            "--no-color-moved-ws": [
+              "--no-color-moved-ws",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]relative[=<prefix>]",
+          "spellings": {
+            "--no-relative": [
+              "--no-relative",
+              false
+            ],
+            "--relative": [
+              "--relative",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-a, --[no-]text",
+          "spellings": {
+            "--no-text": [
+              "--no-text",
+              false
+            ],
+            "--text": [
+              "--text",
+              false
+            ],
+            "-a": [
+              "--text",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-R",
+          "spellings": {
+            "-R": [
+              "-R",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]exit-code",
+          "spellings": {
+            "--exit-code": [
+              "--exit-code",
+              false
+            ],
+            "--no-exit-code": [
+              "--no-exit-code",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]quiet",
+          "spellings": {
+            "--no-quiet": [
+              "--no-quiet",
+              false
+            ],
+            "--quiet": [
+              "--quiet",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]ext-diff",
+          "spellings": {
+            "--ext-diff": [
+              "--ext-diff",
+              false
+            ],
+            "--no-ext-diff": [
+              "--no-ext-diff",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]textconv",
+          "spellings": {
+            "--no-textconv": [
+              "--no-textconv",
+              false
+            ],
+            "--textconv": [
+              "--textconv",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ignore-submodules[=<when>]",
+          "spellings": {
+            "--ignore-submodules": [
+              "--ignore-submodules",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--submodule[=<format>]",
+          "spellings": {
+            "--submodule": [
+              "--submodule",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ita-invisible-in-index",
+          "spellings": {
+            "--ita-invisible-in-index": [
+              "--ita-invisible-in-index",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--ita-visible-in-index",
+          "spellings": {
+            "--ita-visible-in-index": [
+              "--ita-visible-in-index",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-S <string>",
+          "spellings": {
+            "-S": [
+              "-S",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-G <regex>",
+          "spellings": {
+            "-G": [
+              "-G",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--pickaxe-all",
+          "spellings": {
+            "--pickaxe-all": [
+              "--pickaxe-all",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--pickaxe-regex",
+          "spellings": {
+            "--pickaxe-regex": [
+              "--pickaxe-regex",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-O <file>",
+          "spellings": {
+            "-O": [
+              "-O",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--rotate-to <path>",
+          "spellings": {
+            "--rotate-to": [
+              "--rotate-to",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--skip-to <path>",
+          "spellings": {
+            "--skip-to": [
+              "--skip-to",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--find-object <object-id>",
+          "spellings": {
+            "--find-object": [
+              "--find-object",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]",
+          "spellings": {
+            "--diff-filter": [
+              "--diff-filter",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--max-depth <depth>",
+          "spellings": {
+            "--max-depth": [
+              "--max-depth",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--output <file>",
+          "spellings": {
+            "--output": [
+              "--output",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "2a9a2f1101082b9711ac04c87ca715d4f4c2e973bea3bf90b979b8a190300b91",
+      "optional_shorts": [
+        "-B",
+        "-C",
+        "-M",
+        "-U",
+        "-X"
+      ]
+    },
+    "git read-tree": {
+      "count": 34,
+      "declarations": [
+        {
+          "declaration": "--[no-]super-prefix <prefix>",
+          "spellings": {
+            "--no-super-prefix": [
+              "--no-super-prefix",
+              false
+            ],
+            "--super-prefix": [
+              "--super-prefix",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--index-output <file>",
+          "spellings": {
+            "--index-output": [
+              "--index-output",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]empty",
+          "spellings": {
+            "--empty": [
+              "--empty",
+              false
+            ],
+            "--no-empty": [
+              "--no-empty",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-v, --[no-]verbose",
+          "spellings": {
+            "--no-verbose": [
+              "--no-verbose",
+              false
+            ],
+            "--verbose": [
+              "--verbose",
+              false
+            ],
+            "-v": [
+              "--verbose",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-m",
+          "spellings": {
+            "-m": [
+              "-m",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]trivial",
+          "spellings": {
+            "--no-trivial": [
+              "--no-trivial",
+              false
+            ],
+            "--trivial": [
+              "--trivial",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]aggressive",
+          "spellings": {
+            "--aggressive": [
+              "--aggressive",
+              false
+            ],
+            "--no-aggressive": [
+              "--no-aggressive",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]reset",
+          "spellings": {
+            "--no-reset": [
+              "--no-reset",
+              false
+            ],
+            "--reset": [
+              "--reset",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--prefix <subdirectory>",
+          "spellings": {
+            "--prefix": [
+              "--prefix",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-u",
+          "spellings": {
+            "-u": [
+              "-u",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--exclude-per-directory <gitignore>",
+          "spellings": {
+            "--exclude-per-directory": [
+              "--exclude-per-directory",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-i",
+          "spellings": {
+            "-i": [
+              "-i",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--no-sparse-checkout",
+          "spellings": {
+            "--no-sparse-checkout": [
+              "--no-sparse-checkout",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--sparse-checkout",
+          "spellings": {
+            "--sparse-checkout": [
+              "--sparse-checkout",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]debug-unpack",
+          "spellings": {
+            "--debug-unpack": [
+              "--debug-unpack",
+              false
+            ],
+            "--no-debug-unpack": [
+              "--no-debug-unpack",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]recurse-submodules[=<checkout>]",
+          "spellings": {
+            "--no-recurse-submodules": [
+              "--no-recurse-submodules",
+              false
+            ],
+            "--recurse-submodules": [
+              "--recurse-submodules",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-q, --[no-]quiet",
+          "spellings": {
+            "--no-quiet": [
+              "--no-quiet",
+              false
+            ],
+            "--quiet": [
+              "--quiet",
+              false
+            ],
+            "-q": [
+              "--quiet",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "462fb5b1d19e826e6c6cb4de2fe93fb8012632b6ea0995a3f3e41aecf096e4cc",
+      "optional_shorts": []
+    },
+    "git repo info": {
+      "count": 9,
+      "declarations": [
+        {
+          "declaration": "--format <format>",
+          "spellings": {
+            "--format": [
+              "--format",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-z",
+          "spellings": {
+            "-z": [
+              "-z",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]all",
+          "spellings": {
+            "--all": [
+              "--all",
+              false
+            ],
+            "--no-all": [
+              "--no-all",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]keys",
+          "spellings": {
+            "--keys": [
+              "--keys",
+              false
+            ],
+            "--no-keys": [
+              "--no-keys",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "179d2451535a955d3feb472a371717b981f510ca4ad58be0aba4bdf5a7058ebb",
+      "optional_shorts": []
+    },
+    "git repo structure": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "--format <format>",
+          "spellings": {
+            "--format": [
+              "--format",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "-z",
+          "spellings": {
+            "-z": [
+              "-z",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]progress",
+          "spellings": {
+            "--no-progress": [
+              "--no-progress",
+              false
+            ],
+            "--progress": [
+              "--progress",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "6d953e75b27b9e59ba2bd1a9cd3833825fafba9332a7370f069385e0d740c1c8",
+      "optional_shorts": []
+    },
+    "git rerere": {
+      "count": 5,
+      "declarations": [
+        {
+          "declaration": "--[no-]rerere-autoupdate",
+          "spellings": {
+            "--no-rerere-autoupdate": [
+              "--no-rerere-autoupdate",
+              false
+            ],
+            "--rerere-autoupdate": [
+              "--rerere-autoupdate",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "34d58037d30cca5c8073d69972bce7d21b5fb46ca16261611e51b0b978569ccd",
+      "optional_shorts": []
+    },
+    "git send-pack": {
+      "count": 45,
+      "declarations": [
+        {
+          "declaration": "-v, --[no-]verbose",
+          "spellings": {
+            "--no-verbose": [
+              "--no-verbose",
+              false
+            ],
+            "--verbose": [
+              "--verbose",
+              false
+            ],
+            "-v": [
+              "--verbose",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-q, --[no-]quiet",
+          "spellings": {
+            "--no-quiet": [
+              "--no-quiet",
+              false
+            ],
+            "--quiet": [
+              "--quiet",
+              false
+            ],
+            "-q": [
+              "--quiet",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]receive-pack <receive-pack>",
+          "spellings": {
+            "--no-receive-pack": [
+              "--no-receive-pack",
+              false
+            ],
+            "--receive-pack": [
+              "--receive-pack",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]exec <receive-pack>",
+          "spellings": {
+            "--exec": [
+              "--exec",
+              true
+            ],
+            "--no-exec": [
+              "--no-exec",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]remote <remote>",
+          "spellings": {
+            "--no-remote": [
+              "--no-remote",
+              false
+            ],
+            "--remote": [
+              "--remote",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]all",
+          "spellings": {
+            "--all": [
+              "--all",
+              false
+            ],
+            "--no-all": [
+              "--no-all",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-n, --[no-]dry-run",
+          "spellings": {
+            "--dry-run": [
+              "--dry-run",
+              false
+            ],
+            "--no-dry-run": [
+              "--no-dry-run",
+              false
+            ],
+            "-n": [
+              "--dry-run",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]mirror",
+          "spellings": {
+            "--mirror": [
+              "--mirror",
+              false
+            ],
+            "--no-mirror": [
+              "--no-mirror",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-f, --[no-]force",
+          "spellings": {
+            "--force": [
+              "--force",
+              false
+            ],
+            "--no-force": [
+              "--no-force",
+              false
+            ],
+            "-f": [
+              "--force",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]signed[=(yes|no|if-asked)]",
+          "spellings": {
+            "--no-signed": [
+              "--no-signed",
+              false
+            ],
+            "--signed": [
+              "--signed",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]push-option <server-specific>",
+          "spellings": {
+            "--no-push-option": [
+              "--no-push-option",
+              false
+            ],
+            "--push-option": [
+              "--push-option",
+              true
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]progress",
+          "spellings": {
+            "--no-progress": [
+              "--no-progress",
+              false
+            ],
+            "--progress": [
+              "--progress",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]thin",
+          "spellings": {
+            "--no-thin": [
+              "--no-thin",
+              false
+            ],
+            "--thin": [
+              "--thin",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]atomic",
+          "spellings": {
+            "--atomic": [
+              "--atomic",
+              false
+            ],
+            "--no-atomic": [
+              "--no-atomic",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]stateless-rpc",
+          "spellings": {
+            "--no-stateless-rpc": [
+              "--no-stateless-rpc",
+              false
+            ],
+            "--stateless-rpc": [
+              "--stateless-rpc",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]stdin",
+          "spellings": {
+            "--no-stdin": [
+              "--no-stdin",
+              false
+            ],
+            "--stdin": [
+              "--stdin",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]helper-status",
+          "spellings": {
+            "--helper-status": [
+              "--helper-status",
+              false
+            ],
+            "--no-helper-status": [
+              "--no-helper-status",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]force-with-lease[=<refname>:<expect>]",
+          "spellings": {
+            "--force-with-lease": [
+              "--force-with-lease",
+              false
+            ],
+            "--no-force-with-lease": [
+              "--no-force-with-lease",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]force-if-includes",
+          "spellings": {
+            "--force-if-includes": [
+              "--force-if-includes",
+              false
+            ],
+            "--no-force-if-includes": [
+              "--no-force-if-includes",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "38141664e0d65d8f9b16c0bbac52791de7f5cf2ca511d530189815da865691a9",
+      "optional_shorts": []
+    },
+    "git show-branch": {
+      "count": 33,
+      "declarations": [
+        {
+          "declaration": "-a, --[no-]all",
+          "spellings": {
+            "--all": [
+              "--all",
+              false
+            ],
+            "--no-all": [
+              "--no-all",
+              false
+            ],
+            "-a": [
+              "--all",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-r, --[no-]remotes",
+          "spellings": {
+            "--no-remotes": [
+              "--no-remotes",
+              false
+            ],
+            "--remotes": [
+              "--remotes",
+              false
+            ],
+            "-r": [
+              "--remotes",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]color[=<when>]",
+          "spellings": {
+            "--color": [
+              "--color",
+              false
+            ],
+            "--no-color": [
+              "--no-color",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]more[=<n>]",
+          "spellings": {
+            "--more": [
+              "--more",
+              false
+            ],
+            "--no-more": [
+              "--no-more",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]list",
+          "spellings": {
+            "--list": [
+              "--list",
+              false
+            ],
+            "--no-list": [
+              "--no-list",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--no-name",
+          "spellings": {
+            "--no-name": [
+              "--no-name",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--name",
+          "spellings": {
+            "--name": [
+              "--name",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]current",
+          "spellings": {
+            "--current": [
+              "--current",
+              false
+            ],
+            "--no-current": [
+              "--no-current",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]sha1-name",
+          "spellings": {
+            "--no-sha1-name": [
+              "--no-sha1-name",
+              false
+            ],
+            "--sha1-name": [
+              "--sha1-name",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]merge-base",
+          "spellings": {
+            "--merge-base": [
+              "--merge-base",
+              false
+            ],
+            "--no-merge-base": [
+              "--no-merge-base",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]independent",
+          "spellings": {
+            "--independent": [
+              "--independent",
+              false
+            ],
+            "--no-independent": [
+              "--no-independent",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--topo-order",
+          "spellings": {
+            "--topo-order": [
+              "--topo-order",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]topics",
+          "spellings": {
+            "--no-topics": [
+              "--no-topics",
+              false
+            ],
+            "--topics": [
+              "--topics",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--[no-]sparse",
+          "spellings": {
+            "--no-sparse": [
+              "--no-sparse",
+              false
+            ],
+            "--sparse": [
+              "--sparse",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "--date-order",
+          "spellings": {
+            "--date-order": [
+              "--date-order",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-g, --reflog[=<n>[,<base>]]",
+          "spellings": {
+            "--reflog": [
+              "--reflog",
+              false
+            ],
+            "-g": [
+              "--reflog",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "c5f178adf03f95489f3d6c3c9657cd5318ec00dc950ece32d3256271ef2922fc",
+      "optional_shorts": [
+        "-g"
+      ]
+    },
+    "git stripspace": {
+      "count": 7,
+      "declarations": [
+        {
+          "declaration": "-s, --strip-comments",
+          "spellings": {
+            "--strip-comments": [
+              "--strip-comments",
+              false
+            ],
+            "-s": [
+              "--strip-comments",
+              false
+            ]
+          }
+        },
+        {
+          "declaration": "-c, --comment-lines",
+          "spellings": {
+            "--comment-lines": [
+              "--comment-lines",
+              false
+            ],
+            "-c": [
+              "--comment-lines",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "74771e8aa5e5c722c67cd4b48770ecd6061fe47d0ccb64b171356e8695a6f9a1",
+      "optional_shorts": []
+    },
+    "git update-server-info": {
+      "count": 6,
+      "declarations": [
+        {
+          "declaration": "-f, --[no-]force",
+          "spellings": {
+            "--force": [
+              "--force",
+              false
+            ],
+            "--no-force": [
+              "--no-force",
+              false
+            ],
+            "-f": [
+              "--force",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "40a316d864fe5a574d365e34eac01b41965bfc61194c359e60dd50ad4976455d",
+      "optional_shorts": []
+    },
+    "git url-parse": {
+      "count": 6,
+      "declarations": [
+        {
+          "declaration": "-c, --[no-]component <component>",
+          "spellings": {
+            "--component": [
+              "--component",
+              true
+            ],
+            "--no-component": [
+              "--no-component",
+              false
+            ],
+            "-c": [
+              "--component",
+              true
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "100d2d6669397cbaead12ae55db2a18cbb34f69e8ac028aef6091bbaebbed8f8",
+      "optional_shorts": []
+    },
+    "git version": {
+      "count": 5,
+      "declarations": [
+        {
+          "declaration": "--[no-]build-options",
+          "spellings": {
+            "--build-options": [
+              "--build-options",
+              false
+            ],
+            "--no-build-options": [
+              "--no-build-options",
+              false
+            ]
+          }
+        }
+      ],
+      "help_exit": 0,
+      "help_sha256": "a8862ae7349d5f892bb021677fad5e5a31a7786c55a4426535680445411d144c",
+      "optional_shorts": []
+    }
+  },
+  "remaining_top_level": [
+    "annotate",
+    "archimport",
+    "backfill",
+    "blame",
+    "check-ref-format",
+    "cherry",
+    "citool",
+    "credential",
+    "cvsexportcommit",
+    "cvsimport",
+    "cvsserver",
+    "daemon",
+    "diff-files",
+    "diff-index",
+    "diff-pairs",
+    "diff-tree",
+    "difftool",
+    "fast-export",
+    "fast-import",
+    "fetch-pack",
+    "filter-branch",
+    "format-patch",
+    "format-rev",
+    "get-tar-commit-id",
+    "gitk",
+    "gitweb",
+    "gui",
+    "http-backend",
+    "imap-send",
+    "index-pack",
+    "instaweb",
+    "last-modified",
+    "mailsplit",
+    "merge-index",
+    "merge-one-file",
+    "mergetool",
+    "p4",
+    "pack-redundant",
+    "quiltimport",
+    "replay",
+    "request-pull",
+    "rev-parse",
+    "scalar",
+    "send-email",
+    "sh-i18n",
+    "sh-setup",
+    "shortlog",
+    "svn",
+    "unpack-file",
+    "unpack-objects",
+    "var",
+    "whatchanged"
+  ],
+  "source_commit": "03b41523c576f26ad34085378717a0c1b287470f",
+  "source_sha256": {
+    "builtin/column.c": "c2400cf524d71d4c1db798e9284e7dddb68d47e9294e7cae3ecd994c0b686dd8",
+    "builtin/credential-cache.c": "8d889406315500c7e40414d04796d07aaec5b13bc80b0aa799ef09613c734017",
+    "builtin/credential-store.c": "c461d9c3df965ac199b238a9a579f50bd0ce62dc00f5b195a6eaaf59c16dedeb",
+    "builtin/for-each-repo.c": "4dc0419f664ce56490f631197ccb6dcfe21ccc069d937a2f9a41f850b7c74802",
+    "builtin/history.c": "9662ac10a6fd371b8771c8c27c2d6a478566a188eeaab047d816955177a40e13",
+    "builtin/hook.c": "76cd0ce1b5f50d20b3c965f131a18bc1721ca173a36f36f0700b46327516b318",
+    "builtin/pack-objects.c": "c5911d601c5fa75e85a05adb63b9d824f26eb2ba69aae22a4e02bc1552ce3167",
+    "builtin/range-diff.c": "4e39b7cccc166298f057e63933bfaa06959bbca81e45c61c26ed688adc6d80c9",
+    "builtin/read-tree.c": "7059e10d73c15a7de0bb75534d6a14af047a772d9c6e6302369fdbf094b97578",
+    "builtin/repo.c": "b915126bc6285bc38700894f430b41cad0c8d1cd216d71a4502a4f76dfd487be",
+    "builtin/rerere.c": "5feef96ceb56428fdeb884fd8619a96920516a33ef20d7dfd437e91ba7511b55",
+    "builtin/send-pack.c": "952ce2275eb60ce164462a4f9a430f4ac57866fb6f14aac8b4abab6c413c46ca",
+    "builtin/show-branch.c": "118f13cfa2ea08bcb190969d133755d7b335819d0d46427e59986efae4198b64",
+    "builtin/stripspace.c": "64b6417e20c6d2dacfbc5a96adc8bc1b319d02f012bfd8f88ee14da5f350136b",
+    "builtin/update-server-info.c": "23c406da6dbffbc0ab133768ca7ff1bdd5161edf7995079a828479d76b41a569",
+    "builtin/url-parse.c": "829c955e5627951d1c1946a8c2107caa636f310d112675103f57ce52a8268c49",
+    "diff.c": "769cea2ad762799cec6dbc9ff3b82aab444b8dc263b3bf3f2f063448ef2cd27f",
+    "git.c": "0e1bbafb1fa791d07a91e9e714adb1274e1247ce5d7b9bde46562f0d55494432",
+    "help.c": "5c62ecb43cf09f02e84c667b8b6fc67b4b933899d0e832c9af10fdfc7c94cf09",
+    "parse-options.c": "8ff610bf58103a838a82b8fb82f5738fc198fc83190b9b38a36b962988e25bed"
+  }
+}

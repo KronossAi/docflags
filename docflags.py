@@ -52,6 +52,7 @@ from docflags_git_expanded_presets import GIT_EXPANDED_PAYLOAD
 from docflags_git_revision_presets import GIT_REVISION_NO_INDEX, GIT_REVISION_SHORT_OPTIONAL
 from docflags_git_forward_presets import GIT_STASH_SHOW_ATTACHED_SHORTS, GIT_STASH_SHOW_REQUIRED_ATTACHED
 from docflags_git_config_submodule_presets import GIT_SUBMODULE_ATTACHED_SHORTS
+from docflags_git_inventory_presets import GIT_INVENTORY_PRESET, GIT_INVENTORY_OPTIONAL_SHORTS
 PAYLOAD_BOUNDARIES.update(tuple(name.split()) for name in GIT_EXPANDED_PAYLOAD)
 
 
@@ -500,6 +501,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         git_legacy_config = owners.get(key) == "git-2.56.1" and key == ("git", "config")
         git_bisect = owners.get(key) == "git-2.56.1" and key[:2] == ("git", "bisect")
         git_update_index = owners.get(key) == "git-2.56.1" and key == ("git", "update-index")
+        git_inventory = owners.get(key) == "git-2.56.1" and " ".join(key) in GIT_INVENTORY_PRESET["commands"]
         git_no_index = False
         if git_revision and key == ("git","diff") and shell_mode != "usage":
             # Git chooses the no-index parser only when the literal switch
@@ -516,7 +518,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 # Normal git diff does not dispatch internal --help-all.
                 flags = {name:spec for name,spec in flags.items() if name != "--help-all"}
         stash_show = git_revision and key == ("git","stash","show")
-        optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else ()
+        optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else GIT_INVENTORY_OPTIONAL_SHORTS.get(" ".join(key), ()) if git_inventory else ()
         go_flags = owners.get(key, "").startswith("go-")
         npm_flags = owners.get(key, "").startswith("npm-")
         pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
@@ -533,7 +535,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             findings.append({"line": lineno, "command": " ".join(key),
                              "flag": name, "suggestion": None, "kind": kind, **location, **(extra or {})})
         for token in args:
-            if token == "--" or (git_revision and shell_mode != "usage" and token == "--end-of-options"):
+            if token == "--" or ((git_revision or git_inventory) and shell_mode != "usage" and token == "--end-of-options"):
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
@@ -688,7 +690,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif git_shell_wrapper or git_legacy_config or git_bisect or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"
