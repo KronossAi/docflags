@@ -78,16 +78,16 @@ docflags discover --root . --source-options --format json
 docflags source-catalog --root . --format json
 ```
 
-The Python source reader follows only literal root console-script declarations into unambiguous in-repository Python modules. AST parsing extracts literal argparse options, groups, mutually exclusive groups, subcommands and aliases; Click decorators (including a simple final-call wrapper) provide positive evidence only. No imports, builds or command execution occur. Dynamic branches, custom arities, escaped parser objects and unsupported wrappers are explicitly partial. TOML entrypoint metadata needs Python 3.11+; setup.cfg entrypoints also work on 3.10.
+The Python source reader follows only literal root console-script declarations into unambiguous in-repository Python modules. AST parsing extracts literal argparse options, groups, mutually exclusive groups, subcommands and aliases; Closed literal Click command/group decorators, nested commands, inherited help names, switches and aliases can also be exported. Click wrappers, dynamically registered groups, custom types and callbacks remain positive evidence only. No imports, builds or command execution occur. Dynamic branches, custom arities, escaped parser objects and unsupported wrappers are explicitly partial. TOML entrypoint metadata needs Python 3.11+; setup.cfg entrypoints also work on 3.10.
 
-For the narrow supported straight-line argparse subset, review the report, then explicitly export a source-hashed catalog at the repository root:
+For the narrow supported straight-line argparse or closed Click subset, review the report, then explicitly export a source-hashed catalog at the repository root:
 
 ```bash
 docflags source-catalog --root . --format catalog > source-catalog.json
 docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
 ```
 
-The catalog loader reconstructs the static evidence and rejects stale or altered JSON. Partial scopes are **never** exported for unknown-option findings. Source-derived catalogs establish literal registrations, not runtime interoperability; review settings and source before using them as CI policy.
+The catalog loader reconstructs the static evidence and rejects stale or altered JSON. Partial scopes are **never** exported for unknown-option findings. Click export requires same-module registrations, inert group callbacks, no arbitrary import-time setup, and known single-value or switch arity; unrelated or dynamic setup falls back to evidence only. Source-derived catalogs establish literal registrations, not runtime interoperability; review settings and source before using them as CI policy.
 
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).

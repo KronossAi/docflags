@@ -2,7 +2,7 @@
 
 Never import a project module, evaluate AST expressions, execute a CLI, or
 infer options from documentation. Literal registrations are positive evidence;
-only a restricted, straight-line argparse setup is eligible for catalog export.
+only restricted argparse and Click registrations are eligible for catalog export.
 """
 import argparse
 import ast
@@ -21,8 +21,8 @@ from docflags_routes import RoutedCatalog
 REPORT_SCHEMA = "docflags-python-source-discovery/v1"
 CATALOG_SCHEMA = "docflags-python-source-catalog/v1"
 DEFINITION = ("Literal source registrations are not runtime validation. Only fully understood "
-              "straight-line argparse declarations are eligible for audit export; incomplete "
-              "and Click declarations are evidence only. No project code or CLI is executed.")
+              "straight-line argparse and closed literal Click registrations are eligible for audit "
+              "export; incomplete declarations are evidence only. No project code or CLI is executed.")
 MAX_SOURCE_BYTES = 512 * 1024
 MAX_MANIFEST_BYTES = 256 * 1024
 MAX_ENTRIES = 64
@@ -344,12 +344,179 @@ def extract_argparse(tree, function, command):
     return scopes,issues,eligible
 
 
+def export_click(tree, function, command):
+    """Recognize a closed set of literal, same-module Click registrations.
+
+    Unlike evidence-only discovery, this path is deliberately fail-closed.
+    A group callback runs before parsing its child, so only inert group
+    callbacks qualify. Never execute the module to resolve a registration.
+    """
+    aliases=imports(tree.body,"click")
+    if not aliases:
+        return None
+    funcs={}
+    for stmt in tree.body:
+        if isinstance(stmt,ast.Import):
+            if any(item.name!="click" for item in stmt.names):return None
+        elif isinstance(stmt,ast.ImportFrom):
+            if stmt.level or stmt.module not in ("click","__future__"):return None
+            if any(item.name=="*" for item in stmt.names):return None
+            if stmt.module=="__future__" and any(item.name!="annotations" or item.asname for item in stmt.names):return None
+        elif isinstance(stmt,ast.FunctionDef):
+            if stmt.name in funcs or stmt.name in aliases:return None
+            funcs[stmt.name]=stmt
+        elif isinstance(stmt,ast.If):
+            # The conventional direct-script guard is inert on import.
+            test=stmt.test
+            if not (isinstance(test,ast.Compare) and isinstance(test.left,ast.Name) and test.left.id=="__name__" and len(test.ops)==1 and isinstance(test.ops[0],ast.Eq) and len(test.comparators)==1 and literal(test.comparators[0])=="__main__" and not stmt.orelse and len(stmt.body)==1):
+                return None
+            body=stmt.body[0]
+            if not (isinstance(body,ast.Expr) and isinstance(body.value,ast.Call) and isinstance(body.value.func,ast.Name) and body.value.func.id==function.name and not body.value.args and not body.value.keywords):return None
+        elif not (isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Constant) and isinstance(stmt.value.value,str)):
+            return None
+    # Reject conflicting alias bindings, including module/member imports.
+    bindings={}
+    for stmt in tree.body:
+        if isinstance(stmt,(ast.Import,ast.ImportFrom)):
+            for item in stmt.names:
+                key=item.asname or item.name
+                value=(getattr(stmt,"module",None),item.name)
+                if key in bindings and bindings[key]!=value:return None
+                bindings[key]=value
+    scopes=[];groups={};registered=set()
+    scalar_types={"str","int","float","bool"}
+    def simple_type(node):
+        return isinstance(node,ast.Name) and node.id in scalar_types and node.id not in aliases and node.id not in funcs
+
+    def simple_click_type(node):
+        if simple_type(node) or framework_name(node,aliases) in {"click.STRING","click.INT","click.FLOAT","click.BOOL","click.UUID"}:
+            return True
+        if not isinstance(node,ast.Call):return False
+        kind=framework_name(node.func,aliases)
+        opts=kwargs(node)
+        if opts is None:return False
+        if kind=="click.Choice":
+            if len(node.args)!=1 or set(opts)-{"case_sensitive"}:return False
+            choices=literal(node.args[0])
+            return isinstance(choices,list) and bool(choices) and all(isinstance(x,str) for x in choices) and ("case_sensitive" not in opts or type(literal(opts["case_sensitive"])) is bool)
+        if kind in {"click.IntRange","click.FloatRange"}:
+            if len(node.args)>2 or set(opts)-{"min","max","min_open","max_open","clamp"}:return False
+            if (node.args and "min" in opts) or (len(node.args)==2 and "max" in opts):return False
+            bounds=[*node.args,*(opts[k] for k in ("min","max") if k in opts)]
+            return all(literal(v) is None or type(literal(v)) in (int,float) for v in bounds) and all(type(literal(opts[k])) is bool for k in ("min_open","max_open","clamp") if k in opts)
+        if kind=="click.Path":
+            return not node.args and not set(opts)-{"exists","file_okay","dir_okay","writable","readable","resolve_path","allow_dash","executable"} and all(type(literal(v)) is bool for v in opts.values())
+        return False
+
+    def decorator_parts(decorator):
+        if isinstance(decorator,ast.Call):
+            return decorator.func,decorator.args,kwargs(decorator)
+        return decorator,[],{}
+
+    def command_kind(node):
+        resolved=framework_name(node,aliases)
+        if resolved in ("click.command","click.group"):
+            return resolved.rsplit(".",1)[1],None
+        if isinstance(node,ast.Attribute) and isinstance(node.value,ast.Name) and node.attr in ("command","group"):
+            if node.value.id in groups:return node.attr,groups[node.value.id]
+        return None,None
+
+    for f in funcs.values():
+        # No untracked registrations or decorated helpers can modify the
+        # command tree. Plain helper bodies are not evaluated.
+        # Even undecorated helpers can run code in default expressions.
+        # Reject them rather than allow a hidden import-time mutation.
+        params=f.args
+        if params.defaults or any(x is not None for x in params.kw_defaults) or params.vararg or params.kwarg:return None
+        if any(x.annotation is not None and not simple_type(x.annotation) for x in [*params.posonlyargs,*params.args,*params.kwonlyargs]):return None
+        if f.returns is not None and not (simple_type(f.returns) or literal(f.returns) is None):return None
+        if not f.decorator_list:continue
+        head,args,kw=decorator_parts(f.decorator_list[0])
+        kind,parent=command_kind(head)
+        if kind is None or kw is None or len(args)>1:return None
+        if parent is None and f is not function:return None
+        if parent is not None and f is function:return None
+        if set(kw)-{"name","help","short_help","epilog","hidden","deprecated","add_help_option","context_settings","no_args_is_help"}:return None
+        if args and "name" in kw:return None
+        declared=literal(args[0]) if args else literal(kw["name"]) if "name" in kw else f.name.lower().replace("_","-")
+        # Click versions differ in whether implicit suffixes are stripped.
+        if parent is not None and not args and "name" not in kw and declared.endswith(("-command","-cmd","-group","-grp")):return None
+        if not safe_name(declared):return None
+        if any(not isinstance(literal(v), (str,bool,type(None))) for k,v in kw.items() if k not in {"context_settings","name"}):return None
+        for key in ("hidden","add_help_option","no_args_is_help"):
+            if key in kw and type(literal(kw[key])) is not bool:return None
+        names=parent["click_help_names"] if parent else ["--help"]
+        if "context_settings" in kw:
+            context=kw["context_settings"]
+            if not isinstance(context,ast.Dict) or len(context.keys)!=1 or literal(context.keys[0])!="help_option_names":return None
+            names=literal(context.values[0])
+            if not isinstance(names,list) or len(names)>8 or len(set(str(x) for x in names))!=len(names) or not all(valid_flag(n) for n in names):return None
+        if len(scopes)>=MAX_SCOPES:return None
+        prefix=(command,) if parent is None else parent["prefix"]+(declared,)
+        if any(s["prefix"]==prefix for s in scopes):return None
+        scope=new_scope(prefix,f.lineno,parent,help_flag=False,abbrev=False)
+        scope["click_help_names"]=names
+        for d in f.decorator_list[1:]:
+            fn,vals,opts=decorator_parts(d)
+            method=framework_name(fn,aliases)
+            if opts is None or method not in {"click.option","click.argument","click.help_option","click.version_option"}:return None
+            raw=[literal(x) for x in vals]
+            if not all(isinstance(x,str) for x in raw):return None
+            if method in {"click.help_option","click.version_option"}:
+                if set(opts)-({"help"} if method=="click.help_option" else {"version","prog_name","message","help"}) or not all(isinstance(literal(v),str) for v in opts.values()):return None
+                # A nonliteral version provider is deliberately unsupported.
+                if method=="click.version_option" and "version" not in opts:return None
+                add_options(scope,raw or ["--help" if method=="click.help_option" else "--version"],False,d.lineno,"click")
+                continue
+            if method=="click.argument":
+                if kind=="group" or len(raw)!=1 or not safe_name(raw[0]) or set(opts)-{"type","required","nargs"}:return None
+                if "type" in opts and not simple_click_type(opts["type"]):return None
+                if "required" in opts and type(literal(opts["required"])) is not bool:return None
+                if "nargs" in opts and (type(literal(opts["nargs"])) is not int or literal(opts["nargs"])!=1):return None
+                scope["positional"]=True
+                continue
+            if not raw or set(opts)-{"type","is_flag","count","flag_value","nargs","multiple","default","required","help","show_default","hidden","metavar","show_choices"}:return None
+            for key in ("is_flag","count","multiple","required","hidden","show_choices"):
+                if key in opts and type(literal(opts[key])) is not bool:return None
+            if "type" in opts and not simple_click_type(opts["type"]):return None
+            if "nargs" in opts and (type(literal(opts["nargs"])) is not int or literal(opts["nargs"])!=1):return None
+            if any(not isinstance(literal(v),(str,int,float,bool,type(None))) for k,v in opts.items() if k!="type"):return None
+            flags=[x for x in raw if x.startswith("-")]
+            destinations=[x for x in raw if not x.startswith("-")]
+            if not flags or len(destinations)>1 or any(not x.isidentifier() for x in destinations):return None
+            pair=[x for x in flags if "/" in x]
+            is_flag=literal(opts["is_flag"]) if "is_flag" in opts else None
+            count=literal(opts["count"]) if "count" in opts else False
+            if count and (is_flag is True or pair or "flag_value" in opts or "type" in opts or literal(opts.get("multiple")) is True):return None
+            if pair:
+                if len(flags)!=1 or len(pair[0].split("/"))!=2 or is_flag is False or "flag_value" in opts or "type" in opts:return None
+                for flag in pair[0].split("/"):add_options(scope,[flag],False,d.lineno,"click")
+            else:
+                if "flag_value" in opts and is_flag is False:return None
+                takes=not (is_flag is True or count or "flag_value" in opts)
+                add_options(scope,flags,takes,d.lineno,"click")
+        if default_bool(kw,"add_help_option",True):
+            # Click suppresses the automatic help names already declared by
+            # explicit options; do not overwrite their actual arity.
+            available=[n for n in names if n not in scope["options"]]
+            if available:add_options(scope,available,False,f.lineno,"click-default-help")
+        if kind=="group":
+            if any(not (isinstance(stmt,ast.Pass) or isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Constant) and isinstance(stmt.value.value,str) or isinstance(stmt,ast.Return) and (stmt.value is None or literal(stmt.value) is None)) for stmt in f.body):return None
+            groups[f.name]=scope
+        if scope["issues"]:return None
+        if parent:parent["children"].append(scope)
+        scopes.append(scope);registered.add(f.name)
+    if not scopes or function.name not in registered or scopes[0]["prefix"]!=(command,):return None
+    if any(not s["children"] for s in groups.values()):return None
+    return scopes
+
+
 def extract_click(tree, function, command):
     aliases=imports(tree.body,"click")
     if not aliases:return [],set()
     funcs={x.name:x for x in tree.body if isinstance(x,ast.FunctionDef)}
     def is_command(f):
-        return any(isinstance(d,ast.Call) and framework_name(d.func,aliases) in {"click.command","click.group"} for d in f.decorator_list)
+        return any(framework_name(d.func if isinstance(d,ast.Call) else d,aliases) in {"click.command","click.group"} for d in f.decorator_list)
     wrapper=False
     if not is_command(function):
         last=function.body[-1] if function.body else None
@@ -391,7 +558,7 @@ def extract_click(tree, function, command):
         flag=literal(kw["is_flag"]) if "is_flag" in kw else None
         count=literal(kw["count"]) if "count" in kw else False
         takes=None
-        if nargs==1 and (flag is True or count is True or ("flag_value" in kw and flag is not False)):
+        if nargs==1 and (flag is True or count is True or any("/" in literal(n) for n in decorator.args if isinstance(literal(n),str)) and flag is not False or ("flag_value" in kw and flag is not False)):
             takes=False
         elif nargs==1 and flag in (None,False) and count is False:
             type_node=kw.get("type")
@@ -438,9 +605,13 @@ def analyze(root):
             if scopes:
                 row["framework"]="argparse"
             else:
-                scopes,click_issues=extract_click(tree,function,command)
-                if scopes:
-                    row["framework"]="click";issues=click_issues;eligible=False
+                complete=export_click(tree,function,command)
+                if complete:
+                    scopes=complete;row["framework"]="click";issues=set();eligible=True
+                else:
+                    scopes,click_issues=extract_click(tree,function,command)
+                    if scopes:
+                        row["framework"]="click";issues=click_issues;eligible=False
             option_count=sum(len(s["options"]) for s in scopes)
             if total_options+option_count>MAX_TOTAL_OPTIONS or total_scopes+len(scopes)>MAX_TOTAL_SCOPES:
                 manifest_issues.append("source-discovery-limit")

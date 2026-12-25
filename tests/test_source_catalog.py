@@ -120,3 +120,132 @@ def wrapper():
             self.assertEqual(catalog["commands"],{})
             self.assertNotIn("SECRET_VALUE",json.dumps(report))
             self.assertNotIn("secret.py",json.dumps(report))
+
+    def click_fixture(self):
+        self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n")
+        return self.put("cli.py",'''from click import group, option
+@group(context_settings={"help_option_names":["-h","--help"]})
+@option("--global-mode")
+def main(global_mode):
+    pass
+@main.group("admin")
+def admin():
+    pass
+@admin.command("run")
+@option("-o","--output",type=str)
+@option("--color/--no-color")
+@option("-v","--verbose",count=True)
+def run(output,color,verbose):
+    pass
+@main.command("show",add_help_option=False)
+@option("--format",default="text")
+def show(format):
+    pass
+''')
+
+    def test_click_closed_group_export_and_audit(self):
+        self.click_fixture()
+        report,catalog=analyze(self.root)
+        self.assertEqual(report["entrypoints"][0]["status"],"exportable-static-subset")
+        commands=catalog["commands"]
+        self.assertEqual(set(commands),{"demo","demo admin","demo admin run","demo show"})
+        self.assertEqual(commands["demo admin run"]["options"],{
+            "-h":["--help",False],"--help":["--help",False],"-o":["--output",True],"--output":["--output",True],
+            "--color":["--color",False],"--no-color":["--no-color",False],"-v":["--verbose",False],"--verbose":["--verbose",False]})
+        self.assertEqual(commands["demo show"]["options"],{"--format":["--format",True]})
+        path=self.put("source.json",json.dumps(catalog))
+        specs=normalize_catalog(path)
+        doc='''```bash
+demo --global-mode x admin run --output result --no-color -v
+demo admin run --global-mode x
+demo admin run --out result
+demo show --help
+demo admin unknown --not-a-known-option
+demo admin run -h
+```'''
+        findings,n=source_lint(doc,specs,shell_mode="structured")
+        self.assertEqual(n,6)
+        self.assertEqual([(x["line"],x["flag"]) for x in findings],[(3,"--global-mode"),(4,"--out"),(5,"--help")])
+        self.assertEqual(load_verified(path,catalog)["demo","admin","run"]["--no-color"],("--no-color",False))
+
+    def test_click_complete_single_command(self):
+        self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n")
+        self.put("cli.py",'''import click as c
+@c.command
+@c.option("--name")
+@c.option("--quiet",is_flag=True)
+@c.version_option(version="1.0")
+def main(name,quiet):
+    pass
+''')
+        r,c=analyze(self.root)
+        self.assertEqual(r["entrypoints"][0]["status"],"exportable-static-subset")
+        self.assertEqual(c["commands"]["demo"]["options"],{"--help":["--help",False],"--name":["--name",True],"--quiet":["--quiet",False],"--version":["--version",False]})
+
+    def test_click_dynamic_registrations_fail_closed(self):
+        p=self.click_fixture()
+        source=p.read_text()
+        variants=[
+            source+"\nmain.add_command(plugin)\n",
+            source.replace("def main(global_mode):\n    pass","def main(global_mode):\n    install_plugins()"),
+            source.replace('@option("--format",default="text")','@option("--format",type=make_type())'),
+            source.replace('@main.command("show",add_help_option=False)','@main.command("show",context_settings={"ignore_unknown_options":True})'),
+            source.replace('@main.command("show",add_help_option=False)','@main.command("show",cls=CustomCommand)'),
+            source.replace('@option("--format",default="text")','@option("--format",callback=dynamic)'),
+            source+"\ndef helper(x=mutate(main)):pass\n",
+            source.replace('from click import group, option','from click import group, option\noption = replacement'),
+            source.replace('@option("--global-mode")','@option("--global-mode",nargs=2)'),
+            source.replace('@option("--global-mode")','@option("--global-mode",count=True,multiple=True)'),
+            source.replace('@option("--global-mode")','@option("--global-mode",flag_value="x",is_flag=False)'),
+            source.replace('@admin.command("run")','@admin.command("run")\n@custom_decorator'),
+        ]
+        for variant in variants:
+            with self.subTest(variant=variant):
+                p.write_text(variant)
+                self.assertEqual(analyze(self.root)[1]["commands"],{})
+
+    def test_click_native_help_and_arity_oracle(self):
+        # Only execute our controlled test fixture, never a scanned repository.
+        try:
+            import click
+            from click.testing import CliRunner
+        except ImportError:
+            self.skipTest("optional native Click oracle not installed")
+        p=self.click_fixture()
+        ns={}
+        exec(compile(p.read_text(),"<controlled test fixture>","exec"),ns)
+        _,catalog=analyze(self.root)
+        for prefix,item in catalog["commands"].items():
+            cmd=ns["main"]
+            context=click.Context(cmd,info_name="demo",**cmd.context_settings)
+            for name in prefix.split()[1:]:
+                cmd=cmd.get_command(context,name)
+                child=cmd.context_class(cmd,info_name=name,parent=context,**cmd.context_settings)
+                context=child
+            actual={}
+            for parameter in cmd.get_params(context):
+                if isinstance(parameter,click.Option):
+                    actual.update({flag:not (parameter.is_flag or parameter.count) for flag in [*parameter.opts,*parameter.secondary_opts]})
+            self.assertEqual({flag:value[1] for flag,value in item["options"].items()},actual,prefix)
+        runner=CliRunner()
+        self.assertEqual(runner.invoke(ns["main"],["--global-mode","x","admin","run","--output","result","--no-color","-v"]).exit_code,0)
+        self.assertNotEqual(runner.invoke(ns["main"],["admin","run","--global-mode","x"]).exit_code,0)
+
+    def test_click_literal_types_and_script_guard(self):
+        self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n")
+        p=self.put("cli.py",'''import click
+@click.command()
+@click.option("--mode",type=click.Choice(["fast","slow"],case_sensitive=False))
+@click.option("--size",type=click.IntRange(1,10))
+@click.option("--file",type=click.Path(exists=True,dir_okay=False))
+@click.option("--color",type=click.BOOL)
+def main(mode,size,file,color):
+    pass
+if __name__ == "__main__":
+    main()
+''')
+        r,c=analyze(self.root)
+        self.assertEqual(r["entrypoints"][0]["status"],"exportable-static-subset")
+        self.assertEqual(c["commands"]["demo"]["options"],{"--help":["--help",False],**{f:[f,True] for f in ("--mode","--size","--file","--color")}})
+        for old,new in (('["fast","slow"]','choices'),('1,10','1,max_size'),('exists=True','exists=check()'),('main()\n','main("--mode")\n')):
+            orig=p.read_text();p.write_text(orig.replace(old,new));self.assertEqual(analyze(self.root)[1]["commands"],{});p.write_text(orig)
