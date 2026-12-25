@@ -73,7 +73,7 @@ async function run() {
   if(coverage){
     const sample=vscode.Uri.joinPath(root,'coverage.md');
     await fs.writeFile(sample.fsPath,'```bash\ngh pr list --state open\ngh pr list $UNKNOWN\ncat secret-value\n```\n');
-    await vscode.workspace.getConfiguration('docflags',sample).update('presets',['gh-2.108.0'],vscode.ConfigurationTarget.Workspace);
+    await vscode.workspace.getConfiguration('docflags',sample).update('presets',['gh-2.108.0','helm-3.17.3'],vscode.ConfigurationTarget.Workspace);
     const editor=await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(sample));
     await vscode.commands.executeCommand('docflags.check');
     await until(async()=>{const rows=(await fs.readFile(logfile,'utf8')).trim().split('\n').map(JSON.parse);return rows.some(row=>row.phase==='finish'&&row.argv.at(-1)===sample.fsPath);},'coverage run never finished');
@@ -82,6 +82,8 @@ async function run() {
     assert.match(details,/Checked 1\/3 emitted records/);
     assert.match(details,/unresolved expansion: 1 \(line 3\)/);
     assert.match(details,/uncatalogued executable: 1 \(line 4\)/);
+    assert.match(details,/gh-2.108.0: 1 matched; 0 finding/);
+    assert.match(details,/helm-3.17.3: 0 matched.*not validated/);
     assert.doesNotMatch(details,/secret-value/);
     assert.equal(vscode.languages.getDiagnostics(sample).filter(x=>x.source==='DocFlags').length,0);
     await vscode.window.showTextDocument(editor.document);

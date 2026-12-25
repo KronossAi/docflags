@@ -36,6 +36,50 @@ DIAGNOSTICS_DEFINITION = (
 )
 
 
+CATALOG_DEFINITION = (
+    "Counts are attributed only to an exact matched command prefix's selected catalog, "
+    "not inferred from unmatched or ignored records. Null preset denotes a custom catalog. "
+    "Matched prefixes are distinct catalog entries observed; command prefixes are the selected "
+    "catalog scope. Findings include all detected findings, including baselined findings in "
+    "repository audits. Parser outcomes describe inspection limits, not runtime validity. "
+    "A selected catalog with zero matches has not been validated. Per-file catalog rows omit "
+    "catalogs with zero matches; the overall rows include them."
+)
+
+
+class CatalogCoverage:
+    """Track exact matched catalog ownership without retaining document content."""
+
+    def __init__(self, specs, scope=None):
+        self.owners = getattr(specs, "owners", {})
+        self.scope = (Counter(self.owners.get(key) for key in specs)
+                      if scope is None else scope)
+        self.prefixes = {}
+        self.outcomes = {}
+        self.findings = Counter()
+        self.with_findings = Counter()
+
+    def observe(self, key, status, findings):
+        owner = self.owners.get(key)
+        self.prefixes.setdefault(owner, set()).add(key)
+        self.outcomes.setdefault(owner, Counter())[status] += 1
+        self.findings[owner] += findings
+        self.with_findings[owner] += bool(findings)
+
+    def rows(self, *, include_zero=True):
+        return [
+            {"preset": owner,
+             "command_prefixes": self.scope[owner],
+             "matched_prefixes": len(self.prefixes.get(owner, ())),
+             "checked": sum(self.outcomes.get(owner, {}).values()),
+             "records_with_findings": self.with_findings[owner],
+             "findings": self.findings[owner],
+             "check_outcomes": dict(sorted(self.outcomes.get(owner, {}).items()))}
+            for owner in sorted(self.scope, key=lambda value: value or "")
+            if include_zero or owner in self.outcomes
+        ]
+
+
 def diagnostics_rows(counts):
     return dict(sorted(counts.items()))
 
@@ -133,7 +177,7 @@ def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences
 def inspect_document(text, specs, *, shell_mode="conservative", document_format="markdown",
                      strict_options=False, prompted_fences=False, quoted_variables=False,
                      scan_plan=None, source_lint_fn=None, command_records_fn=None,
-                     on_prefix=None, lines=None):
+                     on_prefix=None, lines=None, catalog_summary=None):
     """Inspect literal documentation once, with bounded, content-free coverage diagnostics.
 
     No filesystem or network access. The optional prefix observer is used only
@@ -148,6 +192,7 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
     lines = text.splitlines() if lines is None else lines
     counts, reasons, outcomes, events = Counter(), Counter(), Counter(), Counter()
     samples = {}
+    catalogs = CatalogCoverage(specs, catalog_summary.scope if catalog_summary is not None else None)
 
     def observe(collection, reason, lineno):
         collection[reason] += 1
@@ -157,6 +202,11 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
 
     def checked_status(lineno, status):
         observe(outcomes, status, lineno)
+
+    def checked_record(key, status, finding_count):
+        catalogs.observe(key, status, finding_count)
+        if catalog_summary is not None:
+            catalog_summary.observe(key, status, finding_count)
 
     def observed_records():
         for lineno, tokens, key, reason in command_records_fn(
@@ -175,11 +225,15 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
 
     findings, matched = source_lint_fn(
         text, specs, shell_mode=shell_mode, records=observed_records(),
-        strict_options=strict_options, scan_plan=scan_plan, on_check_status=checked_status)
+        strict_options=strict_options, scan_plan=scan_plan, on_check_status=checked_status,
+        on_check_record=checked_record)
     if matched != counts["checked"]:
         raise ValueError("coverage count differs from the linter; cannot report reliable totals")
     if sum(reasons.values()) != counts["uncatalogued"] + counts["ignored"] or sum(outcomes.values()) != matched:
         raise ValueError("coverage diagnostics do not reconcile with record counts")
+    catalog_rows = catalogs.rows()
+    if sum(row["checked"] for row in catalog_rows) != matched or sum(row["findings"] for row in catalog_rows) != len(findings):
+        raise ValueError("catalog diagnostics do not reconcile with findings and matches")
     numbers = count_shape(counts)
     return {
         "findings": findings,
@@ -188,6 +242,7 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
             **coverage_diagnostics(reasons, outcomes, events),
             "definition": DIAGNOSTICS_DEFINITION,
             "sample_lines": dict(sorted(samples.items())),
+            "catalogs": catalog_rows, "catalog_definition": CATALOG_DEFINITION,
         },
     }
 
@@ -199,6 +254,7 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
     samples = {}
     from docflags import compile_scan
     scan_plan = compile_scan(specs,shell_mode)
+    all_catalogs = CatalogCoverage(specs)
     for path in paths:
         real = path.resolve(strict=True)
         if not real.is_relative_to(root):
@@ -221,7 +277,7 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
                 strict_options=strict_options, prompted_fences=prompted_fences,
                 quoted_variables=quoted_variables, scan_plan=scan_plan,
                 source_lint_fn=source_lint, command_records_fn=command_records,
-                on_prefix=on_prefix, lines=lines)
+                on_prefix=on_prefix, lines=lines, catalog_summary=all_catalogs)
         except ValueError as exc:
             raise ValueError(f"{file}: {exc}") from exc
         unknown = inspected["findings"]
@@ -249,14 +305,16 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
         files.append({"file": file, "document_format": document_format, **numbers, "coverage_percent": coverage(numbers),
                       "findings": len(unknown), "new_findings": n_new,
                       "prefixes": prefix_rows(prefixes),
-                      "coverage_diagnostics": coverage_diagnostics(reasons, outcomes, events)})
+                      "coverage_diagnostics": {**coverage_diagnostics(reasons, outcomes, events),
+                                               "catalogs": [row for row in diagnostics["catalogs"] if row["checked"]]}})
     numbers = count_shape(summary)
     new = sum(item["baseline_state"] == "new" for item in findings)
     return {
         "schema_version": SCHEMA_VERSION, "shell_mode": shell_mode, "strict_options": strict_options, "prompted_fences": prompted_fences, "quoted_variables": quoted_variables, "catalog_scope": scope,
         "coverage_definition": DEFINITION,
         "coverage_diagnostics": {**coverage_diagnostics(all_reasons, all_outcomes, all_events),
-                                 "definition": DIAGNOSTICS_DEFINITION, "sample_locations": dict(sorted(samples.items()))},
+                                 "definition": DIAGNOSTICS_DEFINITION, "sample_locations": dict(sorted(samples.items())),
+                                 "catalogs": all_catalogs.rows(), "catalog_definition": CATALOG_DEFINITION},
         "summary": {"files": len(files), **numbers, "coverage_percent": coverage(numbers),
                     "findings": len(findings), "new_findings": new,
                     "baseline_findings": len(findings) - new},
@@ -307,6 +365,14 @@ def markdown(report):
             out += ["", f"### {heading}", "", "| Reason | Count |", "| --- | ---: |"]
             out += [f"| {cell(reason)} | {count} |" for reason, count in diagnostics[key].items()] or ["| None | 0 |"]
         out += ["", "See JSON for per-file counts and bounded source locations."]
+        if "catalogs" in diagnostics:
+            out += ["", "### Selected catalog results", "", CATALOG_DEFINITION, "",
+                    "| Catalog | Matched prefixes / scope | Checked | Parser end | Records with findings | Findings |",
+                    "| --- | ---: | ---: | ---: | ---: | ---: |"]
+            for row in diagnostics["catalogs"]:
+                out.append(f'| {cell(row["preset"] or "Custom catalog")} | {row["matched_prefixes"]} / {row["command_prefixes"]} | '
+                           f'{row["checked"]} | {row["check_outcomes"].get("scanned-to-parser-end", 0)} | '
+                           f'{row["records_with_findings"]} | {row["findings"]} |')
     out += ["", "## Files", "", "| File | Read | Checked | Uncatalogued | Ignored | Findings | New |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in report["files"]:
@@ -378,6 +444,12 @@ def github(report):
                                ("scope_events", "Separate scope events")):
                 if diagnostics[key]:
                     print(f"DocFlags {label}: " + "; ".join(f"{reason}={count}" for reason, count in diagnostics[key].items()))
+            if "catalogs" in diagnostics:
+                for row in diagnostics["catalogs"]:
+                    print(f'DocFlags catalog {row["preset"] or "custom"}: {row["checked"]} checked, '
+                          f'{row["matched_prefixes"]}/{row["command_prefixes"]} prefixes matched, '
+                          f'{row["findings"]} findings; ' + ("no matched examples" if not row["checked"] else
+                          f'{row["check_outcomes"].get("scanned-to-parser-end", 0)} reached parser end'))
 
 
 def percentage(text):

@@ -105,3 +105,5 @@ npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb pack mcpb-stage DocFlags-VERSI
 ```
 
 Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and seven read-only tools, with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
+
+On newer engines, `coverage_diagnostics.catalogs` includes the same exact-owner catalog breakdown as the CLI: matched records, distinct matched prefixes, records with findings, total findings and parser outcomes (before the response's 100-finding display limit). Selected catalogs with zero matches are included; custom catalogs use a null preset. Unmatched and ignored records remain unattributed.

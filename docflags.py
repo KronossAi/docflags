@@ -465,7 +465,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
 
-def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None):
+def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None, on_check_record=None):
     if shell_mode == "structured":
         from docflags_shell import short_cluster
     from docflags_shell import OPAQUE
@@ -487,6 +487,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         if npm_flags:
             from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
+        before_findings = len(findings)
         status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
         def strict_finding(name, kind, token):
@@ -599,6 +600,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 break
         if on_check_status is not None:
             on_check_status(lineno, status)
+        if on_check_record is not None:
+            on_check_record(key, status, len(findings) - before_findings)
     return findings, matched
 
 

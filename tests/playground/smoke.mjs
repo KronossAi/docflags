@@ -23,6 +23,17 @@ if(metadata.multiPresets){
  const fixed=runCheck(py,{...base,document:'~~~bash\nhelm install sample ./chart\ngh pr list --state open\ndocker ps --filter status=running\ndocker --context demo compose up -d\n~~~'});
  assert.equal(fixed.matched,4);assert.equal(fixed.finding_count,0);
  assert.equal(mixed.scope,metadata.presets.filter(p=>names.includes(p.name)).reduce((n,p)=>n+p.commands.length,0));
+ if(metadata.version==='1.5.0'){
+  const byName=Object.fromEntries(mixed.coverage_diagnostics.catalogs.map(row=>[row.preset,row]));
+  assert.equal(byName['helm-3.17.3'].findings,1);
+  assert.equal(byName['gh-2.108.0'].findings,1);
+  assert.equal(byName['compose-2.39.4'].checked,1);
+  assert.equal(byName['docker-27.5.1'].checked,1);
+  const sparse=runCheck(py,{...base,document:'~~~bash\ngh pr list --reviewers\nhelm install $UNKNOWN\n~~~'});
+  assert.equal(sparse.coverage_diagnostics.catalogs.find(row=>row.preset==='helm-3.17.3').checked,0);
+  assert.equal(sparse.coverage.ignored,1);
+ }
+
  const usage=runCheck(py,{...base,mode:'usage',document:'~~~bash\nhelm install [--name release]\ngh pr list [--reviewers USER]\n~~~'});
  assert.equal(usage.matched,2);assert.equal(usage.finding_count,2);
  el('extra-preset').value='gh-2.108.0';el('extra-preset').onchange();el('extra-toggle').onclick();

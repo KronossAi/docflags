@@ -62,3 +62,22 @@ test('fallback only on explicit legacy argparse rejection',()=>{
   assert(!unsupportedCoverage({code:1},'docflags: error: unrecognized arguments: --coverage-diagnostics'));
   assert(!unsupportedCoverage({code:2},'docflags: error: unrecognized arguments: --coverage-diagnostics --another'));
 });
+test('catalog coverage validates totals and preserves no-match and partial outcomes',()=>{
+ const report={matched_examples:2,findings:[{line:2,flag:'--old'}],coverage:{read:3,checked:2,ignored:1,uncatalogued:0},
+  coverage_diagnostics:{record_reasons:{'unresolved-expansion':1},check_outcomes:{'unknown-option':1,'abbreviated-option':1},scope_events:{},sample_lines:{},
+  catalogs:[
+   {preset:'gh-2.108.0',command_prefixes:40,matched_prefixes:1,checked:1,findings:1,records_with_findings:1,check_outcomes:{'unknown-option':1}},
+   {preset:'git-2.56.1',command_prefixes:39,matched_prefixes:1,checked:1,findings:0,records_with_findings:0,check_outcomes:{'abbreviated-option':1}},
+   {preset:'helm-3.17.3',command_prefixes:21,matched_prefixes:0,checked:0,findings:0,records_with_findings:0,check_outcomes:{}}
+  ]}};
+ const read=()=>readReport(null,JSON.stringify(report),'');
+ const detail=coverageText(read(),8).details;
+ assert.match(detail,/gh-2.108.0: 1 matched; 1 finding/);
+ assert.match(detail,/git-2.56.1: 1 matched; 0 finding/);
+ assert.match(detail,/helm-3.17.3: 0 matched.*not validated/);
+ assert.match(detail,/abbreviated option: 1/);
+ const row=report.coverage_diagnostics.catalogs[0];
+ row.findings=2;assert.throws(read,/catalog totals/);row.findings=1;
+ row.check_outcomes={'unexpected-outcome':1};assert.throws(read,/catalog totals/);
+ row.check_outcomes={'unknown-option':1};row.preset='bad\nname';assert.throws(read,/catalog row/);
+});

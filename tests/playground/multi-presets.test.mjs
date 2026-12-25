@@ -54,3 +54,21 @@ test('invalid multi-catalog inputs fail before crossing the Python boundary',()=
  assert.throws(()=>runCheck(py,{...p,mode:'migration',presets:['helm-3.17.3','gh-2.108.0']}));
  assert.equal(called,0);
 });
+
+test('catalog details display zero-match and incomplete catalogs and group findings',async()=>{
+ const doc=fixture(),el=id=>doc.getElementById(id);
+ const detailed={matched:2,scope:3,finding_count:1,findings:[{line:2,command:'gh pr list',flag:'--bad'}],
+  coverage:{read:3,checked:2,ignored:1,uncatalogued:0,coverage_percent:66.67},
+  coverage_diagnostics:{record_reasons:{'unresolved-expansion':1},check_outcomes:{'unknown-option':1,'scanned-to-parser-end':1},scope_events:{},sample_lines:{},
+  catalogs:[
+   {preset:'gh-2.108.0',command_prefixes:1,matched_prefixes:1,checked:1,findings:1,records_with_findings:1,check_outcomes:{'unknown-option':1}},
+   {preset:'docker-27.5.1',command_prefixes:1,matched_prefixes:1,checked:1,findings:0,records_with_findings:0,check_outcomes:{'scanned-to-parser-end':1}},
+   {preset:'helm-3.17.3',command_prefixes:1,matched_prefixes:0,checked:0,findings:0,records_with_findings:0,check_outcomes:{}}
+  ]}};
+ await wirePlayground(doc,{loadEngine:async()=>({engine:{},metadata}),check:()=>detailed});
+ assert.match(el('diagnostics-detail').textContent,/gh-2.108.0: 1 matched.*1 finding/);
+ assert.match(el('diagnostics-detail').textContent,/helm-3.17.3: 0 matched.*not validated/);
+ assert.match(el('diagnostics-detail').textContent,/Unmatched and ignored records are not assigned/);
+ assert.match(el('result').textContent,/gh-2.108.0 — 1 finding.*\nLine 2/);
+ el('document').oninput();assert.equal(el('diagnostics-detail').textContent,'');
+});

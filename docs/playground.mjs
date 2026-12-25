@@ -225,6 +225,28 @@ const REVIEWED_RELEASES={
 function wrap(command,format){if(format==='rst')return '.. code-block:: bash\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,bash]\n----\n'+command+'\n----\n';return '```bash\n'+command+'\n```\n';}
 function renderFinding(f){return `Line ${f.flag_line||f.line}${f.column?':'+f.column:''} · ${f.command} · ${f.flag||f.option}${f.kind?': '+f.kind.replaceAll('-',' '):''}${f.suggestion?' (possible fix: '+f.suggestion+')':''}${f.guidance?' · '+f.guidance+' Reference: '+f.reference:''}${f.preview_replacement?' · Preview replacement: '+f.preview_replacement:''}`;}
 
+export function renderCatalogFindings(result,presets){
+ const rows=result.coverage_diagnostics?.catalogs;
+ if(!Array.isArray(rows)||rows.length<=1)return result.findings.map(renderFinding).join('\n');
+ const owners=new Map(),groups=new Map(rows.map(row=>[row.preset,[]]));
+ for(const row of rows){
+  const catalog=presets.find(p=>p.name===row.preset);
+  for(const command of catalog?.commands||[])owners.set(command,row.preset);
+ }
+ const unattributed=[];
+ for(const finding of result.findings){
+  const group=groups.get(owners.get(finding.command));
+  (group??unattributed).push(renderFinding(finding));
+ }
+ const output=rows.filter(row=>row.findings).map(row=>{
+  const lines=groups.get(row.preset);
+  return (row.preset??'Custom catalog')+' — '+row.findings+' finding(s)'+
+   (lines.length<row.findings?' ('+lines.length+' shown)':'')+'\n'+lines.join('\n');
+ });
+ if(unattributed.length)output.push('Other findings\n'+unattributed.join('\n'));
+ return output.join('\n\n');
+}
+
 const REASON_LABELS={
  'scanned-to-parser-end':'Reached the option parser end (not runtime validation)',
  'uncatalogued-executable':'Executable not covered by the selected catalog',
@@ -263,11 +285,21 @@ export function formatCoverageDiagnostics(result){
   ['Matched record outcomes',d.check_outcomes],
   ['Separate extraction events (not additional commands)',d.scope_events]
  ];
- const detail=sections.map(([heading,values])=>heading+'\n'+(Object.entries(values||{}).map(([key,count])=>{
+ let detail=sections.map(([heading,values])=>heading+'\n'+(Object.entries(values||{}).map(([key,count])=>{
   const label=Object.hasOwn(REASON_LABELS,key)?REASON_LABELS[key]:key.replaceAll('-',' ');
   const lines=d.sample_lines?.[key];
   return '• '+label+': '+count+(lines?.length?' (sample '+(lines.length===1?'line ':'lines ')+lines.join(', ')+')':'');
  }).join('\n')||'None recorded')).join('\n\n');
+ if(Array.isArray(d.catalogs)&&d.catalogs.length){
+  detail+='\n\nResults by selected catalog\n'+d.catalogs.map(row=>{
+   const title=row.preset??'Custom catalog';
+   const outcomes=Object.entries(row.check_outcomes||{}).map(([key,count])=>
+    '  '+(REASON_LABELS[key]||key.replaceAll('-',' '))+': '+count).join('\n');
+   return '• '+title+': '+row.checked+' matched · '+row.findings+' finding(s) in '+row.records_with_findings+' record(s) · '+row.matched_prefixes+'/'+row.command_prefixes+' distinct prefixes observed'+
+    (row.checked?(outcomes?'\n'+outcomes:''):' — no matched examples; not validated');
+  }).join('\n');
+  detail+='\nUnmatched and ignored records are not assigned to a catalog. Reaching the parser end is not runtime validation.';
+ }
  const stops=c.checked-(d.check_outcomes?.['scanned-to-parser-end']||0);
  return {summary,detail,notice:(c.uncatalogued+c.ignored||stops||Object.keys(d.scope_events||{}).length)?' Coverage limits are shown below.': ''};
 }
@@ -376,7 +408,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   const p={mode:el('mode').value,format:el('format').value,source:el('source').value,target:el('target').value,document:el('document').value,strict:el('strict').checked,prompts:el('prompts').checked,variables:el('variables').checked};
   if(metadata.multiPresets&&multiMode(p.mode))p.presets=selectedNames();
   const r=check(engine,p);lastMatch=r.matched;el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
-  result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+r.findings.map(renderFinding).join('\n'):'No findings in the matched scope.';
+  result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+renderCatalogFindings(r,metadata.presets):'No findings in the matched scope.';
   el('quick-status').textContent=!r.matched?'No matched examples: this is not a clean check.':r.finding_count?r.matched+' matched · '+r.finding_count+' finding(s). See the results for details.':r.matched+' matched · 0 findings in the selected scope.';
   const diagnostics=formatCoverageDiagnostics(r);
   if(diagnostics){

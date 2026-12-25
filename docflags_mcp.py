@@ -44,12 +44,25 @@ class Coverage:
 
 
 @dataclass
+class CatalogStats:
+    preset: str | None
+    command_prefixes: int
+    matched_prefixes: int
+    checked: int
+    records_with_findings: int
+    findings: int
+    check_outcomes: dict[str, int]
+
+
+@dataclass
 class CoverageDiagnostics:
     record_reasons: dict[str, int]
     check_outcomes: dict[str, int]
     scope_events: dict[str, int]
     definition: str
     sample_lines: dict[str, list[int]]
+    catalogs: list[CatalogStats]
+    catalog_definition: str
 
 
 @dataclass
@@ -75,7 +88,8 @@ def _lint(markdown, specs, shell_mode="conservative", strict_options=False, docu
                               quoted_variables=quoted_variables)
     findings = result["findings"]
     coverage = Coverage(**result["summary"], definition=DEFINITION)
-    diagnostics = CoverageDiagnostics(**result["coverage_diagnostics"])
+    data = result["coverage_diagnostics"]
+    diagnostics = CoverageDiagnostics(**{**data, "catalogs": [CatalogStats(**row) for row in data["catalogs"]]})
     return Report(coverage.checked, len(findings), [Finding(**item) for item in findings[:MAX_RESULTS]],
                   len(findings) > MAX_RESULTS, coverage, diagnostics)
 

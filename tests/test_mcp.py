@@ -72,6 +72,8 @@ class LintTests(unittest.TestCase):
                     self.assertEqual(response.structuredContent["matched_examples"], 1)
                     self.assertEqual(response.structuredContent["coverage"]["checked"], 1)
                     self.assertEqual(response.structuredContent["coverage_diagnostics"]["check_outcomes"], {"unknown-option":1})
+                    self.assertEqual(response.structuredContent["coverage_diagnostics"]["catalogs"][0]["preset"], None)
+                    self.assertEqual(response.structuredContent["coverage_diagnostics"]["catalogs"][0]["findings"], 1)
                     self.assertEqual(response.structuredContent["findings"][0]["suggestion"],
                                      "--parents=false")
 

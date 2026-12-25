@@ -49,9 +49,33 @@ function readCoverage(parsed, matched) {
       throw Error('Invalid DocFlags coverage locations.');
     lines[k]=v;
   }
+  let catalogs;
+  if(d.catalogs!==undefined){
+    const inventory=new Set();
+    if(!Array.isArray(d.catalogs)||d.catalogs.length>40)throw Error('Invalid DocFlags catalog breakdown.');
+    catalogs=d.catalogs.map(row=>{
+      if(!object(row)||!(row.preset===null||(typeof row.preset==='string'&&/^[a-z0-9][a-z0-9.-]{0,79}$/.test(row.preset)))||
+          inventory.has(row.preset)||!['checked','command_prefixes','matched_prefixes','records_with_findings','findings'].every(k=>count(row[k]))||
+          row.matched_prefixes>row.command_prefixes||row.matched_prefixes>row.checked||
+          row.records_with_findings>row.checked||row.records_with_findings>row.findings||
+          !object(row.check_outcomes)||Object.keys(row.check_outcomes).length>128||
+          !Object.entries(row.check_outcomes).every(([k,n])=>validKey(k)&&count(n)&&n>0)||
+          sum(row.check_outcomes)!==row.checked)throw Error('Invalid DocFlags catalog row.');
+      inventory.add(row.preset);
+      return {preset:row.preset,checked:row.checked,command_prefixes:row.command_prefixes,matched_prefixes:row.matched_prefixes,
+        records_with_findings:row.records_with_findings,findings:row.findings,check_outcomes:row.check_outcomes};
+    });
+    const combined=Object.create(null);
+    for(const row of catalogs)for(const [reason,n] of Object.entries(row.check_outcomes))combined[reason]=(combined[reason]||0)+n;
+    if(catalogs.reduce((n,row)=>n+row.checked,0)!==matched||
+       catalogs.reduce((n,row)=>n+row.findings,0)!==parsed.findings.length||
+       Object.keys(combined).length!==Object.keys(d.check_outcomes).length||
+       Object.entries(combined).some(([reason,n])=>d.check_outcomes[reason]!==n))
+      throw Error('Invalid DocFlags catalog totals.');
+  }
   return {...Object.fromEntries(fields.map(k=>[k,c[k]])),
     record_reasons:d.record_reasons, check_outcomes:d.check_outcomes,
-    scope_events:d.scope_events, sample_lines:lines};
+    scope_events:d.scope_events, sample_lines:lines, ...(catalogs===undefined?{}:{catalogs})};
 }
 function coverageText(report, lineCount) {
   const c=report.coverage;
@@ -60,6 +84,16 @@ function coverageText(report, lineCount) {
   const ratio=c.read ? (100*c.checked/c.read).toFixed(1)+'%' : 'no records';
   const lines=[`Checked ${c.checked}/${c.read} emitted records (${ratio}); ${c.uncatalogued} uncatalogued; ${c.ignored} ignored.`,
     'Checked means a catalog prefix matched and checking was attempted, not that every argument or runtime behavior was validated.'];
+  if(c.catalogs?.length){
+    lines.push('Results by selected catalog:');
+    for(const row of c.catalogs){
+      lines.push('  '+(row.preset??'Custom catalog')+': '+row.checked+' matched; '+row.findings+' finding(s) in '+row.records_with_findings+
+        ' record(s); '+row.matched_prefixes+'/'+row.command_prefixes+' distinct prefixes; '+
+        (row.checked?(row.check_outcomes['scanned-to-parser-end']||0)+' reached parser end':'no matched examples; not validated'));
+      for(const [reason,n] of Object.entries(row.check_outcomes))if(reason!=='scanned-to-parser-end')lines.push('    '+reason.replaceAll('-',' ')+': '+n);
+    }
+    lines.push('Unmatched and ignored records are not attributed to a catalog.');
+  }
   for(const [title,group] of [['Uncatalogued / ignored',c.record_reasons],['Matched-record outcomes',c.check_outcomes],['Excluded extraction events (outside record totals)',c.scope_events]]) {
     if(!Object.keys(group).length) continue;
     lines.push(title+':');
