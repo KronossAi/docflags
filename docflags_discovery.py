@@ -344,6 +344,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
         if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
             from docflags_cobra import analyze as analyze_go
             report["go_source_discovery"] = analyze_go(root)[0]
+        if (root/"package.json").exists() or (root/"package.json").is_symlink():
+            from docflags_commander import analyze as analyze_js
+            report["javascript_source_discovery"] = analyze_js(root)[0]
     return report
 
 
@@ -352,7 +355,7 @@ def main(argv):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
-    parser.add_argument("--source-options",action="store_true",help="also extract static Python and Go CLI declarations")
+    parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go and JavaScript CLI declarations")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
@@ -381,6 +384,9 @@ def main(argv):
             factories=report["go_source_discovery"].get("factory_discovery",{}).get("summary")
             if factories:
                 print(f"Cobra factory evidence: {factories['factories']} functions, {factories['links']} links, {factories['option_spellings']} literal spellings.")
+        if "javascript_source_discovery" in report:
+            ss=report["javascript_source_discovery"]["summary"]
+            print(f"Static JavaScript source: {ss['entrypoints']} entrypoints, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

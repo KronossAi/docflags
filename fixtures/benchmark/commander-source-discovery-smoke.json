@@ -1,0 +1,226 @@
+{
+  "commit": "02ef6b2f4e7328b88ee693c130ff188f8d8a6168",
+  "entrypoints": [
+    {
+      "command": "tldr",
+      "issues": [
+        "no-unique-terminal-root-parse",
+        "unsupported-statement"
+      ],
+      "scopes": [
+        {
+          "aliases": [],
+          "line": 3,
+          "options": [],
+          "prefix": [
+            "tldr"
+          ]
+        }
+      ],
+      "source": {
+        "bytes": 3994,
+        "file": "bin/tldr",
+        "sha256": "eb74896a7776881696f13590c0e3f822d9302c352ff3f31cc505b5f2f9702791"
+      },
+      "supplemental_literal_options": [
+        {
+          "canonical": "--clear-cache",
+          "file": "bin/tldr",
+          "flag": "--clear-cache",
+          "line": 44,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--list",
+          "file": "bin/tldr",
+          "flag": "--list",
+          "line": 25,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--list-all",
+          "file": "bin/tldr",
+          "flag": "--list-all",
+          "line": 26,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--markdown",
+          "file": "bin/tldr",
+          "flag": "--markdown",
+          "line": 30,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--platform",
+          "file": "bin/tldr",
+          "flag": "--platform",
+          "line": 31,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--random",
+          "file": "bin/tldr",
+          "flag": "--random",
+          "line": 27,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--random-example",
+          "file": "bin/tldr",
+          "flag": "--random-example",
+          "line": 28,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--render",
+          "file": "bin/tldr",
+          "flag": "--render",
+          "line": 29,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--search",
+          "file": "bin/tldr",
+          "flag": "--search",
+          "line": 39,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--theme",
+          "file": "bin/tldr",
+          "flag": "--theme",
+          "line": 38,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--update",
+          "file": "bin/tldr",
+          "flag": "--update",
+          "line": 43,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--list-all",
+          "file": "bin/tldr",
+          "flag": "-a",
+          "line": 26,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--clear-cache",
+          "file": "bin/tldr",
+          "flag": "-c",
+          "line": 44,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--random-example",
+          "file": "bin/tldr",
+          "flag": "-e",
+          "line": 28,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--render",
+          "file": "bin/tldr",
+          "flag": "-f",
+          "line": 29,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--list",
+          "file": "bin/tldr",
+          "flag": "-l",
+          "line": 25,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--markdown",
+          "file": "bin/tldr",
+          "flag": "-m",
+          "line": 30,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--platform",
+          "file": "bin/tldr",
+          "flag": "-p",
+          "line": 31,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--random",
+          "file": "bin/tldr",
+          "flag": "-r",
+          "line": 27,
+          "optional_value": false,
+          "takes_value": false
+        },
+        {
+          "canonical": "--search",
+          "file": "bin/tldr",
+          "flag": "-s",
+          "line": 39,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--theme",
+          "file": "bin/tldr",
+          "flag": "-t",
+          "line": 38,
+          "optional_value": true,
+          "takes_value": true
+        },
+        {
+          "canonical": "--update",
+          "file": "bin/tldr",
+          "flag": "-u",
+          "line": 43,
+          "optional_value": false,
+          "takes_value": false
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "manifest_sources": [
+    {
+      "bytes": 1901,
+      "file": "package.json",
+      "sha256": "212d5d70a659c1c819968aaaaa18599d530f73499cbe2eae02895e196417bb62"
+    },
+    {
+      "bytes": 141263,
+      "file": "package-lock.json",
+      "sha256": "73fd2c7efc3b6588d1fc79a82d52e73641ea45c2cd3e57e72dfcc5c42a15587c"
+    }
+  ],
+  "repository": "https://github.com/tldr-pages/tldr-node-client",
+  "summary": {
+    "entrypoints": 1,
+    "exportable_prefixes": 0,
+    "option_spellings": 0,
+    "scopes": 1,
+    "supplemental_option_spellings": 22
+  }
+}
