@@ -14,6 +14,39 @@ if(['1.3.0','1.4.0'].includes(metadata.version)) {await el('copy-workflow').oncl
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
+if(metadata.multiPresets){
+ const names=['helm-3.17.3','gh-2.108.0','docker-27.5.1','compose-2.39.4'];
+ const base={mode:'lint',format:'markdown',source:names[0],presets:names};
+ const mixed=runCheck(py,{...base,document:'~~~bash\nhelm install --name sample ./chart\ngh pr list --reviewers\ndocker ps --filter status=running\ndocker --context demo compose up -d\n~~~'});
+ assert.equal(mixed.matched,4);assert.equal(mixed.finding_count,2);
+ assert.deepEqual(mixed.findings.map(f=>f.flag),['--name','--reviewers']);
+ const fixed=runCheck(py,{...base,document:'~~~bash\nhelm install sample ./chart\ngh pr list --state open\ndocker ps --filter status=running\ndocker --context demo compose up -d\n~~~'});
+ assert.equal(fixed.matched,4);assert.equal(fixed.finding_count,0);
+ assert.equal(mixed.scope,metadata.presets.filter(p=>names.includes(p.name)).reduce((n,p)=>n+p.commands.length,0));
+ const usage=runCheck(py,{...base,mode:'usage',document:'~~~bash\nhelm install [--name release]\ngh pr list [--reviewers USER]\n~~~'});
+ assert.equal(usage.matched,2);assert.equal(usage.finding_count,2);
+ el('extra-preset').value='gh-2.108.0';el('extra-preset').onchange();el('extra-toggle').onclick();
+ assert.equal(el('matched').textContent,'—');el('bad').onclick();assert.equal(el('matched').textContent,2);assert.equal(el('findings').textContent,2);
+ el('good').onclick();assert.equal(el('findings').textContent,0);
+ el('extra-clear').onclick();
+ // Exercise one exact version for every compatible family in a single audit.
+ const families=new Set(['helm']);
+ for(const preset of metadata.presets){
+  const family=preset.name.slice(0,preset.name.lastIndexOf('-'));
+  if(families.has(family))continue;
+  el('extra-preset').value=preset.name;
+  const option=el('extra-preset').selectedOptions[0];
+  if(!option||option.disabled)continue;
+  el('extra-preset').onchange();el('extra-toggle').onclick();families.add(family);
+ }
+ assert.equal(families.size,new Set(metadata.presets.map(p=>p.name.slice(0,p.name.lastIndexOf('-')))).size);
+ el('bad').onclick();assert.equal(el('matched').textContent,families.size);assert.equal(el('findings').textContent,families.size);
+ el('good').onclick();assert.equal(el('matched').textContent,families.size);assert.equal(el('findings').textContent,0);
+ console.log('single merged audit of '+families.size+' different CLI families passed');
+ el('extra-clear').onclick();
+ console.log('real multi-catalog WASM checks, cross-catalog Docker routing, usage and UI passed');
+}else assert.equal(el('multi-panel').hidden,true);
+
 if(metadata.presetSuggestions){
  assert.equal(el('metadata-panel').hidden,false);
  el('metadata-text').value='{"packageManager":"pnpm@12.30.1","scripts":{"install":"DO_NOT_EXECUTE"}}';el('metadata-text').oninput();

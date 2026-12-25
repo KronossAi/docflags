@@ -39,11 +39,26 @@ def _df_has_suggestions():
     return callable(getattr(docflags_suggest,"suggest_from_metadata",None))
 _df_has_suggestions()`));
   py.globals.delete('_df_has_suggestions');
+  metadata.multiPresets=Boolean(py.runPython(`import importlib.util
+def _df_has_merge():
+    if importlib.util.find_spec("docflags_onboarding") is None:
+        return False
+    import docflags_onboarding
+    return callable(getattr(docflags_onboarding,"merge_presets",None))
+_df_has_merge()`));
+  py.globals.delete('_df_has_merge');
   return metadata;
 }
 export function runCheck(py, params){
   if(typeof params.document!=='string'||params.document.length>MAX_INPUT)throw Error('Please use at most 50,000 characters.');
   if(!['lint','usage','migration','review'].includes(params.mode)||!['markdown','rst','asciidoc'].includes(params.format))throw Error('Invalid check mode.');
+  if(params.presets!==undefined){
+   if(!Array.isArray(params.presets)||params.presets.length<1||params.presets.length>32||
+      params.presets.some(name=>typeof name!=='string'||!/^[-a-z0-9.]{1,80}$/.test(name))||
+      params.presets[0]!==params.source||new Set(params.presets).size!==params.presets.length||
+      new Set(params.presets.map(presetFamily)).size!==params.presets.length||
+      (params.presets.length>1&&!['lint','usage'].includes(params.mode)))throw Error('Choose one version per CLI family for option or usage checks.');
+  }
   py.globals.set('_df_text',params.document);py.globals.set('_df_settings',JSON.stringify({...params,document:undefined}));
   try {
     return JSON.parse(py.runPython(`
@@ -55,7 +70,12 @@ from docflags_migration import migration_lint
 from docflags_review import review_document, unified_patch
 
 def _df_check(text,cfg):
-    source=load_preset(cfg['source'])
+    names=cfg.get('presets') or [cfg['source']]
+    if len(names)>1:
+        from docflags_onboarding import merge_presets
+        source=merge_presets(names,load_preset)
+    else:
+        source=load_preset(cfg['source'])
     args={'shell_mode':'usage' if cfg['mode']=='usage' else 'structured','document_format':cfg['format'],'prompted_fences':bool(cfg.get('prompts')),'quoted_variables':bool(cfg.get('variables')) if cfg['mode']!='usage' else False}
     if cfg['mode']=='migration':
         target=load_preset(cfg['target'])
@@ -120,6 +140,25 @@ export function formatPresetSuggestions(report,presets){
  for(const source of report.sources)if(source.status!=='read')lines.push(source.file+': skipped (invalid or too many declarations)');
  const selectable=report.tools.filter(row=>row.status==='exact-declaration'&&names.has(row.suggested_preset)&&report.suggested_presets.includes(row.suggested_preset)).map(row=>row.suggested_preset);
  return {text:lines.join('\n')||'No recognized version declarations.',choices:[...new Set(selectable)].sort()};
+}
+
+const presetFamily=name=>name.slice(0,name.lastIndexOf('-'));
+const multiMode=mode=>['lint','usage'].includes(mode);
+// Match the shared Python merge rule, including duplicate versions and exact prefix overlap.
+export function presetConflict(names,presets){
+ const families=new Set(),commands=new Set();
+ for(const name of names){
+  const entry=presets.find(p=>p.name===name);
+  if(!entry)return 'Unknown catalog: '+name;
+  const family=presetFamily(name);
+  if(families.has(family))return 'Choose only one version of '+family+'.';
+  families.add(family);
+  for(const command of entry.commands){
+   if(commands.has(command))return 'Catalogs overlap at '+command+'. Choose non-overlapping catalogs.';
+   commands.add(command);
+  }
+ }
+ return '';
 }
 
 const SAMPLES={
@@ -243,10 +282,14 @@ async function loadBrowserEngine(){
 // Only generate commands for the published, reviewed release. A development
 // playground can still run local checks, but must not advertise unreleased CLI behavior.
 export function starterSnippets(preset,version,shellMode='structured',documentPath=null){
- if(!Object.hasOwn(REVIEWED_RELEASES,version)||!Object.hasOwn(SAMPLES,preset)||CANDIDATE_PRESETS.has(preset)||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
+ const names=Array.isArray(preset)?preset:[preset];
+ if(!Object.hasOwn(REVIEWED_RELEASES,version)||!names.length||names.length>32||
+    names.some(name=>typeof name!=='string'||!Object.hasOwn(SAMPLES,name)||CANDIDATE_PRESETS.has(name))||
+    new Set(names.map(presetFamily)).size!==names.length||
+    (names.length>1&&version!=='1.4.0')||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version!=='1.4.0'))return null;
  const path=documentPath??'README.md';
  if(!readmePathFormat(path))return null;
- const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags --preset '+preset+' --shell-mode '+shellMode+' --require-match -- '+path].join('\n');
+ const cli=['python -m pip install --only-binary=:all: docflags=='+version,'python -m docflags '+names.map(name=>'--preset '+name).join(' ')+' --shell-mode '+shellMode+' --require-match -- '+path].join('\n');
  const triggers=documentPath===null?['on: [pull_request, push]']:['on:','  pull_request:','    paths:',"      - '"+path+"'","      - '.github/workflows/docflags.yml'",'  push:','    paths:',"      - '"+path+"'","      - '.github/workflows/docflags.yml'",'  workflow_dispatch:'];
 
  const workflow=[
@@ -266,7 +309,7 @@ export function starterSnippets(preset,version,shellMode='structured',documentPa
   "          python-version: '3.12'",
   '      - uses: KronossAi/docflags@'+REVIEWED_RELEASES[version]+' # v'+version,
   '        with:',
-  '          preset: '+preset,
+  ...(names.length===1?['          preset: '+names[0]]:['          preset: |',...names.map(name=>'            '+name)]),
   '          files: '+path,
   '          shell-mode: '+shellMode,
   "          require-match: 'true'"
@@ -276,6 +319,9 @@ export function starterSnippets(preset,version,shellMode='structured',documentPa
 export async function wirePlayground(document,{loadEngine=loadBrowserEngine,check=runCheck,clipboard=globalThis.navigator?.clipboard,search=globalThis.location?.search||'',loadReadme=fetchPublicReadme,suggest=runPresetSuggestions}={}){
  const el=id=>document.getElementById(id);const controls=['mode','format','source','target','strict','prompts','variables','bad','good','document','run','repo-url','repo-load'].map(el);
  const result=el('result');let engine,metadata,patch='',starter=null,repoSource=null,repoRequest=null,lastMatch=null;
+ const extras=new Set();
+ const selectedNames=()=>[el('source').value,...(metadata?.multiPresets&&multiMode(el('mode').value)?extras:[])];
+ const selectionError=()=>presetConflict(selectedNames(),metadata.presets);
  const clearPatch=()=>{patch='';el('copy-patch').hidden=true;el('copy-patch').disabled=true;};
  const clearDiagnostics=()=>{el('diagnostics-panel').hidden=true;el('diagnostics-summary').textContent='';el('diagnostics-detail').textContent='';};
  const stale=()=>{lastMatch=null;clearPatch();clearDiagnostics();for(const id of ['matched','findings','scope'])el(id).textContent='—';result.textContent='Ready. Run the check for the current input.';el('quick-status').textContent='Not checked yet. Select Check documentation for this input.';if(repoSource&&metadata)refreshStarter();};
@@ -284,25 +330,51 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   const mode=el('mode').value,usage=mode==='usage';
   const formatMatches=repoSource?el('format').value===repoSource.format:el('format').value==='markdown';
   const simple=['lint','usage'].includes(mode)&&formatMatches&&!['strict','prompts',...(usage?[]:['variables'])].some(id=>el(id).checked)&&(!repoSource||lastMatch>0);
-  starter=simple?starterSnippets(el('source').value,metadata.version,usage?'usage':'structured',repoSource?.path??null):null;
+  starter=simple&&!selectionError()?starterSnippets(selectedNames(),metadata.version,usage?'usage':'structured',repoSource?.path??null):null;
   el('starter-panel').hidden=!starter;
   el('starter-cli').textContent=starter?.cli||'';
   el('starter-workflow').textContent=starter?.workflow||'';
   el('copy-cli').disabled=!starter;el('copy-workflow').disabled=!starter;
   el('copy-cli').textContent='Copy CLI commands';el('copy-workflow').textContent='Copy workflow';
-  el('starter-notice').textContent=starter?repoSource?'Starter targets '+repoSource.path+' using the selected versioned preset; no document commands are included.': 'Starter uses the selected preset and the reviewed release. Change README.md if needed. No commands from your document are included.':repoSource?'Run a matching option or usage check with the imported file format and advanced options off to generate a targeted starter. Zero matches is not validation.':'Choose Markdown and an option or usage check with advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
+  el('starter-notice').textContent=starter?repoSource?'Starter targets '+repoSource.path+' using the selected versioned catalog(s); no document commands are included.': 'Starter uses the selected catalog(s) and the reviewed release. Change README.md if needed. No commands from your document are included.':repoSource?'Run a matching option or usage check with the imported file format and advanced options off to generate a targeted starter. Zero matches is not validation.':'Choose Markdown and an option or usage check with advanced options off to generate a starter for the reviewed release. For other modes, see the setup walkthrough.';
+ };
+ const refreshMulti=()=>{
+  if(!metadata.multiPresets)return;
+  const available=multiMode(el('mode').value),select=el('extra-preset'),button=el('extra-toggle'),clear=el('extra-clear');
+  el('multi-panel').hidden=false;
+  const previous=select.value;
+  select.replaceChildren();
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose another catalog';select.append(placeholder);
+  for(const p of metadata.presets){
+   if(p.name===el('source').value&&!extras.has(p.name))continue;
+   const o=document.createElement('option');o.value=p.name;
+   o.textContent=(extras.has(p.name)?'Remove: ':'Add: ')+p.name;
+   o.disabled=!extras.has(p.name)&&!!presetConflict([...selectedNames(),p.name],metadata.presets);
+   select.append(o);
+  }
+  select.value=Array.from(select.options).some(o=>o.value===previous&&!o.disabled)?previous:'';
+  select.disabled=!available;button.disabled=!available||!select.value;
+  button.textContent=extras.has(select.value)?'Remove catalog':'Add catalog';
+  clear.disabled=!extras.size;
+  const conflict=selectionError();
+  el('multi-status').textContent=!available?'Additional catalogs paused in this single-version mode.':conflict||selectedNames().length+' selected: '+selectedNames().join(', ');
+  for(const id of ['run','repo-load','bad','good'])el(id).disabled=!!conflict||(id==='repo-load'&&!!repoRequest);
  };
  const active=()=>{
   const mode=el('mode').value,migration=mode==='migration',review=mode==='review',usage=mode==='usage';el('target-panel').hidden=!migration;el('strict').disabled=!['lint','usage'].includes(mode);el('variables').disabled=usage;el('match-label').textContent=review?'Reviewed examples':'Matched examples';el('scope-label').textContent=review?'Reviewable prefixes':'Command prefixes';el('bad').textContent=review?'Try the deprecated example':'Try the broken example';
   const s=metadata.presets.find(p=>p.name===el('source').value);const set=new Set(s?.commands||[]);
   for(const option of el('target').options){const target=metadata.presets.find(p=>p.name===option.value);option.disabled=!!migration&&!target?.commands.some(command=>set.has(command));}
   if(migration&&(el('target').selectedOptions[0]?.disabled||el('target').value===el('source').value)){const options=Array.from(el('target').options).filter(o=>!o.disabled);const available=options.find(o=>o.value!==el('source').value)||options[0];if(available)el('target').value=available.value;}
-  el('repo-version').textContent='Selected preset: '+el('source').value+' — confirm the documented CLI version; DocFlags does not infer it.';
-  el('coverage').textContent=s?(review?s.name+': '+s.review_commands.length+' command prefixes with attested deprecation rules'+(s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'):s.name+': '+s.commands.length+' exact command prefixes. Example: '+s.commands.slice(0,4).join(', ')+'.'):'';
+  refreshMulti();
+  const names=selectedNames(),scope=metadata.presets.filter(p=>names.includes(p.name));
+  el('repo-version').textContent='Selected catalog(s): '+names.join(', ')+' — confirm the documented CLI versions; DocFlags does not infer them.';
+  el('coverage').textContent=s?(review?s.name+': '+s.review_commands.length+' command prefixes with attested deprecation rules'+(s.review_commands.length?'. '+s.review_commands.join(', ')+'.':'. No deprecation review coverage.'):scope.length>1?scope.length+' catalogs: '+scope.reduce((n,p)=>n+p.commands.length,0)+' command prefixes across the selected catalogs.':s.name+': '+s.commands.length+' exact command prefixes. Example: '+s.commands.slice(0,4).join(', ')+'.'):'';
   refreshStarter();
  };
  const run=()=>{stale();try{
+  const conflict=selectionError();if(conflict){result.textContent=conflict;el('quick-status').textContent='Resolve the catalog conflict before checking.';return null;}
   const p={mode:el('mode').value,format:el('format').value,source:el('source').value,target:el('target').value,document:el('document').value,strict:el('strict').checked,prompts:el('prompts').checked,variables:el('variables').checked};
+  if(metadata.multiPresets&&multiMode(p.mode))p.presets=selectedNames();
   const r=check(engine,p);lastMatch=r.matched;el('matched').textContent=r.matched;el('findings').textContent=r.finding_count;el('scope').textContent=r.scope;
   result.textContent=!r.matched?(p.mode==='review'?'No examples with attested deprecation rules were reviewed ('+r.matched_examples+' catalog matches). This is not a clean review.':'No examples matched the selected scope. This does not establish validity.'):r.finding_count?r.finding_count+' finding(s)'+(r.findings.length<r.finding_count?' (first 100 shown)':'')+'\n\n'+r.findings.map(renderFinding).join('\n'):'No findings in the matched scope.';
   el('quick-status').textContent=!r.matched?'No matched examples: this is not a clean check.':r.finding_count?r.matched+' matched · '+r.finding_count+' finding(s). See the results for details.':r.matched+' matched · 0 findings in the selected scope.';
@@ -328,6 +400,7 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   el('repo-status').textContent='README request cancelled; the editor is unchanged.';
  };
  const importRepo=async()=>{
+  if(selectionError())return;
   cancelRepoRequest();
   const request={controller:new AbortController()};repoRequest=request;
   el('repo-load').disabled=true;el('repo-status').textContent='Loading the public README from GitHub…';
@@ -337,13 +410,14 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
    repoSource={...source,editorText:source.text.replace(/\r\n?/g,'\n')};el('document').value=repoSource.editorText;el('format').value=source.format;
    el('sample-explanation').textContent='';
    lastMatch=null;updateRepoSource();active();const checked=run();
-   el('repo-status').textContent='Loaded '+source.path+' ('+source.text.length.toLocaleString('en-US')+' characters). '+(checked?'Checked only the selected preset and mode. Be sure you selected the documented CLI version.':'The README was loaded, but the check did not complete. See the results.');
+   el('repo-status').textContent='Loaded '+source.path+' ('+source.text.length.toLocaleString('en-US')+' characters). '+(checked?'Checked only the selected catalogs and mode. Confirm the documented CLI versions.':'The README was loaded, but the check did not complete. See the results.');
   }catch(err){
    if(repoRequest!==request)return;
    el('repo-status').textContent=(err instanceof Error?err.message:'Could not import the README.')+' The current editor is unchanged.';
   }finally{if(repoRequest===request){repoRequest=null;el('repo-load').disabled=false;}}
  };
  const sample=good=>{
+  if(selectionError())return;
   cancelRepoRequest();repoSource=null;lastMatch=null;updateRepoSource();el('repo-status').textContent='';
   const mode=el('mode').value,source=el('source').value,target=el('target').value;let examples=mode==='usage'?USAGE_SAMPLES[source]:SAMPLES[source];
   if(mode==='review'&&source==='gh-2.108.0')examples=['gh repo list --private','gh repo list --visibility=private'];
@@ -352,8 +426,10 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   if(mode==='migration'&&source==='kubectl-1.17.17'&&target==='kubectl-1.35')examples=['kubectl run sample --image=nginx --generator=run-pod/v1','kubectl run sample --image=nginx'];
   if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];
   const command=examples?.[good?1:0]||((metadata.presets.find(p=>p.name===source)?.commands[0]||'')+(good?'':' --example-invalid-option'));
-  el('document').value=wrap(command,el('format').value);
+  const sampleCommands=[command,...selectedNames().slice(1).map(name=>(mode==='usage'?USAGE_SAMPLES:SAMPLES)[name]?.[good?1:0]).filter(Boolean)];
+  el('document').value=sampleCommands.map(value=>wrap(value,el('format').value)).join('\n');
   el('sample-explanation').textContent=mode==='usage'?'This bracketed example declares CLI syntax; it is not an executable invocation. The corrected example shows supported option names for the selected version.':mode==='lint'&&source==='helm-3.17.3'?'Helm 3 expects a release name before the chart. The old --name flag is not accepted. The correction moves the same name into the first positional argument.':'This is a built-in illustration for '+source+'. No command runs.';
+  if(sampleCommands.length>1)el('sample-explanation').textContent='One built-in example per selected catalog. No commands run.';
   active();run();
  };
  try{
@@ -364,7 +440,18 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   el('target').value=metadata.presets.some(p=>p.name==='kubectl-1.35')?'kubectl-1.35':metadata.presets[0].name;
   controls.forEach(c=>c.disabled=false);el('engine-version').textContent='Engine v'+metadata.version+' · '+metadata.presets.length+' presets';
  }catch{result.textContent='The verified engine could not load. Use the local CLI or try again with network access.';el('engine-version').textContent='Engine unavailable';el('quick-status').textContent='The browser engine is unavailable. Use the local CLI walkthrough below.';return;}
- const changed=()=>{active();el('sample-explanation').textContent='';stale();};
+ const changed=()=>{cancelRepoRequest();active();el('sample-explanation').textContent='';stale();};
+ if(metadata.multiPresets){
+  const select=el('extra-preset');
+  select.onchange=()=>{el('extra-toggle').disabled=!select.value||!multiMode(el('mode').value)||select.selectedOptions[0]?.disabled;el('extra-toggle').textContent=extras.has(select.value)?'Remove catalog':'Add catalog';};
+  el('extra-toggle').onclick=()=>{
+   if(!multiMode(el('mode').value)||!select.value||select.selectedOptions[0]?.disabled)return;
+   if(extras.has(select.value))extras.delete(select.value);
+   else if(!presetConflict([...selectedNames(),select.value],metadata.presets))extras.add(select.value);
+   select.value='';changed();
+  };
+  el('extra-clear').onclick=()=>{extras.clear();changed();};
+ }
  // Metadata is held only in this page's memory. It never uses the README
  // network import, local storage or an execution path.
  if(metadata.presetSuggestions){
@@ -408,6 +495,9 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   pick.onchange=()=>{apply.disabled=!choices.includes(pick.value);};
   el('metadata-apply').onclick=()=>{
    if(!choices.includes(pick.value)||!metadata.presets.some(p=>p.name===pick.value))return;
+   if(metadata.multiPresets&&multiMode(el('mode').value)&&presetConflict([pick.value,...extras],metadata.presets)){
+    status.textContent='This primary catalog conflicts with an additional catalog. Remove the conflicting catalog first.';return;
+   }
    cancelRepoRequest();el('source').value=pick.value;changed();
    status.textContent='Selected '+pick.value+'. Documentation unchanged; run Check documentation when ready.';
   };
