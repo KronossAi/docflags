@@ -378,6 +378,9 @@ def main(argv):
         if "go_source_discovery" in report:
             ss=report["go_source_discovery"]["summary"]
             print(f"Static Go source: {ss['commands']} declarations, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
+            factories=report["go_source_discovery"].get("factory_discovery",{}).get("summary")
+            if factories:
+                print(f"Cobra factory evidence: {factories['factories']} functions, {factories['links']} links, {factories['option_spellings']} literal spellings.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

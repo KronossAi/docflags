@@ -14,7 +14,7 @@ from docflags_routes import RoutedCatalog
 
 REPORT_SCHEMA = "docflags-go-source-discovery/v1"
 CATALOG_SCHEMA = "docflags-go-source-catalog/v1"
-DEFINITION = "Literal Cobra registrations are source evidence, not runtime validation. Only closed single-file main functions qualify for audit export. No project build, import or execution."
+DEFINITION = "Literal Cobra registrations are source evidence, not runtime validation. Only closed main functions and literal local factory graphs qualify for audit export. No project build, import or execution."
 MAX_FILES = 128
 MAX_ENTRIES = 4000
 MAX_TOKENS = 50000
@@ -290,7 +290,7 @@ def strict_catalog(scan_result,source):
         if path in commands:raise ValueError("duplicate command path")
         commands[path]={"options":{f:[v["canonical"],v["takes_value"]] for f,v in sorted(effective.items())},
                         "persistent":sorted({*inherited,*row["persistent"]}),"is_parent":bool(row["children"]),
-                        "source":source}
+                        "source":row.get("source",source)}
         visited.add(key)
         next_persistent={**inherited,**row["persistent"]};child_names=set()
         for child in row["children"]:
@@ -331,6 +331,8 @@ def analyze(root):
     visited=0
     while todo:
         path,depth=todo.pop()
+        if path!=root and any((ancestor/name).exists() or (ancestor/name).is_symlink() for ancestor in (path,*path.parents) if ancestor!=root and ancestor.is_relative_to(root) for name in ("go.mod","go.work")):
+            issues.add("nested-go-module");continue
         entries=list(islice(path.iterdir(),MAX_ENTRIES-visited+1))
         if len(entries)>MAX_ENTRIES-visited:issues.add("go-traversal-limit");break
         for p in sorted(entries,key=lambda x:x.name):
@@ -344,13 +346,13 @@ def analyze(root):
                 files.append(p)
             elif p.is_dir() and (depth==0 and p.name=="cmd" or depth>0 and depth<4 and not p.name.startswith((".","_")) and p.name not in {"vendor","testdata","node_modules"}):
                 todo.append((p,depth+1))
-    total=0;scans=[]
+    total=0;scans=[];factory_units=[]
     for p in files:
         try:
             raw,digest=read_local(root,p,MAX_SOURCE_BYTES);total+=len(raw.encode("utf-8"))
             if total>MAX_TOTAL_SOURCE_BYTES:issues.add("go-source-limit");break
             source={"file":p.relative_to(root).as_posix(),"sha256":digest,"bytes":len(raw.encode("utf-8"))}
-            sources.append(source)
+            sources.append(source);factory_units.append((raw,source))
             if COBRA not in raw:continue
             r=scan(raw,source["file"])
             if r is None:continue
@@ -372,7 +374,8 @@ def analyze(root):
                 links.append((parent,matches[0],line))
     # Require an exact module dependency and no module replacement/workspace
     # overrides; strict export is intentionally limited to an isolated main.go.
-    if not issues and version and version[1] in VERIFIED_VERSIONS and module and not re.search(r"(?m)^\s*replace\b",text) and not (root/"go.work").exists() and not (root/"go.work").is_symlink():
+    allow_export=not issues and bool(version and version[1] in VERIFIED_VERSIONS and module) and not re.search(r"(?m)^\s*replace\b",text) and not (root/"go.work").exists() and not (root/"go.work").is_symlink()
+    if allow_export:
         for p,source,r in scans:
             if p.name!="main.go" or sum(other.parent==p.parent for other in files)!=1:continue
             binary=p.parent.name if p.parent!=root else module[1].split("/")[-1]
@@ -382,13 +385,18 @@ def analyze(root):
             if set(entry)&set(catalog):issues.add("duplicate-go-executable");break
             if len(catalog)+len(entry)>MAX_TOTAL_SCOPES:issues.add("go-catalog-limit");break
             catalog.update(entry)
+    from docflags_cobra_factory import analyze_factories
+    factory_report,factory_catalog=analyze_factories(factory_units,module[1] if module else "",allow_export and not issues)
+    if set(catalog)&set(factory_catalog) or len(catalog)+len(factory_catalog)>MAX_TOTAL_SCOPES or sum(len(x["options"]) for x in [*catalog.values(),*factory_catalog.values()])>MAX_TOTAL_OPTIONS:
+        issues.add("ambiguous-or-excess-go-catalog")
+    else:catalog.update(factory_catalog)
     if issues:catalog={}
     reasons=set(issues)
     if not version or version[1] not in VERIFIED_VERSIONS:reasons.add("unverified-cobra-version")
     if re.search(r"(?m)^\s*replace\b",text) or (root/"go.work").exists() or (root/"go.work").is_symlink():reasons.add("go-module-overrides")
     if rows and not catalog:reasons.add("no-closed-exportable-go-main")
     report={"schema":REPORT_SCHEMA,"definition":DEFINITION,"manifest":module_info,"issues":sorted(reasons),"exportable_prefixes":sorted(catalog),
-            "sources":sources,"file_evidence":[{"file":source["file"],"issues":sorted(r["issues"]),"closed_main_candidate":r["eligible"]} for _,source,r in scans],"declarations":[{k:v for k,v in r.items() if k not in {"fields","children","options","persistent","issues","global"}}|{"issues":sorted(r["issues"]),"options":sorted(list(r["options"].values())+list(r["persistent"].values()),key=lambda x:x["flag"])} for r in rows],
+            "sources":sources,"factory_discovery":factory_report,"file_evidence":[{"file":source["file"],"issues":sorted(r["issues"]),"closed_main_candidate":r["eligible"]} for _,source,r in scans],"declarations":[{k:v for k,v in r.items() if k not in {"fields","children","options","persistent","issues","global"}}|{"issues":sorted(r["issues"]),"options":sorted(list(r["options"].values())+list(r["persistent"].values()),key=lambda x:x["flag"])} for r in rows],
             "links":[{"parent":a["name"],"child":b["name"],"file":a["file"],"child_file":b["file"],"line":line} for a,b,line in links],
             "summary":{"files":len(sources),"commands":len(rows),"option_spellings":sum(len(r["options"])+len(r["persistent"]) for r in rows),"exportable_prefixes":len(catalog)}}
     return report,{"schema":CATALOG_SCHEMA,"manifest":module_info,"sources":sources,"commands":catalog}

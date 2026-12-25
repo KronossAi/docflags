@@ -1,0 +1,1317 @@
+{
+  "baseline_summary": {
+    "commands": 61,
+    "exportable_prefixes": 0,
+    "files": 59,
+    "option_spellings": 18
+  },
+  "commit": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b",
+  "definition": "Pinned source parsed as text only. Factory evidence includes literal registrations and links; not runtime validation or a complete Helm catalog. No upstream import, build or execution.",
+  "factories": [
+    {
+      "aliases": [],
+      "command": "completion",
+      "file": "pkg/cmd/completion.go",
+      "function": "newCompletionCmd",
+      "line": 93,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "create",
+      "file": "pkg/cmd/create.go",
+      "function": "newCreateCmd",
+      "line": 63,
+      "option_spellings": 3,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "build",
+      "file": "pkg/cmd/dependency_build.go",
+      "function": "newDependencyBuildCmd",
+      "line": 46,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "dep",
+        "dependencies"
+      ],
+      "command": "dependency",
+      "file": "pkg/cmd/dependency.go",
+      "function": "newDependencyCmd",
+      "line": 87,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "ls"
+      ],
+      "command": "list",
+      "file": "pkg/cmd/dependency.go",
+      "function": "newDependencyListCmd",
+      "line": 103,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "up"
+      ],
+      "command": "update",
+      "file": "pkg/cmd/dependency_update.go",
+      "function": "newDependencyUpdateCmd",
+      "line": 47,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "docs",
+      "file": "pkg/cmd/docs.go",
+      "function": "newDocsCmd",
+      "line": 51,
+      "option_spellings": 3,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "env",
+      "file": "pkg/cmd/env.go",
+      "function": "newEnvCmd",
+      "line": 33,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "all",
+      "file": "pkg/cmd/get_all.go",
+      "function": "newGetAllCmd",
+      "line": 35,
+      "option_spellings": 2,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "get",
+      "file": "pkg/cmd/get.go",
+      "function": "newGetCmd",
+      "line": 39,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "hooks",
+      "file": "pkg/cmd/get_hooks.go",
+      "function": "newGetHooksCmd",
+      "line": 37,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "manifest",
+      "file": "pkg/cmd/get_manifest.go",
+      "function": "newGetManifestCmd",
+      "line": 39,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "metadata",
+      "file": "pkg/cmd/get_metadata.go",
+      "function": "newGetMetadataCmd",
+      "line": 38,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "notes",
+      "file": "pkg/cmd/get_notes.go",
+      "function": "newGetNotesCmd",
+      "line": 35,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "values",
+      "file": "pkg/cmd/get_values.go",
+      "function": "newGetValuesCmd",
+      "line": 40,
+      "option_spellings": 3,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "hist"
+      ],
+      "command": "history",
+      "file": "pkg/cmd/history.go",
+      "function": "newHistoryCmd",
+      "line": 63,
+      "option_spellings": 2,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "install",
+      "file": "pkg/cmd/install.go",
+      "function": "newInstallCmd",
+      "line": 132,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "lint",
+      "file": "pkg/cmd/lint.go",
+      "function": "newLintCmd",
+      "line": 46,
+      "option_spellings": 5,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "ls"
+      ],
+      "command": "list",
+      "file": "pkg/cmd/list.go",
+      "function": "newListCmd",
+      "line": 64,
+      "option_spellings": 23,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "package",
+      "file": "pkg/cmd/package.go",
+      "function": "newPackageCmd",
+      "line": 50,
+      "option_spellings": 18,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "plugin",
+      "file": "pkg/cmd/plugin.go",
+      "function": "newPluginCmd",
+      "line": 30,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "add"
+      ],
+      "command": "install",
+      "file": "pkg/cmd/plugin_install.go",
+      "function": "newPluginInstallCmd",
+      "line": 61,
+      "option_spellings": 10,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "ls"
+      ],
+      "command": "list",
+      "file": "pkg/cmd/plugin_list.go",
+      "function": "newPluginListCmd",
+      "line": 32,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "package",
+      "file": "pkg/cmd/plugin_package.go",
+      "function": "newPluginPackageCmd",
+      "line": 53,
+      "option_spellings": 6,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "rm",
+        "remove"
+      ],
+      "command": "uninstall",
+      "file": "pkg/cmd/plugin_uninstall.go",
+      "function": "newPluginUninstallCmd",
+      "line": 35,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "up"
+      ],
+      "command": "update",
+      "file": "pkg/cmd/plugin_update.go",
+      "function": "newPluginUpdateCmd",
+      "line": 35,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "verify",
+      "file": "pkg/cmd/plugin_verify.go",
+      "function": "newPluginVerifyCmd",
+      "line": 51,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "fetch"
+      ],
+      "command": "pull",
+      "file": "pkg/cmd/pull.go",
+      "function": "newPullCmd",
+      "line": 46,
+      "option_spellings": 6,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "push",
+      "file": "pkg/cmd/push.go",
+      "function": "newPushCmd",
+      "line": 48,
+      "option_spellings": 7,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "registry",
+      "file": "pkg/cmd/registry.go",
+      "function": "newRegistryCmd",
+      "line": 30,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "login",
+      "file": "pkg/cmd/registry_login.go",
+      "function": "newRegistryLoginCmd",
+      "line": 54,
+      "option_spellings": 10,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "logout",
+      "file": "pkg/cmd/registry_logout.go",
+      "function": "newRegistryLogoutCmd",
+      "line": 32,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "test",
+      "file": "pkg/cmd/release_testing.go",
+      "function": "newReleaseTestCmd",
+      "line": 41,
+      "option_spellings": 3,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "add",
+      "file": "pkg/cmd/repo_add.go",
+      "function": "newRepoAddCmd",
+      "line": 66,
+      "option_spellings": 12,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "repo",
+      "file": "pkg/cmd/repo.go",
+      "function": "newRepoCmd",
+      "line": 35,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "index",
+      "file": "pkg/cmd/repo_index.go",
+      "function": "newRepoIndexCmd",
+      "line": 53,
+      "option_spellings": 3,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "ls"
+      ],
+      "command": "list",
+      "file": "pkg/cmd/repo_list.go",
+      "function": "newRepoListCmd",
+      "line": 31,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "rm"
+      ],
+      "command": "remove",
+      "file": "pkg/cmd/repo_remove.go",
+      "function": "newRepoRemoveCmd",
+      "line": 40,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "up"
+      ],
+      "command": "update",
+      "file": "pkg/cmd/repo_update.go",
+      "function": "newRepoUpdateCmd",
+      "line": 53,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "rollback",
+      "file": "pkg/cmd/rollback.go",
+      "function": "newRollbackCmd",
+      "line": 42,
+      "option_spellings": 10,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "helm",
+      "file": "pkg/cmd/root.go",
+      "function": "newRootCmdWithConfig",
+      "line": 152,
+      "option_spellings": 0,
+      "returns_error": true,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "search",
+      "file": "pkg/cmd/search.go",
+      "function": "newSearchCmd",
+      "line": 31,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "hub",
+      "file": "pkg/cmd/search_hub.go",
+      "function": "newSearchHubCmd",
+      "line": 62,
+      "option_spellings": 4,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "repo",
+      "file": "pkg/cmd/search_repo.go",
+      "function": "newSearchRepoCmd",
+      "line": 78,
+      "option_spellings": 8,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "inspect"
+      ],
+      "command": "show",
+      "file": "pkg/cmd/show.go",
+      "function": "newShowCmd",
+      "line": 60,
+      "option_spellings": 0,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "status",
+      "file": "pkg/cmd/status.go",
+      "function": "newStatusCmd",
+      "line": 54,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "template",
+      "file": "pkg/cmd/template.go",
+      "function": "newTemplateCmd",
+      "line": 61,
+      "option_spellings": 12,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [
+        "del",
+        "delete",
+        "un"
+      ],
+      "command": "uninstall",
+      "file": "pkg/cmd/uninstall.go",
+      "function": "newUninstallCmd",
+      "line": 46,
+      "option_spellings": 7,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "upgrade",
+      "file": "pkg/cmd/upgrade.go",
+      "function": "newUpgradeCmd",
+      "line": 85,
+      "option_spellings": 30,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "verify",
+      "file": "pkg/cmd/verify.go",
+      "function": "newVerifyCmd",
+      "line": 39,
+      "option_spellings": 1,
+      "returns_error": false,
+      "zero_arguments": false
+    },
+    {
+      "aliases": [],
+      "command": "version",
+      "file": "pkg/cmd/version.go",
+      "function": "newVersionCmd",
+      "line": 60,
+      "option_spellings": 2,
+      "returns_error": false,
+      "zero_arguments": false
+    }
+  ],
+  "factory_summary": {
+    "exportable_prefixes": 0,
+    "factories": 51,
+    "links": 50,
+    "option_spellings": 201
+  },
+  "links": [
+    {
+      "child": "list",
+      "child_file": "pkg/cmd/dependency.go",
+      "factory": "newDependencyListCmd",
+      "file": "pkg/cmd/dependency.go",
+      "line": 96,
+      "parent": "dependency",
+      "zero_arguments": false
+    },
+    {
+      "child": "update",
+      "child_file": "pkg/cmd/dependency_update.go",
+      "factory": "newDependencyUpdateCmd",
+      "file": "pkg/cmd/dependency.go",
+      "line": 97,
+      "parent": "dependency",
+      "zero_arguments": false
+    },
+    {
+      "child": "build",
+      "child_file": "pkg/cmd/dependency_build.go",
+      "factory": "newDependencyBuildCmd",
+      "file": "pkg/cmd/dependency.go",
+      "line": 98,
+      "parent": "dependency",
+      "zero_arguments": false
+    },
+    {
+      "child": "all",
+      "child_file": "pkg/cmd/get_all.go",
+      "factory": "newGetAllCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 47,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "values",
+      "child_file": "pkg/cmd/get_values.go",
+      "factory": "newGetValuesCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 48,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "manifest",
+      "child_file": "pkg/cmd/get_manifest.go",
+      "factory": "newGetManifestCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 49,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "hooks",
+      "child_file": "pkg/cmd/get_hooks.go",
+      "factory": "newGetHooksCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 50,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "notes",
+      "child_file": "pkg/cmd/get_notes.go",
+      "factory": "newGetNotesCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 51,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "metadata",
+      "child_file": "pkg/cmd/get_metadata.go",
+      "factory": "newGetMetadataCmd",
+      "file": "pkg/cmd/get.go",
+      "line": 52,
+      "parent": "get",
+      "zero_arguments": false
+    },
+    {
+      "child": "install",
+      "child_file": "pkg/cmd/plugin_install.go",
+      "factory": "newPluginInstallCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "list",
+      "child_file": "pkg/cmd/plugin_list.go",
+      "factory": "newPluginListCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "uninstall",
+      "child_file": "pkg/cmd/plugin_uninstall.go",
+      "factory": "newPluginUninstallCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "update",
+      "child_file": "pkg/cmd/plugin_update.go",
+      "factory": "newPluginUpdateCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "package",
+      "child_file": "pkg/cmd/plugin_package.go",
+      "factory": "newPluginPackageCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "verify",
+      "child_file": "pkg/cmd/plugin_verify.go",
+      "factory": "newPluginVerifyCmd",
+      "file": "pkg/cmd/plugin.go",
+      "line": 36,
+      "parent": "plugin",
+      "zero_arguments": false
+    },
+    {
+      "child": "login",
+      "child_file": "pkg/cmd/registry_login.go",
+      "factory": "newRegistryLoginCmd",
+      "file": "pkg/cmd/registry.go",
+      "line": 36,
+      "parent": "registry",
+      "zero_arguments": false
+    },
+    {
+      "child": "logout",
+      "child_file": "pkg/cmd/registry_logout.go",
+      "factory": "newRegistryLogoutCmd",
+      "file": "pkg/cmd/registry.go",
+      "line": 36,
+      "parent": "registry",
+      "zero_arguments": false
+    },
+    {
+      "child": "add",
+      "child_file": "pkg/cmd/repo_add.go",
+      "factory": "newRepoAddCmd",
+      "file": "pkg/cmd/repo.go",
+      "line": 43,
+      "parent": "repo",
+      "zero_arguments": false
+    },
+    {
+      "child": "list",
+      "child_file": "pkg/cmd/repo_list.go",
+      "factory": "newRepoListCmd",
+      "file": "pkg/cmd/repo.go",
+      "line": 44,
+      "parent": "repo",
+      "zero_arguments": false
+    },
+    {
+      "child": "remove",
+      "child_file": "pkg/cmd/repo_remove.go",
+      "factory": "newRepoRemoveCmd",
+      "file": "pkg/cmd/repo.go",
+      "line": 45,
+      "parent": "repo",
+      "zero_arguments": false
+    },
+    {
+      "child": "index",
+      "child_file": "pkg/cmd/repo_index.go",
+      "factory": "newRepoIndexCmd",
+      "file": "pkg/cmd/repo.go",
+      "line": 46,
+      "parent": "repo",
+      "zero_arguments": false
+    },
+    {
+      "child": "update",
+      "child_file": "pkg/cmd/repo_update.go",
+      "factory": "newRepoUpdateCmd",
+      "file": "pkg/cmd/repo.go",
+      "line": 47,
+      "parent": "repo",
+      "zero_arguments": false
+    },
+    {
+      "child": "create",
+      "child_file": "pkg/cmd/create.go",
+      "factory": "newCreateCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "dependency",
+      "child_file": "pkg/cmd/dependency.go",
+      "factory": "newDependencyCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "pull",
+      "child_file": "pkg/cmd/pull.go",
+      "factory": "newPullCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "show",
+      "child_file": "pkg/cmd/show.go",
+      "factory": "newShowCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "lint",
+      "child_file": "pkg/cmd/lint.go",
+      "factory": "newLintCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "package",
+      "child_file": "pkg/cmd/package.go",
+      "factory": "newPackageCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "repo",
+      "child_file": "pkg/cmd/repo.go",
+      "factory": "newRepoCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "search",
+      "child_file": "pkg/cmd/search.go",
+      "factory": "newSearchCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "verify",
+      "child_file": "pkg/cmd/verify.go",
+      "factory": "newVerifyCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "get",
+      "child_file": "pkg/cmd/get.go",
+      "factory": "newGetCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "history",
+      "child_file": "pkg/cmd/history.go",
+      "factory": "newHistoryCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "install",
+      "child_file": "pkg/cmd/install.go",
+      "factory": "newInstallCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "list",
+      "child_file": "pkg/cmd/list.go",
+      "factory": "newListCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "test",
+      "child_file": "pkg/cmd/release_testing.go",
+      "factory": "newReleaseTestCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "rollback",
+      "child_file": "pkg/cmd/rollback.go",
+      "factory": "newRollbackCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "status",
+      "child_file": "pkg/cmd/status.go",
+      "factory": "newStatusCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "template",
+      "child_file": "pkg/cmd/template.go",
+      "factory": "newTemplateCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "uninstall",
+      "child_file": "pkg/cmd/uninstall.go",
+      "factory": "newUninstallCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "upgrade",
+      "child_file": "pkg/cmd/upgrade.go",
+      "factory": "newUpgradeCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "completion",
+      "child_file": "pkg/cmd/completion.go",
+      "factory": "newCompletionCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "env",
+      "child_file": "pkg/cmd/env.go",
+      "factory": "newEnvCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "plugin",
+      "child_file": "pkg/cmd/plugin.go",
+      "factory": "newPluginCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "version",
+      "child_file": "pkg/cmd/version.go",
+      "factory": "newVersionCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "docs",
+      "child_file": "pkg/cmd/docs.go",
+      "factory": "newDocsCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 267,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "registry",
+      "child_file": "pkg/cmd/registry.go",
+      "factory": "newRegistryCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 300,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "push",
+      "child_file": "pkg/cmd/push.go",
+      "factory": "newPushCmd",
+      "file": "pkg/cmd/root.go",
+      "line": 300,
+      "parent": "helm",
+      "zero_arguments": false
+    },
+    {
+      "child": "hub",
+      "child_file": "pkg/cmd/search_hub.go",
+      "factory": "newSearchHubCmd",
+      "file": "pkg/cmd/search.go",
+      "line": 38,
+      "parent": "search",
+      "zero_arguments": false
+    },
+    {
+      "child": "repo",
+      "child_file": "pkg/cmd/search_repo.go",
+      "factory": "newSearchRepoCmd",
+      "file": "pkg/cmd/search.go",
+      "line": 39,
+      "parent": "search",
+      "zero_arguments": false
+    }
+  ],
+  "manifest": {
+    "cobra_version": "v1.10.2",
+    "file": "go.mod",
+    "sha256": "ffc03e02612a6624e9545164e0351981edcbd21229f978687e20d439ea02c1b5"
+  },
+  "repository": "https://github.com/helm/helm",
+  "sources": [
+    {
+      "bytes": 1418,
+      "file": "cmd/helm/helm.go",
+      "sha256": "4c1fd1fdd6d7e1b3c7464811785faa8e02a2a5b4d94394433212b62c5db53207"
+    },
+    {
+      "bytes": 6833,
+      "file": "pkg/cmd/completion.go",
+      "sha256": "807bbe20803d35970a343395a7b38da2be7deecafa2ea3d43bbca3c77a53d242"
+    },
+    {
+      "bytes": 4906,
+      "file": "pkg/cmd/create.go",
+      "sha256": "6bf8dc9f31cc8a65776a10c6a62ccf87e1da2237793b0c51a1047b35ce738f5a"
+    },
+    {
+      "bytes": 6799,
+      "file": "pkg/cmd/dependency.go",
+      "sha256": "1d4976b85af4439284ead7a14f3a215db90f9c90a5ecd37f13b02a45af631ec6"
+    },
+    {
+      "bytes": 3868,
+      "file": "pkg/cmd/dependency_build.go",
+      "sha256": "1c61ca61834e984efaf05cf90d0084994ad626dc853c5254c45f81c9344f3660"
+    },
+    {
+      "bytes": 3083,
+      "file": "pkg/cmd/dependency_update.go",
+      "sha256": "dc70160b0396ae804df8b9169cd304e129b09c5871659669949e89137ba00c5d"
+    },
+    {
+      "bytes": 3029,
+      "file": "pkg/cmd/docs.go",
+      "sha256": "e74312687999ad7e9622953b80ee7a0c6052deca082591900b22b930e9bf9d80"
+    },
+    {
+      "bytes": 1803,
+      "file": "pkg/cmd/env.go",
+      "sha256": "ad7b9bbdf81205cba06e0f5de51539ba9ff4b2d151a9f2f149786647978aced4"
+    },
+    {
+      "bytes": 11664,
+      "file": "pkg/cmd/flags.go",
+      "sha256": "7fc08ca7290baaea1a00d1247b7abd78616e39d460afaedc1f511a6e8fcb5d9e"
+    },
+    {
+      "bytes": 1511,
+      "file": "pkg/cmd/get.go",
+      "sha256": "5eb52e6e4a00fbfcc8a40accc358cd3a049138c3ac5ffab8e207cade1b82f1c3"
+    },
+    {
+      "bytes": 2413,
+      "file": "pkg/cmd/get_all.go",
+      "sha256": "5e6e45879c76eed9cb357adefc31018179735dd71190af5306bfadbb9b59ec83"
+    },
+    {
+      "bytes": 2237,
+      "file": "pkg/cmd/get_hooks.go",
+      "sha256": "03c1912240d9247aa2958177c8b33afa92283d3853e2874ade1fb63c326fe8c0"
+    },
+    {
+      "bytes": 2240,
+      "file": "pkg/cmd/get_manifest.go",
+      "sha256": "0d5fb2fe6425a61fa855a27d37a29bcc823bcdae92399b2f408783df16d49bf3"
+    },
+    {
+      "bytes": 3561,
+      "file": "pkg/cmd/get_metadata.go",
+      "sha256": "55961f49e02417df0ad1cf5dead0658bca556e7b49d1b1e43b507fe6c625c049"
+    },
+    {
+      "bytes": 2060,
+      "file": "pkg/cmd/get_notes.go",
+      "sha256": "a88bda6539c28121735298fe3714a166e0fef65bd6291b1a26fa8a8eddfb8059"
+    },
+    {
+      "bytes": 2581,
+      "file": "pkg/cmd/get_values.go",
+      "sha256": "bc1f0df9480042308f2a6ccca9f99b20cba001ad6438573d4937f86d28ad6473"
+    },
+    {
+      "bytes": 3041,
+      "file": "pkg/cmd/helpers.go",
+      "sha256": "d9de283cba11e60e092982257e4f64d712d5b02e4981cf571e2432b4301e762b"
+    },
+    {
+      "bytes": 9967,
+      "file": "pkg/cmd/history.go",
+      "sha256": "0a7b4b26045fa48de3541c88a395fa12ceea1ecc1ecec588c4f97d699926efea"
+    },
+    {
+      "bytes": 15668,
+      "file": "pkg/cmd/install.go",
+      "sha256": "f738018fa6a63666f22f222728098e5a6797a5afb393c661d636c56423bfe751"
+    },
+    {
+      "bytes": 4435,
+      "file": "pkg/cmd/lint.go",
+      "sha256": "1d37ae3e1cba887f38cf14434de20b853797e04eac32826b2b1215e1bf94535a"
+    },
+    {
+      "bytes": 9939,
+      "file": "pkg/cmd/list.go",
+      "sha256": "baade55e7b142130c0f14a0f9c743ad650a46597e95445ccb546a1855d8c9792"
+    },
+    {
+      "bytes": 12782,
+      "file": "pkg/cmd/load_plugins.go",
+      "sha256": "a09fcbb68aa5a66f869eaccc4a2c7ede04513f0fc0c79cbd39010f9ae57ad7d2"
+    },
+    {
+      "bytes": 6019,
+      "file": "pkg/cmd/package.go",
+      "sha256": "9494b3439b7e4f35fa14ce52d2ccfe823349c673301780c688f59c1f3da58a5e"
+    },
+    {
+      "bytes": 1273,
+      "file": "pkg/cmd/plugin.go",
+      "sha256": "dc802d6a351f5e60e5540306963926cd69e93c2bf9ad0abc92f70e494f9abb2b"
+    },
+    {
+      "bytes": 6402,
+      "file": "pkg/cmd/plugin_install.go",
+      "sha256": "f8d0f4afbceca699a116e484f45be70cd4248dfd2c64ed8ce4ed9dbde9febc80"
+    },
+    {
+      "bytes": 3306,
+      "file": "pkg/cmd/plugin_list.go",
+      "sha256": "0eac7cd8936273e342506d01c2fd243014fced581e79874391aa79a2c9e5377c"
+    },
+    {
+      "bytes": 6201,
+      "file": "pkg/cmd/plugin_package.go",
+      "sha256": "016648f17caae2aa43d2298faf2899252419b26f8da1849c30d7dfb72b5619a6"
+    },
+    {
+      "bytes": 4026,
+      "file": "pkg/cmd/plugin_uninstall.go",
+      "sha256": "0f4e245762dabd0677e9ac16a317e6a087d92510c8dad597f1cf6b769ccc1e76"
+    },
+    {
+      "bytes": 2967,
+      "file": "pkg/cmd/plugin_update.go",
+      "sha256": "f73e16094767715e363c9575301dbee0fca99a3ab08040ca07376ba53a87174d"
+    },
+    {
+      "bytes": 3372,
+      "file": "pkg/cmd/plugin_verify.go",
+      "sha256": "9d3419c07cd8ffa53449857f492ddcc549423a76ce6af56b6637961ef438a52e"
+    },
+    {
+      "bytes": 775,
+      "file": "pkg/cmd/printer.go",
+      "sha256": "db2a2a4513531d86dea5dd9b6dea219c22b6a2c810ede701fbabf054cc42d307"
+    },
+    {
+      "bytes": 2246,
+      "file": "pkg/cmd/profiling.go",
+      "sha256": "3220ff95489fcbdd15ce6d8c4ce21ff659960478da5463affd3c827cdc89cb95"
+    },
+    {
+      "bytes": 3859,
+      "file": "pkg/cmd/pull.go",
+      "sha256": "8bd09dde18336f60f5227e3c01ce3ff253046a69ec27e3a8d7a1024700e1a1a3"
+    },
+    {
+      "bytes": 3700,
+      "file": "pkg/cmd/push.go",
+      "sha256": "dd8879efbf8bdfbef11b2e7501bbe93173cd5a4ee04accb09c53df1980305bb9"
+    },
+    {
+      "bytes": 1043,
+      "file": "pkg/cmd/registry.go",
+      "sha256": "1540836251195eb49b8282980a623842d32fcb90bfdea436295d98b16480ddfa"
+    },
+    {
+      "bytes": 4535,
+      "file": "pkg/cmd/registry_login.go",
+      "sha256": "eb1527993f37e1d0c130ab114ce509151356818a12a81f0a5dbac9c3bc22c26a"
+    },
+    {
+      "bytes": 1238,
+      "file": "pkg/cmd/registry_logout.go",
+      "sha256": "a0d033fbd8d622870bd0fd19bfae56e072e7d936af2878058a459dc51c5edecc"
+    },
+    {
+      "bytes": 3672,
+      "file": "pkg/cmd/release_testing.go",
+      "sha256": "688833c3fa5932ebcd222b32f773de6db2c16ef50a4655ab5e95ba35ea0bb63c"
+    },
+    {
+      "bytes": 1365,
+      "file": "pkg/cmd/repo.go",
+      "sha256": "c5aa79b077ddbbf599a5b9a56d269cbaeac14017dd62296d4533ac873c9a1d86"
+    },
+    {
+      "bytes": 7148,
+      "file": "pkg/cmd/repo_add.go",
+      "sha256": "3f3616bbb7e732e31e42f50d4966167c4d601fdd0a69e6287290ab653950cb6a"
+    },
+    {
+      "bytes": 3262,
+      "file": "pkg/cmd/repo_index.go",
+      "sha256": "be64ddc9cd742ede51fbe7d7a82a13e8acc450d45b126742d0c3eaa6b433b1c5"
+    },
+    {
+      "bytes": 4136,
+      "file": "pkg/cmd/repo_list.go",
+      "sha256": "565807f41fdeec73c42fc31858bb2ddafbc4de0cfa4c66be3011dc8831bcef9d"
+    },
+    {
+      "bytes": 2492,
+      "file": "pkg/cmd/repo_remove.go",
+      "sha256": "15627293061b1c3a50a3b1d440c3fc3a870d9be691e7a08ffe14482043ca567f"
+    },
+    {
+      "bytes": 4878,
+      "file": "pkg/cmd/repo_update.go",
+      "sha256": "1c7d185b7e1cb442ebfbb2a0b38bed475ef0a5ae710a067bce8f46f0249181ea"
+    },
+    {
+      "bytes": 4237,
+      "file": "pkg/cmd/rollback.go",
+      "sha256": "d7e44826e57d3da7c5e2da8f9f740da68fc2b691576f96a8ba3a826834224dd9"
+    },
+    {
+      "bytes": 21082,
+      "file": "pkg/cmd/root.go",
+      "sha256": "ca00787fe72956c2867c322aac3ef8739381c2485b636df684a0770c9c400400"
+    },
+    {
+      "bytes": 1125,
+      "file": "pkg/cmd/search.go",
+      "sha256": "2ce0efc4f86e327145a9863617452ee291567e8c8c94583e637f00d1c878bfe0"
+    },
+    {
+      "bytes": 6555,
+      "file": "pkg/cmd/search_hub.go",
+      "sha256": "3e72532525e387ca3f0f5932d6c882e17aebbc39aea2c9174e87b89a54cabfc2"
+    },
+    {
+      "bytes": 12513,
+      "file": "pkg/cmd/search_repo.go",
+      "sha256": "e57a8ccf0c03373c4b7ee4fe5f97bea38e548719baffa5be9fec154877741ca3"
+    },
+    {
+      "bytes": 6742,
+      "file": "pkg/cmd/show.go",
+      "sha256": "f45c3938aca87ce81ac926354c1b4f6c43864f612a8fcfb2b28a7215be8027c5"
+    },
+    {
+      "bytes": 1138,
+      "file": "pkg/cmd/source_date_epoch.go",
+      "sha256": "f001acb27acc185725bc85b27bc3842fc63aeb745bb4e48ae426a3a0559acf7d"
+    },
+    {
+      "bytes": 7346,
+      "file": "pkg/cmd/status.go",
+      "sha256": "416e66b0d0e9bd0972bdcbded8b74abe3265a88b33ce0f3955a0822bf4fd112e"
+    },
+    {
+      "bytes": 9430,
+      "file": "pkg/cmd/template.go",
+      "sha256": "412398eebaaecaf3853886ad1394f834fdb4630e871e74b0e6163357b10ed7ff"
+    },
+    {
+      "bytes": 3919,
+      "file": "pkg/cmd/uninstall.go",
+      "sha256": "2c3c52f253ea3fe97a69c99c33c332809165e9b235c29c2b591337ff7d1187f9"
+    },
+    {
+      "bytes": 15346,
+      "file": "pkg/cmd/upgrade.go",
+      "sha256": "7e4208e380fe138f4339279e8c2b5ba222efa3c48833d05aa68fa5db3668b3a5"
+    },
+    {
+      "bytes": 2001,
+      "file": "pkg/cmd/verify.go",
+      "sha256": "c00c808b0514c84d8104a08a642c17de2ac32ebdba52b0919b613db20c6f6961"
+    },
+    {
+      "bytes": 2846,
+      "file": "pkg/cmd/version.go",
+      "sha256": "de99aeb70c198289bd758ffddece10bb84c9da4c38bdb147b5fdcdb1eb0e2279"
+    },
+    {
+      "bytes": 6210,
+      "file": "pkg/cmd/search/search.go",
+      "sha256": "f68d70fcb9ed74eb7eb3e72da90c8f3cad15602932cb01cd2b611451caf13d32"
+    },
+    {
+      "bytes": 2054,
+      "file": "pkg/cmd/require/args.go",
+      "sha256": "8620b34076937c426aa4ae4e584933bedcc978676f0ad08bd8aaf9a06d5b51bf"
+    }
+  ]
+}
