@@ -279,6 +279,7 @@ def extract_argparse(tree, function, command):
                 if kw is not None and "prefix_chars" in kw and literal(kw["prefix_chars"])!="-":
                     help_flag=False
                 scope=new_scope((command,),call.lineno,help_flag=help_flag,abbrev=abbrev)
+                if hasattr(call,"_docflags_source"):scope["source"]=call._docflags_source
                 if call.args or kw is None or set(kw)-{"prog","usage","description","epilog","formatter_class","add_help","allow_abbrev","exit_on_error"}:
                     scope["issues"].add("unsupported-parser-settings")
                 scopes.append(scope);root_scope=scope;variables[dest]=("parser",scope)
@@ -291,7 +292,10 @@ def extract_argparse(tree, function, command):
                     if kw is None:
                         scope["issues"].add("dynamic-parser-registration");continue
                     if method=="add_argument" and kind in {"parser","group"} and dest is None:
-                        argparse_option(scope,call,aliases);continue
+                        previous=set(scope["options"]);argparse_option(scope,call,aliases)
+                        if hasattr(call,"_docflags_source"):
+                            for option in set(scope["options"])-previous:scope["options"][option]["source"]=call._docflags_source
+                        continue
                     if method in {"add_argument_group","add_mutually_exclusive_group"} and kind=="parser" and dest and dest not in variables:
                         accepted={"title","description"} if method=="add_argument_group" else {"required"}
                         if set(kw)-accepted or (method=="add_mutually_exclusive_group" and call.args):
@@ -319,6 +323,7 @@ def extract_argparse(tree, function, command):
                         if any(set([val,*alias])&set([child["prefix"][-1],*child["aliases"]]) for child in scope["children"]):
                             scope["issues"].add("duplicate-subcommand");continue
                         child=new_scope(scope["prefix"]+(val,),call.lineno,scope,alias,help_flag,abbrev)
+                        if hasattr(call,"_docflags_source"):child["source"]=call._docflags_source
                         scope["children"].append(child);scopes.append(child);variables[dest]=("parser",child);continue
                     if method=="parse_args" and kind=="parser" and scope is root_scope:
                         if len(call.args)>1 or kw or (call.args and not (isinstance(call.args[0],ast.Name) or literal(call.args[0]) is None)):
@@ -828,7 +833,7 @@ def display_scope(scope):
     return {"command":" ".join(scope["prefix"]),"aliases":list(scope["aliases"]),"line":scope["line"],
             "allow_abbrev":scope["allow_abbrev"],"is_parent":bool(scope["children"]),
             "options":[scope["options"][k] for k in sorted(scope["options"])],
-            "issues":sorted(scope["issues"])}
+            "issues":sorted(scope["issues"])}|({"source":scope["source"]} if "source" in scope else {})
 
 
 def analyze(root):
@@ -838,6 +843,16 @@ def analyze(root):
     if not root.is_dir():raise ValueError("root must be a directory")
     targets,sources,manifest_issues=entrypoints(root)
     reports=[];catalog={};modules={};total_bytes=0;total_options=0;total_scopes=0
+    def load_module(name):
+        nonlocal total_bytes
+        if name not in modules:
+            if len(modules)>=MAX_ENTRIES:raise ValueError("combined module limit")
+            tree,source=locate(root,name)
+            if total_bytes+source["bytes"]>MAX_TOTAL_SOURCE_BYTES:
+                manifest_issues.append("source-discovery-limit")
+                raise ValueError("combined source limit")
+            total_bytes+=source["bytes"];modules[name]=(tree,source)
+        return modules[name]
     for command,choices in sorted(targets.items()):
         row={"entrypoint":command,"framework":None,"status":"unresolved","source":None,"issues":[],"scopes":[]}
         if len(choices)!=1 or None in choices:
@@ -845,13 +860,7 @@ def analyze(root):
         target=TARGET.fullmatch(next(iter(choices)))
         try:
             module=target[1]
-            if module not in modules:
-                tree,source=locate(root,module)
-                if total_bytes+source["bytes"]>MAX_TOTAL_SOURCE_BYTES:
-                    manifest_issues.append("source-discovery-limit")
-                    raise ValueError("combined source limit")
-                total_bytes+=source["bytes"];modules[module]=(tree,source)
-            tree,source=modules[module];row["source"]=source
+            tree,source=load_module(module);row["source"]=source
             typer_result=extract_typer(tree,target[2],command)
             if typer_result is not None:
                 scopes,issues,eligible=typer_result;row["framework"]="typer"
@@ -859,7 +868,12 @@ def analyze(root):
                 matches=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==target[2]]
                 if len(matches)!=1:raise ValueError("missing or ambiguous entry function")
                 function=matches[0]
-                scopes,issues,eligible=extract_argparse(tree,function,command)
+                from docflags_argparse_factory import extract_factory
+                factory_result=extract_factory(root,module,tree,source,function,command,load_module)
+                if factory_result is not None:
+                    scopes,issues,eligible,dependencies=factory_result
+                    row["source_dependencies"]=dependencies;row["construction"]="local-factory-graph"
+                else:scopes,issues,eligible=extract_argparse(tree,function,command)
                 if scopes:
                     row["framework"]="argparse"
                 else:
@@ -889,7 +903,8 @@ def analyze(root):
                     entry[" ".join(key)]={"allow_abbrev":scope["allow_abbrev"],
                         "is_parent":bool(scope["children"]),
                         "options":{x["flag"]:[x["canonical"],x["takes_value"]] for x in sorted(scope["options"].values(),key=lambda x:x["flag"])},
-                        "source":source}
+                        "source":scope.get("source",source)}
+                    if "source_dependencies" in row:entry[" ".join(key)]["source_dependencies"]=row["source_dependencies"]
                     for child in scope["children"]:
                         for part in [child["prefix"][-1],*child["aliases"]]:
                             todo.append((child,key+(part,)))

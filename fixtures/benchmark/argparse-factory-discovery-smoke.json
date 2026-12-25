@@ -1,0 +1,492 @@
+{
+  "baseline_summary": {
+    "entrypoints": 1,
+    "exportable_prefixes": 0,
+    "option_spellings": 0,
+    "scopes": 0
+  },
+  "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+  "definition": "Pinned source parsed as text only. Source factory evidence not runtime validation; no upstream import or execution.",
+  "entrypoints": [
+    {
+      "construction": "local-factory-graph",
+      "entrypoint": "pip-audit",
+      "framework": "argparse",
+      "issues": [
+        "active-function-definition",
+        "factory-dynamic-argument-setting",
+        "factory-parser-used-after-parse",
+        "unsupported-function-annotation",
+        "unverified-factory-import",
+        "unverified-module-setup"
+      ],
+      "scopes": [
+        {
+          "aliases": [],
+          "allow_abbrev": true,
+          "command": "pip-audit",
+          "is_parent": false,
+          "issues": [
+            "custom-option-type",
+            "unsupported-option-arity"
+          ],
+          "line": 196,
+          "options": [
+            {
+              "canonical": "--aliases",
+              "flag": "--aliases",
+              "kind": "argparse",
+              "line": 283,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": null
+            },
+            {
+              "canonical": "--cache-dir",
+              "flag": "--cache-dir",
+              "kind": "argparse",
+              "line": 294,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--desc",
+              "flag": "--desc",
+              "kind": "argparse",
+              "line": 272,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": null
+            },
+            {
+              "canonical": "--disable-pip",
+              "flag": "--disable-pip",
+              "kind": "argparse",
+              "line": 387,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--dry-run",
+              "flag": "--dry-run",
+              "kind": "argparse",
+              "line": 259,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--extra-index-url",
+              "flag": "--extra-index-url",
+              "kind": "argparse",
+              "line": 346,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--fix",
+              "flag": "--fix",
+              "kind": "argparse",
+              "line": 329,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--format",
+              "flag": "--format",
+              "kind": "argparse",
+              "line": 230,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--help",
+              "flag": "--help",
+              "kind": "argparse-default-help",
+              "line": 196,
+              "takes_value": false
+            },
+            {
+              "canonical": "--ignore-vuln",
+              "flag": "--ignore-vuln",
+              "kind": "argparse",
+              "line": 375,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--index-url",
+              "flag": "--index-url",
+              "kind": "argparse",
+              "line": 340,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--local",
+              "flag": "--local",
+              "kind": "argparse",
+              "line": 203,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--locked",
+              "flag": "--locked",
+              "kind": "argparse",
+              "line": 224,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--no-deps",
+              "flag": "--no-deps",
+              "kind": "argparse",
+              "line": 361,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--osv-url",
+              "flag": "--osv-url",
+              "kind": "argparse",
+              "line": 251,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--output",
+              "flag": "--output",
+              "kind": "argparse",
+              "line": 367,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--path",
+              "flag": "--path",
+              "kind": "argparse",
+              "line": 312,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--progress-spinner",
+              "flag": "--progress-spinner",
+              "kind": "argparse",
+              "line": 299,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--require-hashes",
+              "flag": "--require-hashes",
+              "kind": "argparse",
+              "line": 334,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--requirement",
+              "flag": "--requirement",
+              "kind": "argparse",
+              "line": 209,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--skip-editable",
+              "flag": "--skip-editable",
+              "kind": "argparse",
+              "line": 356,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--strict",
+              "flag": "--strict",
+              "kind": "argparse",
+              "line": 266,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--timeout",
+              "flag": "--timeout",
+              "kind": "argparse",
+              "line": 306,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--verbose",
+              "flag": "--verbose",
+              "kind": "argparse",
+              "line": 322,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--version",
+              "flag": "--version",
+              "kind": "argparse",
+              "line": 202,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--vulnerability-service",
+              "flag": "--vulnerability-service",
+              "kind": "argparse",
+              "line": 239,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--strict",
+              "flag": "-S",
+              "kind": "argparse",
+              "line": 266,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--version",
+              "flag": "-V",
+              "kind": "argparse",
+              "line": 202,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--dry-run",
+              "flag": "-d",
+              "kind": "argparse",
+              "line": 259,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--format",
+              "flag": "-f",
+              "kind": "argparse",
+              "line": 230,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--help",
+              "flag": "-h",
+              "kind": "argparse-default-help",
+              "line": 196,
+              "takes_value": false
+            },
+            {
+              "canonical": "--local",
+              "flag": "-l",
+              "kind": "argparse",
+              "line": 203,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            },
+            {
+              "canonical": "--output",
+              "flag": "-o",
+              "kind": "argparse",
+              "line": 367,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--requirement",
+              "flag": "-r",
+              "kind": "argparse",
+              "line": 209,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--vulnerability-service",
+              "flag": "-s",
+              "kind": "argparse",
+              "line": 239,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": true
+            },
+            {
+              "canonical": "--verbose",
+              "flag": "-v",
+              "kind": "argparse",
+              "line": 322,
+              "source": {
+                "bytes": 23006,
+                "file": "pip_audit/_cli.py",
+                "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+              },
+              "takes_value": false
+            }
+          ],
+          "source": {
+            "bytes": 23006,
+            "file": "pip_audit/_cli.py",
+            "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+          }
+        }
+      ],
+      "source": {
+        "bytes": 23006,
+        "file": "pip_audit/_cli.py",
+        "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+      },
+      "source_dependencies": [
+        {
+          "bytes": 54,
+          "file": "pip_audit/__init__.py",
+          "sha256": "b6453851ab1d98e1e16b06189604be0708da89157014dad85d141fec3f997d49"
+        },
+        {
+          "bytes": 23006,
+          "file": "pip_audit/_cli.py",
+          "sha256": "c8fa3bf321d7e34c4e048b912a7f5b49a6ebd0742f7d7a3c72a60495222038b8"
+        }
+      ],
+      "status": "partial-evidence"
+    }
+  ],
+  "factory_summary": {
+    "entrypoints": 1,
+    "exportable_prefixes": 0,
+    "option_spellings": 36,
+    "scopes": 1
+  },
+  "repository": "https://github.com/pypa/pip-audit"
+}
