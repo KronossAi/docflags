@@ -1334,6 +1334,10 @@ from docflags_git_presets import GIT_PRESETS, GIT_ROOT_OPTIONS
 
 PRESETS.update(GIT_PRESETS)
 
+from docflags_git_expanded_presets import GIT_EXPANDED, GIT_EXPANDED_ROUTES, GIT_EXPANDED_DROPS
+for section, values in GIT_EXPANDED.items():
+    PRESETS['git-2.56.1'][section].update(values)
+
 from docflags_aws_presets import AWS_PRESETS, AWS_GLOBALS
 
 PRESETS.update(AWS_PRESETS)
@@ -1437,6 +1441,8 @@ def _routing(name, result):
                           "--workspace-root", "--yes", "--fail-if-no-match", "--recursive",
                           "-C", "-F", "-w", "-y", "-r"}
             positions = {1: candidates}
+        elif name == "git-2.56.1":
+            positions = GIT_EXPANDED_ROUTES.get(" ".join(key), {})
         elif name in BUILDX_PRESETS:
             positions = BUILDX_ROUTES.get(" ".join(key), {})
         elif name == "compose-2.39.4":
@@ -1491,6 +1497,12 @@ def load_preset(name):
     drops={key:{(2 if key[0] == "docker" else 1):COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})
     if name in GIT_PRESETS:
         drops = {key: {1: GIT_ROOT_OPTIONS.copy()} for key in result}
+        for key in result:
+            if key[:2] == ("git", "remote") and len(key) > 2:
+                # Git's remote -v/--verbose is prefix-local before a subcommand.
+                drops[key][2] = GIT_EXPANDED_DROPS['git remote get-url'][2].copy()
+            for pos, flags in GIT_EXPANDED_DROPS.get(" ".join(key), {}).items():
+                drops[key][pos] = flags.copy()
     if name in ANSIBLE_PRESETS:
         drops = {key: {pos: flags.copy() for pos, flags in positions.items()}
                  for key, positions in ANSIBLE_DROP_ROUTES.items()}

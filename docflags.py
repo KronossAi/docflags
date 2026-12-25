@@ -48,6 +48,8 @@ PAYLOAD_BOUNDARIES = {
     ("yarn","run"), ("yarn","dlx"), ("yarn","init"), ("yarn","create"),
     ("yarn","workspaces","foreach"), ("yarn","config"),
 }
+from docflags_git_expanded_presets import GIT_EXPANDED_PAYLOAD
+PAYLOAD_BOUNDARIES.update(tuple(name.split()) for name in GIT_EXPANDED_PAYLOAD)
 
 
 def parse_help(text, help_format="auto"):

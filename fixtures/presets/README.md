@@ -67,7 +67,7 @@ Docker CLI 27.5.1 supplements its original generated-reference capture with [tag
 
 | Preset | Exact command prefixes | Evidence |
 | --- | ---: | --- |
-| Git 2.56.1 | 39 | [Help-all capture and tagged source documentation](git-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
+| Git 2.56.1 | 152 | [Original help-all capture](git-provenance.json) and [expanded inventory](git-expanded-provenance.json), upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. |
 | AWS CLI v1 1.46.3 | 1,807 | [Registered argparse actions](aws-provenance.json), official SHA-verified PyPI wheel, 13 API services and nine high-level `aws s3` commands. |
 | ansible-core 2.21.7 | 34 | [Registered argparse actions](ansible-provenance.json), official SHA-verified PyPI wheel, nine CLI executables including explicit Galaxy/Config/Vault subcommands. |
 | pnpm 11.25.0 | 43 | [Registered nopt options and aliases](pnpm-provenance.json), official SHA-verified npm tarball. |
@@ -206,3 +206,30 @@ parser. Explicit Buildx root persistent flags route through advertised nested
 commands; Docker root-local flags require selecting both versioned catalogs.
 Experimental-only command registrations, hidden install/uninstall and external
 plugins are excluded.
+
+### Git 2.56.1 expanded parse-options inventory
+
+[Expanded provenance](git-expanded-provenance.json) records 113 additional
+explicit command prefixes and 1,606 per-entry spellings. Together with the
+unchanged original 39 prefixes, Git has 152 entries and 3,178 spellings.
+`tools/capture_git_expanded_catalog.py` checks the same previously recorded
+Git binary SHA-256 `97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755`
+and upstream commit `03b41523c576f26ad34085378717a0c1b287470f`. It cross-checks
+registered builtins and subcommands against source and the actual `git help -a`
+inventory, captures only `--help-all` in a temporary empty repository, and
+records each typed, optional and negatable declaration. Sparse-checkout help
+uses temporary `-c` overrides to reach help without performing a checkout.
+`git config` explicit subcommands, worktree, sparse-checkout, notes, reflog,
+maintenance, refs, commit-graph, multi-pack-index, bundle and stash subsets
+are included alongside standard plumbing commands. The source-attested
+parent-local notes `--ref` and remote `--verbose` scopes are routed separately
+from leaf options, as are shared commit-graph/multi-pack-index options.
+For bundle commands, `ls-remote` and `merge-tree`, the first positional
+ends the local parser; subsequent arguments are not claimed checked.
+
+`git log`, `show`, `diff`, `reflog show`, `stash list/show`, `backfill` and
+other secondary revision/diff dispatchers require additional parser evidence.
+`update-index` uses a custom multi-token `--cacheinfo` callback, and bisect
+uses custom parsers; they remain excluded. Legacy config syntax, arbitrary
+command forwarding, unregistered aliases, and runtime validity of values
+are not inferred. No documented example or command handler is executed.
