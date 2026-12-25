@@ -1231,6 +1231,16 @@ for _preset, _extension in _EXTENDED_PRESETS.items():
         _target[_field].update(_extension[_field])
 
 
+from docflags_gh_presets import GH_EXPANDED_COMMANDS, GH_EXPANDED_ROUTES
+
+_gh = PRESETS['gh-2.108.0']
+for command, options in GH_EXPANDED_COMMANDS.items():
+    _gh['commands'][command] = options
+    _gh['sources'][command] = (
+        'https://github.com/cli/cli/releases/tag/v2.108.0',
+        'https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt',
+    )
+
 from docflags_legacy_presets import LEGACY_PRESETS, LEGACY_GLOBALS
 
 PRESETS.update(LEGACY_PRESETS)
@@ -1384,6 +1394,8 @@ def _routing(name, result):
         elif name == "uv-0.13.15" and key[0] == "uv":
             candidates = _names(UV_GLOBALS)|set(UV_SOURCE_GLOBALS)
             positions = {i: candidates for i in range(1, len(key))}
+        elif name == "gh-2.108.0" and " ".join(key) in GH_EXPANDED_COMMANDS:
+            positions = GH_EXPANDED_ROUTES.get(" ".join(key), {})
         elif name == "gh-2.108.0" and len(key) > 2 and key[1] in {
                 "pr", "issue", "release", "run", "workflow", "ruleset"}:
             # gh only exposes --repo on these parent groups, not at root.

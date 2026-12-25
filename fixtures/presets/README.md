@@ -102,3 +102,25 @@ Regenerate with the matching `tools/capture_*_catalog.py` scripts (archive extra
 ### Native pnpm 12.30.1
 
 The separate [105-prefix pnpm 12.30.1 catalog](pnpm12-provenance.json) is derived from the exact SHA-verified Linux native binary's built-in help plus the 51 registered bare setting flags and universal silent shorthands in the pinned Rust source. Direct parser-before-help probes establish strict incomplete-option rejection, boolean-only bare negations, install-to-add routing and selected inherited options. Commands whose option grammar is forwarded, script-overridden or version-switched are excluded; documented run/exec/dlx/create/install-test payloads remain opaque. Dotted `--config.*` settings stop invocation checking conservatively. The `install` scope uses the attested install/add union without validating mode-specific combinations. Select pnpm 11 or pnpm 12, never both. See the [same-document comparison](pnpm12-docs-smoke.json); the earlier public benchmark intentionally retains its original pnpm 11 selection for reproducibility.
+
+### GitHub CLI 2.108.0 documented leaf expansion
+
+`gh help reference` from the exact SHA-256 verified official Linux amd64
+release lists 207 canonical leaf commands and 35 parent prefixes (excluding the
+built-in `gh co` alias). Capture `gh help <literal path>` only, in an isolated
+empty home, with no credentials, plugin invocation, or execution of examples.
+The 40 previously catalogued leaves and their source-attested hidden options
+remain unchanged; 165 new leaves add 1,330 option spellings. `gh copilot` and
+`gh extension exec` deliberately remain outside validation because they forward
+arguments to separate tools. Parent-only scopes and command aliases are not
+counted as covered leaves. Routes use `--repo` only when explicitly shown as
+inherited on the exact child and present on the corresponding parent.
+
+Reproduce with `python tools/capture_gh_catalog.py /path/to/verified/gh`. The
+script checks the fixed binary SHA-256, version, inventory, each usage line,
+and agreement between independent strict declaration parsing and DocFlags'
+Cobra parser. The [evidence](gh-expanded-provenance.json) retains declaration
+rows, exact help hashes, and per-leaf routing. The old 40 entries were compared
+with the same release help: only the six prior source-attested hidden spellings
+(`gh repo create` and `gh repo list`) are additional. No runtime validity or
+option-value validation is implied.

@@ -1,0 +1,2692 @@
+{
+  "archive_sha256": "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e",
+  "binary_sha256": "2b97bfda7384af0f6015b4dbe90e5179e85d875e0f074d83b29a38c62ac11bba",
+  "canonical_leaves": [
+    "gh agent-task create",
+    "gh agent-task list",
+    "gh agent-task view",
+    "gh alias delete",
+    "gh alias import",
+    "gh alias list",
+    "gh alias set",
+    "gh api",
+    "gh attestation download",
+    "gh attestation trusted-root",
+    "gh attestation verify",
+    "gh auth login",
+    "gh auth logout",
+    "gh auth refresh",
+    "gh auth setup-git",
+    "gh auth status",
+    "gh auth switch",
+    "gh auth token",
+    "gh browse",
+    "gh cache delete",
+    "gh cache list",
+    "gh codespace code",
+    "gh codespace cp",
+    "gh codespace create",
+    "gh codespace delete",
+    "gh codespace edit",
+    "gh codespace jupyter",
+    "gh codespace list",
+    "gh codespace logs",
+    "gh codespace ports forward",
+    "gh codespace ports visibility",
+    "gh codespace rebuild",
+    "gh codespace ssh",
+    "gh codespace stop",
+    "gh codespace view",
+    "gh completion",
+    "gh config clear-cache",
+    "gh config get",
+    "gh config list",
+    "gh config set",
+    "gh copilot",
+    "gh discussion comment",
+    "gh discussion create",
+    "gh discussion edit",
+    "gh discussion list",
+    "gh discussion view",
+    "gh event listen",
+    "gh event subscription create",
+    "gh event subscription delete",
+    "gh event subscription list",
+    "gh event subscription view",
+    "gh extension browse",
+    "gh extension create",
+    "gh extension exec",
+    "gh extension install",
+    "gh extension list",
+    "gh extension remove",
+    "gh extension search",
+    "gh extension upgrade",
+    "gh gist clone",
+    "gh gist create",
+    "gh gist delete",
+    "gh gist edit",
+    "gh gist list",
+    "gh gist rename",
+    "gh gist view",
+    "gh gpg-key add",
+    "gh gpg-key delete",
+    "gh gpg-key list",
+    "gh issue artifact create",
+    "gh issue artifact delete",
+    "gh issue artifact download",
+    "gh issue artifact edit",
+    "gh issue artifact list",
+    "gh issue artifact view",
+    "gh issue close",
+    "gh issue comment",
+    "gh issue create",
+    "gh issue delete",
+    "gh issue develop",
+    "gh issue edit",
+    "gh issue list",
+    "gh issue lock",
+    "gh issue pin",
+    "gh issue reopen",
+    "gh issue status",
+    "gh issue transfer",
+    "gh issue unlock",
+    "gh issue unpin",
+    "gh issue view",
+    "gh label clone",
+    "gh label create",
+    "gh label delete",
+    "gh label edit",
+    "gh label list",
+    "gh licenses",
+    "gh org list",
+    "gh pr checkout",
+    "gh pr checks",
+    "gh pr close",
+    "gh pr comment",
+    "gh pr create",
+    "gh pr diff",
+    "gh pr edit",
+    "gh pr list",
+    "gh pr lock",
+    "gh pr merge",
+    "gh pr ready",
+    "gh pr reopen",
+    "gh pr revert",
+    "gh pr review",
+    "gh pr status",
+    "gh pr unlock",
+    "gh pr update-branch",
+    "gh pr view",
+    "gh preview prompter",
+    "gh project close",
+    "gh project copy",
+    "gh project create",
+    "gh project delete",
+    "gh project edit",
+    "gh project field-create",
+    "gh project field-delete",
+    "gh project field-list",
+    "gh project item-add",
+    "gh project item-archive",
+    "gh project item-create",
+    "gh project item-delete",
+    "gh project item-edit",
+    "gh project item-list",
+    "gh project link",
+    "gh project list",
+    "gh project mark-template",
+    "gh project unlink",
+    "gh project view",
+    "gh release create",
+    "gh release delete",
+    "gh release delete-asset",
+    "gh release download",
+    "gh release edit",
+    "gh release list",
+    "gh release upload",
+    "gh release verify",
+    "gh release verify-asset",
+    "gh release view",
+    "gh repo archive",
+    "gh repo autolink create",
+    "gh repo autolink delete",
+    "gh repo autolink list",
+    "gh repo autolink view",
+    "gh repo clone",
+    "gh repo create",
+    "gh repo delete",
+    "gh repo deploy-key add",
+    "gh repo deploy-key delete",
+    "gh repo deploy-key list",
+    "gh repo edit",
+    "gh repo fork",
+    "gh repo gitignore list",
+    "gh repo gitignore view",
+    "gh repo license list",
+    "gh repo license view",
+    "gh repo list",
+    "gh repo read-dir",
+    "gh repo read-file",
+    "gh repo rename",
+    "gh repo set-default",
+    "gh repo sync",
+    "gh repo unarchive",
+    "gh repo view",
+    "gh ruleset check",
+    "gh ruleset list",
+    "gh ruleset view",
+    "gh run cancel",
+    "gh run delete",
+    "gh run download",
+    "gh run list",
+    "gh run rerun",
+    "gh run view",
+    "gh run watch",
+    "gh search code",
+    "gh search commits",
+    "gh search issues",
+    "gh search prs",
+    "gh search repos",
+    "gh secret delete",
+    "gh secret list",
+    "gh secret set",
+    "gh skill install",
+    "gh skill list",
+    "gh skill preview",
+    "gh skill publish",
+    "gh skill search",
+    "gh skill update",
+    "gh ssh-key add",
+    "gh ssh-key delete",
+    "gh ssh-key list",
+    "gh status",
+    "gh variable delete",
+    "gh variable get",
+    "gh variable list",
+    "gh variable set",
+    "gh workflow disable",
+    "gh workflow enable",
+    "gh workflow list",
+    "gh workflow run",
+    "gh workflow view"
+  ],
+  "excluded": {
+    "gh copilot": "delegates flags to external Copilot CLI",
+    "gh extension exec": "delegates arbitrary arguments to extensions"
+  },
+  "group_prefixes": [
+    "gh agent-task",
+    "gh alias",
+    "gh attestation",
+    "gh auth",
+    "gh cache",
+    "gh codespace",
+    "gh codespace ports",
+    "gh config",
+    "gh discussion",
+    "gh event",
+    "gh event subscription",
+    "gh extension",
+    "gh gist",
+    "gh gpg-key",
+    "gh issue",
+    "gh issue artifact",
+    "gh label",
+    "gh org",
+    "gh pr",
+    "gh preview",
+    "gh project",
+    "gh release",
+    "gh repo",
+    "gh repo autolink",
+    "gh repo deploy-key",
+    "gh repo gitignore",
+    "gh repo license",
+    "gh ruleset",
+    "gh run",
+    "gh search",
+    "gh secret",
+    "gh skill",
+    "gh ssh-key",
+    "gh variable",
+    "gh workflow"
+  ],
+  "new_commands": {
+    "gh agent-task create": {
+      "declarations": [
+        "-b, --base string",
+        "-a, --custom-agent string",
+        "--follow[=true|false]",
+        "-F, --from-file file",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "77d59d5262a34b6525fbc07e032eb4d8f168ad99239a0e4d1a811791ba55c07a",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh agent-task list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "367b9e23dc19149a300f084e126ec88dafb496dfb0a1c4a721309dcae9eab1b5",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh agent-task view": {
+      "declarations": [
+        "--follow[=true|false]",
+        "-q, --jq expression",
+        "--json fields",
+        "--log[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "ee5a67ba64846f69793027ebae7b01044141fb48e8dd6228e04e3db63145b382",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh alias delete": {
+      "declarations": [
+        "--all[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "2add5848014b6622fd68414ce865a281c7e95bf204be7f404b178834e7ee45d7",
+      "option_spellings": 2,
+      "routes": {}
+    },
+    "gh alias import": {
+      "declarations": [
+        "--clobber[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "2a90b28dfe8105b37465c2c9c0bccfc9800840f8ee5673edb841967dfbb1096b",
+      "option_spellings": 2,
+      "routes": {}
+    },
+    "gh alias list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c1502e1efb24a7a7d22b71c4ee92508a014983a01b1d831a7ce704b4e8288ac8",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh alias set": {
+      "declarations": [
+        "--clobber[=true|false]",
+        "-s, --shell[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "3d8ff426660dc836139232f05b50e779c50026f2ba9f91f9c54fd8f262f637dc",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh api": {
+      "declarations": [
+        "--allow-escape-sequences[=true|false]",
+        "--cache duration",
+        "-F, --field key=value",
+        "-H, --header key:value",
+        "--hostname string",
+        "-i, --include[=true|false]",
+        "--input file",
+        "-q, --jq string",
+        "-X, --method string",
+        "--paginate[=true|false]",
+        "-p, --preview strings",
+        "-f, --raw-field key=value",
+        "--silent[=true|false]",
+        "--slurp[=true|false]",
+        "-t, --template string",
+        "--verbose[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c83590cd89e841bafb6ad6d864cc8c88b7c26c1c687180a8f707180f1a5923f5",
+      "option_spellings": 25,
+      "routes": {}
+    },
+    "gh attestation download": {
+      "declarations": [
+        "-d, --digest-alg string",
+        "--hostname string",
+        "-L, --limit int",
+        "-o, --owner string",
+        "--predicate-type string",
+        "-R, --repo string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0a1436a4308d3e6060c1580690b4289dd273a0d1362a05f31df236af070be253",
+      "option_spellings": 11,
+      "routes": {}
+    },
+    "gh attestation trusted-root": {
+      "declarations": [
+        "--hostname string",
+        "--tuf-root string",
+        "--tuf-url string",
+        "--verify-only[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "b349b0d17550015e855b845a1ab1c1bb15288cbd1a1c995228cf1856e142f070",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh attestation verify": {
+      "declarations": [
+        "-b, --bundle string",
+        "--bundle-from-oci[=true|false]",
+        "--cert-identity string",
+        "-i, --cert-identity-regex string",
+        "--cert-oidc-issuer string",
+        "--custom-trusted-root string",
+        "--deny-self-hosted-runners[=true|false]",
+        "-d, --digest-alg string",
+        "--format string",
+        "--hostname string",
+        "-q, --jq expression",
+        "-L, --limit int",
+        "--no-public-good[=true|false]",
+        "-o, --owner string",
+        "--predicate-type string",
+        "-R, --repo string",
+        "--signer-digest string",
+        "--signer-repo string",
+        "--signer-workflow string",
+        "--source-digest string",
+        "--source-ref string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "303b33abf9b8a1e867235307d53211d37340ad8b6179913b6dcc6683176718cf",
+      "option_spellings": 31,
+      "routes": {}
+    },
+    "gh auth login": {
+      "declarations": [
+        "-c, --clipboard[=true|false]",
+        "-p, --git-protocol string",
+        "-h, --hostname string",
+        "--insecure-storage[=true|false]",
+        "--no-expiring[=true|false]",
+        "-s, --scopes strings",
+        "--skip-ssh-key[=true|false]",
+        "-w, --web[=true|false]",
+        "--with-token[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "60e431d55b9c5db3d33598b893cf50a3837f607f22c2dcd443267e9c58771b81",
+      "option_spellings": 15,
+      "routes": {}
+    },
+    "gh auth logout": {
+      "declarations": [
+        "-h, --hostname string",
+        "--no-revoke[=true|false]",
+        "-u, --user string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "cd830560a372ff807738b14f95eaddde547c222e27fd3b9a5ca0a7948552191f",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh auth refresh": {
+      "declarations": [
+        "-c, --clipboard[=true|false]",
+        "--expiring[=true|false]",
+        "-h, --hostname string",
+        "--insecure-storage[=true|false]",
+        "-r, --remove-scopes strings",
+        "--reset-scopes[=true|false]",
+        "-s, --scopes strings",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "daa48ac09761801cc4a88a0a1460e3eebccc4f1c5beafcb529a9ff2671b4fbb9",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh auth setup-git": {
+      "declarations": [
+        "-f, --force[=true|false]",
+        "-h, --hostname string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "3b7eb50e7f91620a0577961600662101a77fff4ba7c26f26cd511a14ab19e1f4",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh auth status": {
+      "declarations": [
+        "-a, --active[=true|false]",
+        "-h, --hostname string",
+        "--jq expression",
+        "--json fields",
+        "--no-refresh[=true|false]",
+        "-t, --show-token[=true|false]",
+        "--template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "ea7350bebe6966df4b0a2aa7e0259b4fa24fa1eb67e7e53c7699182638346b2c",
+      "option_spellings": 11,
+      "routes": {}
+    },
+    "gh auth switch": {
+      "declarations": [
+        "-h, --hostname string",
+        "-u, --user string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "259876371dcca62ac7741b243c9576d52e535781bada0d095d496aa2d5386d6f",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh auth token": {
+      "declarations": [
+        "-h, --hostname string",
+        "--no-refresh[=true|false]",
+        "-u, --user string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "7fcf79455e069d2e5faae34a98b4a848b6881cf00ca2e196bc4039f8834ef5fb",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh browse": {
+      "declarations": [
+        "-a, --actions[=true|false]",
+        "--blame[=true|false]",
+        "-b, --branch string",
+        "-c, --commit string[=\"last\"]",
+        "-n, --no-browser[=true|false]",
+        "-p, --projects[=true|false]",
+        "-r, --releases[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-s, --settings[=true|false]",
+        "-w, --wiki[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "a1a21c9bf287e4fad439a0f13edb4fbbe8731d9d36bdbb445cb8b2ec99e33fa5",
+      "option_spellings": 20,
+      "routes": {}
+    },
+    "gh cache delete": {
+      "declarations": [
+        "-a, --all[=true|false]",
+        "-r, --ref string",
+        "--succeed-on-no-caches[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "6adef8e1306ef8ceea15e506ac38a5d0027b4144cf8f34909eb8b96140f25923",
+      "option_spellings": 8,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh cache list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-k, --key string",
+        "-L, --limit int",
+        "-O, --order string",
+        "-r, --ref string",
+        "-S, --sort string",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "2352a19a0fdd4f1ba2b83c5fd699566b8bf395859ef037009d84f71b3bf97cfe",
+      "option_spellings": 18,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh codespace code": {
+      "declarations": [
+        "-c, --codespace string",
+        "--insiders[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c3b9c7cfba2119dafe2cc34075be16afdf64b1a806b98d202e67d232a2fef128",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh codespace cp": {
+      "declarations": [
+        "-c, --codespace string",
+        "-e, --expand[=true|false]",
+        "-p, --profile string",
+        "-r, --recursive[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "8fef8723b752c834851cee11fb3ce7d7303fb394ef73352db6373de96bbd581d",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh codespace create": {
+      "declarations": [
+        "-b, --branch string",
+        "--default-permissions[=true|false]",
+        "--devcontainer-path string",
+        "-d, --display-name string",
+        "--idle-timeout duration",
+        "-l, --location string",
+        "-m, --machine string",
+        "-R, --repo string",
+        "--retention-period duration",
+        "-s, --status[=true|false]",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "63cc0350e16212c011f9f3700368b1ae536602f4627872249f65f82ca6a41be0",
+      "option_spellings": 19,
+      "routes": {}
+    },
+    "gh codespace delete": {
+      "declarations": [
+        "--all[=true|false]",
+        "-c, --codespace string",
+        "--days N",
+        "-f, --force[=true|false]",
+        "-o, --org login",
+        "-R, --repo string",
+        "--repo-owner string",
+        "-u, --user username",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "372f52dfb729280bd2e7cddea5b060379160d221bdf764be85126e6a660ae734",
+      "option_spellings": 14,
+      "routes": {}
+    },
+    "gh codespace edit": {
+      "declarations": [
+        "-c, --codespace string",
+        "-d, --display-name string",
+        "-m, --machine string",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "5c9f96e21c123b885665de01e04134f28e82010ec799795788146260d8ef6348",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh codespace jupyter": {
+      "declarations": [
+        "-c, --codespace string",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "7310fd47f7aebee43059f7f3459c390069a393e1f2ec379dd26830f066458cd8",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh codespace list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "-o, --org login",
+        "-R, --repo string",
+        "-t, --template string",
+        "-u, --user username",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "b77fa8ac158c0924e2f56f82f06740f5f92abe9bad086e378fc1306e6b70bf30",
+      "option_spellings": 16,
+      "routes": {}
+    },
+    "gh codespace logs": {
+      "declarations": [
+        "-c, --codespace string",
+        "-f, --follow[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "9d8096b999a8966794da78527dd586f19ce831dcc46239c0d6c3355bb3925cf6",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh codespace ports forward": {
+      "declarations": [
+        "--all-interfaces[=true|false]",
+        "-c, --codespace string",
+        "--help[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string"
+      ],
+      "help_sha256": "f19ab0b92dce7e5956e940ed0e213e20facd8b5576330dbe051fcd3c73e1b1cf",
+      "option_spellings": 7,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh codespace ports visibility": {
+      "declarations": [
+        "-c, --codespace string",
+        "--help[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string"
+      ],
+      "help_sha256": "c610e1afabaf46a702234e47e147da0e427c548f90008e6761ebce3cbf098201",
+      "option_spellings": 6,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh codespace rebuild": {
+      "declarations": [
+        "-c, --codespace string",
+        "--full[=true|false]",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "87a95ecf81cd5ad835e88ff19c93ef43498234d3b2b69f8977c3a4a1de29af38",
+      "option_spellings": 7,
+      "routes": {}
+    },
+    "gh codespace ssh": {
+      "declarations": [
+        "-c, --codespace string",
+        "--config[=true|false]",
+        "-d, --debug[=true|false]",
+        "--debug-file string",
+        "--profile string",
+        "-R, --repo string",
+        "--repo-owner string",
+        "--server-port int",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "1b903f65a398123c6e241cef39654751097fe40ac1dcb02018515ee5e199c9b2",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh codespace stop": {
+      "declarations": [
+        "-c, --codespace string",
+        "-o, --org login",
+        "-R, --repo string",
+        "--repo-owner string",
+        "-u, --user username",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "b6a2e494bf3fea473ce29febcaadce7467e33bac3452ddae72e5c7f5af4030bd",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh codespace view": {
+      "declarations": [
+        "-c, --codespace string",
+        "-q, --jq expression",
+        "--json fields",
+        "-R, --repo string",
+        "--repo-owner string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0c6f57434c397458d1bde4080a7e897ffd3caaf91b42789463afa062c7a7eb70",
+      "option_spellings": 11,
+      "routes": {}
+    },
+    "gh completion": {
+      "declarations": [
+        "-s, --shell string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "3f0b0f136f5ee493ed6f82e32d9242e95667279f80c124a95546b5c9facf3df9",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh config clear-cache": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "893ef529cd0c32dbe441531d7f88eed549677a57530106339af7ec2a26002a81",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh config get": {
+      "declarations": [
+        "-h, --host string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "168c392c6c4fbccef393ad2b41e3e2e4156c3bcd5f184a8dea48528d90ce9c93",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh config list": {
+      "declarations": [
+        "-h, --host string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "bc9a0c3e771f2d4ae56db85e1b3d9ad875c63f939b17df273a85e9d076310557",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh config set": {
+      "declarations": [
+        "-h, --host string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "b34b0d5d5496a4dbe5ffa92c18a0fbfda2eeabbe12135a4a8a3872e29c992076",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh discussion comment": {
+      "declarations": [
+        "-b, --body string",
+        "-F, --body-file string",
+        "--delete[=true|false]",
+        "--edit[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "--yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "9991aa4ef2281d581e77d8a9e2ad83c012ce3371ed9a7eda359c71d7332dfb90",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh discussion create": {
+      "declarations": [
+        "-b, --body string",
+        "-F, --body-file string",
+        "-c, --category string",
+        "-l, --label strings",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "db2cd5f1d336eac80d98f7a9d71d952a8f4759c19d8fe76556fcdb61968c0e43",
+      "option_spellings": 13,
+      "routes": {}
+    },
+    "gh discussion edit": {
+      "declarations": [
+        "--add-label name",
+        "-b, --body string",
+        "-F, --body-file string",
+        "-c, --category string",
+        "--remove-label name",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "6f366f84f579dc05bca0db58a44f5646b0c9f42e9acce68821ef256fae8b6cf7",
+      "option_spellings": 13,
+      "routes": {}
+    },
+    "gh discussion list": {
+      "declarations": [
+        "--after string",
+        "--answered[=true|false]",
+        "-A, --author string",
+        "-c, --category string",
+        "-q, --jq expression",
+        "--json fields",
+        "-l, --label strings",
+        "-L, --limit int",
+        "--order string",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-S, --search query",
+        "--sort string",
+        "-s, --state string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "68517bc4f385ee58385878facbb82ca2402b44d31b04ef13be903346fd2eea8d",
+      "option_spellings": 26,
+      "routes": {}
+    },
+    "gh discussion view": {
+      "declarations": [
+        "--after string",
+        "-c, --comments[=true|false]",
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "--order string",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f3fc7a90993973852b9a37362e4212439287ddd6d320b47874b806f16546434d",
+      "option_spellings": 16,
+      "routes": {}
+    },
+    "gh event listen": {
+      "declarations": [
+        "--count int",
+        "--event type",
+        "--follow[=true|false]",
+        "-q, --jq expression",
+        "--resource string",
+        "--subscription string",
+        "-t, --template string",
+        "--timeout duration",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "31fdac707d87565abf56de7d4170a11a86eafa608433b11d32979391485605cc",
+      "option_spellings": 11,
+      "routes": {}
+    },
+    "gh event subscription create": {
+      "declarations": [
+        "--event type",
+        "-q, --jq expression",
+        "--json fields",
+        "--resource string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "10be999bec2da7a60be63b19209cbb2c801a4757dc8e4bc38dc94ed602605309",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh event subscription delete": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "828bd8c8cf5a190526750980d5e6691e812bb7fa60116ab7603c058b2b2645c6",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh event subscription list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0f412a2fec2c8ba8031152c7f966e18d12d61ed8b0e8325f709ec59a4e406ec6",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh event subscription view": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "7a581942e8809aff74eb83522cced4f63b91f5136abb48d015a579f3b8965eee",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh extension browse": {
+      "declarations": [
+        "--debug[=true|false]",
+        "-s, --single-column[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c8459442e09d6a443d45dbedff17369b87340c8b753c6c00df652aa56ac833de",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh extension create": {
+      "declarations": [
+        "--hash-algorithm string",
+        "--precompiled string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "27b266298578b1c5d68bc7829afca3a9a10f5706d712574f9ea07439b064a499",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh extension install": {
+      "declarations": [
+        "--force[=true|false]",
+        "--pin string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "42a594808fb9786d2c71a8910ffb9779bd62fc33d8372d9b5339820240c4de37",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh extension list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "cc5fe1c42fd26f45b9cc60605ffed70d578edb620f070939f7479420401b8215",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh extension remove": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f439d12cc27036d358a573e13a0a36b36b0ffb52d95c5fdd1ef4c4ab147b598d",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh extension search": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "--license strings",
+        "-L, --limit int",
+        "--order string",
+        "--owner strings",
+        "--sort string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "b4420232a349a57e1bafd6baa228d770871fc5ebf6b8954970ef7ab102174151",
+      "option_spellings": 14,
+      "routes": {}
+    },
+    "gh extension upgrade": {
+      "declarations": [
+        "--all[=true|false]",
+        "--dry-run[=true|false]",
+        "--force[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f6a612fef647f7650c62cf94d693fcd37afc7d5f9e3f8dc7e3147538f6b000c9",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh gist clone": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "fb8ea0a75bedabda714611e447de4ab43075adf616d353d8d2e29b5ba13b82a2",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh gist create": {
+      "declarations": [
+        "-d, --desc string",
+        "-f, --filename string",
+        "-p, --public[=true|false]",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f41b5c08797d7615dfd70581d718d37da084582fe70cf80cbb25f7b4cce3f5d6",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh gist delete": {
+      "declarations": [
+        "--yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "95bda6e03c9c0d2ef1254a4fb4551771007b0a29c03393ab1db341921bb679fa",
+      "option_spellings": 2,
+      "routes": {}
+    },
+    "gh gist edit": {
+      "declarations": [
+        "-a, --add string",
+        "-d, --desc string",
+        "-f, --filename string",
+        "-r, --remove string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "070269db0d6a44b8b83fad7c22a147a466053a2013707582d2664884044a9ad7",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh gist list": {
+      "declarations": [
+        "--filter expression",
+        "--include-content[=true|false]",
+        "-L, --limit int",
+        "--public[=true|false]",
+        "--secret[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "06e4984ccd10066cac8f159af91805df22dcebdb870f33a3b2f609e58a96ae76",
+      "option_spellings": 7,
+      "routes": {}
+    },
+    "gh gist rename": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "e06512e108572b7fe5039dbae2e7d9d0286cfdb6a1f917d458aa56a195dbe644",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh gist view": {
+      "declarations": [
+        "--allow-escape-sequences[=true|false]",
+        "-f, --filename string",
+        "--files[=true|false]",
+        "-r, --raw[=true|false]",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "943e93bc5482d05f224626ef16e9eeb58fd993541481d68cac2a9b98f6b1f06d",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh gpg-key add": {
+      "declarations": [
+        "-t, --title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0fcad2aed0249150635d037ec5a33ba674ba9db4cb1d3a304a3f387e32e6a4c9",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh gpg-key delete": {
+      "declarations": [
+        "-y, --yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "95f8ebfc2a812ae97b49751afbacaffdad17c9ded1eb4e2701b3f25b5269dae5",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh gpg-key list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "61fb3d229045385968bf938188c332403f2b30fc662b13d7b0a9cbc1be1f9bd6",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh issue artifact create": {
+      "declarations": [
+        "--attach file",
+        "-b, --body string",
+        "-F, --body-file file",
+        "--name string",
+        "--type string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "4b4379a1d89463f15ba945c7cf5a5620f9b1662932f5ce691a679d98d12249ba",
+      "option_spellings": 10,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue artifact delete": {
+      "declarations": [
+        "--yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "f04beaf718442029f1ed46f4e2193943eb5aa65acac5d53cc2e0e30cc443a7bf",
+      "option_spellings": 4,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue artifact download": {
+      "declarations": [
+        "--clobber[=true|false]",
+        "-D, --dir directory",
+        "-O, --output file",
+        "--skip-existing[=true|false]",
+        "--version number",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "96ae4aad6e8f3cb2f04070a057010544bffae42d3fb95fdb8405bda646a08341",
+      "option_spellings": 10,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue artifact edit": {
+      "declarations": [
+        "--attach file",
+        "-b, --body string",
+        "-F, --body-file file",
+        "--name string",
+        "--restore-version number",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "4a6c1fe3b60d7295edd50a9669ed8af61601adc1f52850dffe100f8bb744367f",
+      "option_spellings": 10,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue artifact list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "-t, --template string",
+        "--type string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "dfc31aa8fe96f3f5a74c4497f9a1badca5ed711b07c2a5a66daef5301c366442",
+      "option_spellings": 11,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue artifact view": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--version number",
+        "-w, --web[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "dcfe0d64b71efba02cbe89f4fa0c5818e2ba8d48809a136328d4e21808cc6f58",
+      "option_spellings": 11,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ],
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue delete": {
+      "declarations": [
+        "--yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "fe25e03c4e900a826a301a54f789e1421a7a78ce10f9746b026942d5cb436ec3",
+      "option_spellings": 4,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue develop": {
+      "declarations": [
+        "-b, --base string",
+        "--branch-repo string",
+        "-c, --checkout[=true|false]",
+        "-l, --list[=true|false]",
+        "-n, --name string",
+        "--worktree path",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "81d408e7d53d6be61192d97ec0b3086b3680280f03199abfa772724f349ac878",
+      "option_spellings": 13,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue lock": {
+      "declarations": [
+        "-r, --reason string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "69f282f8f7dc09f7f24f20b770c3df4b89497aa2f8b52cb76384f3b6e38b7fad",
+      "option_spellings": 5,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue pin": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "20fa3b1a65e834d7d973b21db5c34b3aeee454fa4f6f065627427e4e69e32a91",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue status": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "9b205fdc44189d9e763fe606b97b76b2742e4e6b537f3440e4d217d31086270b",
+      "option_spellings": 8,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue transfer": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "e46ad8da4177b5c3b5bd69d9ccfeb5bdcdededd596c806a4158ba83b4826fa8b",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue unlock": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "40861ee436264e346df4e9e3fc953cb99ac0e69f3832a5cfb4dcfd182112e65b",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh issue unpin": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "52ce85f4b7f23a4bc36575d6667e47f200ef8888465393875e267e7502332bcb",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh label clone": {
+      "declarations": [
+        "-f, --force[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "4bb70ffd775bc9763c5a793da353c779a3a8265ea425d0eaa7e891edc15aeebc",
+      "option_spellings": 5,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh label create": {
+      "declarations": [
+        "-c, --color string",
+        "-d, --description string",
+        "-f, --force[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "3fa3b8881a384619ac549a7d9d60bca6d2aec75d97787d9eae60f0607dbc27a6",
+      "option_spellings": 9,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh label delete": {
+      "declarations": [
+        "--yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "11391030a33828ebef26db8a7b1d560a010355377bdd731f7fdd4de2d86b1303",
+      "option_spellings": 4,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh label edit": {
+      "declarations": [
+        "-c, --color string",
+        "-d, --description string",
+        "-n, --name string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "eb470edf6731336c94624e643efe68a58958c8dcb0f44cdecfbc74ea2b7d7100",
+      "option_spellings": 9,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh label list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "--order string",
+        "-S, --search string",
+        "--sort string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "08b780c98f7728b14cdea33ae45dec0eb6f9336d8ff6d043b41d2e6182997cf1",
+      "option_spellings": 16,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh licenses": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f775e466d481cd7a49e333fb83c2094fe438e881dbd023a62c0a0c72d82e8fa0",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh org list": {
+      "declarations": [
+        "-L, --limit int",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "1a29f0271b2bf8014dd7afc81f69bb8908cd37fadd53adabd5d2f6a4f156eadb",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh pr lock": {
+      "declarations": [
+        "-r, --reason string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "bab64b5bf729b239fa347a70918d238cd0191fd525c9687946fcd065057499e2",
+      "option_spellings": 5,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh pr ready": {
+      "declarations": [
+        "--undo[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "d8a48832ff369c19c80e3be5af2305b963a4d8b73904f24658f4b46ccb3e9be0",
+      "option_spellings": 4,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh pr revert": {
+      "declarations": [
+        "-b, --body string",
+        "-F, --body-file file",
+        "-d, --draft[=true|false]",
+        "-t, --title string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "787f588fee77a7ad9b666b9c8f474bb944cb6397e95e80276bff6e381ffcd3fc",
+      "option_spellings": 11,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh pr status": {
+      "declarations": [
+        "-c, --conflict-status[=true|false]",
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "544a6d7accc7044f7b96ea4a2116a6946becba5df0bf54c66e9eb6fdeb79dd73",
+      "option_spellings": 10,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh pr unlock": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "6da3eefd2cc3985fe0d518d15ef213dc77ae2f602123732c3651b038153f4262",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh pr update-branch": {
+      "declarations": [
+        "--rebase[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "f7f291d21ecf54b41acc46d97d5c7b40330f368369f304e99f1fd7662895adbd",
+      "option_spellings": 4,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh preview prompter": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "5d0d2b6e9fde68dec850a0367eba521af1afdb27bf826b1447aa3977efde178e",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh project close": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--undo[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "564e70073e5ab9c253a96d75054334f298619aded9d54e4e525c877904eb9861",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh project copy": {
+      "declarations": [
+        "--drafts[=true|false]",
+        "--format string",
+        "-q, --jq expression",
+        "--source-owner string",
+        "--target-owner string",
+        "-t, --template string",
+        "--title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "37d38a9b25f0c11d5078ed62bd0da31be2339ec6238f561b864a04ab4d366ebb",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh project create": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "4e6d982657505b14a770a3031f39961da7688363e3ed8b3c7976e37b9055a577",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh project delete": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "a688da7ac15103534853dee9566c76b74bdf3326ec3ee6b6e5887f3e0dfb94b3",
+      "option_spellings": 7,
+      "routes": {}
+    },
+    "gh project edit": {
+      "declarations": [
+        "-d, --description string",
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "--readme string",
+        "-t, --template string",
+        "--title string",
+        "--visibility string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "d2694b751e4113f06dbe3ed85e754b843f4d731e394672923187cf2070f460a0",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh project field-create": {
+      "declarations": [
+        "--data-type string",
+        "--format string",
+        "-q, --jq expression",
+        "--name string",
+        "--owner string",
+        "--single-select-options strings",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0662fa4e48ede3713d2dbd2a94b182fb6ab62a051a5e734db9add55810e4db6b",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh project field-delete": {
+      "declarations": [
+        "--format string",
+        "--id string",
+        "-q, --jq expression",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "5f3ff824abf341fc65841c6d2bebeb27ed13eb3955573ebaf629d64444b3e8f7",
+      "option_spellings": 7,
+      "routes": {}
+    },
+    "gh project field-list": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "-L, --limit int",
+        "--owner string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "15bee06dc2e233eff3b330fb8ee20290e4c3061e516583b942992aba37fe5a2f",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh project item-add": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--url string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "62c408b7b1c3e13b4c418a2c20aff9e06148ddd943161f099f2acb945507e6f7",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh project item-archive": {
+      "declarations": [
+        "--format string",
+        "--id string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--undo[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "1c2f6ded6fa6c51315daa5517bfaa98ed7bc324620010a965afa732af551e5a8",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh project item-create": {
+      "declarations": [
+        "--body string",
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--title string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "e4af46d2d7490495c0800e02fcfaf7e64db697ab0a1590afe061154f72831390",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh project item-delete": {
+      "declarations": [
+        "--format string",
+        "--id string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f408f9465128936326daec23ed32e1199847d595b1fdcb47b99b0a9a663733c7",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh project item-edit": {
+      "declarations": [
+        "--body string",
+        "--clear[=true|false]",
+        "--date string",
+        "--field string",
+        "--field-id string",
+        "--format string",
+        "--id string",
+        "--iteration-id string",
+        "-q, --jq expression",
+        "--number float",
+        "--owner string",
+        "--project-id string",
+        "--single-select-option-id string",
+        "-t, --template string",
+        "--text string",
+        "--title string",
+        "--url string",
+        "--value --field",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f40b7f31fc4624a6d6a8dde751be4e2cb48eea907149b4e4ff3552c51777e804",
+      "option_spellings": 21,
+      "routes": {}
+    },
+    "gh project item-list": {
+      "declarations": [
+        "--field stringArray",
+        "--field-id stringArray",
+        "--format string",
+        "-q, --jq expression",
+        "-L, --limit int",
+        "--owner string",
+        "--query string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "1a1d96e1dbeeb7ed4a726fe5c01f41eb2c0262a832db47776488eda82d3a4d2c",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh project link": {
+      "declarations": [
+        "--owner string",
+        "-R, --repo string",
+        "-T, --team string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "04e403b5bc79ccee845e68e9158556cf676bd840eeebecaf622696b00fffcbfb",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh project list": {
+      "declarations": [
+        "--closed[=true|false]",
+        "--format string",
+        "-q, --jq expression",
+        "-L, --limit int",
+        "--owner string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "d5ac589abb192271f7353690658cd165d8420d233fdd6c91ba6c627664d68cd2",
+      "option_spellings": 12,
+      "routes": {}
+    },
+    "gh project mark-template": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "--undo[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "4e8d4daf714b0e108eb6cf7068f375fc11ef8e8b35c9e6bfa241a07708b2fc6e",
+      "option_spellings": 8,
+      "routes": {}
+    },
+    "gh project unlink": {
+      "declarations": [
+        "--owner string",
+        "-R, --repo string",
+        "-T, --team string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "841c2304082f70c28185d8f8988ac7597179e73b75835a1446fe78a36343a33e",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh project view": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "--owner string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "325c03c12ad58da24e98ffbff43f731bcc5573dabcfab79e5e249be28b9f165d",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh release delete": {
+      "declarations": [
+        "--cleanup-tag[=true|false]",
+        "-y, --yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "bb3f2fb2d83fa911572be0193f950d8add7bc694820b3fdf14823ca0992cf2f2",
+      "option_spellings": 6,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh release delete-asset": {
+      "declarations": [
+        "-y, --yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "0c22e0e9e2464ed72c79bfa25374b6d3fffbf6e532572b8dce305c87ae6b92f6",
+      "option_spellings": 5,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh release edit": {
+      "declarations": [
+        "--discussion-category string",
+        "--draft[=true|false]",
+        "--latest[=true|false]",
+        "-n, --notes string",
+        "-F, --notes-file file",
+        "--prerelease[=true|false]",
+        "--tag string",
+        "--target branch",
+        "-t, --title string",
+        "--verify-tag[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "0676d57bcc9a597465bd29806ab2a3a168a869911be9550941dbc49a32d36fda",
+      "option_spellings": 16,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh release verify": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "51ec9e65507be9becd1d66c0aaaf011613840e3437629099357beb73fe8c9ad0",
+      "option_spellings": 8,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh release verify-asset": {
+      "declarations": [
+        "--format string",
+        "-q, --jq expression",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "5ee7b5f44726bc7a12dded9e4f5f38b8d184b33be4aadd63515a40f62848acdf",
+      "option_spellings": 8,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo archive": {
+      "declarations": [
+        "-y, --yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "ad7f6334b8391dc057f21b42a3509b2c34bf6e07714ec77f0cfb3ad3984bf7b2",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh repo autolink create": {
+      "declarations": [
+        "-n, --numeric[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "4804eefef7023f5829674b176587c62a914c09feb6bc4f4e33fc490d89faba60",
+      "option_spellings": 5,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo autolink delete": {
+      "declarations": [
+        "--yes[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "45d237405f930edda11fa7ef0e6afef4fb5187d41bc3f61d6f8835bcf52e7dff",
+      "option_spellings": 4,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo autolink list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "43b25dd8bd77cebd446a354bf8baa70ad7d6bd67b2f0eca8a366bd1751ae87dd",
+      "option_spellings": 10,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo autolink view": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "2109139ebe012bfe1fe54e42584a6b179f331006f93912a5817e1a7571bd01ec",
+      "option_spellings": 8,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo clone": {
+      "declarations": [
+        "--no-upstream[=true|false]",
+        "-u, --upstream-remote-name string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "aed83e37216490188840a1b59bad9b2ca45b0652a64bbde0f48a65ccd5ea19e7",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh repo delete": {
+      "declarations": [
+        "--accept-cascading-deletion-of-private-forks[=true|false]",
+        "--yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "09fb0031b48b9c8bf55600517a75c5a4f05760a5019d74377fab6589405b120c",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh repo deploy-key add": {
+      "declarations": [
+        "-w, --allow-write[=true|false]",
+        "-t, --title string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "9cab0bdb2c97531bcd2a3371dd2d392ce6b9dc6b7454125dcfd5c2d324f26f70",
+      "option_spellings": 7,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo deploy-key delete": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "0886d8ce33e046a547dcbc2138c536bd6487906de678487bf2112e0d9e279b6a",
+      "option_spellings": 3,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo deploy-key list": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "507e2c4692c1fa3a7ee9d325d54a3d93f77002b0b82744b0b1342af64d855ac0",
+      "option_spellings": 8,
+      "routes": {
+        "3": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh repo fork": {
+      "declarations": [
+        "--clone[=true|false]",
+        "--default-branch-only[=true|false]",
+        "--fork-name string",
+        "--org string",
+        "--remote[=true|false]",
+        "--remote-name string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c5793279e28f7232add3c305adedd449cb33fed1af0e79824ccdc009a49d2aec",
+      "option_spellings": 7,
+      "routes": {}
+    },
+    "gh repo gitignore list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "e13c4e16e1b50acb67b0b056f1e5f6184ebf00ee9ad497f3d7ea337862321ada",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh repo gitignore view": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "ab9789d1046f530b2e34a4460e826bfa858fd92b1b7030fc75bc1d2b5ae2ce05",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh repo license list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "4becf32c39ff43c2947891becccdbc274f5ec749aa9dc3631a042d8c025bf2eb",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh repo license view": {
+      "declarations": [
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "0d322832b325538e0422ffb2d4048c68c281e3a9ed305137560a41e0249685b1",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh repo read-dir": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "--ref string",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "2bdfbaf720dd1476f5f478372aeb3e6a09e9aed91aa06a471b526d93392a88ab",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh repo read-file": {
+      "declarations": [
+        "--allow-escape-sequences[=true|false]",
+        "--clobber[=true|false]",
+        "-q, --jq expression",
+        "--json fields",
+        "-o, --output path",
+        "--ref string",
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "05f10de36cec6c59d1ae60931c21c2400f82385acfce2c0987d1a69011b60c70",
+      "option_spellings": 13,
+      "routes": {}
+    },
+    "gh repo rename": {
+      "declarations": [
+        "-R, --repo [HOST/]OWNER/REPO",
+        "-y, --yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "8caec1e23e8d2439c76eec98edb3f844f72d231efbc6f7faca9ed04d8b9b8b7a",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh repo set-default": {
+      "declarations": [
+        "-u, --unset[=true|false]",
+        "-v, --view[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "bb8f225f3ec737660a0897540d5b903baf1bb1baf29be7c2e6e3bd2d69e165fa",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh repo sync": {
+      "declarations": [
+        "-b, --branch string",
+        "--force[=true|false]",
+        "-s, --source string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "c3422e5d0dfced64c9f776aecce0081cc44914458ae9bcac1ab5eb0c557f2a4f",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh repo unarchive": {
+      "declarations": [
+        "-y, --yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "fc3ac4f388ade61d7bce6d638798d8d4b579fbfac5b66a0982112ac39b723d67",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh ruleset check": {
+      "declarations": [
+        "--default[=true|false]",
+        "-w, --web[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "88a4fc2495d8b001f8790b9ea92faaa98c6e0007f96a08b8aa63db7390c75931",
+      "option_spellings": 6,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh ruleset list": {
+      "declarations": [
+        "-L, --limit int",
+        "-o, --org string",
+        "-p, --parents[=true|false]",
+        "-w, --web[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "60f11ed2d0c8c7bd800780cd415aa900d6cad16623d055440398b11dd5629b8f",
+      "option_spellings": 11,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh run delete": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "c16131433330d836dc6cb53d54681819f5aa8563e07a31d5e85e923c450f43da",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh search code": {
+      "declarations": [
+        "--extension string",
+        "--filename string",
+        "-q, --jq expression",
+        "--json fields",
+        "--language string",
+        "-L, --limit int",
+        "--match strings",
+        "--owner strings",
+        "-R, --repo OWNER/REPO",
+        "--size string",
+        "-t, --template string",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "8b4701af5d772aaaf5b5d626710910312fb14212a4bfdb889e804ac39dc590f2",
+      "option_spellings": 18,
+      "routes": {}
+    },
+    "gh search commits": {
+      "declarations": [
+        "--author string",
+        "--author-date date",
+        "--author-email string",
+        "--author-name string",
+        "--committer string",
+        "--committer-date date",
+        "--committer-email string",
+        "--committer-name string",
+        "--hash string",
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "--merge[=true|false]",
+        "--order string",
+        "--owner strings",
+        "--parent string",
+        "-R, --repo OWNER/REPO",
+        "--sort string",
+        "-t, --template string",
+        "--tree string",
+        "--visibility strings",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "4abc4d2d8847d9e4ebd15bcb2a4b92cf4321dcbefc597f19cdc69dfd21e4eb3d",
+      "option_spellings": 28,
+      "routes": {}
+    },
+    "gh search repos": {
+      "declarations": [
+        "--archived[=true|false]",
+        "--created date",
+        "--followers number",
+        "--forks number",
+        "--good-first-issues number",
+        "--help-wanted-issues number",
+        "--include-forks string",
+        "-q, --jq expression",
+        "--json fields",
+        "--language string",
+        "--license strings",
+        "-L, --limit int",
+        "--match strings",
+        "--number-topics number",
+        "--order string",
+        "--owner strings",
+        "--size string",
+        "--sort string",
+        "--stars number",
+        "-t, --template string",
+        "--topic strings",
+        "--updated date",
+        "--visibility strings",
+        "-w, --web[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f3bf87ad8c56addf5585ef2914206e7b009c6a4adb3434fa11a6469b78e83b21",
+      "option_spellings": 29,
+      "routes": {}
+    },
+    "gh secret delete": {
+      "declarations": [
+        "-a, --app string",
+        "-e, --env string",
+        "-o, --org string",
+        "-u, --user[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "9b4ea993cff0df72d887970645c8348d1211610577576e5f80e912fa56fc44c4",
+      "option_spellings": 11,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh secret list": {
+      "declarations": [
+        "-a, --app string",
+        "-e, --env string",
+        "-q, --jq expression",
+        "--json fields",
+        "-o, --org string",
+        "-t, --template string",
+        "-u, --user[=true|false]",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "a4ae5ad61c9e7e7cb250a80e854404b5d34c4797896b44028c0824deea7e2e2f",
+      "option_spellings": 16,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh secret set": {
+      "declarations": [
+        "-a, --app string",
+        "-b, --body string",
+        "-e, --env environment",
+        "-f, --env-file file",
+        "--no-repos-selected[=true|false]",
+        "--no-store[=true|false]",
+        "-o, --org organization",
+        "-r, --repos repositories",
+        "-u, --user[=true|false]",
+        "-v, --visibility string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "acbb88dc10f878696fe08d932a64d1c2c95bc1afd090f215010b7147337f3e28",
+      "option_spellings": 21,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh skill install": {
+      "declarations": [
+        "--agent string",
+        "--all[=true|false]",
+        "--allow-hidden-dirs[=true|false]",
+        "--dir string",
+        "-f, --force[=true|false]",
+        "--from-local[=true|false]",
+        "--pin string",
+        "--scope string",
+        "--upstream[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "32b53e1af76c7e99f9738493ee6a03b1cff7e23d7e56c14b85a83da51056cf43",
+      "option_spellings": 11,
+      "routes": {}
+    },
+    "gh skill list": {
+      "declarations": [
+        "--agent string",
+        "--dir string",
+        "-q, --jq expression",
+        "--json fields",
+        "--scope string",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "d28e4177ad2c212c67c58c31a66a23df32d8dd2900c86424704a89c6bccdf18b",
+      "option_spellings": 9,
+      "routes": {}
+    },
+    "gh skill preview": {
+      "declarations": [
+        "--allow-hidden-dirs[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "4544e662c574d7b84c2f1345a8b74b2c776aa5bd8bf058c0619b75ba011e25b7",
+      "option_spellings": 2,
+      "routes": {}
+    },
+    "gh skill publish": {
+      "declarations": [
+        "--dry-run[=true|false]",
+        "--fix[=true|false]",
+        "--tag string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "d1645cdb0788751fa4a65a45915c6a1a2d5ed110799735b1f6634e1e9d82c6c5",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh skill search": {
+      "declarations": [
+        "-q, --jq expression",
+        "--json fields",
+        "-L, --limit int",
+        "--owner string",
+        "--page int",
+        "-t, --template string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "476d0ab91417ea57410b8447c287a4e893ca48616e8080e7619e8fd200ebd688",
+      "option_spellings": 10,
+      "routes": {}
+    },
+    "gh skill update": {
+      "declarations": [
+        "--all[=true|false]",
+        "--dir string",
+        "--dry-run[=true|false]",
+        "--force[=true|false]",
+        "--unpin[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "e458ca70b660d330acd6fe355902026f5914f7030595fb6730de6f9437279a4f",
+      "option_spellings": 6,
+      "routes": {}
+    },
+    "gh ssh-key add": {
+      "declarations": [
+        "-t, --title string",
+        "--type string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "8c855eaf114c9db6f487725f98bd3dd4dd0a94a13a3f0c0d52155d7275145d7c",
+      "option_spellings": 4,
+      "routes": {}
+    },
+    "gh ssh-key delete": {
+      "declarations": [
+        "-y, --yes[=true|false]",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "9ac3a878569974d4983e2d06f6c7dd489046b6390f10c81410d92f4db6c47e71",
+      "option_spellings": 3,
+      "routes": {}
+    },
+    "gh ssh-key list": {
+      "declarations": [
+        "--help[=true|false]"
+      ],
+      "help_sha256": "f7126019f0059bcc815f4f5673265ea644cb0f6c45ca86fac2b62052a193ebf8",
+      "option_spellings": 1,
+      "routes": {}
+    },
+    "gh status": {
+      "declarations": [
+        "-e, --exclude strings",
+        "-o, --org string",
+        "--help[=true|false]"
+      ],
+      "help_sha256": "85f92eb12a8fa553a90a4d986d689e6efd0962af86ced1125a2db56cd4bc4ba4",
+      "option_spellings": 5,
+      "routes": {}
+    },
+    "gh variable delete": {
+      "declarations": [
+        "-e, --env string",
+        "-o, --org string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "5261697a283fde23c12f9115c56500091021df4d18c658751484b77ed63a6aa8",
+      "option_spellings": 7,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh variable get": {
+      "declarations": [
+        "-e, --env string",
+        "-q, --jq expression",
+        "--json fields",
+        "-o, --org string",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "4ec9e826c3ea6950ec6cc2f7cc4e9d74c2ffd5050305b61e63ca6d6e9410e8b3",
+      "option_spellings": 12,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh variable list": {
+      "declarations": [
+        "-e, --env string",
+        "-q, --jq expression",
+        "--json fields",
+        "-o, --org string",
+        "-t, --template string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "3cce1843c6d2bea11c229c6299d61f685b8b66a64db9987e22ad7dc8c11e661c",
+      "option_spellings": 12,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh variable set": {
+      "declarations": [
+        "-b, --body string",
+        "-e, --env environment",
+        "-f, --env-file file",
+        "-o, --org organization",
+        "-r, --repos repositories",
+        "-v, --visibility string",
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "3b3b3b1509f11abbe90fc29eea434ca9ad171e85be49e9bbba81fe15894123c1",
+      "option_spellings": 15,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh workflow disable": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "ee3801b787001b6df7e2dc2f775d3dcac829fe9063db103487936c25f9025aea",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    },
+    "gh workflow enable": {
+      "declarations": [
+        "--help[=true|false]",
+        "-R, --repo [HOST/]OWNER/REPO"
+      ],
+      "help_sha256": "edc5348c6ee6439a8402d926732c168f4538a87626890c876fdf2c7471dc61ff",
+      "option_spellings": 3,
+      "routes": {
+        "2": [
+          "--repo",
+          "-R"
+        ]
+      }
+    }
+  },
+  "parent_help_sha256": {
+    "gh agent-task": "da5b6ed9797d4fb768276b1e18f8e67c37a7193a2cb1bba79296d25534606884",
+    "gh alias": "631931b149f7e4d7cb60d8db7bcd0078d1140e89d1883c06be4ce96d38ad3a01",
+    "gh attestation": "8e1fb255cc8d90f7081afcfa5c10ae56c9f2659fca98fcd79a44888afcbb607a",
+    "gh auth": "614cdb047c6851806049b35c2c9d76706807f65926e173e9d7f73b376751d10f",
+    "gh cache": "f462cec27f7861c7c4e1548c9d8b4ddb2c2281e0fca78b2835ef6c7126284f6e",
+    "gh codespace": "523319ba7063776a22c5a78f5869e958dcd185caea0704a1eccce7243c7649c6",
+    "gh codespace ports": "aea8fec33d1358d9c2683be7345bd2ea0f24c6150be95f6a26b37bb443b13eb2",
+    "gh config": "f61237b74d017494fe2488d2c8d50f7ce2629c41bf00ade24f4a686a7faceaab",
+    "gh discussion": "e8d5c450b28e93da5bc12e859f6a9ba3a3000b9aded4ada6ccf6d456938d5e6f",
+    "gh event": "8f535cc56cbbec307d39f9acc39d8d37f41700725b7c6d5f727daa1d65e16698",
+    "gh event subscription": "dd004a40012a5236d2f36c365fece70dff321543fc0bbf2edee41cf791791833",
+    "gh extension": "d39ced8e1e8b9e9ef6abd97af8e6066fc85142ae46203478354e4ca0e00a1afa",
+    "gh gist": "65e958590d32e7c0cac4a0f6516c3a33a3d1ea24660dce87d7cae036491fad22",
+    "gh gpg-key": "a4ade28bcc4317e0b8ce36ba59ea9b69e1b65374a1a47f20e470552cc147734a",
+    "gh issue": "2f8e57147245be3c0e122bbb719c81f8641acfeb64b1425bb517973d84af67d9",
+    "gh issue artifact": "a795dc162041427c613b70e90f05ce4195822c0d200fb43cc612b6de314527ae",
+    "gh label": "e33b4868fb7f8580b3d1f9f5e0b39f6edf004292d2ad9378f9be1bb5003c857e",
+    "gh org": "a6f91559e79e82a4c52756842b91abf68c8d8e7ab79b5131b0c5b2d99c3d1952",
+    "gh pr": "b094c21ed5b2aa21565ad16e28d83d81dd87eaa2881b1c0fe1087c23e3ab062e",
+    "gh preview": "b9f1dec27ad0d38898842032283e1a46fe944640d79767054064bbc93ba60d65",
+    "gh project": "211a5fb60206abff46c13e048518bf069f6e8636df6e85515e40fc6cf849f7f8",
+    "gh release": "3a04a6b9246b45b5944f34faf28ed1b34c8a3550ad069799606f1602ef95d7df",
+    "gh repo": "c89b0dfb3d368935912afc3d616e3c7a4454868cf19693100adb544f89afad56",
+    "gh repo autolink": "c8e44ee981d4d645031768b2626e2af2c62bd588e32d0059575ca0366b9b9be0",
+    "gh repo deploy-key": "aa899d41dc496ff7d48cb9ced81df0033a188c0fdfc69eb6fe7447beb061ea4d",
+    "gh repo gitignore": "183044a5db8d65fc48ded35cb78b663efc1d9ca3f90d91175377f3d17f7c6dd2",
+    "gh repo license": "6910e069c3ee880bba82d44fcb63f91535c691a5821013ca58b1cb6e6f797bd8",
+    "gh ruleset": "b8803dc1c03e099cb5db23d69ddf153d2867acc9a62905b4ab5d16c7b57ca135",
+    "gh run": "26f8c0b730ecbe67d7f402035101a5e52b0302d0b2ab6bca43ca10255ffc9ad6",
+    "gh search": "2caaf164f71ded356b59c544d68c2edb878e04b387760f1dbb6037d0e604765f",
+    "gh secret": "8d63cf04e44245779169c0e0faec887c5b3e65e8118b74d0766367445e933e0a",
+    "gh skill": "7bbdf945de2f316c18c69725f25e05ab3693e87788cafd9d466fc00c672172cf",
+    "gh ssh-key": "a431a32f7c2d8892ae500bc485d756c90043965fb36464dc92cf63e03a1e0f6e",
+    "gh variable": "6cfb3730ec473f41a6c043bb600c01cf76a705627c1946c456994b2a12d5ef91",
+    "gh workflow": "87afa9a2bc6c092f75de69fbc3f667420efdb4ccdfa59c81e084209602806c79"
+  },
+  "preserved_existing": [
+    "gh issue close",
+    "gh issue comment",
+    "gh issue create",
+    "gh issue edit",
+    "gh issue list",
+    "gh issue reopen",
+    "gh issue view",
+    "gh pr checkout",
+    "gh pr checks",
+    "gh pr close",
+    "gh pr comment",
+    "gh pr create",
+    "gh pr diff",
+    "gh pr edit",
+    "gh pr list",
+    "gh pr merge",
+    "gh pr reopen",
+    "gh pr review",
+    "gh pr view",
+    "gh release create",
+    "gh release download",
+    "gh release list",
+    "gh release upload",
+    "gh release view",
+    "gh repo create",
+    "gh repo edit",
+    "gh repo list",
+    "gh repo view",
+    "gh ruleset view",
+    "gh run cancel",
+    "gh run download",
+    "gh run list",
+    "gh run rerun",
+    "gh run view",
+    "gh run watch",
+    "gh search issues",
+    "gh search prs",
+    "gh workflow list",
+    "gh workflow run",
+    "gh workflow view"
+  ],
+  "reference_sha256": "9d202f80eb01bbcc4d9831649dd10e9563aa2da01e0fca7066fb4f3d65f76976",
+  "source": "https://github.com/cli/cli/releases/tag/v2.108.0",
+  "version": "2.108.0"
+}
