@@ -55,8 +55,7 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
     """Expand directories only on opt-in, never following discovered symlinks."""
     if not recursive:
         return paths
-    from docflags_documents import FORMAT_EXTENSIONS
-    extensions = MARKDOWN | set().union(*(FORMAT_EXTENSIONS[kind] for kind in include_formats))
+    from docflags_documents import selected_document
     result, seen = [], set()
 
     def add(file):
@@ -93,7 +92,7 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
                               and not excluded(folder / n, path))
             for name in sorted(files):
                 file = folder / name
-                if (file.suffix.lower() not in extensions or excluded(file, path)
+                if (not selected_document(file,include_formats) or excluded(file, path)
                         or file.is_symlink() or not file.is_file()):
                     continue
                 if not file.resolve(strict=True).is_relative_to(real_root):

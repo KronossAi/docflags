@@ -183,7 +183,7 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
                                shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check literal Markdown, reStructuredText or AsciiDoc using explicit preset versions.
 
-    document_format is markdown, rst or asciidoc. Explicit shell blocks and narrowly
+    document_format is markdown, rst, asciidoc or dockerfile (structured literal RUN subset). Explicit shell blocks and narrowly
     introduced AWS RST examples (structured mode, selected AWS preset) are interpreted;
     console output and other unlabelled literals are skipped.
     Set shell_mode to "structured" for supported static command lists or "usage"
@@ -194,7 +194,7 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     No file, network, or command execution access. Returns original line numbers.
     """
     _validate_markdown(document)
-    if document_format not in ("markdown", "rst", "asciidoc"):
+    if document_format not in ("markdown", "rst", "asciidoc", "dockerfile"):
         raise ValueError("unsupported document format")
     _validate_presets(presets)
     return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
@@ -357,7 +357,7 @@ def review_deprecated_options(document: str, document_format: str, presets: list
     """
     from docflags_review import review_document, LIMITATIONS
     _validate_markdown(document)
-    if document_format not in ('markdown','rst','asciidoc'):
+    if document_format not in ('markdown','rst','asciidoc','dockerfile'):
         raise ValueError('unsupported document format')
     _validate_presets(presets)
     result,_=review_document(document,merge_presets(presets,load_preset),document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables)

@@ -184,7 +184,7 @@ def local_file(root, token):
 
 def documents(root, exclusions, counts):
     """Bound traversal and skip symlink files/directories and hidden directories."""
-    extensions=MARKDOWN|set().union(*FORMAT_EXTENSIONS.values())
+    extensions=MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc')))
     stack=[root]
     while stack:
         folder=stack.pop()

@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "black",
+    "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+    "file": "Dockerfile",
+    "sha256": "ca7a4f017663e538dd306480d57c358e1fdef772dd3069fa76f36b84a3725df5",
+    "original": {
+      "read": 4,
+      "checked": 0,
+      "uncatalogued": 0,
+      "ignored": 4,
+      "coverage_percent": 0.0
+    },
+    "explicit_sh_declaration_synthetic": {
+      "read": 8,
+      "checked": 2,
+      "uncatalogued": 4,
+      "ignored": 2,
+      "coverage_percent": 25.0
+    },
+    "preset": "pip-26.3"
+  },
+  {
+    "repo": "typer",
+    "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+    "file": "scripts/docker/Dockerfile",
+    "sha256": "7ce641651a33cc8f3b7735b595bcdb22debdbc525a4f7119514950054cb4b98c",
+    "original": {
+      "read": 4,
+      "checked": 0,
+      "uncatalogued": 0,
+      "ignored": 4,
+      "coverage_percent": 0.0
+    },
+    "explicit_sh_declaration_synthetic": {
+      "read": 8,
+      "checked": 1,
+      "uncatalogued": 6,
+      "ignored": 1,
+      "coverage_percent": 12.5
+    },
+    "preset": "uv-0.13.15"
+  }
+]

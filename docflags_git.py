@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from docflags_documents import FORMAT_EXTENSIONS
+from docflags_documents import selected_document
 from docflags_onboarding import MARKDOWN, IGNORED
 from docflags_io import safe_path_text, workspace_path
 
@@ -85,14 +85,13 @@ def changed_documents(root, base, paths=(), exclusions=(), include_formats=(), *
     raw=_git(root,*diff_args,'--')
     if worktree:raw+=_git(root,'ls-files','--others','--exclude-standard','-z','--')
     names=sorted({os.fsdecode(n) for n in raw.split(b'\0') if n})
-    extensions=MARKDOWN|set().union(*(FORMAT_EXTENSIONS[x] for x in include_formats))
     scopes=[workspace_path(root,path) for path in paths] if paths else [root]
     selected=[]; skipped=0
     for name in names:
         safe_path_text(name)
         lexical=Path(name)
         if lexical.is_absolute() or '..' in lexical.parts:raise ValueError('Git returned an unsafe path')
-        if lexical.suffix.lower() not in extensions or any(part in IGNORED or part.startswith('.') for part in lexical.parts[:-1]):
+        if not selected_document(lexical,include_formats) or any(part in IGNORED or part.startswith('.') for part in lexical.parts[:-1]):
             skipped+=1;continue
         file=root/lexical
         if file.is_symlink() or any(parent.is_symlink() for parent in file.parents if parent!=root and parent.is_relative_to(root)) or not file.is_file():

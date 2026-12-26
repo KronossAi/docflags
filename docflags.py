@@ -496,6 +496,9 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
     from docflags_documents import document_shell_lines
     structured = shell_mode == "structured"
     usage = shell_mode == "usage"
+    if usage and document_format=="dockerfile":
+        if scope_events is not None:scope_events["usage-excluded-file-formats"]+=1
+        return
     def describe(lineno, tokens, key, reason=None):
         if not with_diagnostics:
             return lineno, tokens, key
@@ -523,7 +526,13 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             yield describe(lineno, prefix + options, key if key in specs else None, "not-supported-usage-template")
             continue
         reasons = [] if with_diagnostics else None
-        if record[-1] in ALT_SHELL_LANGUAGES:
+        if record[-1]=='dockerfile-exec':
+            from docflags_dockerfile import exec_tokens
+            segments=[exec_tokens(line,positions=structured,origins=record[2] if structured else None,reasons=reasons)]
+        elif record[-1].startswith('dockerfile-'):
+            segments=[[]]
+            if reasons is not None:reasons.append(record[-1])
+        elif record[-1] in ALT_SHELL_LANGUAGES:
             from docflags_alt_shells import tokens as alt_tokens
             segments=[alt_tokens(line,record[-1],positions=structured,origins=record[2] if structured else None,reasons=reasons)]
         elif record[-1] in POWERSHELL_LANGUAGES:
@@ -886,7 +895,7 @@ def main(argv=None):
     cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
     cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and verified source or versioned contracts")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
-    cli.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[], help="also discover this documentation format recursively")
+    cli.add_argument("--include-format", choices=("rst", "asciidoc", "dockerfile"), action="append", default=[], help="also discover this documentation format recursively")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")
     cli.add_argument("--exclude", action="append", default=[], metavar="GLOB",
                      help="exclude discovered entries by root-relative path or basename; repeatable")

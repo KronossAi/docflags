@@ -216,7 +216,7 @@ def main(argv):
     selected.add_argument('--catalog',type=Path,help='verified Python source catalog; review literal choice case corrections')
     p.add_argument('--root',type=Path,default=Path('.'))
     p.add_argument('--format',choices=('text','json','diff'),default='text')
-    p.add_argument('--include-format',choices=('rst','asciidoc'),action='append',default=[])
+    p.add_argument('--include-format',choices=('rst','asciidoc','dockerfile'),action='append',default=[])
     p.add_argument('--exclude',action='append',default=[])
     p.add_argument('--prompted-fences',action='store_true');p.add_argument('--quoted-variables',action='store_true')
     p.add_argument('--require-match',action='store_true');p.add_argument('--fail-on-review',action='store_true')

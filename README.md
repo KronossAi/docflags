@@ -276,6 +276,8 @@ Exit status: `0` no gating findings, `1` findings (or requested review/migration
 
 Explicit `fish`, `cmd`, `bat` and `batch` fences support a conservative literal native-command subset in structured mode. Dynamic shell constructs and ambiguous command bodies are skipped, not executed.
 
+Dockerfile `RUN` checking is opt-in with `--include-format dockerfile --shell-mode structured`. Literal JSON exec arrays and a bounded shell form with an explicit `SHELL` or a stage-local `# docflags:shell=sh` declaration are checked. Unknown inherited image shells, dynamic frontend flags and heredoc bodies remain unchecked; no image is pulled, built or run.
+
 ## Contributing
 
 Report a minimal reproducible example, exact CLI version, source/help evidence and expected vs. actual result in the [issue tracker](https://github.com/KronossAi/docflags/issues). Redact tokens and private data. See [contribution guidance](CONTRIBUTING.md) and [security reporting](SECURITY.md).

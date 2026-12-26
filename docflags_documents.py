@@ -2,7 +2,7 @@
 import re
 
 SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive','fish','cmd','batch','bat'}
-FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}}
+FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}, 'dockerfile': {'.dockerfile','.containerfile'}}
 RST_DIRECTIVE = re.compile(r'^(?P<indent> *)\.\. (?:code-block|sourcecode|code)::(?:[ \t]+(?P<language>[^ \t]+))?[ \t]*$')
 AWS_RST_INTRO = re.compile(r"The following ``([a-z0-9][a-z0-9-]*)`` (?:example|command) (.+?)\s*::$")
 AWS_RST_COMMAND = re.compile(r"aws[ \t]+[a-z0-9][a-z0-9-]*[ \t]+([a-z0-9][a-z0-9-]*)(?=[ \t]|$)")
@@ -15,7 +15,13 @@ ADOC_OTHER = re.compile(r'^(?:/{4,}|\.{4,}|\+{4,})$')
 
 def format_for_path(path):
     suffix = path.suffix.casefold()
+    if path.name.casefold() in {'dockerfile','containerfile'} or (path.name.casefold().startswith(('dockerfile.','containerfile.')) and suffix not in {'.md','.markdown','.mdown','.mdx','.rst','.rest','.adoc','.asciidoc'}):return 'dockerfile'
     return next((kind for kind, extensions in FORMAT_EXTENSIONS.items() if suffix in extensions), 'markdown')
+
+
+def selected_document(path,include_formats):
+    if path.suffix.casefold() in {'.md','.markdown','.mdown','.mdx'}:return True
+    return format_for_path(path) in include_formats
 
 
 def _indent(line):
@@ -147,6 +153,16 @@ def asciidoc_blocks(text, with_indent=False):
 
 def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, aws_rst_examples=False, target_events=None, fence_events=None):
     """Reuse Markdown shell logic with original line coordinates for other formats."""
+    if document_format=='dockerfile':
+        if not structured:
+            if scope_events is not None:scope_events['dockerfile-requires-structured']+=1
+            return
+        from docflags_dockerfile import records
+        for lineno,line,origins,lang in records(text,scope_events):
+            record=(lineno,line,origins) if with_origins else (lineno,line)
+            if with_literals:record=(*record,frozenset())
+            yield (*record,lang) if with_language else record
+        return
     if document_format=='markdown':
         yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events,target_events=target_events,fence_events=fence_events)
         return
