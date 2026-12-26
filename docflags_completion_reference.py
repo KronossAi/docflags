@@ -11,7 +11,7 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 OPTION = re.compile(r"--?[A-Za-z0-9?.][A-Za-z0-9_.?-]{0,63}\Z")
 # Quoted words are data; no shell expansion, substitution, or evaluation.
 WORD = re.compile(r"""(?:'(?:(?:\\['\\])|[^'\\])*'|"(?:[^"\\$\x60]|\\["\\])*"|[A-Za-z0-9_./?+-]+)""")
-COMPLETION_DIRS = {"completions", "completion", "bash-completion", "fish", "fig", "autocomplete"}
+COMPLETION_DIRS = {"completions", "completion", "bash-completion", "fish", "fig", "autocomplete", "zsh", "site-functions", "vendor-completions"}
 
 
 def candidate(path):
@@ -20,6 +20,8 @@ def candidate(path):
     if name.endswith(".fig.ts"):return name[:-7], "fig-ts"
     if name.endswith(".bash-completion"):return name[:-16], "bash-completion"
     if path.parent.name.casefold() in COMPLETION_DIRS:
+        if path.suffix==".zsh":return path.stem.removeprefix("_"),"zsh-completion"
+        if name.startswith("_") and not path.suffix:return name[1:],"zsh-completion"
         if path.suffix==".fish":return path.stem,"fish-completion"
         if path.suffix==".bash":return path.stem,"bash-completion"
         if path.suffix==".ts":return path.stem,"fig-ts"
@@ -182,6 +184,12 @@ def fig_specs(text,slug,family):
 
 
 def completion_specs(text,slug,family):
+    if family=="cobra-bash-v1":
+        from docflags_generated_completions import cobra_bash_specs
+        return cobra_bash_specs(text,slug)
+    if family=="zsh-completion":
+        from docflags_generated_completions import zsh_specs
+        return zsh_specs(text,slug)
     if family=="bash-completion":return bash_specs(text,slug)
     if family=="fish-completion":return fish_specs(text,slug)
     if family in {"fig-json","fig-ts"}:return fig_specs(text,slug,family)

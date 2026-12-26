@@ -194,6 +194,9 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
                     completion=kind not in {"help","man"}
                     if completion:
                         from docflags_completion_reference import completion_specs
+                        if kind=="bash-completion":
+                            from docflags_generated_completions import cobra_header
+                            if cobra_header(value,slug):kind="cobra-bash-v1"
                         parsed=completion_specs(value,slug,kind)
                         entries=[(key,flags,kind) for key,flags in (parsed or {}).items()]
                     else:

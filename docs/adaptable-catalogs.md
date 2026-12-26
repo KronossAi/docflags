@@ -350,3 +350,37 @@ packaged `sqv.fish` reference (16 option spellings), and the upstream
 (20 option spellings) literal specs. The imported/dynamic upstream
 mix, src and echo specifications remain unsupported. The reference report
 contains actual per-file hashes rather than claiming installed versions.
+
+### Generated Cobra Bash v1 and Zsh completion tables
+
+The detector also extracts static command graphs and option suggestions
+from conventionally named Bash completion files produced by Cobra's
+legacy V1 generator. The file header and literal dispatcher registration
+must agree with the executable, and each static table must begin with
+its exact generated command identifier and contain the expected literal
+array assignments. The graph is reconstructed from the root's declared
+children rather than guessing where underscores in function names represent
+command boundaries. Nested commands, literal command aliases, flags,
+and the two-word option hints are recognized; duplicate, missing,
+unreachable or ambiguous tables cause abstention. Custom completion
+callbacks are not called. V2 scripts that delegate to the live executable
+via `__complete` are deliberately not interpreted.
+
+For generated Zsh completions in conventional completion directories
+(`tool.zsh` or `_tool`), a matching `#compdef` declaration and one
+literal root `_arguments` table are required. Literal option specifications,
+exclusion/repetition syntax, aliases grouped in braces, and completion
+value hints are extracted; exclusion lists are not runtime constraints.
+Multiple state-dependent tables, dynamically expanded option arrays and
+unknown formats stay unresolved. Neither Zsh nor Bash is invoked on
+a repository's files, and no completion values are produced by executing
+callbacks. Findings remain positive suggestions only.
+
+The formats were checked against [Cobra's V1 generator](https://github.com/spf13/cobra/blob/v1.10.1/bash_completions.go)
+and [Zsh's completion system documentation](https://zsh.sourceforge.io/Doc/Release/Completion-System.html).
+Independent real-file controls: the pinned upstream
+[sing-box legacy completion](https://github.com/amnezia-vpn/amnezia-box/blob/16724484cfa00d9b2c14d8280dc055564e2e12ba/release/completions/sing-box.bash)
+(34 scopes, 297 per-scope option spellings), the locally packaged
+`_sqv` Zsh completion (1 scope, 16 spellings), and the installed dynamic
+`_gh` Zsh reference which correctly abstains. The latter is not executed
+to obtain its suggestions.
