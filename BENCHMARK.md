@@ -282,3 +282,7 @@ python tools/evaluate_heldout.py --manifest fixtures/benchmark/heldout-public-do
 ```
 
 To reproduce labels, run `tools/capture_native_holdout.py --help` with the exact verified Linux GH/Go binaries, pip wheel and trusted local Git/ripgrep versions. It rejects a modified plan and mismatched verified binary checksums. Re-evaluating the original fixed benchmark after fixing a discovered gap is an explicitly marked development replay, not an additional independent held-out score.
+
+### Follow-up development replay (not a new independent held-out score)
+
+The five unadjudicated Buildx findings above motivated a maintenance update. The official Buildx 0.39.1 binary and exact source commit independently attest `build --resource` and `bake --jobs`; the old version's history is unchanged. With the new explicit-plugin-only preset, the same frozen documents yield **98/184 checked (53.26%), zero findings**, compared with 99/184 checked and five findings for the old preset. The one-record coverage reduction is retained; the new preset does not infer a Docker CLI forwarding route. This resolves the five version-sensitive observations under the explicitly selected newer catalog, not proof that the upstream docs declare that version, nor a new independent accuracy result. The original held-out result remains immutable. [Development replay](fixtures/benchmark/heldout-buildx-0391-development-replay.json) is reproducible with `--development-buildx-preset buildx-0.39.1`.

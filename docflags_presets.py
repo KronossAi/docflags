@@ -1327,8 +1327,10 @@ for command, encoded in COMPOSE_EXPANDED_COMMANDS.items():
     )
 
 from docflags_buildx_presets import BUILDX_PRESETS, BUILDX_ROUTES
+from docflags_buildx_0391_presets import BUILDX_0391_PRESETS, BUILDX_0391_ROUTES
 
 PRESETS.update(BUILDX_PRESETS)
+PRESETS.update(BUILDX_0391_PRESETS)
 
 from docflags_git_presets import GIT_PRESETS, GIT_ROOT_OPTIONS
 
@@ -1463,8 +1465,9 @@ def _routing(name, result):
             positions = {1: candidates}
         elif name == "git-2.56.1":
             positions = GIT_EXPANDED_ROUTES.get(" ".join(key), {})
-        elif name in BUILDX_PRESETS:
-            positions = BUILDX_ROUTES.get(" ".join(key), {})
+        elif name in BUILDX_PRESETS or name in BUILDX_0391_PRESETS:
+            versions = BUILDX_0391_ROUTES if name=="buildx-0.39.1" else BUILDX_ROUTES
+            positions = versions.get(" ".join(key), {})
         elif name == "compose-2.39.4":
             positions = {i: {"--dry-run"} for i in range(2 if key[0] == "docker" else 1, len(key))}
         elif name == "docker-27.5.1" and key[:2] == ("docker", "stack"):

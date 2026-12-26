@@ -74,5 +74,26 @@ class BuildxTests(unittest.TestCase):
         self.assertEqual(by_family['buildx']['suggested_preset'],'buildx-0.20.1')
 
 
+class Buildx0391CatalogTests(unittest.TestCase):
+    def test_exact_native_inventory_new_options_and_old_scope_unchanged(self):
+        import json
+        from pathlib import Path
+        evidence=json.loads((Path(__file__).resolve().parents[1]/'fixtures/presets/buildx-0-39-1-provenance.json').read_text())
+        self.assertEqual(evidence['version'],'0.39.1');self.assertEqual(len(evidence['canonical_leaves']),25)
+        self.assertEqual(evidence['abstained_scopes'],[]);self.assertEqual(evidence['callable_parents'],['history inspect'])
+        old=load_preset('buildx-0.20.1');new=load_preset('buildx-0.39.1')
+        self.assertEqual(len(new),28);self.assertEqual(sum(len(x) for x in new.values()),415)
+        self.assertNotIn('--resource',old[('docker','buildx','build')]);self.assertEqual(new[('docker','buildx','build')]['--resource'],('--resource',True))
+        self.assertNotIn('--jobs',old[('docker','buildx','bake')]);self.assertEqual(new[('docker','buildx','bake')]['--jobs'],('--jobs',True))
+        self.assertIn(('docker','buildx','policy','eval'),new);self.assertNotIn(('docker','buildx','replay'),new)
+        self.assertNotIn(('docker','build'),new)
+        from docflags import source_lint
+        text='```sh\ndocker buildx build --resource memory=2g .\ndocker buildx bake --jobs 2\n```'
+        self.assertEqual(source_lint(text,new,shell_mode='structured'),([],2))
+        prior,count=source_lint(text,old,shell_mode='structured');self.assertEqual(count,2);self.assertEqual([x['flag'] for x in prior],['--resource','--jobs'])
+        mutant='```sh\ndocker buildx --builder sample build --check --docflags-0391-absent .\n```'
+        findings,count=source_lint(mutant,new,shell_mode='structured');self.assertEqual(count,1);self.assertEqual([x['flag'] for x in findings],['--docflags-0391-absent'])
+
+
 if __name__=='__main__':
     unittest.main()

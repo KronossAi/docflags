@@ -106,3 +106,8 @@ test('coverage reasons show partial inspection and clear on input or mode change
  el('mode').value='migration';el('mode').onchange();el('run').onclick();assert.equal(el('diagnostics-panel').hidden,true);
  assert.equal(starterSnippets('git-2.56.1','1.4.0'),null);
 });
+
+test('new development catalog versions cannot generate old released-install snippets',()=>{
+ assert.equal(starterSnippets('pip-26.3.1','1.4.0'),null);
+ assert.equal(starterSnippets('buildx-0.39.1','1.4.0'),null);
+});

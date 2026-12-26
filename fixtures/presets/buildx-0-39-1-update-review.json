@@ -1,0 +1,336 @@
+{
+  "artifacts": [
+    {
+      "algorithm": "sha256",
+      "digest": "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4",
+      "filename": "buildx-v0.39.1.linux-amd64",
+      "size_bytes": 68296864,
+      "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64",
+      "verification": "local-bytes-match-captured-checksum"
+    }
+  ],
+  "capture_parser_validation": "separate-native-or-source-proof-required",
+  "catalog_change_authorized": false,
+  "catalog_diff": {
+    "change_counts": {
+      "added": 25
+    },
+    "changes": [
+      {
+        "command": "docker buildx b",
+        "kind": "added",
+        "option": "--policy",
+        "source": null,
+        "target": {
+          "canonical": "--policy",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx b",
+        "kind": "added",
+        "option": "--resource",
+        "source": null,
+        "target": {
+          "canonical": "--resource",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx bake",
+        "kind": "added",
+        "option": "--jobs",
+        "source": null,
+        "target": {
+          "canonical": "--jobs",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx bake",
+        "kind": "added",
+        "option": "--policy",
+        "source": null,
+        "target": {
+          "canonical": "--policy",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx bake",
+        "kind": "added",
+        "option": "--var",
+        "source": null,
+        "target": {
+          "canonical": "--var",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx bake",
+        "kind": "added",
+        "option": "-j",
+        "source": null,
+        "target": {
+          "canonical": "--jobs",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx build",
+        "kind": "added",
+        "option": "--policy",
+        "source": null,
+        "target": {
+          "canonical": "--policy",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx build",
+        "kind": "added",
+        "option": "--resource",
+        "source": null,
+        "target": {
+          "canonical": "--resource",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx create",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx du",
+        "kind": "added",
+        "option": "--format",
+        "source": null,
+        "target": {
+          "canonical": "--format",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx du",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx f",
+        "kind": "added",
+        "option": "--jobs",
+        "source": null,
+        "target": {
+          "canonical": "--jobs",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx f",
+        "kind": "added",
+        "option": "--policy",
+        "source": null,
+        "target": {
+          "canonical": "--policy",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx f",
+        "kind": "added",
+        "option": "--var",
+        "source": null,
+        "target": {
+          "canonical": "--var",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx f",
+        "kind": "added",
+        "option": "-j",
+        "source": null,
+        "target": {
+          "canonical": "--jobs",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx history inspect",
+        "kind": "added",
+        "option": "--format",
+        "source": null,
+        "target": {
+          "canonical": "--format",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx history ls",
+        "kind": "added",
+        "option": "--filter",
+        "source": null,
+        "target": {
+          "canonical": "--filter",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx history ls",
+        "kind": "added",
+        "option": "--local",
+        "source": null,
+        "target": {
+          "canonical": "--local",
+          "takes_value": false
+        }
+      },
+      {
+        "command": "docker buildx imagetools create",
+        "kind": "added",
+        "option": "--metadata-file",
+        "source": null,
+        "target": {
+          "canonical": "--metadata-file",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx imagetools create",
+        "kind": "added",
+        "option": "--platform",
+        "source": null,
+        "target": {
+          "canonical": "--platform",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx imagetools create",
+        "kind": "added",
+        "option": "-p",
+        "source": null,
+        "target": {
+          "canonical": "--platform",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx inspect",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx ls",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx prune",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "docker buildx rm",
+        "kind": "added",
+        "option": "--timeout",
+        "source": null,
+        "target": {
+          "canonical": "--timeout",
+          "takes_value": true
+        }
+      }
+    ],
+    "contract_evidence_gap_count": 0,
+    "contract_evidence_gaps": [],
+    "shared_commands": [
+      "docker buildx b",
+      "docker buildx bake",
+      "docker buildx build",
+      "docker buildx create",
+      "docker buildx dial-stdio",
+      "docker buildx du",
+      "docker buildx f",
+      "docker buildx history inspect",
+      "docker buildx history inspect attachment",
+      "docker buildx history logs",
+      "docker buildx history ls",
+      "docker buildx history open",
+      "docker buildx history rm",
+      "docker buildx imagetools create",
+      "docker buildx imagetools inspect",
+      "docker buildx inspect",
+      "docker buildx ls",
+      "docker buildx prune",
+      "docker buildx rm",
+      "docker buildx stop",
+      "docker buildx use",
+      "docker buildx version"
+    ],
+    "source_only_coverage": [
+      "docker build",
+      "docker builder build",
+      "docker builder prune",
+      "docker image build"
+    ],
+    "target_only_coverage": [
+      "docker buildx dap build",
+      "docker buildx history export",
+      "docker buildx history import",
+      "docker buildx history trace",
+      "docker buildx policy eval",
+      "docker buildx policy test"
+    ]
+  },
+  "checksum_metadata": null,
+  "family": "buildx",
+  "from_catalog_digest": "sha256:97cf6640600d9677a087fffb4905f808c87f88956ada6e561951a8171f19e005",
+  "from_preset": "buildx-0.20.1",
+  "limitations": "Local bytes match saved metadata digests; offline metadata has not been independently authenticated. A missing catalog entry is a coverage difference, not runtime rejection. This review does not certify capture correctness or authorize publication.",
+  "metadata_captured_at": "2026-12-26T03:32:30+00:00",
+  "metadata_sha256": "a216c27bb5766123fb011d8ba87943c66240ba78197b04ebb7ea95eee57e5b44",
+  "mode": "new-version-proposal",
+  "preservation": {
+    "changed_evidence_files": [],
+    "changed_existing_presets": [],
+    "new_evidence_files": [
+      "buildx-0-39-1-provenance.json"
+    ],
+    "new_presets": [
+      "buildx-0.39.1"
+    ],
+    "removed_evidence_files": [],
+    "removed_presets": []
+  },
+  "route_or_contract_scopes": [],
+  "schema": "docflags-catalog-update-review/v1",
+  "source": "buildx",
+  "to_catalog_digest": "sha256:b6f8029908b1692aee014311cea118dfab21827ff11b12cc2a43f1982de175f0",
+  "to_preset": "buildx-0.39.1"
+}

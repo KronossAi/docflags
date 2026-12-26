@@ -110,7 +110,7 @@ def evaluate_native(plan,labels):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--native-plan',type=Path,required=True);p.add_argument('--native-labels',type=Path,required=True);p.add_argument('--engine-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--native-plan',type=Path,required=True);p.add_argument('--native-labels',type=Path,required=True);p.add_argument('--engine-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--development-buildx-preset',help='Explicit post-holdout catalog sensitivity; not independent evidence');a=p.parse_args()
     if a.output.exists():raise ValueError('output already exists')
     manifest=json.loads(a.manifest.read_text());plan_bytes=a.native_plan.read_bytes();labels=json.loads(a.native_labels.read_text());plan=json.loads(plan_bytes)
     if labels['plan_sha256']!=hashlib.sha256(plan_bytes).hexdigest():raise ValueError('native labels do not target the exact plan')
@@ -120,6 +120,10 @@ def main():
     result={'schema_version':1,'engine_version':__version__,'manifest_sha256':hashlib.sha256(a.manifest.read_bytes()).hexdigest(),'native_plan_sha256':labels['plan_sha256'],'native_labels_sha256':hashlib.sha256(a.native_labels.read_bytes()).hexdigest(),'real_documents':len(manifest['sources']),'real_repositories':len({row['repo'] for row in manifest['sources']}),'excluded_sources':len(manifest['excluded']),'real_coverage_common':real_coverage(manifest,a.corpus.resolve(strict=True),STABLE)}
     if __version__!='1.4.0':
         expanded=[{'pip-26.3':'pip-26.3.1','pnpm-11.25.0':'pnpm-12.30.1'}.get(name,name) for name in EXPANDED]+['buildx-0.20.1']
+        if a.development_buildx_preset:
+            if not a.development_buildx_preset.startswith('buildx-') or a.development_buildx_preset not in PRESETS:raise ValueError('invalid Buildx sensitivity preset')
+            expanded=[a.development_buildx_preset if x=='buildx-0.20.1' else x for x in expanded]
+            result['development_replay']='Catalog changed after held-out results; not a new independent score.'
         if not set(expanded)<=set(PRESETS):raise ValueError('candidate catalog inventory changed; choose explicit versions')
         result['real_coverage_expanded']=real_coverage(manifest,a.corpus.resolve(strict=True),expanded)
     result['native_controls']=evaluate_native(plan,labels)

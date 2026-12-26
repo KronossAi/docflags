@@ -18,6 +18,10 @@
       "sha256": "290ad6102e561bceb00a2c88a9d14e6427605d42b2790add16a0aa7ac0607891"
     },
     {
+      "file": "buildx-0-39-1-provenance.json",
+      "sha256": "addfcbb1ee59e59b2f31a69543cf2b97ae8cd69d3e1a6c512ab4104dc5bb294a"
+    },
+    {
       "file": "buildx-provenance.json",
       "sha256": "308ae1bb6d085657aaadeb8801364a2b2fc9b3f38547c91e661ce78dfe47c91f"
     },
@@ -193,6 +197,17 @@
       "source_references": 56,
       "unique_source_references": 3,
       "version": "0.20.1"
+    },
+    {
+      "catalog_digest": "sha256:b6f8029908b1692aee014311cea118dfab21827ff11b12cc2a43f1982de175f0",
+      "command_prefixes": 28,
+      "family": "buildx",
+      "option_spellings": 415,
+      "preset": "buildx-0.39.1",
+      "source_digest": "sha256:d583befa00c30e41030490ff63ae8cf861c38c6129ff3387e29966fc835eab26",
+      "source_references": 65,
+      "unique_source_references": 9,
+      "version": "0.39.1"
     },
     {
       "catalog_digest": "sha256:ff1a1375166b5feb597da666dc20d204b290f71b95f30661853e8c55d93a6f5e",
