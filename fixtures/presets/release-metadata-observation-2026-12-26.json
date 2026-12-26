@@ -1,0 +1,596 @@
+{
+  "definition": "Published metadata observations only; no artifact download, verification, installation or catalog change.",
+  "raw_capture_archive_sha256": "aad9f3046943938a4621970f158c449fd6b5e17c72fbecefed8e00ad5cdec6ee",
+  "raw_capture_note": "Original publicly served metadata bytes retained separately for offline digest-matched replay. This report is not an artifact validation or permission to replace a catalog.",
+  "schema": "docflags-catalog-update-plan/v1",
+  "sources": [
+    {
+      "bundled_versions": [
+        "2.21.7"
+      ],
+      "captured_at": "2026-12-26T03:32:45+00:00",
+      "catalog_change_authorized": false,
+      "family": "ansible-core",
+      "metadata_sha256": "73f6343f09f8ff92f726d30821e8bdd48e093cb2ae8b477c4877943b07e1502d",
+      "metadata_url": "https://pypi.org/pypi/ansible-core/json",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "12faa3d9d61e4334bc8b38be6bb896196feafd240778c119f31e901329a79b59",
+            "filename": "ansible_core-2.22.1-py3-none-any.whl",
+            "url": "https://files.pythonhosted.org/packages/75/51/ec2ef298431b275eb26f206f71a2b8cb1bb43e83649cdbc1f6ef7ad3f459/ansible_core-2.22.1-py3-none-any.whl",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "2.21.7",
+          "status": "newer-in-major-review-required",
+          "version": "2.22.1"
+        }
+      ],
+      "source": "ansible-core",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "1.46.3"
+      ],
+      "captured_at": "2026-12-26T03:32:54+00:00",
+      "catalog_change_authorized": false,
+      "family": "awscli",
+      "metadata_sha256": "19045fcd096713df59cb177653372c074a5994567661b80fdc6041516b7ab7b5",
+      "metadata_url": "https://pypi.org/pypi/awscli/json",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "94c561c1b1b2cf0978ec8d87d956c26c807555438593eec29ea90602b9518cfb",
+            "filename": "awscli-1.46.3-py3-none-any.whl",
+            "url": "https://files.pythonhosted.org/packages/e4/2d/adc2674fcb983720e77f5bfd76d89c0577a566dd89b2d29d298af11ea351/awscli-1.46.3-py3-none-any.whl",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "1.46.3",
+          "status": "already-bundled",
+          "version": "1.46.3"
+        }
+      ],
+      "source": "awscli-v1",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "2.44.8"
+      ],
+      "captured_at": "2026-12-26T03:32:06+00:00",
+      "catalog_change_authorized": false,
+      "family": "awscli",
+      "metadata_sha256": "0acfa262ea6cfb3b3b96264f1317a22a11215145ff293ea0b76d23beef444fca",
+      "metadata_url": "https://api.github.com/repos/aws/aws-cli/tags?per_page=100",
+      "observations": [
+        {
+          "artifact": null,
+          "comparison_version": "2.44.8",
+          "observation_basis": "highest-numeric-stable-tag-in-bounded-page-not-global-latest",
+          "source_revision": "cf1fccf34db466600aa114103c6e3b94acb12e23",
+          "status": "already-bundled",
+          "tag": "2.44.8",
+          "version": "2.44.8"
+        }
+      ],
+      "source": "awscli-v2",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "2.94.1"
+      ],
+      "captured_at": "2026-12-26T03:32:49+00:00",
+      "catalog_change_authorized": false,
+      "family": "azure-cli",
+      "metadata_sha256": "222f5ee4f3b7513ee97d3d61a82e3341d5f0c1159ac514689d7a5443e211f08f",
+      "metadata_url": "https://pypi.org/pypi/azure-cli/json",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "51d79175ffeef3dbb4abe4aba16d0cd951dd128a892aa4a2331179119b679b98",
+            "filename": "azure_cli-2.94.1-py3-none-any.whl",
+            "url": "https://files.pythonhosted.org/packages/88/2e/92e37ea1a4bcd78fcb04e7ded773f39027c58e8395350b46051406029f12/azure_cli-2.94.1-py3-none-any.whl",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "2.94.1",
+          "status": "already-bundled",
+          "version": "2.94.1"
+        }
+      ],
+      "source": "azure-cli",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "0.20.1"
+      ],
+      "captured_at": "2026-12-26T03:32:30+00:00",
+      "catalog_change_authorized": false,
+      "family": "buildx",
+      "metadata_sha256": "a216c27bb5766123fb011d8ba87943c66240ba78197b04ebb7ea95eee57e5b44",
+      "metadata_url": "https://api.github.com/repos/docker/buildx/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4",
+            "filename": "buildx-v0.39.1.linux-amd64",
+            "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "0.20.1",
+          "status": "newer-in-major-review-required",
+          "version": "0.39.1"
+        }
+      ],
+      "source": "buildx",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "1.101.0"
+      ],
+      "captured_at": "2026-12-26T03:32:15+00:00",
+      "catalog_change_authorized": false,
+      "family": "cargo",
+      "metadata_sha256": "b750ac42a1da37e4f7cb272b27926dccfd7832a5c502ec5706a4bb9c6e1f441f",
+      "metadata_url": "https://static.rust-lang.org/dist/channel-rust-stable.toml",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+            "filename": "cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+            "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+            "verification": "published-not-downloaded"
+          },
+          "cargo_internal_version": "0.102.0",
+          "comparison_version": "1.101.0",
+          "observation_basis": "rust-distribution-cargo-archive-label-executable-version-unverified",
+          "status": "already-bundled",
+          "version": "1.101.0"
+        }
+      ],
+      "source": "cargo",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "2.39.4"
+      ],
+      "captured_at": "2026-12-26T03:32:27+00:00",
+      "catalog_change_authorized": false,
+      "family": "compose",
+      "metadata_sha256": "dde009463e0cbc8e51bc20da0fa6a4a893434c27a66fd75870de76d0996bb7d8",
+      "metadata_url": "https://api.github.com/repos/docker/compose/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359",
+            "filename": "docker-compose-linux-x86_64",
+            "url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "2.39.4",
+          "status": "new-major-review-required",
+          "version": "5.8.1"
+        }
+      ],
+      "source": "compose",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "27.5.1"
+      ],
+      "captured_at": "2026-12-26T03:32:01+00:00",
+      "catalog_change_authorized": false,
+      "family": "docker",
+      "metadata_sha256": "9fb5f3d0286f3e5b9cbf3d9eb5b1e55eaecbedb465d0f90b13bfc6fa0132491d",
+      "metadata_url": "https://api.github.com/repos/docker/cli/tags?per_page=100",
+      "observations": [
+        {
+          "artifact": null,
+          "comparison_version": "27.5.1",
+          "observation_basis": "highest-numeric-stable-tag-in-bounded-page-not-global-latest",
+          "source_revision": "57d3ebd50e85d419aea23dcbab0d012e0863e930",
+          "status": "new-major-review-required",
+          "tag": "v29.10.2",
+          "version": "29.10.2"
+        }
+      ],
+      "source": "docker",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "596.0.2"
+      ],
+      "captured_at": "2026-12-26T03:32:18+00:00",
+      "catalog_change_authorized": false,
+      "family": "gcloud",
+      "metadata_sha256": "c30aacca57dc7146b49b3be5a1d7255cdb9391e39ff6fdbb8897de01e69787b5",
+      "metadata_url": "https://dl.google.com/dl/cloudsdk/channels/rapid/components-2.json",
+      "observations": [
+        {
+          "additional_artifacts": [
+            {
+              "algorithm": "sha256",
+              "digest": "3f98c449ff799099e285ec716da69504a381b868a2e7801e77137cc9e2599d7f",
+              "filename": "google-cloud-sdk-gcloud-deps-20261214193613.tar.gz",
+              "url": "https://dl.google.com/dl/cloudsdk/channels/rapid/components/google-cloud-sdk-gcloud-deps-20261214193613.tar.gz",
+              "verification": "published-not-downloaded"
+            }
+          ],
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "e641ec00208b65a5772273f9d3e3f26d63b4718a01e25dd5d581813c6df1693d",
+            "filename": "google-cloud-sdk-core-20261223164614.tar.gz",
+            "url": "https://dl.google.com/dl/cloudsdk/channels/rapid/components/google-cloud-sdk-core-20261223164614.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "596.0.2",
+          "observation_basis": "cloud-sdk-rapid-component-manifest",
+          "release_revision": "20261223164614",
+          "status": "already-bundled",
+          "version": "596.0.2"
+        }
+      ],
+      "source": "gcloud",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "2.46.0",
+        "2.108.0"
+      ],
+      "captured_at": "2026-12-26T03:31:23+00:00",
+      "catalog_change_authorized": false,
+      "family": "gh",
+      "metadata_sha256": "b83897cac2dec97eb9bd582b89bfc703feb16dd6cfbe1405394538a1fba2b9cf",
+      "metadata_url": "https://api.github.com/repos/cli/cli/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e",
+            "filename": "gh_2.108.0_linux_amd64.tar.gz",
+            "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "2.108.0",
+          "status": "already-bundled",
+          "version": "2.108.0"
+        }
+      ],
+      "source": "gh",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "2.56.1"
+      ],
+      "captured_at": "2026-12-26T03:32:04+00:00",
+      "catalog_change_authorized": false,
+      "family": "git",
+      "metadata_sha256": "40125ca195163d25f6c68cea58773f6a67c68ae0d0abf2afa6b10e7edb1027d7",
+      "metadata_url": "https://api.github.com/repos/git/git/tags?per_page=100",
+      "observations": [
+        {
+          "artifact": null,
+          "comparison_version": "2.56.1",
+          "observation_basis": "highest-numeric-stable-tag-in-bounded-page-not-global-latest",
+          "source_revision": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+          "status": "newer-in-major-review-required",
+          "tag": "v2.98.0",
+          "version": "2.98.0"
+        }
+      ],
+      "source": "git",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "1.27.5"
+      ],
+      "captured_at": "2026-12-26T03:32:57+00:00",
+      "catalog_change_authorized": false,
+      "family": "go",
+      "metadata_sha256": "0f0446ed18ef65dcd404c0ffcbfcec0d9bdd24b9dd32d18b1a75265afdd8dfe5",
+      "metadata_url": "https://go.dev/dl/?mode=json",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+            "filename": "go1.27.5.linux-amd64.tar.gz",
+            "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "1.27.5",
+          "status": "already-bundled",
+          "version": "1.27.5"
+        },
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
+            "filename": "go1.26.12.linux-amd64.tar.gz",
+            "url": "https://go.dev/dl/go1.26.12.linux-amd64.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "1.27.5",
+          "status": "not-newer-than-known-line",
+          "version": "1.26.12"
+        }
+      ],
+      "source": "go",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "3.17.2",
+        "3.17.3"
+      ],
+      "captured_at": "2026-12-26T03:31:26+00:00",
+      "catalog_change_authorized": false,
+      "family": "helm",
+      "metadata_sha256": "3c14bfef7991c42439a5a5819f98b287a68a2257f6662020f919fa075566bdf8",
+      "metadata_url": "https://api.github.com/repos/helm/helm/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656",
+            "filename": "helm-v4.3.3-linux-amd64.tar.gz",
+            "url": "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "checksum_metadata": {
+            "captured_at": "2026-12-26T03:33:17+00:00",
+            "sha256": "4874fc97926f3d93ef6bc5d4df23189921d656c05e21c12a389548977adb2798",
+            "transport": "offline-digest-matched",
+            "url": "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz.sha256sum"
+          },
+          "comparison_version": "3.17.3",
+          "status": "new-major-review-required",
+          "version": "4.3.3"
+        }
+      ],
+      "source": "helm",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "1.17.17",
+        "1.29.0",
+        "1.35.0"
+      ],
+      "captured_at": "2026-12-26T03:32:10+00:00",
+      "catalog_change_authorized": false,
+      "family": "kubectl",
+      "metadata_sha256": "30853da3abbc3f50d6a95216a9ba6b4177affc676591163c6ed6937491ebace0",
+      "metadata_url": "https://dl.k8s.io/release/stable.txt",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd",
+            "filename": "kubectl",
+            "url": "https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl",
+            "verification": "published-not-downloaded"
+          },
+          "checksum_metadata": {
+            "captured_at": "2026-12-26T03:32:12+00:00",
+            "sha256": "e8b7d94f59fa9c26df6ce366b2409301105c39c24314d222f27bd41fc3164c3f",
+            "transport": "offline-digest-matched",
+            "url": "https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl.sha256"
+          },
+          "comparison_version": "1.35.0",
+          "status": "newer-in-major-review-required",
+          "version": "1.38.0"
+        }
+      ],
+      "source": "kubectl",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "12.2.3"
+      ],
+      "captured_at": "2026-12-26T03:32:33+00:00",
+      "catalog_change_authorized": false,
+      "family": "npm",
+      "metadata_sha256": "b267955978bb2c89fbb02168cc4bfe1854684879e357f4651d5812a4f12bf4d3",
+      "metadata_url": "https://registry.npmjs.org/npm/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha512",
+            "digest": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+            "filename": "npm-12.2.3.tgz",
+            "url": "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "12.2.3",
+          "status": "already-bundled",
+          "version": "12.2.3"
+        }
+      ],
+      "source": "npm",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "25.3",
+        "26.3"
+      ],
+      "captured_at": "2026-12-26T03:32:41+00:00",
+      "catalog_change_authorized": false,
+      "family": "pip",
+      "metadata_sha256": "f8f1b8c5cd50e5d3b920014901c33e41c045acc036da20d19363b6e482ca3833",
+      "metadata_url": "https://pypi.org/pypi/pip/json",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+            "filename": "pip-26.3.1-py3-none-any.whl",
+            "url": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "26.3",
+          "status": "newer-in-major-review-required",
+          "version": "26.3.1"
+        }
+      ],
+      "source": "pip",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "11.25.0",
+        "12.30.1"
+      ],
+      "captured_at": "2026-12-26T03:32:35+00:00",
+      "catalog_change_authorized": false,
+      "family": "pnpm",
+      "metadata_sha256": "6a9452c13b9561bed0395492bccceaee4bbb670f123853d329fae918ecde9d3f",
+      "metadata_url": "https://registry.npmjs.org/pnpm/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha512",
+            "digest": "d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
+            "filename": "pnpm-12.30.1.tgz",
+            "url": "https://registry.npmjs.org/pnpm/-/pnpm-12.30.1.tgz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "12.30.1",
+          "status": "already-bundled",
+          "version": "12.30.1"
+        }
+      ],
+      "source": "pnpm",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "15.2.0"
+      ],
+      "captured_at": "2026-12-26T03:32:23+00:00",
+      "catalog_change_authorized": false,
+      "family": "ripgrep",
+      "metadata_sha256": "15fcbd2ce16c3e9901077c29a2c6d3ca7183394fccd9d47d28a257346ca7437a",
+      "metadata_url": "https://api.github.com/repos/BurntSushi/ripgrep/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0",
+            "filename": "ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+            "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "15.2.0",
+          "status": "new-major-review-required",
+          "version": "16.0.0"
+        }
+      ],
+      "source": "ripgrep",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "1.11.4"
+      ],
+      "captured_at": "2026-12-26T03:33:13+00:00",
+      "catalog_change_authorized": false,
+      "family": "terraform",
+      "metadata_sha256": "d598f88b86fdf4cec63747af25c69e40416e27fa81a4d3561d0311b1cd638665",
+      "metadata_url": "https://api.github.com/repos/hashicorp/terraform/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510",
+            "filename": "terraform_1.17.3_linux_amd64.zip",
+            "url": "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip",
+            "verification": "published-not-downloaded"
+          },
+          "checksum_metadata": {
+            "captured_at": "2026-12-26T03:33:14+00:00",
+            "sha256": "92ec4765278c56e0bdb4c2bfca371ecae68893987fc9d84df69d272e2732896b",
+            "transport": "offline-digest-matched",
+            "url": "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_SHA256SUMS"
+          },
+          "comparison_version": "1.11.4",
+          "status": "newer-in-major-review-required",
+          "version": "1.17.3"
+        }
+      ],
+      "source": "terraform",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "0.13.15"
+      ],
+      "captured_at": "2026-12-26T03:32:21+00:00",
+      "catalog_change_authorized": false,
+      "family": "uv",
+      "metadata_sha256": "04809d69ed1b8f53def281b33e0bed27c59f03619db462973a32077672d574bf",
+      "metadata_url": "https://api.github.com/repos/astral-sh/uv/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9",
+            "filename": "uv-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "0.13.15",
+          "status": "newer-in-major-review-required",
+          "version": "0.14.0"
+        }
+      ],
+      "source": "uv",
+      "transport": "offline-digest-matched"
+    },
+    {
+      "bundled_versions": [
+        "4.19.0"
+      ],
+      "captured_at": "2026-12-26T03:32:37+00:00",
+      "catalog_change_authorized": false,
+      "family": "yarn",
+      "metadata_sha256": "46a233220a847efe3f54114ab7136f259d7cca1ff1ff0a5006b1ad4b0cb17408",
+      "metadata_url": "https://registry.npmjs.org/@yarnpkg%2fcli-dist/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha512",
+            "digest": "8e3bf83483e5cfdef8094c4621d403b8aee645bd5fdba04521d90292e15c33feb82d3f6d4d1563eff52a12ff5b701f03285bed530ebcd02568ef56c406c1e3b8",
+            "filename": "cli-dist-4.19.0.tgz",
+            "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.19.0.tgz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "4.19.0",
+          "status": "already-bundled",
+          "version": "4.19.0"
+        }
+      ],
+      "source": "yarn",
+      "transport": "offline-digest-matched"
+    }
+  ],
+  "unobserved_families": [],
+  "unobserved_sources": []
+}

@@ -318,3 +318,7 @@ The [complete top-level inventory](git-inventory-provenance.json) distinguishes 
 ### Reviewed maintenance inventory
 
 `python tools/catalog_snapshot.py --check fixtures/presets/catalog-maintenance-snapshot.json` checks the exact bundled-version inventory, effective structured-catalog digest (including routes and verified contracts), source-reference coverage and digests, and hashes of checked-in provenance JSON. A changed existing preset, new/removed version or changed evidence file is reported separately. Use the no-argument command to generate a proposed inventory for review; do not silently replace the reviewed reference. This gate verifies checked-in data only, not current upstream URLs or release identity.
+
+### Release metadata observations (developer-only)
+
+`release-metadata-observation-2026-12-26.json` records a digest-matched offline replay of official metadata from all supported families, including separately retrieved published checksum metadata where applicable. These are review suggestions, not installed or tested new catalogs. `tools/plan_catalog_updates.py` accepts fixed `--source` identities and requires either explicit `--fetch` or local `--metadata-dir`; it never installs or executes CLI tools and never changes the preset inventory. Source tags are bounded observations, not proof of global latest. The original raw capture archive is retained separately; the normalized report records its SHA-256, and every metadata response has an individual digest and capture time.
