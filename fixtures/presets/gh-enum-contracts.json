@@ -1,0 +1,127 @@
+{
+  "archive_sha256": "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e",
+  "binary_sha256": "2b97bfda7384af0f6015b4dbe90e5179e85d875e0f074d83b29a38c62ac11bba",
+  "contracts": {
+    "gh cache list": {
+      "--order": {
+        "short_aliases": [
+          "-O"
+        ],
+        "values": [
+          "asc",
+          "desc"
+        ]
+      },
+      "--sort": {
+        "short_aliases": [
+          "-S"
+        ],
+        "values": [
+          "created_at",
+          "last_accessed_at",
+          "size_in_bytes"
+        ]
+      }
+    },
+    "gh discussion list": {
+      "--order": {
+        "short_aliases": [],
+        "values": [
+          "asc",
+          "desc"
+        ]
+      },
+      "--sort": {
+        "short_aliases": [],
+        "values": [
+          "created",
+          "updated"
+        ]
+      },
+      "--state": {
+        "short_aliases": [
+          "-s"
+        ],
+        "values": [
+          "open",
+          "closed",
+          "all"
+        ]
+      }
+    },
+    "gh issue list": {
+      "--state": {
+        "short_aliases": [
+          "-s"
+        ],
+        "values": [
+          "open",
+          "closed",
+          "all"
+        ]
+      }
+    },
+    "gh pr list": {
+      "--state": {
+        "short_aliases": [
+          "-s"
+        ],
+        "values": [
+          "open",
+          "closed",
+          "merged",
+          "all"
+        ]
+      }
+    },
+    "gh release list": {
+      "--order": {
+        "short_aliases": [
+          "-O"
+        ],
+        "values": [
+          "asc",
+          "desc"
+        ]
+      }
+    },
+    "gh run list": {
+      "--status": {
+        "short_aliases": [
+          "-s"
+        ],
+        "values": [
+          "queued",
+          "completed",
+          "in_progress",
+          "requested",
+          "waiting",
+          "pending",
+          "action_required",
+          "cancelled",
+          "failure",
+          "neutral",
+          "skipped",
+          "stale",
+          "startup_failure",
+          "success",
+          "timed_out"
+        ]
+      }
+    }
+  },
+  "native_semantics": "StringEnumFlag / enumValue.Set / isIncluded: strings.EqualFold; documented bounded ASCII subset only",
+  "release_url": "https://github.com/cli/cli/releases/tag/v2.108.0",
+  "source_revision": "2f28d66fec4786d7e0fe6e549407932b73435b81",
+  "source_sha256": {
+    "pkg/cmd/cache/list/list.go": "e343475be62c16da64d04a648232b2d3ef083d326a6b8aab7e05dc4e557779cb",
+    "pkg/cmd/discussion/list/list.go": "74dea9f692ce6158c50c7955c555d5664ba990a0be28c5ba2c832bcd2e50cc8f",
+    "pkg/cmd/issue/list/list.go": "de3468b4c0f21e77e4cfa4f821bfa5408ca6a8694b42574acd0b99bf70496817",
+    "pkg/cmd/pr/list/list.go": "aab64a879085fa39972afbee765d4d2d35378ba7f9e91f6ecd129c88129bc324",
+    "pkg/cmd/release/list/list.go": "292ae9221cec9522ed0a1c26eed9487bf863473b478073b2408cba02307288f5",
+    "pkg/cmd/run/list/list.go": "0d6039a741319755d4e5db01fd75002ab7d4bf5edb2b70dce1642a2a313af342",
+    "pkg/cmd/run/shared/shared.go": "8d547b72aceb159fa0971211b7daed1a125772c601600ba10469e50685abe932",
+    "pkg/cmdutil/flags.go": "103a5c069a262740edd3a317eb6a38fc2eb73e5dbf1af10ce3bf320eb59d0a41"
+  },
+  "version": "2.108.0"
+}

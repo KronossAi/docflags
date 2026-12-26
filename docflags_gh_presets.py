@@ -236,3 +236,26 @@ GH_EXPANDED_ROUTES = {'gh cache delete': {2: ['--repo', '-R']},
  'gh variable set': {2: ['--repo', '-R']},
  'gh workflow disable': {2: ['--repo', '-R']},
  'gh workflow enable': {2: ['--repo', '-R']}}
+
+# Exact 2.108.0 cmdutil.StringEnumFlag choices, independently exercised against
+# the checksummed release binary. The native setter uses strings.EqualFold.
+# See fixtures/presets/gh-enum-contracts.json and tools/replay_gh_enum_contracts.py.
+GH_LITERAL_ENUMS = {
+    'gh pr list': {'--state': ('open', 'closed', 'merged', 'all')},
+    'gh issue list': {'--state': ('open', 'closed', 'all')},
+    'gh cache list': {
+        '--order': ('asc', 'desc'),
+        '--sort': ('created_at', 'last_accessed_at', 'size_in_bytes'),
+    },
+    'gh release list': {'--order': ('asc', 'desc')},
+    'gh discussion list': {
+        '--state': ('open', 'closed', 'all'),
+        '--sort': ('created', 'updated'),
+        '--order': ('asc', 'desc'),
+    },
+    'gh run list': {'--status': (
+        'queued', 'completed', 'in_progress', 'requested', 'waiting', 'pending',
+        'action_required', 'cancelled', 'failure', 'neutral', 'skipped', 'stale',
+        'startup_failure', 'success', 'timed_out',
+    )},
+}

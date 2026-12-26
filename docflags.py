@@ -522,7 +522,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         for index, tokens in enumerate(segments or [[]]):
             original=tokens
             tokens,key=route_record(tokens,plan,structured=structured)
-            if structured and record[-1] in SHELL and original and hasattr(specs.get((original[0],)),"argparse_contract"):
+            if structured and record[-1] in SHELL and original and (not specs or
+                    hasattr(specs.get((original[0],)),"argparse_contract") or hasattr(specs.get(key),"enum_contract")):
                 tokens=ContractWords(tokens,original)
             yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
@@ -576,8 +577,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         matched += 1
         before_findings = len(findings)
         if strict_options and isinstance(tokens,ContractWords):
-            from docflags_contracts import argparse_choices
-            outcome,item=argparse_choices(lineno,tokens.original,specs)
+            from docflags_contracts import argparse_choices, native_enum_choices
+            if hasattr(flags,"enum_contract"):
+                outcome,item=native_enum_choices(lineno,tokens,key,flags)
+            else:outcome,item=argparse_choices(lineno,tokens.original,specs)
             if outcome:
                 if item:findings.append(item)
                 if on_check_status is not None:on_check_status(lineno,outcome)
@@ -851,7 +854,7 @@ def main(argv=None):
     cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
     cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")
     cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
-    cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and source-verified literal choices")
+    cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and source- or version-verified literal choices")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
     cli.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[], help="also discover this documentation format recursively")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")

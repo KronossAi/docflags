@@ -1231,7 +1231,7 @@ for _preset, _extension in _EXTENDED_PRESETS.items():
         _target[_field].update(_extension[_field])
 
 
-from docflags_gh_presets import GH_EXPANDED_COMMANDS, GH_EXPANDED_ROUTES
+from docflags_gh_presets import GH_EXPANDED_COMMANDS, GH_EXPANDED_ROUTES, GH_LITERAL_ENUMS
 
 _gh = PRESETS['gh-2.108.0']
 for command, options in GH_EXPANDED_COMMANDS.items():
@@ -1512,6 +1512,14 @@ def load_preset(name):
         if name=="uv-0.13.15":
             for spelling,spec in UV_SOURCE_EXTRA.get(command,{}).items():
                 flags.setdefault(spelling,spec)
+        if name=="gh-2.108.0" and command in GH_LITERAL_ENUMS:
+            from docflags_help import FlagSpecs
+            choices=GH_LITERAL_ENUMS[command]
+            flags=FlagSpecs(flags)
+            if any(flags.get(option)!=(option,True) for option in choices):
+                raise ValueError("enum contract no longer matches pinned option arity")
+            flags.enum_contract={"comparison":"ascii-case-insensitive",
+                "choices":{alias:list(choices[canonical]) for alias,(canonical,takes) in flags.items() if takes and canonical in choices}}
         result[tuple(command.split())] = flags
     from docflags_routes import RoutedCatalog
     drops={key:{(2 if key[0] == "docker" else 1):COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})

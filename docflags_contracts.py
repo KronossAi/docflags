@@ -47,3 +47,41 @@ def argparse_choices(line, words, specs):
                     "kind":"invalid-option-value","suggestion":None,**getattr(token,"location",{})}
         i+=1
     return None,None
+
+
+def native_enum_choices(line,words,key,flags):
+    """Check only attested value options in an exact, pinned CLI leaf.
+
+    This pflag subset accepts separated or attached single value spellings
+    and native case-insensitive ASCII enums. Stop instead of guessing at
+    clusters, positional or opaque payloads; do not infer other value types.
+    """
+    contract=flags.enum_contract
+    if contract['comparison']!='ascii-case-insensitive':return None,None
+    choices=contract['choices']
+    i=len(key)
+    while i<len(words):
+        token=words[i]
+        if token=='--' or OPAQUE in token:return None,None
+        name,sep,value=token.partition('=')
+        attached=False
+        if name not in flags:
+            if not token.startswith('--') and len(token)>2 and token[:2] in choices:
+                name=token[:2];value=token[2:];attached=True
+                if value.startswith('='):value=value[1:]
+            else:return None,None
+        takes=flags[name][1]
+        if takes is None or (not takes and sep):return None,None
+        if takes:
+            if not sep and not attached:
+                i+=1
+                if i>=len(words):return None,None
+                value=words[i]
+            if OPAQUE in value or value.startswith('-'):return None,None
+            if name in choices and _LITERAL.fullmatch(value) and value.lower() not in choices[name]:
+                location=dict(getattr(token,'location',{}))
+                if attached and 'end_column' in location:location['end_column']=location['column']+len(name)
+                return 'invalid-option-value',{'line':line,'command':' '.join(key),'flag':name,
+                    'kind':'invalid-option-value','suggestion':None,**location}
+        i+=1
+    return None,None

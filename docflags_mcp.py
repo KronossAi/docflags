@@ -165,7 +165,7 @@ def lint_markdown_with_presets(markdown: str, presets: list[str], shell_mode: Li
     A matched record is not proof of runtime validity.
     Set shell_mode to "structured" for the supported static command-list subset,
     or "usage" for explicitly bracketed option declarations only.
-    Enable strict_options for missing terminal values and unknown single-letter shorts;
+    Enable strict_options for missing terminal values, unknown single-letter shorts and pinned literal choices;
     usage mode checks only short option names, not runtime values.
     prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences
     (not in usage mode).
@@ -208,7 +208,7 @@ def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: Lin
     A matched record is not proof of runtime validity.
     Set shell_mode to "structured" for the supported static command-list subset,
     or "usage" for explicitly bracketed option declarations only.
-    Enable strict_options for missing terminal values and unknown single-letter shorts;
+    Enable strict_options for missing terminal values, unknown single-letter shorts and pinned literal choices;
     usage mode checks only short option names, not runtime values.
     prompted_fences adds only literal $ prompts in unlabelled or plaintext Markdown fences
     (not in usage mode).

@@ -184,6 +184,9 @@ def catalog_scope(specs, shell_mode="conservative"):
     contracts=[[list(prefix),flags.argparse_contract] for prefix,flags in ordered_specs if hasattr(flags,"argparse_contract")]
     if contracts:
         canonical='{"effective_catalog":'+canonical+',"argparse_contracts":'+_scope_json(contracts)+"}"
+    enums=[[list(prefix),flags.enum_contract] for prefix,flags in ordered_specs if hasattr(flags,"enum_contract")]
+    if enums:
+        canonical='{"effective_catalog":'+canonical+',"versioned_enum_contracts":'+_scope_json(enums)+"}"
     return {"digest":"sha256:"+hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "prefixes":[" ".join(prefix) for prefix,_ in ordered_specs]}
 
@@ -521,7 +524,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     p.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative")
     p.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expansion")
     p.add_argument("--prompted-fences", action="store_true", help="also inspect $ prompts in unlabelled/text Markdown fences")
-    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values, unknown single-letter shorts and source-verified literal choices")
+    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values, unknown single-letter shorts and source- or version-verified literal choices")
     p.add_argument("--baseline", type=Path, help="prior audit JSON; suppress existing findings in Markdown and SARIF")
     p.add_argument("--min-coverage", type=percentage, metavar="PERCENT")
     p.add_argument("--require-match", action="store_true")

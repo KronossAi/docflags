@@ -27,7 +27,7 @@ DEFINITION=("Structured shell records are checked only against an exact bundled 
 
 def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
                   include_formats=(), require_targets=False, minimum=None):
-    from docflags import command_records, compile_scan, route_record, source_lint
+    from docflags import command_records, compile_scan, route_record, source_lint, ContractWords
     root=Path(root)
     if root.is_symlink():raise ValueError("symbolic link audit root")
     root=root.resolve(strict=True)
@@ -87,6 +87,8 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 specs,plan=plan_for(preset)
                 routed,key=route_record(downstream,plan,structured=True)
                 if key is None:skipped("unmatched-versioned-prefix",line,recognized=True);continue
+                if isinstance(words,ContractWords) and hasattr(specs.get(key),"enum_contract"):
+                    routed=ContractWords(routed,downstream)
                 checked,matched=source_lint(text,specs,shell_mode="structured",records=[(line,routed,key)],
                     strict_options=strict_options,scan_plan=plan,on_check_status=lambda _,state:outcomes.update([state]))
                 if matched!=1:raise ValueError("targeted record did not reconcile with linter")
