@@ -152,6 +152,46 @@ pnpm update --long
         p=self.run_cli("../outside.md");self.assertEqual(p.returncode,2)
         self.assertNotIn("traceback",p.stderr.lower())
 
+    def test_version_bound_baseline_and_sarif(self):
+        from docflags_target_audit import sarif
+        old="<!-- docflags:target gh=2.46.0 -->\n```sh\ngh pr list --docflags-absent PRIVATE_SENTINEL\n```\n"
+        doc=self.put('doc.md',old)
+        first=audit_targets(self.root)
+        self.assertEqual(first['summary']['new_findings'],1)
+        self.assertNotIn('PRIVATE_SENTINEL',json.dumps(first))
+        baseline=self.put('baseline.json',json.dumps(first))
+        doc.write_text('\n'+old+old+old.replace('2.46.0','2.108.0'))
+        report=audit_targets(self.root,baseline=baseline)
+        self.assertEqual((report['summary']['findings'],report['summary']['existing_findings'],report['summary']['new_findings']),(3,1,2))
+        self.assertEqual([x['baseline_state'] for x in report['findings']],['existing','new','new'])
+        self.assertNotEqual(report['findings'][0]['fingerprint'],report['findings'][2]['fingerprint'])
+        output=sarif(report);results=output['runs'][0]['results']
+        self.assertEqual(len(results),2);self.assertEqual(output['version'],'2.1.0')
+        self.assertEqual([x['properties']['targetPreset'] for x in results],['gh-2.46.0','gh-2.108.0'])
+        self.assertTrue(all('docflagsTargetFingerprint/v1' in x['partialFingerprints'] for x in results))
+        self.assertNotIn('PRIVATE_SENTINEL',json.dumps(output))
+        doc.write_text(old)
+        p=self.run_cli('--baseline','baseline.json','--format','sarif')
+        self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(json.loads(p.stdout)['runs'][0]['results'],[])
+        p=self.run_cli('--baseline','baseline.json','--format','github')
+        self.assertEqual(p.returncode,0,p.stderr);self.assertNotIn('::error',p.stdout)
+
+    def test_target_baseline_rejects_stale_partial_and_unrelated(self):
+        self.put('doc.md','<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --docflags-absent\n```\n')
+        good=audit_targets(self.root)
+        for mutation in ('partial','catalog','mode','schema','row','count'):
+            bad=json.loads(json.dumps(good))
+            if mutation=='partial':bad['partial']=True
+            elif mutation=='catalog':bad['catalogs'][0]['digest']='sha256:'+'1'*64
+            elif mutation=='mode':bad['strict_options']=True
+            elif mutation=='schema':bad['schema']='ordinary-audit'
+            elif mutation=='row':bad['findings'][0]['preset']=[]
+            else:bad['summary']['findings']=0
+            self.put('baseline.json',json.dumps(bad))
+            p=self.run_cli('--baseline','baseline.json')
+            self.assertEqual(p.returncode,2,(mutation,p.stderr));self.assertNotIn('Traceback',p.stderr)
+        self.assertEqual(self.run_cli('--baseline','../outside.json').returncode,2)
+
     def test_fence_containment_and_traversal_resource_gate(self):
         self.put("README.md",'''```text
 <!-- docflags:target gh=2.108.0 -->

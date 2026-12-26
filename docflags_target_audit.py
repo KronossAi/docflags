@@ -8,30 +8,71 @@ import argparse
 from collections import Counter
 from pathlib import Path
 import json
+import hashlib
+import re
 import sys
 
 from docflags_discovery import catalog_index, documents, MAX_FILE_BYTES, MAX_TOTAL_BYTES
 from docflags_documents import format_for_path
-from docflags_io import read_text, workspace_path
+from docflags_io import read_text, workspace_path, MAX_BASELINE_BYTES, reject_duplicate_keys
 from docflags_onboarding import merge_presets
 from docflags_presets import load_preset
-from docflags_report import catalog_scope, comment_or_blank, percentage, cell
+from docflags_report import catalog_scope, comment_or_blank, percentage, cell, fingerprint, logical_context, sarif as ordinary_sarif
 from docflags_routes import RoutedCatalog
 from docflags_version_targets import Targets, resolve_record_target, MAX_DOCUMENTS, MAX_RECORDS, MAX_DIRECTIVES
 
 SCHEMA="docflags-target-audit/v1"
+FINGERPRINT_SCOPE="docflags-target-fingerprint/v1"
 DEFINITION=("Structured shell records are checked only against an exact bundled catalog explicitly selected "
             "by an active top-level document or code-fence target, or a verified literal npm package version invocation. Every catalog is routed separately; "
             "project/build metadata never selects targets. A checked record is not proof of runtime success.")
 
 
+def target_fingerprint(file,item,context,preset,digest):
+    fields=[FINGERPRINT_SCOPE,preset,digest,fingerprint(file,item,context)]
+    return hashlib.sha256(json.dumps(fields,separators=(',',':')).encode()).hexdigest()
+
+
+def read_target_baseline(root,path,strict_options,prompted_fences,include_formats):
+    if path is None:return Counter()
+    p=Path(path)
+    if '..' in p.parts:raise ValueError('baseline parent traversal')
+    if not p.is_absolute():p=root/p
+    if any(part.is_symlink() for part in (p.absolute(),*p.absolute().parents) if part!=root and part.is_relative_to(root)):
+        raise ValueError('baseline symlink')
+    p=workspace_path(root,p,file=True)
+    data=json.loads(read_text(p,MAX_BASELINE_BYTES),object_pairs_hook=reject_duplicate_keys)
+    if not isinstance(data,dict) or data.get('schema')!=SCHEMA or data.get('fingerprint_scope')!=FINGERPRINT_SCOPE or data.get('shell_mode')!='structured':
+        raise ValueError('baseline must be a version-target report with matching fingerprint scope')
+    if data.get('partial') is not False or not isinstance(data.get('checks'),dict) or data['checks'].get('failures')!=[]:
+        raise ValueError('partial or failed target baseline')
+    if type(data.get('strict_options')) is not bool or data['strict_options']!=strict_options or type(data.get('prompted_fences')) is not bool or data['prompted_fences']!=prompted_fences or data.get('include_formats')!=sorted(set(include_formats)):
+        raise ValueError('target baseline scan settings differ')
+    catalogs=data.get('catalogs');rows=data.get('findings')
+    if not isinstance(catalogs,list) or len(catalogs)>256 or not isinstance(rows,list) or len(rows)>MAX_RECORDS*16:
+        raise ValueError('invalid target baseline rows')
+    digests={}
+    for row in catalogs:
+        if not isinstance(row,dict) or not isinstance(row.get('preset'),str) or row['preset'] in digests or not isinstance(row.get('digest'),str):raise ValueError('invalid target baseline catalog')
+        preset=row['preset'];digest=catalog_scope(merge_presets([preset],load_preset),'structured')['digest']
+        if row['digest']!=digest:raise ValueError('target baseline catalog changed')
+        digests[preset]=digest
+    counts=Counter()
+    for row in rows:
+        if not isinstance(row,dict) or not isinstance(row.get('fingerprint'),str) or not re.fullmatch(r'[0-9a-f]{64}',row['fingerprint']) or not isinstance(row.get('preset'),str) or row['preset'] not in digests or row.get('catalog_digest')!=digests[row['preset']]:raise ValueError('invalid version-bound finding')
+        counts[(row['preset'],row['catalog_digest'],row['fingerprint'])]+=1
+    if not isinstance(data.get('summary'),dict) or type(data['summary'].get('findings')) is not int or data['summary']['findings']!=len(rows):raise ValueError('target baseline count mismatch')
+    return counts
+
+
 def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
-                  include_formats=(), require_targets=False, minimum=None):
+                  include_formats=(), require_targets=False, minimum=None, baseline=None):
     from docflags import command_records, compile_scan, route_record, source_lint, ContractWords
     root=Path(root)
     if root.is_symlink():raise ValueError("symbolic link audit root")
     root=root.resolve(strict=True)
     if not root.is_dir() or len(exclusions)>128 or len(paths)>128:raise ValueError("invalid audit root or selections")
+    prior=read_target_baseline(root,baseline,strict_options,prompted_fences,include_formats)
     selected=[]
     for value in paths:
         p=Path(value)
@@ -44,11 +85,11 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         selected.append(real)
     prefixes,lengths,roots=catalog_index()
     empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
-    prepared={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
+    prepared={};digests={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
     def plan_for(preset):
         if preset not in prepared:
             specs=merge_presets([preset],load_preset)
-            prepared[preset]=(specs,compile_scan(specs,"structured"))
+            prepared[preset]=(specs,compile_scan(specs,"structured"));digests[preset]=catalog_scope(specs,"structured")["digest"]
         return prepared[preset]
     for path in documents(root,exclusions,counts):
         if selected and not any(path==p or p.is_dir() and path.is_relative_to(p) for p in selected):continue
@@ -95,8 +136,13 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 counts["checked"]+=1;local["checked"]+=1
                 used=catalog_counts.setdefault(preset,Counter());used["checked"]+=1;used["findings"]+=len(checked)
                 for item in checked:
+                    digest=digests[preset];fp=target_fingerprint(relative,item,logical_context(lines,item['line']),preset,digest)
+                    identity=(preset,digest,fp);existing=prior[identity]>0
+                    if existing:prior[identity]-=1
+                    counts['existing_findings' if existing else 'new_findings']+=1
                     findings.append({"file":relative,**item,"preset":preset,"target_version":target["versions"][0],
-                        "target_declaration_line":target["source"]["line"],"target_source_kind":target["source"]["kind"]})
+                        "target_declaration_line":target["source"]["line"],"target_source_kind":target["source"]["kind"],
+                        "catalog_digest":digest,"fingerprint":fp,"baseline_state":"existing" if existing else "new"})
             counts["directive_count"]+=targets.count;counts["malformed_directives"]+=targets.malformed
             if targets.count>MAX_DIRECTIVES:counts["directive_limit"]=1
             files.append({"file":relative,"document_format":document_format,"partial":False,"read":local["read"],"checked":local["checked"],
@@ -123,8 +169,7 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         raise ValueError("target audit coverage does not reconcile")
     catalogs=[]
     for preset,stats in sorted(catalog_counts.items()):
-        scope=catalog_scope(prepared[preset][0],"structured")
-        catalogs.append({"preset":preset,"digest":scope["digest"],"checked":stats["checked"],"findings":stats["findings"]})
+        catalogs.append({"preset":preset,"digest":digests[preset],"checked":stats["checked"],"findings":stats["findings"]})
     failures=[]
     if partial:failures.append("The audit encountered a resource limit or unreadable input.")
     if not checked:failures.append("No records matched an explicit supported version target.")
@@ -133,10 +178,12 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
     if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
     if minimum is not None and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
     return {"schema":SCHEMA,"definition":DEFINITION,"shell_mode":"structured","strict_options":strict_options,
+            "fingerprint_scope":FINGERPRINT_SCOPE,"include_formats":sorted(set(include_formats)),
             "prompted_fences":prompted_fences,"partial":partial,
             "summary":{"documents_read":counts["documents_read"],"read":read,"checked":checked,"uncatalogued":counts["uncatalogued"],
                 "ignored":counts["ignored"],"recognized_records":counts["recognized_records"],"recognized_unchecked":counts["recognized_unchecked"],
                 "coverage_percent":round(100*checked/read,2) if read else None,"findings":len(findings),
+                "new_findings":counts["new_findings"],"existing_findings":counts["existing_findings"],
                 "directive_count":counts["directive_count"],"malformed_directives":counts["malformed_directives"]},
             "limits":dict(sorted((k,v) for k,v in counts.items() if k.endswith("_limit") or k.startswith("skipped_"))),
             "record_reasons":dict(sorted(reasons.items())),"check_outcomes":dict(sorted(outcomes.items())),"sample_locations":dict(sorted(samples.items())),
@@ -148,15 +195,16 @@ def markdown(report):
     from docflags import finding_message
     s=report["summary"]
     lines=["# DocFlags document-target audit","",f"Checked **{s['checked']} / {s['read']}** records; {s['findings']} findings. "
-           f"Recognized but unchecked: {s['recognized_unchecked']}.","",report["definition"],""]
+           f"New findings: {s['new_findings']}; existing: {s['existing_findings']}. Recognized but unchecked: {s['recognized_unchecked']}.","",report["definition"],""]
     if report["checks"]["failures"]:
         lines.extend(["## Audit gates",*["- "+cell(x) for x in report["checks"]["failures"]],""])
     if report["catalogs"]:
         lines.extend(["## Versioned catalogs","| Preset | Checked | Findings |","| --- | ---: | ---: |",
                       *[f"| {cell(x['preset'])} | {x['checked']} | {x['findings']} |" for x in report["catalogs"]],""])
-    if report["findings"]:
-        lines.extend(["## Findings","| Location | Target | Finding |","| --- | --- | --- |"])
-        for item in report["findings"]:
+    new=[item for item in report['findings'] if item['baseline_state']=='new']
+    if new:
+        lines.extend(["## New findings","| Location | Target | Finding |","| --- | --- | --- |"])
+        for item in new:
             location=f"{item['file']}:{item['line']}"
             lines.append(f"| {cell(location)} | {cell(item['preset'])} | {cell(finding_message(item))} |")
     if report["record_reasons"]:
@@ -164,22 +212,50 @@ def markdown(report):
     return "\n".join(lines)
 
 
+def sarif(report):
+    # Reuse the standard rule/location renderer, while retaining isolated target
+    # identities rather than pretending multiple versions form a merged catalog.
+    scope={'kind':'isolated-document-targets','catalogs':report['catalogs']}
+    output=ordinary_sarif({**report,'catalog_scope':scope,'coverage_diagnostics':{'record_reasons':report['record_reasons'],'check_outcomes':report['check_outcomes']}})
+    run=output['runs'][0];run['properties']['docflagsTargetAudit']={'schema':SCHEMA,'fingerprintScope':FINGERPRINT_SCOPE,'partial':report['partial'],'includeFormats':report['include_formats']}
+    new=[item for item in report['findings'] if item['baseline_state']=='new']
+    for result,item in zip(run['results'],new):
+        result['message']['text']=f"[{item['preset']}] "+result['message']['text']
+        result['partialFingerprints']={'docflagsTargetFingerprint/v1':item['fingerprint']}
+        result['properties']={'targetPreset':item['preset'],'catalogDigest':item['catalog_digest'],'targetDeclarationLine':item['target_declaration_line'],'targetSourceKind':item['target_source_kind']}
+    return output
+
+
+def github(report):
+    from docflags import finding_message
+    from docflags_config import _escape
+    for item in report['findings']:
+        if item['baseline_state']!='new':continue
+        pos=f"line={item.get('flag_line',item['line'])}"
+        if item.get('column') is not None:pos+=f",col={item['column']}"
+        print(f"::error file={_escape(item['file'],True)},{pos}::{_escape('['+item['preset']+'] '+finding_message(item))}")
+    for failure in report['checks']['failures']:print('::error::'+_escape(failure))
+    s=report['summary'];print(f"DocFlags: {s['checked']} version-target examples checked; {s['new_findings']} new findings; {s['recognized_unchecked']} recognized but unchecked.")
+
+
 def main(argv):
     p=argparse.ArgumentParser(prog="docflags audit-targets",description=DEFINITION)
     p.add_argument("--root",type=Path,default=Path("."))
-    p.add_argument("--format",choices=("markdown","json"),default="markdown")
+    p.add_argument("--format",choices=("markdown","json","sarif","github"),default="markdown")
     p.add_argument("--exclude",action="append",default=[],metavar="GLOB")
     p.add_argument("--include-format",choices=("rst","asciidoc"),action="append",default=[])
     p.add_argument("--strict-options",action="store_true")
     p.add_argument("--prompted-fences",action="store_true")
     p.add_argument("--require-targets",action="store_true",help="fail if any recognized CLI record lacks a matching explicit target")
     p.add_argument("--min-coverage",type=percentage)
+    p.add_argument("--baseline",type=Path,help="prior complete version-target JSON report")
     p.add_argument("paths",type=Path,nargs="*")
     args=p.parse_args(argv)
     try:
         report=audit_targets(args.root,paths=args.paths,exclusions=args.exclude,include_formats=args.include_format,
-            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage)
-    except (OSError,RuntimeError,ValueError):
+            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage,baseline=args.baseline)
+    except (OSError,RuntimeError,ValueError,TypeError,RecursionError):
         print("docflags audit-targets: invalid input or workspace",file=sys.stderr);return 2
-    print(json.dumps(report,indent=2) if args.format=="json" else markdown(report))
-    return 2 if report["checks"]["failures"] else int(bool(report["summary"]["findings"]))
+    if args.format=='github':github(report)
+    else:print(json.dumps(report if args.format=='json' else sarif(report),indent=2) if args.format in ('json','sarif') else markdown(report))
+    return 2 if report["checks"]["failures"] else int(bool(report["summary"]["new_findings"]))

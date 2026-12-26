@@ -5,6 +5,14 @@ inputs:
     description: Optional repository project config (.docflags.json); mutually exclusive with catalog, preset, files and scan overrides.
     required: false
     default: ''
+  document-targets:
+    description: Use document/fence exact version targets or verified literal invocation targets (true or false); no catalog, preset, config or changed-since.
+    required: false
+    default: 'false'
+  require-targets:
+    description: Document-target mode only; fail when a recognized example lacks an exact supported target (true or false).
+    required: false
+    default: 'false'
   catalog:
     description: Path to the JSON catalog relative to the checked-out project (specify this or preset).
     required: false
@@ -26,7 +34,7 @@ inputs:
     required: false
     default: ''
   include-formats:
-    description: Optional additional documentation formats, one per line (rst, asciidoc).
+    description: Optional additional formats, one per line (rst, asciidoc, dockerfile, github-workflow).
     required: false
     default: ''
   shell-mode:
@@ -77,6 +85,8 @@ runs:
       shell: bash
       env:
         DOCFLAGS_CONFIG: ${{ inputs.config }}
+        DOCFLAGS_DOCUMENT_TARGETS: ${{ inputs.document-targets }}
+        DOCFLAGS_REQUIRE_TARGETS: ${{ inputs.require-targets }}
         DOCFLAGS_ACTION: ${{ github.action_path }}
         DOCFLAGS_CATALOG: ${{ inputs.catalog }}
         DOCFLAGS_PRESET: ${{ inputs.preset }}
