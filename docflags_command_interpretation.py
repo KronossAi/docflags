@@ -100,6 +100,55 @@ class CommandInterpreter:
             'subcommands_complete':row is not None, 'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
             'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
 
+    def consume_project_task(self, task, words, line, location, project_tasks):
+        self.counts['records'] += 1
+        self.counts['project-task-declared'] += 1
+        name=task['command'];family=task['family'];identity=(name,family)
+        definition=self.definitions.get(identity)
+        if definition is None:
+            if len(self.definitions)>=MAX_DEFINITIONS:
+                self.truncated=True
+                return
+            definition={'command':name,'provenance':{'kind':'static-project-task',
+                        'declaration_kind':family,'source':task['source']},
+                        'known_option_spellings':None,'options':[],
+                        'options_truncated':False,'known_subcommands':[],
+                        'subcommands_complete':False,'runtime_behavior':'not-validated',
+                        'positional_semantics':'not-inferred','scope_kind':'project-task',
+                        'argument_contract':'declaration-only'}
+            self.definitions[identity]=definition
+        # A wrapper must be an exact, known command prefix with no fixed
+        # arguments; otherwise flags could belong to a different parser.
+        tail=words[task['prefix_length']:]
+        body=project_tasks.bodies.get(task['name']) if task['forwardable'] else None
+        scope=None
+        if body:
+            source=self.resolver.positive_prefix(body)
+            if source==tuple(body):
+                scope=self._scope(' '.join(body),'source-command-resolved',None)
+            if scope is None:
+                _,key=route_record(body,self.plan,structured=True)
+                if key==tuple(body):
+                    scope=self._scope(' '.join(body),'selected-catalog-prefix',key)
+        if scope is None or (tail and tail[0]!='--'):
+            self.counts['project-task-argument-unresolved']+=1
+            return
+        combined=list(body)+list(tail[1:] if tail else [])
+        # A forwarded subcommand or dispatcher option can select a different
+        # parser. Preserve the existing routing rules; do not check it as
+        # part of the original root if its identity changes.
+        _,scope_plan,target,_,row=scope
+        if row is None:
+            combined,routed=route_record(combined,scope_plan,structured=True)
+            if routed!=target:
+                self.counts['project-task-argument-unresolved']+=1
+                return
+        definition['argument_contract']='literal-npm-forwarding'
+        definition['delegated_command']=' '.join(body)
+        self._definition(scope)
+        self.counts['project-task-delegated-check']+=1
+        self._check_scope(scope,combined,line,location,task_name=name)
+
     def consume(self,name,status,words,key,line,location,opaque):
         self.counts['records']+=1
         scope=self._scope(name,status,key)
@@ -114,7 +163,11 @@ class CommandInterpreter:
         if opaque:self.counts['arguments-opaque']+=1;return
         if not scope or status not in {'selected-catalog-prefix','source-command-resolved'}:
             self.counts['definition-unresolved']+=1;return
+        self._check_scope(scope,words,line,location)
+
+    def _check_scope(self,scope,words,line,location,task_name=None):
         specs,plan,target,owner,row=scope
+        name=' '.join(target)
         if row is not None:
             original=words;words,routed=route_record(words,plan,structured=True)
             if routed!=target:self.counts['argument-routing-unresolved']+=1;return
@@ -132,6 +185,7 @@ class CommandInterpreter:
             flag=str(f.get('flag',''))
             flag=flag if len(flag)<=128 and not OPAQUE_NAME.fullmatch(flag.lstrip('-')) and OPAQUE not in flag else '<redacted>'
             result={'file':location['file'],'line':f.get('flag_line',line),'command':f.get('command',name),'flag':flag,'kind':f.get('kind','unknown-option')}
+            if task_name is not None:result['project_task']=task_name
             if 'column' in f:result['column']=f['column']
             if f.get('suggestion'):result['suggestion']=f['suggestion']
             self.findings.append(result)

@@ -392,7 +392,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     rows={}
     status_counts=Counter()
     ignored=Counter()
-    source_reports={};observer=None;resolver=None;exports=[];interpreter=None
+    source_reports={};observer=None;resolver=None;exports=[];interpreter=None;project_tasks=None
     if include_source:
         from docflags_source_catalog import analyze
         from docflags_command_detection import SourceCommandResolver,builtin_command_resolution,KIND_ROOTS
@@ -421,6 +421,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         if interpret:
             from docflags_command_interpretation import CommandInterpreter
             interpreter=CommandInterpreter(specs,plan,exports,resolver)
+            from docflags_project_tasks import ProjectTasks
+            project_tasks=ProjectTasks(root,safe_name)
     for path in documents(root,exclusions,counts):
         if counts["documents_read"]>=MAX_FILES:
             counts["file_limit"]=1
@@ -466,6 +468,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
                         ignored[reason or "nonliteral-executable"]+=1;continue
+                task=project_tasks.resolve(words) if project_tasks is not None and not opaque else None
+                missing_task=project_tasks.missing(words) if project_tasks is not None and not opaque and task is None else None
                 # Only expose a script argument if it exactly matches a
                 # manifest-declared name in an explicit runner invocation.
                 if special and exe==".":name=".";status="shell-builtin-candidate";available=[]
@@ -479,6 +483,10 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     elif source_match:name=" ".join(source_match);status="opaque-arguments-known-prefix";available=[]
                     else:name=exe if safe_name(exe) else "./<relative-command>";status="opaque-arguments-unresolved";available=[]
                 elif exe.startswith("./") and not local_files.get(exe,False):name="./<relative-command>";status="project-relative-command-unresolved";available=[]
+                elif task is not None:
+                    name=task["command"];status="project-task-declared";available=[]
+                elif missing_task is not None:
+                    name=missing_task["runner"];status="project-script-unresolved" if missing_task["family"]=="package-script" else "project-task-unresolved";available=[]
                 elif exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
                     name=f"{exe} {words[1]} {words[2]}"
                     status="project-script"
@@ -518,7 +526,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         name=exe;status="uncovered-executable"
                         available=[]
                 if interpreter is not None:
-                    interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
+                    if status=="project-task-declared":
+                        interpreter.consume_project_task(task,words,line,{"file":relative,"line":line},project_tasks)
+                    else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))
                 if group not in rows:
@@ -528,6 +538,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
                     if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=resolver.expected_children(name)
                     elif status=="catalog-subcommand-rejected":rows[group]["expected_subcommands"]=sorted(x for x in KIND_ROOTS if not x.startswith('_'))
+                    elif missing_task is not None:rows[group]["project_task_evidence"]=missing_task
                 row=rows[group];row["occurrences"]+=1
                 location={"file":relative,"line":line}
                 if len(row["locations"])<MAX_SAMPLES and location not in row["locations"]:
@@ -539,6 +550,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     partial=any(counts[x] for x in ("traversal_limit","file_limit","byte_limit","record_limit","unlisted_records",
                                    "skipped_unreadable","skipped_oversized"))
     partial = partial or any(row["status"]!="read" for row in sources+version_report["sources"])
+    if project_tasks is not None:partial = partial or any(row["status"]!="read" for row in project_tasks.sources)
     report={"schema":SCHEMA,"definition":DEFINITION,"partial":partial,
             "selected_presets":selected,"blocked_families":blocked,"version_suggestions":version_report,
             "project_declarations":declarations,"manifest_sources":sources,
@@ -548,7 +560,10 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     if include_source:
         report.update(source_reports)
         report["source_observations"]=observer.report()
-    if interpreter is not None:report["interpretation"]=interpreter.report()
+    if interpreter is not None:
+        report["interpretation"]=interpreter.report()
+        report["project_task_sources"]=project_tasks.sources
+        report["project_task_inventory"]=project_tasks.inventory()
     return report
 
 
@@ -575,6 +590,7 @@ def main(argv, *, detect=False):
             print(f"{row['occurrences']:>5}  {row['name']}  [{row['status']}]"
                   + (" — "+", ".join(row["catalogs"]) if row["catalogs"] else ""))
             if detect and row.get("expected_subcommands"):print("       Expected: "+", ".join(row["expected_subcommands"]))
+            if detect and row.get("project_task_evidence"):print("       Not in root task inventory; known tasks: "+", ".join(row["project_task_evidence"]["known_tasks"]))
             if detect and row["status"] not in {"source-command-resolved","selected-catalog-prefix","catalog-command-resolved"}:
                 print("       Locations: "+", ".join(f"{loc['file']}:{loc['line']}" for loc in row["locations"]))
         print("Project declarations:")
@@ -624,7 +640,7 @@ def main(argv, *, detect=False):
         if any(counts.get(name,0) for name in ('source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected')):return 1
         safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
         if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
-        if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque')):return 2
-        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved'}
+        if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
+        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared'}
         if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
     return 0

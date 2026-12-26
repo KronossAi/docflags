@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Inventory declared project scripts, literal Make targets, simple Just recipes and optional Taskfile v3 tasks with source digests. Resolve literal npm wrappers to exact known command definitions and validate explicitly forwarded arguments; undeclared or dynamic task names remain unresolved.
+
 ## 1.5.0
 
 - Expand from 501 to 11,528 explicit command/version prefixes across 33 presets and 22 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).

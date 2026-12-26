@@ -60,3 +60,25 @@ GNU help support includes common unsectioned prose headers, indented GNU tar hea
 `docflags detect-commands --root . --format json` runs bounded static source discovery for supported Python, Go, JavaScript, Rust, Java and .NET parser frameworks and uses exact configured/declared built-in versions. It reports resolved command prefixes, unknown candidates, proof-backed rejected subcommands, expected children and source locations. Literal leading prefixes can still be recognized when arguments contain unsupported expansions; such arguments abstain. A bare external command, ambiguous plugin or source graph is not declared invented without proof.
 
 The `interpretation` section then defines each resolved scope: exact version or source/hash, known subcommands, option spellings/aliases, required separate values, source-attested required options, numeric types and allowed choices where available. It runs the existing strict static scanner against the matched catalog or freshly exported source graph without executing examples. It includes finding locations and aggregate parser outcomes but no supplied argument values, and does not infer a command's runtime behavior or unknown positional semantics. Conditional options and incomplete routing abstain. Reports cap definitions to 256, options to 1,024 per definition and 8,192 total, and findings to 256 with explicit truncation. `discover --interpret` adds the same evidence without changing the existing discovery command's exit convention. `detect-commands` exits 1 on proven rejected/missing subcommands or argument findings, 2 on unresolved/partial/no-record outcomes, and 0 only for resolved command prefixes and completed supported argument checks; even 0 is not runtime validation.
+
+### Repository task definitions
+
+The detector also inventories literal root-project package scripts, Make
+targets, simple Just recipes, and Taskfile v3 tasks (including non-conflicting
+aliases; Taskfile requires the optional `workflows` extra). It attaches the
+declaration file and SHA-256 digest and never evaluates recipes, script bodies,
+includes or YAML expressions. This is root-scope evidence, not proof that a
+working directory, workspace, imported task, implicit target, or runner is
+available on a user's machine. Names absent from the root inventory are
+reported as unresolved, with known alternatives, rather than rejected.
+
+For a deliberately narrow but useful case, a bare literal npm script body
+that matches a complete exact-version catalog prefix or freshly extracted CLI
+source can be interpreted through the wrapper. For example, with
+`"scripts": {"fetch": "curl"}` and selected catalog `curl-8.14.1`,
+`npm run fetch -- --locatioon` reports the invalid option on the documentation
+line with the originating task and delegated command. The separator is required
+when forwarding nonempty arguments. Complex bodies, ambiguous branches,
+unknown versions, shell substitutions and unproven argument forwarding remain
+declaration-only and result in an incomplete check. No command, even
+`--help`, is executed by the detector.
