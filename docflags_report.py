@@ -475,6 +475,62 @@ def sarif(report):
     }
 
 
+def codequality(report):
+    """Convert a complete ordinary or version-target JSON report to GitLab Code Quality.
+
+    This is data-only conversion; audit gate/exit status remains separate.
+    """
+    from pathlib import PurePosixPath
+    from docflags_io import safe_path_text
+    if not isinstance(report,dict):raise ValueError('invalid report')
+    target=report.get('schema')=='docflags-target-audit/v1'
+    if target:
+        if report.get('fingerprint_scope')!='docflags-target-fingerprint/v1':raise ValueError('unsupported target fingerprint scope')
+    elif type(report.get('schema_version')) is not int or report['schema_version']!=SCHEMA_VERSION:
+        raise ValueError('unsupported audit report schema')
+    rows=report.get('findings');summary=report.get('summary');checks=report.get('checks')
+    if not isinstance(rows,list) or not isinstance(summary,dict) or not isinstance(checks,dict) or not isinstance(checks.get('failures'),list) or type(summary.get('findings')) is not int or summary['findings']!=len(rows):raise ValueError('invalid audit report fields')
+    if len(rows)>200000:raise ValueError('too many findings for Code Quality export')
+    issues=[];occurrences=Counter()
+    for item in rows:
+        if not isinstance(item,dict) or item.get('baseline_state') not in ('existing','new'):raise ValueError('invalid finding state')
+        path=item.get('file');line=item.get('flag_line',item.get('line'));fp=item.get('fingerprint')
+        if not isinstance(path,str) or not path or len(path)>4096 or safe_path_text(path)!=path or path.startswith('./') or '\\' in path or re.match(r'^[A-Za-z]:',path):raise ValueError('invalid Code Quality path')
+        p=PurePosixPath(path)
+        if p.is_absolute() or '..' in p.parts or p.as_posix()!=path or path=='.':raise ValueError('Code Quality path must be project-relative')
+        if type(line) is not int or line<1 or line>10000000 or not isinstance(fp,str) or not re.fullmatch(r'[0-9a-f]{64}',fp):raise ValueError('invalid finding location or fingerprint')
+        occurrences[fp]+=1
+        if item['baseline_state']=='existing':continue
+        for key in ('command','flag'):
+            if not isinstance(item.get(key),str) or not item[key] or len(item[key])>2048 or any(ord(c)<32 for c in item[key]):raise ValueError('invalid diagnostic field')
+        description=message(item)
+        if target:
+            preset=item.get('preset');digest=item.get('catalog_digest')
+            if not isinstance(preset,str) or not re.fullmatch(r'[a-z][a-z0-9-]*-[0-9][0-9.]*',preset) or not isinstance(digest,str) or not re.fullmatch(r'sha256:[0-9a-f]{64}',digest):raise ValueError('invalid target identity')
+            description=f'[{preset}] '+description
+        if len(description)>4096 or any(ord(c)<32 for c in description):raise ValueError('invalid diagnostic description')
+        unique=fp if occurrences[fp]==1 else hashlib.sha256(f'{fp}:{occurrences[fp]}'.encode()).hexdigest()
+        issues.append({'description':description,'check_name':EXTRA_RULES.get(item.get('kind'),(RULE,''))[0],
+                       'fingerprint':unique,'severity':'major','location':{'path':path,'lines':{'begin':line}}})
+    if type(summary.get('new_findings')) is not int or summary['new_findings']!=len(issues):raise ValueError('new finding count differs from report')
+    return issues
+
+
+def codequality_main(argv):
+    from pathlib import Path
+    from docflags_io import read_text,MAX_BASELINE_BYTES,reject_duplicate_keys,workspace_path
+    p=argparse.ArgumentParser(prog='docflags codequality',description='Convert audit JSON to GitLab Code Quality JSON; preserves no audit exit status.')
+    p.add_argument('report',type=Path);p.add_argument('--workspace-root',type=Path,default=Path('.'));a=p.parse_args(argv)
+    try:
+        root=a.workspace_root.resolve(strict=True);path=a.report if a.report.is_absolute() else root/a.report
+        if '..' in a.report.parts or any(q.is_symlink() for q in (path.absolute(),*path.absolute().parents) if q!=root and q.is_relative_to(root)):raise ValueError('unsafe audit report path')
+        data=json.loads(read_text(workspace_path(root,path,file=True),MAX_BASELINE_BYTES),object_pairs_hook=reject_duplicate_keys)
+        result=codequality(data)
+        print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,RecursionError):
+        print('docflags codequality: invalid, unsupported or out-of-workspace audit report',file=sys.stderr);return 2
+
+
 def github(report):
     from docflags_config import _escape
     for item in report['findings']:

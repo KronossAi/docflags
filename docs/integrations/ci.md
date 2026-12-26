@@ -49,3 +49,33 @@ Inputs: `preset` required; `path` defaults to `.`, `stage` defaults to `test`, `
 References: [GitLab component documentation](https://docs.gitlab.com/ci/components/), [Code Quality report format](https://docs.gitlab.com/ci/testing/code_quality/), [reviewdog release](https://github.com/reviewdog/reviewdog/releases/tag/v0.21.3).
 
 Local validation: the production DocFlags wheel and reviewdog binaries were independently checksum-verified; real SARIF→RDJSON and YAML job script body executed against valid, invalid and unmatched examples (exit 0/1/2 respectively). GitLab hosted runner, GitLab Catalog and authenticated remote reviewdog check delivery remain unverified.
+
+## Candidate 1.5.0: version-target Code Quality (preproduction only)
+
+The development engine adds `docflags codequality AUDIT_JSON`. It converts ordinary `audit --format json` and version-target `audit-targets --format json` reports to a GitLab Code Quality JSON array. Only new findings are exported; target messages retain the exact preset, physical flag location and version-bound fingerprint. Repeated identical findings are assigned deterministic occurrence fingerprints rather than silently collapsing. Invalid schemas, paths, locations and count mismatches fail closed. The converter **does not carry the audit exit status**: the job must preserve the audit's status and retain the audit JSON, since an empty Code Quality array is not proof of coverage.
+
+For preproduction, use an already installed, independently checksum-verified 1.5.0 candidate wheel from the trusted build (not the stable package). Run the supplied [local GitLab job body](gitlab/preproduction-job.sh) from the consumer checkout, with a new `docflags-ci-reports/` directory:
+
+```sh
+sh /path/to/preproduction-job.sh targets docs
+# Or select a single exact preset:
+sh /path/to/preproduction-job.sh gh-2.108.0 docs
+```
+
+A third argument can specify the matching audit JSON baseline. The `targets` mode requires every recognized example to have an explicit supported target, preserves exit status 0/1/2, and writes the audit JSON plus Code Quality array without overwriting existing files. For a test pipeline in a repository with the adapter script and trusted candidate engine already installed:
+
+```yaml
+docflags-candidate:
+  stage: test
+  script:
+    - sh docs/integrations/gitlab/preproduction-job.sh targets docs
+  artifacts:
+    when: always
+    paths:
+      - docflags-ci-reports/audit.json
+      - docflags-ci-reports/gl-code-quality-report.json
+    reports:
+      codequality: docflags-ci-reports/gl-code-quality-report.json
+```
+
+This is a preproduction example, not a published GitLab component. It does not create an account, publish a catalog, install unverified packages, upload to a real GitLab MR, or execute documented commands. The existing stable 1.3.0 component template remains separate. GitLab-hosted CI and catalog publication require a separate verified test and approval.
