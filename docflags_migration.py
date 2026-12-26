@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from docflags import command_records, normalize_catalog, PAYLOAD_BOUNDARIES, compile_scan
+from docflags import command_records, normalize_catalog, PAYLOAD_BOUNDARIES, compile_scan, route_record, ContractWords, source_lint
 from docflags_onboarding import markdown_files, merge_presets
 from docflags_presets import PRESETS, load_preset
 from docflags_report import cell
@@ -30,11 +30,53 @@ def option_changes(old, new):
                'target': dict(canonical=current[0], takes_value=current[1]) if current else None}
 
 
+
+def value_contract(flags,flag):
+    """Return only explicitly attested value semantics, never infer from help."""
+    native=getattr(flags,'enum_contract',{})
+    if flag in native.get('choices',{}):
+        return {'type':'str','comparison':native['comparison'],'choices':sorted(native['choices'][flag]),'choice_evidence':'literal'}
+    source=getattr(flags,'argparse_contract',{})
+    if flag in source.get('literal_choices',{}):
+        return {'type':'str','comparison':'case-sensitive','choices':sorted(source['literal_choices'][flag]),'choice_evidence':'literal'}
+    numeric=source.get('numeric_types',{}).get(flag)
+    if numeric:
+        choices=source.get('integer_choices',{}).get(flag)
+        return {'type':numeric,'comparison':'numeric','choices':sorted(choices) if choices is not None else None,
+                'choice_evidence':'literal' if choices is not None else 'unverified' if flag in source.get('unverified_numeric_choices',()) else 'not-restricted'}
+    return None
+
+
+def value_contract_rows(source,target):
+    changes=[];gaps=[]
+    for key in sorted(source.keys() & target.keys()):
+        old,new=source[key],target[key]
+        if not any(hasattr(flags,kind) for flags in (old,new) for kind in ('argparse_contract','enum_contract')):continue
+        for flag,shape in sorted(old.items()):
+            if shape!=(flag,True) or new.get(flag)!=(flag,True):continue
+            left,right=value_contract(old,flag),value_contract(new,flag)
+            if not left and not right:continue
+            if left==right and left['choice_evidence']!='unverified':continue
+            row={'command':' '.join(key),'option':flag,'source':{'canonical':flag,'takes_value':True},
+                 'target':{'canonical':flag,'takes_value':True},'source_contract':left,'target_contract':right}
+            if not left or not right:
+                gaps.append({**row,'kind':'source-only-value-proof' if left else 'target-only-value-proof'})
+            elif left['type']!=right['type']:
+                changes.append({**row,'kind':'value-type-changed'})
+            elif 'unverified' in {left['choice_evidence'],right['choice_evidence']}:
+                gaps.append({**row,'kind':'incomplete-value-proof'})
+            else:changes.append({**row,'kind':'value-contract-changed'})
+    return changes,gaps
+
 def compare_catalogs(source, target):
     common = sorted(source.keys() & target.keys())
     rows = [{'command': ' '.join(key), **change} for key in common
             for change in option_changes(source[key], target[key])]
+    value_changes,gaps=value_contract_rows(source,target)
+    rows.extend(value_changes)
     return {
+        'contract_evidence_gaps':gaps,
+        'contract_evidence_gap_count':len(gaps),
         'shared_commands': [' '.join(k) for k in common],
         'source_only_coverage': [' '.join(k) for k in sorted(source.keys() - target.keys())],
         'target_only_coverage': [' '.join(k) for k in sorted(target.keys() - source.keys())],
@@ -84,9 +126,13 @@ def used_options(tokens, key, flags, structured=False):
 
 def migration_lint(text, source, target, shell_mode='structured', document_format='markdown', prompted_fences=False, quoted_variables=False, scan_plan=None):
     """Find source-documented spellings absent or changed in target help."""
+    if scan_plan is None:scan_plan=compile_scan(source,shell_mode)
     counts = Counter(source_matched=0, shared_matched=0, source_only_matched=0)
     findings = []
     change_cache = {}
+    value_changes,_=value_contract_rows(source,target)
+    value_by_scope={(tuple(row['command'].split()),row['option']):row for row in value_changes}
+    target_plan=compile_scan(target,shell_mode) if value_by_scope and shell_mode=='structured' else None
     for lineno, tokens, key in command_records(text, source, shell_mode=shell_mode, document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=scan_plan):
         if key is None:
             continue
@@ -99,13 +145,31 @@ def migration_lint(text, source, target, shell_mode='structured', document_forma
             change_cache[key] = {row['option']: row for row in option_changes(source[key], target[key])
                                  if row['source'] is not None}
         changes = change_cache[key]
-        if not changes:
-            continue
-        for name,token in used_options(tokens, key, source[key], shell_mode == 'structured'):
+        for name,token in (used_options(tokens, key, source[key], shell_mode == 'structured') if changes else ()):
             if name in changes:
                 location=dict(getattr(token,'location',{}))
                 if name!=token.partition('=')[0]:location.pop('end_column',None)
                 findings.append({'line':lineno,'command':' '.join(key),**changes[name],**location})
+        # A declaration diff alone does not prove a specific example is broken.
+        # Independently resolve both parsers with the original POSIX argv.
+        if target_plan is None or not isinstance(tokens,ContractWords):continue
+        if not any(scope==key[:len(scope)] for scope,_ in value_by_scope):continue
+        before_states=[];after_states=[]
+        before,_=source_lint('',source,shell_mode='structured',strict_options=True,records=[(lineno,tokens,key)],
+                             scan_plan=scan_plan,on_check_status=lambda _,state:before_states.append(state))
+        if before or before_states!=['scanned-to-parser-end']:continue
+        routed,target_key=route_record(tokens.original,target_plan,structured=True)
+        if target_key!=key:continue
+        after,_=source_lint('',target,shell_mode='structured',strict_options=True,records=[(lineno,ContractWords(routed,tokens.original),target_key)],
+                            scan_plan=target_plan,on_check_status=lambda _,state:after_states.append(state))
+        if len(after)!=1 or after[0].get('kind') not in ('invalid-option-value','invalid-option-type'):continue
+        item=after[0];scope=tuple(item['command'].split());flag=item['flag']
+        old_shape=source.get(scope,{}).get(flag);new_shape=target.get(scope,{}).get(flag)
+        if old_shape!=new_shape or not new_shape or not new_shape[1]:continue
+        change=value_by_scope.get((scope,new_shape[0]))
+        if change:
+            findings.append({**change,'option':flag,'kind':'value-contract-rejected-in-target','line':lineno,
+                             **{k:item[k] for k in ('flag_line','column','end_column') if k in item}})
     return {'summary': dict(counts), 'findings': findings}
 
 
@@ -113,7 +177,7 @@ LIMITATIONS = ('Only shared captured command prefixes are compared. Missing opti
                'the target help snapshot, not proof of runtime failure; hidden options and incomplete '
                'captures may differ. Changes in arity or canonical alias require review. Commands '
                'outside both catalogs, unknown source-option arity, dynamic syntax, and payloads '
-               'are not inferred. No examples are executed or rewritten.')
+               'are not inferred. Value contracts need proof on both sides; one-sided proof is an evidence gap, not a semantic change. No examples are executed or rewritten.')
 
 
 def selection(parser, side):
@@ -199,6 +263,9 @@ def main(argv, *, migration=False):
             print(f"- {location}{cell(row['command'])} {cell(row['option'])}: {cell(row['kind'])}")
         if not rows:
             print('\nNo changes in the compared scope.')
+        if report['contract_evidence_gaps']:
+            print('\n## Value-contract evidence gaps (not proven changes)')
+            for row in report['contract_evidence_gaps']:print(f"- {cell(row['command'])} {cell(row['option'])}: {cell(row['kind'])}")
     if migration:
         return int(bool(report['summary']['missing_options'] or
                         (args.fail_on_review and report['summary']['review_options'])))

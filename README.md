@@ -226,6 +226,8 @@ Migration reports changes within shared command coverage, not unverified claims 
 docflags review --preset gh-2.108.0 --root . --format diff docs/
 ```
 
+Catalog comparisons now distinguish a proven value contract change from newly available or incomplete evidence. A migration value finding requires independent strict source acceptance and target rejection in the same resolved command scope. It never echoes supplied values or assumes a missing proof represents removed support.
+
 For a freshly verified Python source catalog, `docflags review --catalog source-catalog.json --root . --format json README.md` proposes only unique case-only corrections to known literal Argparse choices. JSON contains safe source-declared replacement values and physical spans, not the original values or patch context. Use `--format diff` explicitly for a local read-only patch preview. No fuzzy correction is applied. A whole-document strict recheck must remove exactly the intended findings without changing the other record outcomes.
 
 Review is intentionally limited to source-attested deprecations in selected GitHub CLI, Docker Compose and Docker command scopes. It can preview narrow, nonconflicting mechanical changes, but does not edit files. Each candidate has an explicit reason/status and must pass a whole-document strict recheck with unchanged matched scope, findings and check outcomes. A preset match with no applicable deprecation rules is not a clean review. [Review limitations](docs/document-formats.md#deprecated-options-and-read-only-previews).

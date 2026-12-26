@@ -257,6 +257,8 @@ class VersionChange:
     flag_line: int | None = None
     column: int | None = None
     end_column: int | None = None
+    source_contract: dict | None = None
+    target_contract: dict | None = None
 
 
 @dataclass
@@ -266,6 +268,8 @@ class VersionComparisonReport:
     shared_commands: list[str]
     source_only_coverage: list[str]
     target_only_coverage: list[str]
+    contract_evidence_gaps: list[VersionChange]
+    contract_evidence_gap_count: int
     change_counts: dict[str, int]
     changes: list[VersionChange]
     findings: list[VersionChange]
@@ -311,6 +315,7 @@ def compare_cli_versions(source_preset: str, target_preset: str,
             "target": VersionOption(**row["target"]) if row["target"] else None})
     report["changes"] = [convert(row) for row in report.get("changes", [])]
     report["findings"] = [convert(row) for row in report.get("findings", [])]
+    report["contract_evidence_gaps"] = [convert(row) for row in report["contract_evidence_gaps"][:MAX_RESULTS]]
     report.setdefault("summary", None)
     return VersionComparisonReport(**report)
 
