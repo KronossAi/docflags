@@ -549,3 +549,16 @@ The inner command is checked with its own catalog, never the outer manager's.
 An ordinary `uv run --locked` is not a guarantee of exact synchronization;
 the report distinguishes `--exact` and marks all such claims as
 `runtime_verified: false`. No project code or installer runs during the audit.
+
+
+### Ephemeral version-pinned invocations
+
+Literal temporary-tool targets can be resolved independently of local lockfiles:
+`pnpm dlx npm@12.2.3 install …`, `npx --package pnpm@12.30.1 -- pnpm update …`,
+`uvx pip@26.3 install …`, `uv tool run --from ansible-core==2.21.7 ansible-playbook …`,
+and `pipx run --spec pip==26.3 pip install …`. A package named differently
+from its executable requires an explicit package/executable selection. The
+registry wheel metadata and exact catalog must both identify that executable.
+These checks use the declared target only, never invoke the tool or assume the
+temporary environment was actually created. Registry overrides, multi-package
+wrappers, unverified binaries and ambiguous version expressions abstain.

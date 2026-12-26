@@ -121,7 +121,15 @@ A top-level explicitly shell-labeled fence may override named families for just 
 
 Use repeated `docflags-target=family@version` attributes for different families. Unknown or contradictory block targets remain unresolved. The document target is restored on the closing fence; nested/quoted or non-shell fence attributes are not interpreted. Malformed fence metadata blocks inheritance for that block only and is reported as a configuration problem.
 
-The literal positional npm-exec form can also establish a target at the invocation itself: `npx pnpm@12.30.1 ...`, `npx --yes pnpm@11.25.0 ...` or `npm exec -- npm@12.2.3 ...`. The wrapper syntax follows [npm's documented positional package semantics](https://docs.npmjs.com/cli/v12/commands/npm-exec/), and the three supported exact packages have [verified binary metadata and catalog identity](../fixtures/benchmark/pinned-npm-invocation-evidence.json). The wrapper is not run, and its own arguments are not linted as downstream flags. Range/tag specs, unavailable package versions, other package names and unsupported wrapper options do not receive a guessed catalog. A contradiction with an active document directive blocks the target; a matching directive is retained as corroborating evidence.
+The literal positional npm-exec form can also establish a target at the invocation itself: `npx pnpm@12.30.1 ...`, `npx --yes pnpm@11.25.0 ...` or `npm exec -- npm@12.2.3 ...`. The wrapper syntax follows [npm's documented positional package semantics](https://docs.npmjs.com/cli/v12/commands/npm-exec/), and the three supported exact packages have [verified binary metadata and catalog identity](../fixtures/benchmark/pinned-npm-invocation-evidence.json). The wrapper is not run, and its own arguments are not linted as downstream flags. The same documented target routing handles literal `pnpm dlx` / `pnx` / `pnpx`,
+`yarn dlx`, single-package `npm exec --package … -- executable` and `npx --package … executable`,
+`uvx package@version`, `uv tool run --from package==version executable`,
+and `pipx run --spec package==version executable`. Explicit package and binary
+identity must agree; Python console scripts and wheel script files are separately
+verified, including pip, uv, ansible-core, AWS CLI v1 and Azure CLI. AWS CLI v2
+is not identified by the PyPI awscli package. Raw wheel script files are not
+treated as pipx console entries. See [verified wheel and invocation evidence](../fixtures/benchmark/pinned-python-invocation-evidence.json).
+Range/tag specs, unavailable package versions, other package names and unsupported wrapper options do not receive a guessed catalog. A contradiction with an active document directive blocks the target; a matching directive is retained as corroborating evidence.
 
 At each recognized record, the report can include the nearest directory's exact tool metadata and configuration, with provenance. These are contextual candidates, **not** inferred documentation targets, including a package manager used to build a documentation site. Where multiple CLI families share an executable and its subcommand is unresolved, no target is selected. Unknown input token text and arguments are not copied into the report.
 

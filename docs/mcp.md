@@ -97,7 +97,7 @@ runs commands or makes network calls. Client logging is outside its control.
 
 ## Tool: audit_document_targets (1.5.0)
 
-Supply literal Markdown containing explicit document or fence targets, or a supported literal exact npm package invocation. For example:
+Supply literal Markdown containing explicit document or fence targets, or a supported literal exact npm/pnpm/Yarn/uv/pipx package invocation. For example:
 
 ```json
 {"document":"<!-- docflags:target gh=2.108.0 -->\n~~~sh\ngh pr list --reviewers\n~~~\n<!-- docflags:target gh=2.46.0 -->\n~~~sh\ngh pr list --docflags-absent\n~~~","document_format":"markdown","require_targets":true}

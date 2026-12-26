@@ -1,0 +1,158 @@
+{
+  "definition": "Published version-specific registry wheel metadata, read without importing or executing a wheel. SHA-256 verified against the corresponding PyPI JSON release record. Only names also in the reviewed CLI catalogs are eligible for audit.",
+  "python_wrapper_references": [
+    "https://docs.astral.sh/uv/guides/tools/",
+    "https://pipx.pypa.io/stable/how-to/run-scripts.html"
+  ],
+  "javascript_wrapper_references": [
+    "https://docs.npmjs.com/cli/v12/commands/npm-exec/",
+    "https://pnpm.io/cli/pnx",
+    "https://yarnpkg.com/cli/dlx"
+  ],
+  "packages": [
+    {
+      "package": "pip",
+      "version": "25.3",
+      "filename": "pip-25.3-py3-none-any.whl",
+      "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd",
+      "console_scripts": [
+        "pip",
+        "pip3"
+      ],
+      "script_files": []
+    },
+    {
+      "package": "pip",
+      "version": "26.3",
+      "filename": "pip-26.3-py3-none-any.whl",
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+      "console_scripts": [
+        "pip",
+        "pip3"
+      ],
+      "script_files": []
+    },
+    {
+      "package": "pip",
+      "version": "26.3.1",
+      "filename": "pip-26.3.1-py3-none-any.whl",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "console_scripts": [
+        "pip",
+        "pip3"
+      ],
+      "script_files": []
+    },
+    {
+      "package": "uv",
+      "version": "0.13.15",
+      "filename": "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28",
+      "console_scripts": [],
+      "script_files": [
+        "uv",
+        "uvx"
+      ]
+    },
+    {
+      "package": "uv",
+      "version": "0.14.0",
+      "filename": "uv-0.14.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "db600d1278ae358b79cad74f956e1e147a9d234303dbf67c2749bb9f0446bb66",
+      "console_scripts": [],
+      "script_files": [
+        "uv",
+        "uvx"
+      ]
+    },
+    {
+      "package": "ansible-core",
+      "version": "2.21.7",
+      "filename": "ansible_core-2.21.7-py3-none-any.whl",
+      "sha256": "82ceaded82b8a4de1b7a76c3eb04014b99c009bb85c5f07c0288ab58fbdb719e",
+      "console_scripts": [
+        "ansible",
+        "ansible-config",
+        "ansible-console",
+        "ansible-doc",
+        "ansible-galaxy",
+        "ansible-inventory",
+        "ansible-playbook",
+        "ansible-pull",
+        "ansible-test",
+        "ansible-vault"
+      ],
+      "script_files": []
+    },
+    {
+      "package": "awscli",
+      "version": "1.46.3",
+      "filename": "awscli-1.46.3-py3-none-any.whl",
+      "sha256": "94c561c1b1b2cf0978ec8d87d956c26c807555438593eec29ea90602b9518cfb",
+      "console_scripts": [],
+      "script_files": [
+        "aws",
+        "aws.cmd",
+        "aws_bash_completer",
+        "aws_completer",
+        "aws_zsh_completer.sh"
+      ]
+    },
+    {
+      "package": "azure-cli",
+      "version": "2.94.1",
+      "filename": "azure_cli-2.94.1-py3-none-any.whl",
+      "sha256": "51d79175ffeef3dbb4abe4aba16d0cd951dd128a892aa4a2331179119b679b98",
+      "console_scripts": [],
+      "script_files": [
+        "az",
+        "az.bat",
+        "az.completion.sh",
+        "azps.ps1"
+      ]
+    }
+  ],
+  "additional_npm_package": {
+    "package": "@yarnpkg/cli-dist",
+    "version": "4.19.0",
+    "catalog": "yarn-4.19.0",
+    "bin": {
+      "yarn": "bin/yarn.js",
+      "yarnpkg": "bin/yarn.js"
+    },
+    "registry": "https://registry.npmjs.org/@yarnpkg%2Fcli-dist/4.19.0"
+  },
+  "native_controls": [
+    {
+      "wrapper": "pnpm dlx",
+      "package": "npm",
+      "version": "12.2.3",
+      "reported_version": "12.2.3"
+    },
+    {
+      "wrapper": "uvx --from",
+      "package": "pip",
+      "version": "26.3",
+      "reported_version": "26.3"
+    },
+    {
+      "wrapper": "pipx run --spec",
+      "wrapper_version": "1.22.0",
+      "package": "pip",
+      "version": "26.3",
+      "reported_version": "26.3"
+    },
+    {
+      "wrapper": "pnpm dlx --package",
+      "package": "npm",
+      "version": "12.2.3",
+      "reported_version": "12.2.3"
+    },
+    {
+      "wrapper": "npm exec --package",
+      "package": "npm",
+      "version": "12.2.3",
+      "reported_version": "12.2.3"
+    }
+  ]
+}

@@ -24,7 +24,28 @@ DIRECTIVE=re.compile(r"<!-- docflags:target[ \t]+([^<>\r\n]+?)[ \t]*-->[ \t]*\Z"
 # matching bundled catalog. The pnpm 12 npm package pins the native binary.
 # See fixtures/benchmark/pinned-npm-invocation-evidence.json.
 PINNED_PACKAGE_PRESETS={('pnpm','11.25.0'):'pnpm-11.25.0',('pnpm','12.30.1'):'pnpm-12.30.1',('npm','12.2.3'):'npm-12.2.3'}
-DEFINITION=("Explicit Markdown target directives, code-fence targets and supported literal exact npm package invocations describe the intended target version. "
+# Executable identities verified against exact published wheel metadata.
+# See fixtures/benchmark/pinned-python-invocation-evidence.json.
+PYTHON_PACKAGE_ROOTS={
+    "pip":("pip",("pip","pip3")),
+    "uv":("uv",("uv","uvx")),
+    "ansible-core":("ansible-core",("ansible","ansible-config","ansible-console","ansible-doc","ansible-galaxy",
+                                    "ansible-inventory","ansible-playbook","ansible-pull","ansible-vault")),
+    "awscli":("awscli",("aws",)),
+    "azure-cli":("azure-cli",("az",)),
+}
+PYTHON_PACKAGE_VERSIONS={
+    "pip":{"25.3","26.3","26.3.1"},
+    "uv":{"0.13.15","0.14.0"},
+    "ansible-core":{"2.21.7"},
+    "awscli":{"1.46.3"}, # AWS CLI v2 is not this PyPI distribution.
+    "azure-cli":{"2.94.1"},
+}
+# pipx console-script support is constrained to verified Python entry points;
+# raw wheel script files (uv/aws/az) remain uvx targets only.
+PIPX_CONSOLE_PACKAGES={"pip","ansible-core"}
+JS_PACKAGE_ROOTS={"npm":("npm",("npm",)), "pnpm":("pnpm",("pnpm",)), "@yarnpkg/cli-dist":("yarn",("yarn",))}
+DEFINITION=("Explicit Markdown target directives, code-fence targets and supported literal exact package invocations describe the intended target version. "
             "Project metadata is a contextual candidate, never proof of a documented or installed version. "
             "Missing, conflicting, malformed and unsupported declarations are not guessed. "
             "No command, installer, project code or network request is run.")
@@ -162,33 +183,129 @@ def command_families(words,prefixes,lengths,roots):
     return sorted({family_of(p) for p in (prefixes[matching] if matching else roots[words[0]])})
 
 
-def literal_package_invocation(words):
-    """Recognize the narrow documented npm-exec/npx positional package grammar.
+def _option_value(words,index,names):
+    if index>=len(words):return None,index
+    token=str(words[index])
+    for name in names:
+        if token==name:
+            return (str(words[index+1]),index+2) if index+1<len(words) else (None,len(words))
+        if token.startswith(name+"="):return token[len(name)+1:],index+1
+    return None,index
 
-    We never run the wrapper or infer a version from a tag/range. Unsupported
-    wrapper options and other packages remain opaque. The exact declared package
-    must have independently attested bin identity before any catalog can lint.
-    """
-    if not words:return None
+
+def _js_invocation(words):
+    wrapper=None;i=0;require_separator=False;package_options=("--package",);prior_spec=None
     if words[0]=="npx":
-        i=1;wrapper="npx"
+        wrapper="npx";i=1
         if i<len(words) and words[i] in {"--yes","-y"}:i+=1
-        if i<len(words) and words[i]=="--":i+=1
-    elif tuple(words[:3])==("npm","exec","--"):
-        i=3;wrapper="npm exec"
+        package_options=("--package","-p")
+    elif tuple(words[:2])==("npm","exec"):
+        wrapper="npm exec";i=2;require_separator=True
+        if i<len(words) and words[i] in {"--yes","-y"}:i+=1
+    elif tuple(words[:2])==("pnpm","dlx") or words[0] in {"pnx","pnpx"}:
+        wrapper="pnpm dlx" if words[0]=="pnpm" else str(words[0]);i=2 if words[0]=="pnpm" else 1
+        package_options=("--package","-p")
+    elif tuple(words[:2])==("yarn","dlx"):
+        wrapper="yarn dlx";i=2;package_options=("--package","-p")
+    elif words[0]=="pnpm":
+        # pnpm also documents package selection before its dlx keyword.
+        prior_spec,after=_option_value(words,1,("--package",))
+        if not prior_spec or after>=len(words) or words[after]!="dlx":return None
+        wrapper="pnpm dlx";i=after+1
     else:return None
+    # Explicit package selection is a distinct grammar. Never interpret extra
+    # package options or a registry override as a child invocation.
+    spec,after=_option_value(words,i,package_options)
+    explicit=after!=i
+    if explicit:i=after
+    if prior_spec is not None:
+        if explicit:return None
+        spec=prior_spec;explicit=True
+    separator=i<len(words) and words[i]=="--"
+    if separator:i+=1
+    if require_separator and not separator:return None
     if i>=len(words):return None
-    package,separator,spec=str(words[i]).partition("@")
-    if not separator or package not in {"npm","pnpm"}:return None
-    version=exact_version(spec,package)
-    preset=PINNED_PACKAGE_PRESETS.get((package,version))
-    if version is None:status="unresolved-invocation-target"
-    elif preset is None and version in EXACT_PRESETS[package]:status="unverified-package-binary"
+    if explicit:
+        if not spec:return None
+        command=str(words[i]);i+=1
+    else:
+        spec=str(words[i]);command=None;i+=1
+    package,sep,request=spec.rpartition("@")
+    if not sep or package not in JS_PACKAGE_ROOTS:return None
+    family,commands=JS_PACKAGE_ROOTS[package]
+    version=exact_version(request,family)
+    preset=(PINNED_PACKAGE_PRESETS.get((package,version)) if package!="@yarnpkg/cli-dist"
+            else "yarn-4.19.0" if version=="4.19.0" else None)
+    if command is None:
+        # A scoped package's own name is not necessarily its executable.
+        # Require explicit executable selection for Yarn's distribution.
+        command=commands[0] if package!="@yarnpkg/cli-dist" else None
+    return _finish_invocation(family,commands,command,version,preset,wrapper,words[i:])
+
+
+def _pypi_requirement(spec):
+    match=re.fullmatch(r"([A-Za-z][A-Za-z0-9._-]{0,63})(.*)",spec)
+    if not match:return None,None
+    package=re.sub(r"[-_.]+","-",match[1]).lower()
+    value=match[2]
+    version=value[2:] if value.startswith("==") and not value.startswith("===") else None
+    return package,version
+
+
+def _python_invocation(words):
+    if words[0]=="uvx":wrapper="uvx";i=1;option="--from"
+    elif tuple(words[:3])==("uv","tool","run"):wrapper="uv tool run";i=3;option="--from"
+    elif tuple(words[:2])==("pipx","run"):wrapper="pipx run";i=2;option="--spec"
+    else:return None
+    spec,after=_option_value(words,i,(option,))
+    explicit=after!=i
+    if explicit:i=after
+    if i<len(words) and words[i]=="--":i+=1
+    if i>=len(words):return None
+    token=str(words[i]);i+=1
+    if explicit:
+        if not spec:return None
+        package,request=_pypi_requirement(spec);command=token
+    elif wrapper=="pipx run":
+        package,request=_pypi_requirement(token)
+        if not package or "==" not in token:return None
+        command=package
+    else:
+        package,sep,request=token.rpartition("@")
+        if not sep:return None
+        package=re.sub(r"[-_.]+","-",package).lower()
+        command=package
+    if package not in PYTHON_PACKAGE_ROOTS:return None
+    family,commands=PYTHON_PACKAGE_ROOTS[package]
+    version=exact_version(request,family)
+    preset=EXACT_PRESETS[family].get(version) if version in PYTHON_PACKAGE_VERSIONS[package] else None
+    if wrapper=="pipx run" and package not in PIPX_CONSOLE_PACKAGES:
+        # This is not a verified console-entry-point package for pipx.
+        preset=None
+    return _finish_invocation(family,commands,command,version,preset,wrapper,words[i:])
+
+
+def _finish_invocation(family,commands,command,version,preset,wrapper,args):
+    if version is None:status="unresolved-invocation-target";preset=None
+    elif command not in commands or preset is None and version in EXACT_PRESETS[family]:
+        status="unverified-package-binary";preset=None
     elif preset is None:status="target-catalog-unavailable"
     else:status="exact-invocation-target"
-    # The package spec is discarded; only its proven family and validated
-    # version are retained. The downstream flag token positions are intact.
-    return package,version,preset,status,wrapper,[package,*words[i+1:]]
+    # Only the verified executable identity and literal version are exposed.
+    # An unverified app never leaks the raw argument or receives a catalog.
+    downstream=[command,*args] if command in commands else [commands[0]]
+    return family,version,preset,status,wrapper,downstream
+
+
+def literal_package_invocation(words):
+    """Literal temporary package invocation; never fetch or run the wrapper.
+
+    Accept narrow positional or explicit-package grammars only. All selected
+    package/executable pairs have reviewed version-specific registry evidence.
+    Unsupported flags, local paths, aliases, URLs and version ranges abstain.
+    """
+    if not words:return None
+    return _js_invocation(words) or _python_invocation(words)
 
 
 def resolve_record_target(words,targets,prefixes,lengths,roots,line):
@@ -197,7 +314,7 @@ def resolve_record_target(words,targets,prefixes,lengths,roots,line):
         family,version,preset,status,wrapper,downstream=invocation
         declared=targets.state(family)
         state={"status":status,"versions":[version] if version else [],"preset":preset,
-               "source":{"kind":"literal-package-invocation","file":targets.file,"line":line,"wrapper":wrapper}}
+               "source":{"kind":"literal-package-invocation","file":targets.file,"line":line,"wrapper":wrapper,"runtime_verified":False}}
         if declared["status"]!="no-document-target":
             state["document_source"]=declared["source"]
             if not version or declared["versions"]!=[version] or declared["status"] not in {"exact-document-target","target-catalog-unavailable"}:

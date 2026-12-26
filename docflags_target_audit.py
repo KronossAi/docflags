@@ -25,7 +25,7 @@ from docflags_version_targets import Targets, resolve_record_target, MAX_DOCUMEN
 SCHEMA="docflags-target-audit/v1"
 FINGERPRINT_SCOPE="docflags-target-fingerprint/v1"
 DEFINITION=("Structured shell records are checked only against an exact bundled catalog explicitly selected "
-            "by an active top-level document or code-fence target, or a verified literal npm package version invocation. Every catalog is routed separately; "
+            "by an active top-level document or code-fence target, or a verified literal package version invocation. Every catalog is routed separately; "
             "project/build metadata never selects targets. A checked record is not proof of runtime success.")
 
 

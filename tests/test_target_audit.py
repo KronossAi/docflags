@@ -97,15 +97,15 @@ npx --package pnpm@12.30.1 -- pnpm update --long
 ''')
         r=audit_targets(self.root)
         self.assertEqual(r["summary"]["read"],7)
-        self.assertEqual(r["summary"]["checked"],4)
+        self.assertEqual(r["summary"]["checked"],5)
         self.assertEqual([(i["preset"],i["flag"],i["target_declaration_line"]) for i in r["findings"]],[("pnpm-11.25.0","--long",2),("npm-12.2.3","--made-up-option",5)])
         self.assertEqual({i["target_source_kind"] for i in r["findings"]},{"literal-package-invocation"})
-        self.assertEqual(r["record_reasons"],{"target-catalog-unavailable":1,"uncatalogued-executable":1,"unresolved-invocation-target":1})
+        self.assertEqual(r["record_reasons"],{"target-catalog-unavailable":1,"unresolved-invocation-target":1})
         self.assertNotIn("PRIVATE_TAG",json.dumps(r))
         self.assertTrue(r["checks"]["failures"])
         from docflags_version_targets import scan_documents
         report=scan_documents(self.root)
-        self.assertEqual(report["target_status_counts"],{"exact-invocation-target":4,"target-catalog-unavailable":1,"unresolved-invocation-target":1})
+        self.assertEqual(report["target_status_counts"],{"exact-invocation-target":5,"target-catalog-unavailable":1,"unresolved-invocation-target":1})
         self.assertNotIn("PRIVATE_TAG",json.dumps(report))
 
     def test_package_version_conflicting_with_document_target_never_lints(self):
