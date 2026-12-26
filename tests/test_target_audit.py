@@ -83,6 +83,49 @@ pnpm update --long
         self.assertEqual((item["flag_line"],item["column"]),(4,3))
         self.assertEqual(item["preset"],"gh-2.108.0")
 
+    def test_literal_exact_package_invocations_route_without_document_directive(self):
+        self.put("package.json",'{"packageManager":"pnpm@12.30.1"}')
+        self.put("README.md",'''```bash
+npx --yes pnpm@11.25.0 update --long
+npx -- pnpm@12.30.1 update --long
+npm exec -- pnpm@12.30.1 update --long
+npx npm@12.2.3 install --made-up-option
+npx pnpm@12.18.0 update --long
+npx pnpm@PRIVATE_TAG update --long
+npx --package pnpm@12.30.1 -- pnpm update --long
+```
+''')
+        r=audit_targets(self.root)
+        self.assertEqual(r["summary"]["read"],7)
+        self.assertEqual(r["summary"]["checked"],4)
+        self.assertEqual([(i["preset"],i["flag"],i["target_declaration_line"]) for i in r["findings"]],[("pnpm-11.25.0","--long",2),("npm-12.2.3","--made-up-option",5)])
+        self.assertEqual({i["target_source_kind"] for i in r["findings"]},{"literal-package-invocation"})
+        self.assertEqual(r["record_reasons"],{"target-catalog-unavailable":1,"uncatalogued-executable":1,"unresolved-invocation-target":1})
+        self.assertNotIn("PRIVATE_TAG",json.dumps(r))
+        self.assertTrue(r["checks"]["failures"])
+        from docflags_version_targets import scan_documents
+        report=scan_documents(self.root)
+        self.assertEqual(report["target_status_counts"],{"exact-invocation-target":4,"target-catalog-unavailable":1,"unresolved-invocation-target":1})
+        self.assertNotIn("PRIVATE_TAG",json.dumps(report))
+
+    def test_package_version_conflicting_with_document_target_never_lints(self):
+        self.put("README.md",'''<!-- docflags:target pnpm=11.25.0 -->
+```sh
+npx pnpm@12.30.1 update --long
+npx pnpm@11.25.0 update --long
+```
+''')
+        r=audit_targets(self.root)
+        self.assertEqual(r["summary"]["checked"],1)
+        self.assertEqual(r["record_reasons"],{"conflicting-invocation-target":1})
+        self.assertEqual(r["findings"][0]["line"],4)
+        self.assertTrue(r["checks"]["failures"])
+        from docflags_version_targets import scan_documents
+        r=scan_documents(self.root);conflict=r["documents"][0]["target"]
+        self.assertEqual(conflict["versions"],["11.25.0","12.30.1"])
+        self.assertEqual(conflict["document_source"]["line"],1)
+        self.assertIsNone(conflict["preset"])
+
     def test_no_explicit_match_and_path_selection_gate(self):
         self.put("good.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list\n```\n")
         self.put("other.md","```bash\ngh pr list --made-up\n```\n")

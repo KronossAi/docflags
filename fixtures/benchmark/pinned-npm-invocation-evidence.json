@@ -1,0 +1,47 @@
+{
+  "definition": "Literal npm package invocation evidence; npm docs describe positional package specs, exact-version matching and binary selection. No wrapper or documented example was run.",
+  "npm_wrapper_reference": "https://docs.npmjs.com/cli/v12/commands/npm-exec/",
+  "npx_reference": "https://docs.npmjs.com/commands/npx/",
+  "packages": [
+    {
+      "bin": {
+        "pn": "bin/pnpm.mjs",
+        "pnpm": "bin/pnpm.mjs",
+        "pnpx": "bin/pnpx.mjs",
+        "pnx": "bin/pnpx.mjs"
+      },
+      "catalog": "pnpm-11.25.0",
+      "dist_integrity": "sha512-XN6SW08HX3Jetx+64YpC/+eEUkeJ8ZthxzHLhyHsKKruFg4BqNWvT+2ypCzb8wDv4j2zVrDUoXtNY+EfirfJVg==",
+      "package": "pnpm",
+      "registry": "https://registry.npmjs.org/pnpm/11.25.0",
+      "version": "11.25.0"
+    },
+    {
+      "bin": {
+        "pn": "pn",
+        "pnpm": "pnpm",
+        "pnpx": "pnpx",
+        "pnx": "pnx"
+      },
+      "catalog": "pnpm-12.30.1",
+      "dist_integrity": "sha512-0JdxXTt7A5M0KP4GdNvOvY/rpz0IoF2eAoATiEa0rv7PVti/gJ/KDNfnNi8o4Wy1/dX82e/9W0QmnamJXUrHqQ==",
+      "native_optional_dependency": {
+        "@pnpm/exe.linux-x64": "12.30.1"
+      },
+      "package": "pnpm",
+      "registry": "https://registry.npmjs.org/pnpm/12.30.1",
+      "version": "12.30.1"
+    },
+    {
+      "bin": {
+        "npm": "bin/npm-cli.js",
+        "npx": "bin/npx-cli.js"
+      },
+      "catalog": "npm-12.2.3",
+      "dist_integrity": "sha512-ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q==",
+      "package": "npm",
+      "registry": "https://registry.npmjs.org/npm/12.2.3",
+      "version": "12.2.3"
+    }
+  ]
+}

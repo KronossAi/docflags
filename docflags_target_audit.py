@@ -17,11 +17,11 @@ from docflags_onboarding import merge_presets
 from docflags_presets import load_preset
 from docflags_report import catalog_scope, comment_or_blank, percentage, cell
 from docflags_routes import RoutedCatalog
-from docflags_version_targets import Targets, command_families, MAX_DOCUMENTS, MAX_RECORDS, MAX_DIRECTIVES
+from docflags_version_targets import Targets, resolve_record_target, MAX_DOCUMENTS, MAX_RECORDS, MAX_DIRECTIVES
 
 SCHEMA="docflags-target-audit/v1"
 DEFINITION=("Structured shell records are checked only against an exact bundled catalog explicitly selected "
-            "by an active top-level document target directive. Every catalog is routed separately; "
+            "by an active top-level document target directive or a verified literal npm package version invocation. Every catalog is routed separately; "
             "project/build metadata never selects targets. A checked record is not proof of runtime success.")
 
 
@@ -79,14 +79,13 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
                 counts["records"]+=1;local["read"]+=1
                 if not words:skipped(reason or "unparsed-record",line,ignored=True);continue
-                families=command_families(words,prefixes,lengths,roots)
+                families,target,downstream=resolve_record_target(words,targets,prefixes,lengths,roots,line)
                 if not families:skipped("uncatalogued-executable",line);continue
                 counts["recognized_records"]+=1;local["recognized_records"]+=1
-                if len(families)!=1:skipped("ambiguous-command-family",line,recognized=True);continue
-                target=targets.state(families[0]);preset=target["preset"]
-                if not preset or target["status"]!="exact-document-target":skipped(target["status"],line,recognized=True);continue
+                preset=target["preset"]
+                if not preset or target["status"] not in {"exact-document-target","exact-invocation-target"}:skipped(target["status"],line,recognized=True);continue
                 specs,plan=plan_for(preset)
-                routed,key=route_record(words,plan,structured=True)
+                routed,key=route_record(downstream,plan,structured=True)
                 if key is None:skipped("unmatched-versioned-prefix",line,recognized=True);continue
                 checked,matched=source_lint(text,specs,shell_mode="structured",records=[(line,routed,key)],
                     strict_options=strict_options,scan_plan=plan,on_check_status=lambda _,state:outcomes.update([state]))
@@ -95,7 +94,7 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 used=catalog_counts.setdefault(preset,Counter());used["checked"]+=1;used["findings"]+=len(checked)
                 for item in checked:
                     findings.append({"file":relative,**item,"preset":preset,"target_version":target["versions"][0],
-                        "target_declaration_line":target["source"]["line"]})
+                        "target_declaration_line":target["source"]["line"],"target_source_kind":target["source"]["kind"]})
             counts["directive_count"]+=targets.count;counts["malformed_directives"]+=targets.malformed
             if targets.count>MAX_DIRECTIVES:counts["directive_limit"]=1
             files.append({"file":relative,"document_format":document_format,"partial":False,"read":local["read"],"checked":local["checked"],
@@ -126,8 +125,8 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         catalogs.append({"preset":preset,"digest":scope["digest"],"checked":stats["checked"],"findings":stats["findings"]})
     failures=[]
     if partial:failures.append("The audit encountered a resource limit or unreadable input.")
-    if not checked:failures.append("No records matched an explicit supported document target.")
-    if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"]:
+    if not checked:failures.append("No records matched an explicit supported version target.")
+    if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"] or reasons["conflicting-invocation-target"] or reasons["unverified-package-binary"]:
         failures.append("A malformed, conflicting or unavailable explicit target requires review.")
     if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
     if minimum is not None and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")

@@ -150,6 +150,18 @@ docker --context PRIVATE_CONTEXT compose ps
         self.assertIsNone(rows[5]["target"]["preset"])
         self.assertNotIn("PRIVATE_CONTEXT",json.dumps(rows))
 
+    def test_pinned_package_bin_provenance_matches_allowlist(self):
+        from docflags_version_targets import PINNED_PACKAGE_PRESETS
+        from docflags_suggest import EXACT_PRESETS
+        evidence=json.loads((ROOT/"fixtures/benchmark/pinned-npm-invocation-evidence.json").read_text())
+        self.assertEqual({(x["package"],x["version"]):x["catalog"] for x in evidence["packages"]},PINNED_PACKAGE_PRESETS)
+        for row in evidence["packages"]:
+            self.assertIn(row["package"],row["bin"])
+            self.assertEqual(EXACT_PRESETS[row["package"]][row["version"]],row["catalog"])
+            self.assertTrue(row["dist_integrity"].startswith("sha512-"))
+        native=next(x for x in evidence["packages"] if x["version"]=="12.30.1")
+        self.assertEqual(native["native_optional_dependency"],{"@pnpm/exe.linux-x64":"12.30.1"})
+
     def test_bounds_and_cli_opt_in(self):
         self.put("README.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list\n```\n")
         self.put("another.md","```bash\ngh repo list\n```\n")

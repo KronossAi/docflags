@@ -20,7 +20,11 @@ MAX_CONTEXT_DIRS=64
 MAX_CONTEXT_DEPTH=16
 MAX_LOCATIONS=3
 DIRECTIVE=re.compile(r"<!-- docflags:target[ \t]+([^<>\r\n]+?)[ \t]*-->[ \t]*\Z")
-DEFINITION=("Explicit Markdown target directives describe the version intended by subsequent documented examples. "
+# Only these package versions have verified npm registry bin metadata and a
+# matching bundled catalog. The pnpm 12 npm package pins the native binary.
+# See fixtures/benchmark/pinned-npm-invocation-evidence.json.
+PINNED_PACKAGE_PRESETS={('pnpm','11.25.0'):'pnpm-11.25.0',('pnpm','12.30.1'):'pnpm-12.30.1',('npm','12.2.3'):'npm-12.2.3'}
+DEFINITION=("Explicit Markdown target directives and supported literal exact npm package invocations describe the intended target version. "
             "Project metadata is a contextual candidate, never proof of a documented or installed version. "
             "Missing, conflicting, malformed and unsupported declarations are not guessed. "
             "No command, installer, project code or network request is run.")
@@ -119,6 +123,54 @@ def command_families(words,prefixes,lengths,roots):
     return sorted({family_of(p) for p in (prefixes[matching] if matching else roots[words[0]])})
 
 
+def literal_package_invocation(words):
+    """Recognize the narrow documented npm-exec/npx positional package grammar.
+
+    We never run the wrapper or infer a version from a tag/range. Unsupported
+    wrapper options and other packages remain opaque. The exact declared package
+    must have independently attested bin identity before any catalog can lint.
+    """
+    if not words:return None
+    if words[0]=="npx":
+        i=1;wrapper="npx"
+        if i<len(words) and words[i] in {"--yes","-y"}:i+=1
+        if i<len(words) and words[i]=="--":i+=1
+    elif tuple(words[:3])==("npm","exec","--"):
+        i=3;wrapper="npm exec"
+    else:return None
+    if i>=len(words):return None
+    package,separator,spec=str(words[i]).partition("@")
+    if not separator or package not in {"npm","pnpm"}:return None
+    version=exact_version(spec,package)
+    preset=PINNED_PACKAGE_PRESETS.get((package,version))
+    if version is None:status="unresolved-invocation-target"
+    elif preset is None and version in EXACT_PRESETS[package]:status="unverified-package-binary"
+    elif preset is None:status="target-catalog-unavailable"
+    else:status="exact-invocation-target"
+    # The package spec is discarded; only its proven family and validated
+    # version are retained. The downstream flag token positions are intact.
+    return package,version,preset,status,wrapper,[package,*words[i+1:]]
+
+
+def resolve_record_target(words,targets,prefixes,lengths,roots,line):
+    invocation=literal_package_invocation(words)
+    if invocation is not None:
+        family,version,preset,status,wrapper,downstream=invocation
+        declared=targets.state(family)
+        state={"status":status,"versions":[version] if version else [],"preset":preset,
+               "source":{"kind":"literal-package-invocation","file":targets.file,"line":line,"wrapper":wrapper}}
+        if declared["status"]!="no-document-target":
+            state["document_source"]=declared["source"]
+            if not version or declared["versions"]!=[version] or declared["status"] not in {"exact-document-target","target-catalog-unavailable"}:
+                state["status"]="conflicting-invocation-target";state["preset"]=None
+                state["versions"]=sorted(set(state["versions"]+declared["versions"]))
+        return [family],state,downstream
+    families=command_families(words,prefixes,lengths,roots)
+    if not families:return [],None,words
+    if len(families)!=1:return families,{"status":"ambiguous-command-family","versions":[],"preset":None,"source":None},words
+    return families,targets.state(families[0]),words
+
+
 def scan_documents(root, *, exclusions=()):
     from docflags import command_records, compile_scan
     from docflags_discovery import catalog_index, documents, MAX_FILE_BYTES, MAX_TOTAL_BYTES
@@ -148,12 +200,9 @@ def scan_documents(root, *, exclusions=()):
                     prompted_fences=True,scan_plan=plan,with_diagnostics=True,target_events=targets.record):
                 if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
                 counts["records"]+=1
-                candidates=command_families(words,prefixes,lengths,roots)
+                candidates,target,_=resolve_record_target(words,targets,prefixes,lengths,roots,line)
                 if not candidates:counts["unrecognized_records"]+=1;continue
-                if len(candidates)!=1:
-                    target={"status":"ambiguous-command-family","versions":[],"preset":None,"source":None};context=None
-                else:
-                    family=candidates[0];target=targets.state(family);context=contexts.candidate(real.parent,family)
+                context=contexts.candidate(real.parent,candidates[0]) if len(candidates)==1 else None
                 status=target["status"];statuses[status]+=1;counts["recognized_records"]+=1
                 group=(relative,tuple(candidates),status,tuple(target["versions"]),target["source"]["line"] if target["source"] else None)
                 if group not in rows:
