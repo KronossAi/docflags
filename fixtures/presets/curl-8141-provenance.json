@@ -1,0 +1,2770 @@
+{
+  "binary_sha256": "52e9ceef96bd7c7dd4c2c9d8ac4c5f466c563dc0d16817720518b430da7a94b7",
+  "help_sha256": "29382f838111e796549a48256ba5797b313140cfc5c6031b24f1c8df54dcef80",
+  "limitations": "Linux Debian native help; source spelling/arity; conditional build/TLS and expansion; no network transfers or Windows alias.",
+  "native_controls": [
+    {
+      "argv": [
+        "--location",
+        "--silent",
+        "--output",
+        "sample",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-Lo",
+        "sample",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-location",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--expand-url",
+        "https://example.invalid",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--location=literal",
+        "--help"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "stderr_sha256": "d76ba4f4895ce2cddd56ce6466f5355a4052f57f56cba8383523b06e0a18dba7"
+    },
+    {
+      "argv": [
+        "--no-output",
+        "--help"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "stderr_sha256": "d6b358a7a45e322e0f8a6e94772afe29dc383f0139dc639980c3452ca588b756"
+    },
+    {
+      "argv": [
+        "--docflags-curl-absent",
+        "--help"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "stderr_sha256": "994ca286971700bf2acc51e009c8cada820269c02ec6f1bb2765b22bb3c32154"
+    },
+    {
+      "argv": [
+        "--help",
+        "--docflags-curl-absent",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "ea5925aec5751f573bbc82ce85a3ad082b4f09be5d014d3c1a1a56009e0e729b"
+    },
+    {
+      "argv": [
+        "--http1.0",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--progress-bar",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "registrations": [
+    {
+      "guard": null,
+      "handler": "C_ABSTRACT_UNIX_SOCKET",
+      "modifiers": [],
+      "name": "abstract-unix-socket",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_ALPN",
+      "modifiers": [
+        "ARG_NO",
+        "ARG_TLS"
+      ],
+      "name": "alpn",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_ALT_SVC",
+      "modifiers": [],
+      "name": "alt-svc",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_ANYAUTH",
+      "modifiers": [],
+      "name": "anyauth",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_APPEND",
+      "modifiers": [],
+      "name": "append",
+      "short": "a",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_AWS_SIGV4",
+      "modifiers": [],
+      "name": "aws-sigv4",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_BASIC",
+      "modifiers": [],
+      "name": "basic",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_BUFFER",
+      "modifiers": [
+        "ARG_NO"
+      ],
+      "name": "buffer",
+      "short": "N",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CA_NATIVE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ca-native",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CACERT",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "cacert",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_CAPATH",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "capath",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_CERT",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "cert",
+      "short": "E",
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_CERT_STATUS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "cert-status",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CERT_TYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "cert-type",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CIPHERS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ciphers",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CLOBBER",
+      "modifiers": [
+        "ARG_NO"
+      ],
+      "name": "clobber",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_COMPRESSED",
+      "modifiers": [],
+      "name": "compressed",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_COMPRESSED_SSH",
+      "modifiers": [],
+      "name": "compressed-ssh",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CONFIG",
+      "modifiers": [],
+      "name": "config",
+      "short": "K",
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_CONNECT_TIMEOUT",
+      "modifiers": [],
+      "name": "connect-timeout",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CONNECT_TO",
+      "modifiers": [],
+      "name": "connect-to",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CONTINUE_AT",
+      "modifiers": [],
+      "name": "continue-at",
+      "short": "C",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_COOKIE",
+      "modifiers": [],
+      "name": "cookie",
+      "short": "b",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_COOKIE_JAR",
+      "modifiers": [],
+      "name": "cookie-jar",
+      "short": "c",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CREATE_DIRS",
+      "modifiers": [],
+      "name": "create-dirs",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CREATE_FILE_MODE",
+      "modifiers": [],
+      "name": "create-file-mode",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_CRLF",
+      "modifiers": [],
+      "name": "crlf",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_CRLFILE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "crlfile",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_CURVES",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "curves",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DATA",
+      "modifiers": [],
+      "name": "data",
+      "short": "d",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DATA_ASCII",
+      "modifiers": [],
+      "name": "data-ascii",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DATA_BINARY",
+      "modifiers": [],
+      "name": "data-binary",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DATA_RAW",
+      "modifiers": [],
+      "name": "data-raw",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DATA_URLENCODE",
+      "modifiers": [],
+      "name": "data-urlencode",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DELEGATION",
+      "modifiers": [],
+      "name": "delegation",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DIGEST",
+      "modifiers": [],
+      "name": "digest",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DISABLE",
+      "modifiers": [],
+      "name": "disable",
+      "short": "q",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DISABLE_EPRT",
+      "modifiers": [],
+      "name": "disable-eprt",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DISABLE_EPSV",
+      "modifiers": [],
+      "name": "disable-epsv",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DISALLOW_USERNAME_IN_URL",
+      "modifiers": [],
+      "name": "disallow-username-in-url",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DNS_INTERFACE",
+      "modifiers": [],
+      "name": "dns-interface",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DNS_IPV4_ADDR",
+      "modifiers": [],
+      "name": "dns-ipv4-addr",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DNS_IPV6_ADDR",
+      "modifiers": [],
+      "name": "dns-ipv6-addr",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DNS_SERVERS",
+      "modifiers": [],
+      "name": "dns-servers",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DOH_CERT_STATUS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "doh-cert-status",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DOH_INSECURE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "doh-insecure",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_DOH_URL",
+      "modifiers": [],
+      "name": "doh-url",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_DUMP_CA_EMBED",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "dump-ca-embed",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_DUMP_HEADER",
+      "modifiers": [],
+      "name": "dump-header",
+      "short": "D",
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_ECH",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ech",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_EGD_FILE",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "egd-file",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_ENGINE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "engine",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_EPRT",
+      "modifiers": [],
+      "name": "eprt",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_EPSV",
+      "modifiers": [],
+      "name": "epsv",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_ETAG_COMPARE",
+      "modifiers": [],
+      "name": "etag-compare",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_ETAG_SAVE",
+      "modifiers": [],
+      "name": "etag-save",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_EXPECT100_TIMEOUT",
+      "modifiers": [],
+      "name": "expect100-timeout",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FAIL",
+      "modifiers": [],
+      "name": "fail",
+      "short": "f",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FAIL_EARLY",
+      "modifiers": [],
+      "name": "fail-early",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FAIL_WITH_BODY",
+      "modifiers": [],
+      "name": "fail-with-body",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FALSE_START",
+      "modifiers": [],
+      "name": "false-start",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FORM",
+      "modifiers": [],
+      "name": "form",
+      "short": "F",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FORM_ESCAPE",
+      "modifiers": [],
+      "name": "form-escape",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FORM_STRING",
+      "modifiers": [],
+      "name": "form-string",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_ACCOUNT",
+      "modifiers": [],
+      "name": "ftp-account",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_ALTERNATIVE_TO_USER",
+      "modifiers": [],
+      "name": "ftp-alternative-to-user",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_CREATE_DIRS",
+      "modifiers": [],
+      "name": "ftp-create-dirs",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_METHOD",
+      "modifiers": [],
+      "name": "ftp-method",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_PASV",
+      "modifiers": [],
+      "name": "ftp-pasv",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_PORT",
+      "modifiers": [],
+      "name": "ftp-port",
+      "short": "P",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_PRET",
+      "modifiers": [],
+      "name": "ftp-pret",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SKIP_PASV_IP",
+      "modifiers": [],
+      "name": "ftp-skip-pasv-ip",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SSL",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ftp-ssl",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SSL_CCC",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ftp-ssl-ccc",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SSL_CCC_MODE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ftp-ssl-ccc-mode",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SSL_CONTROL",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ftp-ssl-control",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_FTP_SSL_REQD",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ftp-ssl-reqd",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_GET",
+      "modifiers": [],
+      "name": "get",
+      "short": "G",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_GLOBOFF",
+      "modifiers": [],
+      "name": "globoff",
+      "short": "g",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_HAPPY_EYEBALLS_TIMEOUT_MS",
+      "modifiers": [],
+      "name": "happy-eyeballs-timeout-ms",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HAPROXY_CLIENTIP",
+      "modifiers": [],
+      "name": "haproxy-clientip",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HAPROXY_PROTOCOL",
+      "modifiers": [],
+      "name": "haproxy-protocol",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_HEAD",
+      "modifiers": [],
+      "name": "head",
+      "short": "I",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_HEADER",
+      "modifiers": [],
+      "name": "header",
+      "short": "H",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HELP",
+      "modifiers": [],
+      "name": "help",
+      "short": "h",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HOSTPUBMD5",
+      "modifiers": [],
+      "name": "hostpubmd5",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HOSTPUBSHA256",
+      "modifiers": [],
+      "name": "hostpubsha256",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HSTS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "hsts",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP0_9",
+      "modifiers": [],
+      "name": "http0.9",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP1_0",
+      "modifiers": [],
+      "name": "http1.0",
+      "short": "0",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP1_1",
+      "modifiers": [],
+      "name": "http1.1",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP2",
+      "modifiers": [],
+      "name": "http2",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP2_PRIOR_KNOWLEDGE",
+      "modifiers": [],
+      "name": "http2-prior-knowledge",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP3",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "http3",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_HTTP3_ONLY",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "http3-only",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_IGNORE_CONTENT_LENGTH",
+      "modifiers": [],
+      "name": "ignore-content-length",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_INCLUDE",
+      "modifiers": [],
+      "name": "include",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_INSECURE",
+      "modifiers": [],
+      "name": "insecure",
+      "short": "k",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_INTERFACE",
+      "modifiers": [],
+      "name": "interface",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_IP_TOS",
+      "modifiers": [],
+      "name": "ip-tos",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": "#ifndef CURL_DISABLE_IPFS",
+      "handler": "C_IPFS_GATEWAY",
+      "modifiers": [],
+      "name": "ipfs-gateway",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_IPV4",
+      "modifiers": [],
+      "name": "ipv4",
+      "short": "4",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_IPV6",
+      "modifiers": [],
+      "name": "ipv6",
+      "short": "6",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_JSON",
+      "modifiers": [],
+      "name": "json",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_JUNK_SESSION_COOKIES",
+      "modifiers": [],
+      "name": "junk-session-cookies",
+      "short": "j",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_KEEPALIVE",
+      "modifiers": [
+        "ARG_NO"
+      ],
+      "name": "keepalive",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_KEEPALIVE_CNT",
+      "modifiers": [],
+      "name": "keepalive-cnt",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_KEEPALIVE_TIME",
+      "modifiers": [],
+      "name": "keepalive-time",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_KEY",
+      "modifiers": [],
+      "name": "key",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_KEY_TYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "key-type",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_KRB",
+      "modifiers": [],
+      "name": "krb",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_KRB4",
+      "modifiers": [],
+      "name": "krb4",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_LIBCURL",
+      "modifiers": [],
+      "name": "libcurl",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_LIMIT_RATE",
+      "modifiers": [],
+      "name": "limit-rate",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_LIST_ONLY",
+      "modifiers": [],
+      "name": "list-only",
+      "short": "l",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_LOCAL_PORT",
+      "modifiers": [],
+      "name": "local-port",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_LOCATION",
+      "modifiers": [],
+      "name": "location",
+      "short": "L",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_LOCATION_TRUSTED",
+      "modifiers": [],
+      "name": "location-trusted",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_LOGIN_OPTIONS",
+      "modifiers": [],
+      "name": "login-options",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAIL_AUTH",
+      "modifiers": [],
+      "name": "mail-auth",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAIL_FROM",
+      "modifiers": [],
+      "name": "mail-from",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAIL_RCPT",
+      "modifiers": [],
+      "name": "mail-rcpt",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAIL_RCPT_ALLOWFAILS",
+      "modifiers": [],
+      "name": "mail-rcpt-allowfails",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_MANUAL",
+      "modifiers": [],
+      "name": "manual",
+      "short": "M",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAX_FILESIZE",
+      "modifiers": [],
+      "name": "max-filesize",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAX_REDIRS",
+      "modifiers": [],
+      "name": "max-redirs",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_MAX_TIME",
+      "modifiers": [],
+      "name": "max-time",
+      "short": "m",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_METALINK",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "metalink",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_MPTCP",
+      "modifiers": [],
+      "name": "mptcp",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NEGOTIATE",
+      "modifiers": [],
+      "name": "negotiate",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NETRC",
+      "modifiers": [],
+      "name": "netrc",
+      "short": "n",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NETRC_FILE",
+      "modifiers": [],
+      "name": "netrc-file",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_NETRC_OPTIONAL",
+      "modifiers": [],
+      "name": "netrc-optional",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NEXT",
+      "modifiers": [],
+      "name": "next",
+      "short": ":",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_NOPROXY",
+      "modifiers": [],
+      "name": "noproxy",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_NPN",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "npn",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NTLM",
+      "modifiers": [],
+      "name": "ntlm",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_NTLM_WB",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "ntlm-wb",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_OAUTH2_BEARER",
+      "modifiers": [
+        "ARG_CLEAR"
+      ],
+      "name": "oauth2-bearer",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_OUTPUT",
+      "modifiers": [],
+      "name": "output",
+      "short": "o",
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_OUTPUT_DIR",
+      "modifiers": [],
+      "name": "output-dir",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PARALLEL",
+      "modifiers": [],
+      "name": "parallel",
+      "short": "Z",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PARALLEL_IMMEDIATE",
+      "modifiers": [],
+      "name": "parallel-immediate",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PARALLEL_MAX",
+      "modifiers": [],
+      "name": "parallel-max",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PASS",
+      "modifiers": [
+        "ARG_CLEAR"
+      ],
+      "name": "pass",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PATH_AS_IS",
+      "modifiers": [],
+      "name": "path-as-is",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PINNEDPUBKEY",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "pinnedpubkey",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_POST301",
+      "modifiers": [],
+      "name": "post301",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_POST302",
+      "modifiers": [],
+      "name": "post302",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_POST303",
+      "modifiers": [],
+      "name": "post303",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PREPROXY",
+      "modifiers": [],
+      "name": "preproxy",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROGRESS_BAR",
+      "modifiers": [],
+      "name": "progress-bar",
+      "short": "#",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROGRESS_METER",
+      "modifiers": [
+        "ARG_NO"
+      ],
+      "name": "progress-meter",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROTO",
+      "modifiers": [],
+      "name": "proto",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROTO_DEFAULT",
+      "modifiers": [],
+      "name": "proto-default",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROTO_REDIR",
+      "modifiers": [],
+      "name": "proto-redir",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY",
+      "modifiers": [],
+      "name": "proxy",
+      "short": "x",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_ANYAUTH",
+      "modifiers": [],
+      "name": "proxy-anyauth",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_BASIC",
+      "modifiers": [],
+      "name": "proxy-basic",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CA_NATIVE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-ca-native",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CACERT",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-cacert",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CAPATH",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-capath",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CERT",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "proxy-cert",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CERT_TYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-cert-type",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CIPHERS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-ciphers",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_CRLFILE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-crlfile",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_DIGEST",
+      "modifiers": [],
+      "name": "proxy-digest",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_HEADER",
+      "modifiers": [],
+      "name": "proxy-header",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_HTTP2",
+      "modifiers": [],
+      "name": "proxy-http2",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_INSECURE",
+      "modifiers": [],
+      "name": "proxy-insecure",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_KEY",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-key",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_KEY_TYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-key-type",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_NEGOTIATE",
+      "modifiers": [],
+      "name": "proxy-negotiate",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_NTLM",
+      "modifiers": [],
+      "name": "proxy-ntlm",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_PASS",
+      "modifiers": [
+        "ARG_CLEAR"
+      ],
+      "name": "proxy-pass",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_PINNEDPUBKEY",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-pinnedpubkey",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_SERVICE_NAME",
+      "modifiers": [],
+      "name": "proxy-service-name",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_SSL_ALLOW_BEAST",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-ssl-allow-beast",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_SSL_AUTO_CLIENT_CERT",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-ssl-auto-client-cert",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_TLS13_CIPHERS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-tls13-ciphers",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_TLSAUTHTYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-tlsauthtype",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_TLSPASSWORD",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "proxy-tlspassword",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_TLSUSER",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "proxy-tlsuser",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_TLSV1",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "proxy-tlsv1",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY_USER",
+      "modifiers": [
+        "ARG_CLEAR"
+      ],
+      "name": "proxy-user",
+      "short": "U",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXY1_0",
+      "modifiers": [],
+      "name": "proxy1.0",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_PROXYTUNNEL",
+      "modifiers": [],
+      "name": "proxytunnel",
+      "short": "p",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_PUBKEY",
+      "modifiers": [],
+      "name": "pubkey",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_QUOTE",
+      "modifiers": [],
+      "name": "quote",
+      "short": "Q",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RANDOM_FILE",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "random-file",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_RANGE",
+      "modifiers": [],
+      "name": "range",
+      "short": "r",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RATE",
+      "modifiers": [],
+      "name": "rate",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RAW",
+      "modifiers": [],
+      "name": "raw",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REFERER",
+      "modifiers": [],
+      "name": "referer",
+      "short": "e",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_REMOTE_HEADER_NAME",
+      "modifiers": [],
+      "name": "remote-header-name",
+      "short": "J",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REMOTE_NAME",
+      "modifiers": [],
+      "name": "remote-name",
+      "short": "O",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REMOTE_NAME_ALL",
+      "modifiers": [],
+      "name": "remote-name-all",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REMOTE_TIME",
+      "modifiers": [],
+      "name": "remote-time",
+      "short": "R",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REMOVE_ON_ERROR",
+      "modifiers": [],
+      "name": "remove-on-error",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_REQUEST",
+      "modifiers": [],
+      "name": "request",
+      "short": "X",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_REQUEST_TARGET",
+      "modifiers": [],
+      "name": "request-target",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RESOLVE",
+      "modifiers": [],
+      "name": "resolve",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RETRY",
+      "modifiers": [],
+      "name": "retry",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RETRY_ALL_ERRORS",
+      "modifiers": [],
+      "name": "retry-all-errors",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_RETRY_CONNREFUSED",
+      "modifiers": [],
+      "name": "retry-connrefused",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_RETRY_DELAY",
+      "modifiers": [],
+      "name": "retry-delay",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_RETRY_MAX_TIME",
+      "modifiers": [],
+      "name": "retry-max-time",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SASL_AUTHZID",
+      "modifiers": [],
+      "name": "sasl-authzid",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SASL_IR",
+      "modifiers": [],
+      "name": "sasl-ir",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SERVICE_NAME",
+      "modifiers": [],
+      "name": "service-name",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SESSIONID",
+      "modifiers": [
+        "ARG_NO"
+      ],
+      "name": "sessionid",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SHOW_ERROR",
+      "modifiers": [],
+      "name": "show-error",
+      "short": "S",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SHOW_HEADERS",
+      "modifiers": [],
+      "name": "show-headers",
+      "short": "i",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SIGNATURE_ALGORITHMS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "sigalgs",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SILENT",
+      "modifiers": [],
+      "name": "silent",
+      "short": "s",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SKIP_EXISTING",
+      "modifiers": [],
+      "name": "skip-existing",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS4",
+      "modifiers": [],
+      "name": "socks4",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS4A",
+      "modifiers": [],
+      "name": "socks4a",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5",
+      "modifiers": [],
+      "name": "socks5",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5_BASIC",
+      "modifiers": [],
+      "name": "socks5-basic",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5_GSSAPI",
+      "modifiers": [],
+      "name": "socks5-gssapi",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5_GSSAPI_NEC",
+      "modifiers": [],
+      "name": "socks5-gssapi-nec",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5_GSSAPI_SERVICE",
+      "modifiers": [],
+      "name": "socks5-gssapi-service",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SOCKS5_HOSTNAME",
+      "modifiers": [],
+      "name": "socks5-hostname",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SPEED_LIMIT",
+      "modifiers": [],
+      "name": "speed-limit",
+      "short": "Y",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SPEED_TIME",
+      "modifiers": [],
+      "name": "speed-time",
+      "short": "y",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_ALLOW_BEAST",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-allow-beast",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_AUTO_CLIENT_CERT",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-auto-client-cert",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_NO_REVOKE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-no-revoke",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_REQD",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-reqd",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_REVOKE_BEST_EFFORT",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-revoke-best-effort",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSL_SESSIONS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "ssl-sessions",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSLV2",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "sslv2",
+      "short": "2",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_SSLV3",
+      "modifiers": [
+        "ARG_DEPR"
+      ],
+      "name": "sslv3",
+      "short": "3",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_STDERR",
+      "modifiers": [],
+      "name": "stderr",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_STYLED_OUTPUT",
+      "modifiers": [],
+      "name": "styled-output",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_SUPPRESS_CONNECT_HEADERS",
+      "modifiers": [],
+      "name": "suppress-connect-headers",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TCP_FASTOPEN",
+      "modifiers": [],
+      "name": "tcp-fastopen",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TCP_NODELAY",
+      "modifiers": [],
+      "name": "tcp-nodelay",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TELNET_OPTION",
+      "modifiers": [],
+      "name": "telnet-option",
+      "short": "t",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": "#ifdef DEBUGBUILD",
+      "handler": "C_TEST_DUPHANDLE",
+      "modifiers": [],
+      "name": "test-duphandle",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": "#ifdef DEBUGBUILD",
+      "handler": "C_TEST_EVENT",
+      "modifiers": [],
+      "name": "test-event",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TFTP_BLKSIZE",
+      "modifiers": [],
+      "name": "tftp-blksize",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TFTP_NO_OPTIONS",
+      "modifiers": [],
+      "name": "tftp-no-options",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TIME_COND",
+      "modifiers": [],
+      "name": "time-cond",
+      "short": "z",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLS_EARLYDATA",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tls-earlydata",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLS_MAX",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tls-max",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLS13_CIPHERS",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tls13-ciphers",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSAUTHTYPE",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsauthtype",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSPASSWORD",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "tlspassword",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSUSER",
+      "modifiers": [
+        "ARG_TLS",
+        "ARG_CLEAR"
+      ],
+      "name": "tlsuser",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSV1",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsv1",
+      "short": "1",
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSV1_0",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsv1.0",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSV1_1",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsv1.1",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSV1_2",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsv1.2",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TLSV1_3",
+      "modifiers": [
+        "ARG_TLS"
+      ],
+      "name": "tlsv1.3",
+      "short": null,
+      "type": "ARG_NONE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TR_ENCODING",
+      "modifiers": [],
+      "name": "tr-encoding",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TRACE",
+      "modifiers": [],
+      "name": "trace",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TRACE_ASCII",
+      "modifiers": [],
+      "name": "trace-ascii",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_TRACE_CONFIG",
+      "modifiers": [],
+      "name": "trace-config",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_TRACE_IDS",
+      "modifiers": [],
+      "name": "trace-ids",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_TRACE_TIME",
+      "modifiers": [],
+      "name": "trace-time",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_UNIX_SOCKET",
+      "modifiers": [],
+      "name": "unix-socket",
+      "short": null,
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_UPLOAD_FILE",
+      "modifiers": [],
+      "name": "upload-file",
+      "short": "T",
+      "type": "ARG_FILE"
+    },
+    {
+      "guard": null,
+      "handler": "C_UPLOAD_FLAGS",
+      "modifiers": [],
+      "name": "upload-flags",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_URL",
+      "modifiers": [],
+      "name": "url",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_URL_QUERY",
+      "modifiers": [],
+      "name": "url-query",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_USE_ASCII",
+      "modifiers": [],
+      "name": "use-ascii",
+      "short": "B",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_USER",
+      "modifiers": [
+        "ARG_CLEAR"
+      ],
+      "name": "user",
+      "short": "u",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_USER_AGENT",
+      "modifiers": [],
+      "name": "user-agent",
+      "short": "A",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_VARIABLE",
+      "modifiers": [],
+      "name": "variable",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_VERBOSE",
+      "modifiers": [],
+      "name": "verbose",
+      "short": "v",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_VERSION",
+      "modifiers": [],
+      "name": "version",
+      "short": "V",
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_VLAN_PRIORITY",
+      "modifiers": [],
+      "name": "vlan-priority",
+      "short": null,
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": "#ifdef USE_WATT32",
+      "handler": "C_WDEBUG",
+      "modifiers": [],
+      "name": "wdebug",
+      "short": null,
+      "type": "ARG_BOOL"
+    },
+    {
+      "guard": null,
+      "handler": "C_WRITE_OUT",
+      "modifiers": [],
+      "name": "write-out",
+      "short": "w",
+      "type": "ARG_STRG"
+    },
+    {
+      "guard": null,
+      "handler": "C_XATTR",
+      "modifiers": [],
+      "name": "xattr",
+      "short": null,
+      "type": "ARG_BOOL"
+    }
+  ],
+  "schema_version": 1,
+  "source": "https://github.com/curl/curl/blob/fdb8a789d2b446b77bd7cdd2eff95f6cbc814cf4/src/tool_getparam.c",
+  "source_commit": "fdb8a789d2b446b77bd7cdd2eff95f6cbc814cf4",
+  "source_sha256": "5e1dddfae3b6a0553ff159549cc95cf41764c9af676515a2c8bb5b423455f892",
+  "source_spellings": 596,
+  "version": "8.14.1",
+  "visible_help_spellings": {
+    "--abstract-unix-socket": true,
+    "--alt-svc": true,
+    "--anyauth": false,
+    "--append": false,
+    "--aws-sigv4": true,
+    "--basic": false,
+    "--ca-native": false,
+    "--cacert": true,
+    "--capath": true,
+    "--cert": true,
+    "--cert-status": false,
+    "--cert-type": true,
+    "--ciphers": true,
+    "--compressed": false,
+    "--compressed-ssh": false,
+    "--config": true,
+    "--connect-timeout": true,
+    "--connect-to": true,
+    "--continue-at": true,
+    "--cookie": true,
+    "--cookie-jar": true,
+    "--create-dirs": false,
+    "--create-file-mode": true,
+    "--crlf": false,
+    "--crlfile": true,
+    "--curves": true,
+    "--data": true,
+    "--data-ascii": true,
+    "--data-binary": true,
+    "--data-raw": true,
+    "--data-urlencode": true,
+    "--delegation": true,
+    "--digest": false,
+    "--disable": false,
+    "--disable-eprt": false,
+    "--disable-epsv": false,
+    "--disallow-username-in-url": false,
+    "--dns-interface": true,
+    "--dns-ipv4-addr": true,
+    "--dns-ipv6-addr": true,
+    "--dns-servers": true,
+    "--doh-cert-status": false,
+    "--doh-insecure": false,
+    "--doh-url": true,
+    "--dump-ca-embed": false,
+    "--dump-header": true,
+    "--ech": true,
+    "--egd-file": true,
+    "--engine": true,
+    "--etag-compare": true,
+    "--etag-save": true,
+    "--expect100-timeout": true,
+    "--fail": false,
+    "--fail-early": false,
+    "--fail-with-body": false,
+    "--false-start": false,
+    "--form": true,
+    "--form-escape": false,
+    "--form-string": true,
+    "--ftp-account": true,
+    "--ftp-alternative-to-user": true,
+    "--ftp-create-dirs": false,
+    "--ftp-method": true,
+    "--ftp-pasv": false,
+    "--ftp-port": true,
+    "--ftp-pret": false,
+    "--ftp-skip-pasv-ip": false,
+    "--ftp-ssl-ccc": false,
+    "--ftp-ssl-ccc-mode": true,
+    "--ftp-ssl-control": false,
+    "--get": false,
+    "--globoff": false,
+    "--happy-eyeballs-timeout-ms": true,
+    "--haproxy-clientip": true,
+    "--haproxy-protocol": false,
+    "--head": false,
+    "--header": true,
+    "--help": false,
+    "--hostpubmd5": true,
+    "--hostpubsha256": true,
+    "--hsts": true,
+    "--http0.9": false,
+    "--http1.0": false,
+    "--http1.1": false,
+    "--http2": false,
+    "--http2-prior-knowledge": false,
+    "--http3": false,
+    "--http3-only": false,
+    "--ignore-content-length": false,
+    "--insecure": false,
+    "--interface": true,
+    "--ip-tos": true,
+    "--ipfs-gateway": true,
+    "--ipv4": false,
+    "--ipv6": false,
+    "--json": true,
+    "--junk-session-cookies": false,
+    "--keepalive-cnt": true,
+    "--keepalive-time": true,
+    "--key": true,
+    "--key-type": true,
+    "--krb": true,
+    "--libcurl": true,
+    "--limit-rate": true,
+    "--list-only": false,
+    "--local-port": true,
+    "--location": false,
+    "--location-trusted": false,
+    "--login-options": true,
+    "--mail-auth": true,
+    "--mail-from": true,
+    "--mail-rcpt": true,
+    "--mail-rcpt-allowfails": false,
+    "--manual": false,
+    "--max-filesize": true,
+    "--max-redirs": true,
+    "--max-time": true,
+    "--metalink": false,
+    "--mptcp": false,
+    "--negotiate": false,
+    "--netrc": false,
+    "--netrc-file": true,
+    "--netrc-optional": false,
+    "--next": false,
+    "--no-alpn": false,
+    "--no-buffer": false,
+    "--no-clobber": false,
+    "--no-keepalive": false,
+    "--no-npn": false,
+    "--no-progress-meter": false,
+    "--no-sessionid": false,
+    "--noproxy": true,
+    "--ntlm": false,
+    "--ntlm-wb": false,
+    "--oauth2-bearer": true,
+    "--output": true,
+    "--output-dir": true,
+    "--parallel": false,
+    "--parallel-immediate": false,
+    "--parallel-max": true,
+    "--pass": true,
+    "--path-as-is": false,
+    "--pinnedpubkey": true,
+    "--post301": false,
+    "--post302": false,
+    "--post303": false,
+    "--preproxy": true,
+    "--progress-bar": false,
+    "--proto": true,
+    "--proto-default": true,
+    "--proto-redir": true,
+    "--proxy": true,
+    "--proxy-anyauth": false,
+    "--proxy-basic": false,
+    "--proxy-ca-native": false,
+    "--proxy-cacert": true,
+    "--proxy-capath": true,
+    "--proxy-cert": true,
+    "--proxy-cert-type": true,
+    "--proxy-ciphers": true,
+    "--proxy-crlfile": true,
+    "--proxy-digest": false,
+    "--proxy-header": true,
+    "--proxy-http2": false,
+    "--proxy-insecure": false,
+    "--proxy-key": true,
+    "--proxy-key-type": true,
+    "--proxy-negotiate": false,
+    "--proxy-ntlm": false,
+    "--proxy-pass": true,
+    "--proxy-pinnedpubkey": true,
+    "--proxy-service-name": true,
+    "--proxy-ssl-allow-beast": false,
+    "--proxy-ssl-auto-client-cert": false,
+    "--proxy-tls13-ciphers": true,
+    "--proxy-tlsauthtype": true,
+    "--proxy-tlspassword": true,
+    "--proxy-tlsuser": true,
+    "--proxy-tlsv1": false,
+    "--proxy-user": true,
+    "--proxy1.0": true,
+    "--proxytunnel": false,
+    "--pubkey": true,
+    "--quote": true,
+    "--random-file": true,
+    "--range": true,
+    "--rate": true,
+    "--raw": false,
+    "--referer": true,
+    "--remote-header-name": false,
+    "--remote-name": false,
+    "--remote-name-all": false,
+    "--remote-time": false,
+    "--remove-on-error": false,
+    "--request": true,
+    "--request-target": true,
+    "--resolve": true,
+    "--retry": true,
+    "--retry-all-errors": false,
+    "--retry-connrefused": false,
+    "--retry-delay": true,
+    "--retry-max-time": true,
+    "--sasl-authzid": true,
+    "--sasl-ir": false,
+    "--service-name": true,
+    "--show-error": false,
+    "--show-headers": false,
+    "--sigalgs": true,
+    "--silent": false,
+    "--skip-existing": false,
+    "--socks4": true,
+    "--socks4a": true,
+    "--socks5": true,
+    "--socks5-basic": false,
+    "--socks5-gssapi": false,
+    "--socks5-gssapi-nec": false,
+    "--socks5-gssapi-service": true,
+    "--socks5-hostname": true,
+    "--speed-limit": true,
+    "--speed-time": true,
+    "--ssl": false,
+    "--ssl-allow-beast": false,
+    "--ssl-auto-client-cert": false,
+    "--ssl-no-revoke": false,
+    "--ssl-reqd": false,
+    "--ssl-revoke-best-effort": false,
+    "--ssl-sessions": true,
+    "--sslv2": false,
+    "--sslv3": false,
+    "--stderr": true,
+    "--styled-output": false,
+    "--suppress-connect-headers": false,
+    "--tcp-fastopen": false,
+    "--tcp-nodelay": false,
+    "--telnet-option": true,
+    "--tftp-blksize": true,
+    "--tftp-no-options": false,
+    "--time-cond": true,
+    "--tls-earlydata": false,
+    "--tls-max": true,
+    "--tls13-ciphers": true,
+    "--tlsauthtype": true,
+    "--tlspassword": true,
+    "--tlsuser": true,
+    "--tlsv1": false,
+    "--tlsv1.0": false,
+    "--tlsv1.1": false,
+    "--tlsv1.2": false,
+    "--tlsv1.3": false,
+    "--tr-encoding": false,
+    "--trace": true,
+    "--trace-ascii": true,
+    "--trace-config": true,
+    "--trace-ids": false,
+    "--trace-time": false,
+    "--unix-socket": true,
+    "--upload-file": true,
+    "--upload-flags": true,
+    "--url": true,
+    "--url-query": true,
+    "--use-ascii": false,
+    "--user": true,
+    "--user-agent": true,
+    "--variable": true,
+    "--verbose": false,
+    "--version": false,
+    "--vlan-priority": true,
+    "--write-out": true,
+    "--xattr": false
+  }
+}

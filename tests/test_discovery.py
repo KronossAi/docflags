@@ -49,7 +49,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn(("pnpm run lint","project-script"),rows)
         self.assertIn(("py-tool","project-cli"),rows)
         self.assertIn(("./gradlew","project-local-file"),rows)
-        self.assertIn(("curl","uncovered-executable"),rows)
+        self.assertIn(("curl","known-executable-unmatched"),rows)
         output=json.dumps(report)
         for hidden in ("PRIVATE_ARGUMENT","PRIVATE_MARKER","secret-target.js","completely-new-command","--private-token","SHOULD_NOT_EXIST"):
             self.assertNotIn(hidden,output)

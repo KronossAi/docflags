@@ -467,6 +467,11 @@ def load_verified(path,document):
     _,expected=analyze(path.parent)
     if not expected["commands"] or expected!=document:
         raise ValueError("JavaScript source catalog stale, tampered, or empty")
+    return _materialize_verified_export(expected)
+
+
+def _materialize_verified_export(expected):
+    """Internal: only call on a fresh trusted analyzer result or verified replay."""
     result=RoutedCatalog()
     for name,row in expected["commands"].items():
         key=tuple(name.split());flags=FlagSpecs({k:tuple(v) for k,v in row["options"].items()})

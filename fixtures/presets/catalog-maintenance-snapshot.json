@@ -34,6 +34,10 @@
       "sha256": "c74867675700eb4243aaee55bcbe7f29b3516f0a44e43a4a9199ecb187728e66"
     },
     {
+      "file": "curl-8141-provenance.json",
+      "sha256": "d6287ae98531b06192ad4905f717a1e91667bcbc867deb16eaf074468cc19734"
+    },
+    {
       "file": "docker-expanded-provenance.json",
       "sha256": "eb9e60462717dcccc2c4ddb7a732b3f5da96525725502a971d45872e7f2544df"
     },
@@ -246,6 +250,17 @@
       "source_references": 216,
       "unique_source_references": 33,
       "version": "2.39.4"
+    },
+    {
+      "catalog_digest": "sha256:81f71dccb77b37906590a67c61042b39d16cb9fdf3c7809b7a83605c4abca35e",
+      "command_prefixes": 1,
+      "family": "curl",
+      "option_spellings": 596,
+      "preset": "curl-8.14.1",
+      "source_digest": "sha256:55a92aedd72b08aeeb5f3d7fc51494c30a1247b37febcebe8a0159fbeb7ae5bb",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "8.14.1"
     },
     {
       "catalog_digest": "sha256:c9dc1e7a0e589bd96b19b9c2b039930399711025a28e5de30a1aef57f52f0641",

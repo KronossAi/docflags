@@ -1,0 +1,141 @@
+"""Bounded definitions and argument checks for automatically resolved commands.
+
+Freshly extracted source catalogs and explicitly selected exact version catalogs
+are the only sources of authority. Never import project code, execute examples,
+infer runtime versions, or retain supplied argument values.
+"""
+from collections import Counter
+from docflags import ContractWords,compile_scan,route_record,source_lint
+from docflags_presets import PRESETS
+from docflags_shell import OPAQUE
+
+MAX_DEFINITIONS=256
+MAX_OPTIONS=8192
+MAX_PER_DEFINITION=1024
+MAX_FINDINGS=256
+MAX_REFERENCES=8
+
+
+def materialize(family,export):
+    if family=='python':from docflags_source_catalog import _materialize_verified_export as load
+    elif family=='cobra':from docflags_cobra import _materialize_verified_export as load
+    elif family=='commander':from docflags_commander import _materialize_verified_export as load
+    elif family=='clap':from docflags_clap import _materialize_verified_export as load
+    elif family=='picocli':from docflags_picocli import _materialize_verified_export as load
+    elif family=='dotnet':from docflags_dotnet import _materialize_verified_export as load
+    elif family=='yargs':from docflags_yargs import _materialize_verified_export as load
+    else:raise ValueError('unsupported verified source family')
+    return load(export)
+
+
+class CommandInterpreter:
+    def __init__(self,specs,plan,exports,resolver):
+        self.specs=specs;self.plan=plan;self.resolver=resolver;self.sources={};self.source_metadata={}
+        for family,_,export in exports:
+            if not export.get('commands'):continue
+            source=materialize(family,export)
+            self.sources[family]=(source,compile_scan(source,'structured'))
+            self.source_metadata[family]={k:v for k,v in export.items() if k.endswith('_version') and isinstance(v,str) and len(v)<=32 and all(c.isdigit() or c=='.' for c in v)}
+        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False
+
+    def resolve_routed(self,words):
+        """Use established framework-specific routing, never guess parent arity."""
+        if not words or words[0] in self.resolver.selected or words[0] not in self.resolver.by_root:return None
+        family,_=self.resolver.by_root[words[0]]
+        if family not in self.sources:return None
+        _,plan=self.sources[family];_,key=route_record(words,plan,structured=True)
+        if key is not None and len(key)>1:return ' '.join(key),'source-command-resolved'
+        return None
+
+    def _scope(self,name,status,key):
+        parts=tuple(name.split())
+        if status in {'selected-catalog-prefix','opaque-arguments-known-prefix'} and (key or parts) in self.specs:
+            target=key or parts
+            if target!=parts:return None
+            owner=self.plan.owners.get(target)
+            if not owner:return None
+            return self.specs,self.plan,target,owner,None
+        if status in {'source-command-resolved','source-subcommand-rejected','source-subcommand-missing','source-subcommand-unresolved','opaque-arguments-known-prefix'} and parts and parts[0] in self.resolver.by_root:
+            family,rows=self.resolver.by_root[parts[0]]
+            if family in self.sources and parts in rows:
+                specs,plan=self.sources[family]
+                if parts in specs:return specs,plan,parts,family,rows[parts]
+        return None
+
+    def _definition(self,scope):
+        specs,plan,key,owner,row=scope;name=' '.join(key);identity=(name,owner)
+        if identity in self.definitions:return
+        if len(self.definitions)>=MAX_DEFINITIONS:self.truncated=True;return
+        flags=specs[key];contract=getattr(flags,'argparse_contract',{});enums=getattr(flags,'enum_contract',{}).get('choices',{})
+        conditional=getattr(flags,'conditional_options',{})
+        required={a for r in contract.get('required_options',[]) for a in r['aliases']}
+        choices=contract.get('literal_choices',{});numbers=contract.get('numeric_types',{})
+        refs=[];children=[]
+        if row is None:
+            refs=list(PRESETS[owner]['sources'].get(name,()))[:MAX_REFERENCES]
+            # Selected parent scopes may only have a partial command inventory.
+            children=sorted({p[len(key)] for p in specs if p[:len(key)]==key and len(p)>len(key)})[:32]
+            family,version=owner.rsplit('-',1)
+            provenance={'kind':'exact-versioned-catalog','preset':owner,'family':family,'version':'1.35.0' if owner=='kubectl-1.35' else version,'source_urls':refs}
+        else:
+            source=row.get('source') or {};provenance={'kind':'static-project-source','framework':owner,**self.source_metadata.get(owner,{})}
+            if isinstance(source,dict):provenance['source']={k:source[k] for k in ('file','sha256','line') if k in source}
+            deps=row.get('source_dependencies',[])
+            if isinstance(deps,list):provenance['dependencies']=[{k:d[k] for k in ('file','sha256') if k in d} for d in deps[:MAX_REFERENCES] if isinstance(d,dict)]
+            children=self.resolver.expected_children(name)
+        options=[]
+        for flag,(canonical,takes) in sorted(flags.items()):
+            if self.option_count>=MAX_OPTIONS or len(options)>=MAX_PER_DEFINITION:self.truncated=True;break
+            option={'spelling':flag,'canonical':canonical,'arity':'one-value' if takes is True else 'no-required-separate-value' if takes is False else 'unknown'}
+            if flag in conditional:option['availability']='conditional'
+            if flag in required:option['required']=True
+            if flag in numbers:option['value_type']=numbers[flag]
+            if flag in choices:option['literal_choices']=choices[flag][:64]
+            elif flag in enums:option['literal_choices']=enums[flag][:64]
+            if flag in contract.get('integer_choices',{}):option['integer_choices']=contract['integer_choices'][flag][:64]
+            if flag in contract.get('early_options',[]):option['terminates_parser']=True
+            options.append(option);self.option_count+=1
+        self.definitions[identity]={'command':name,'provenance':provenance,'known_option_spellings':len(flags),'options':options,
+            'options_truncated':len(options)<len(flags),'known_subcommands':children,'required_subcommand':True if contract.get('required_subcommand') is True else None,
+            'subcommands_complete':row is not None, 'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
+            'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
+
+    def consume(self,name,status,words,key,line,location,opaque):
+        self.counts['records']+=1
+        scope=self._scope(name,status,key)
+        if scope:self._definition(scope)
+        elif status in {'catalog-command-resolved','catalog-subcommand-rejected'}:
+            from docflags_command_detection import KIND_ROOTS
+            ident=('kind','kind-0.33.0')
+            if ident not in self.definitions and len(self.definitions)<MAX_DEFINITIONS:
+                self.definitions[ident]={'command':'kind','provenance':{'kind':'exact-versioned-command-inventory','preset':'kind-0.33.0','source_urls':['https://github.com/kubernetes-sigs/kind/blob/407a9675e6d9af1200b5f57f9ca52ec6cdacce74/pkg/cmd/kind/root.go']},'known_subcommands':sorted(KIND_ROOTS),'known_option_spellings':None,'options':[],'options_truncated':False,'runtime_behavior':'not-validated'}
+        if status in {'source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected'}:
+            self.counts['command-rejected']+=1;return
+        if opaque:self.counts['arguments-opaque']+=1;return
+        if not scope or status not in {'selected-catalog-prefix','source-command-resolved'}:
+            self.counts['definition-unresolved']+=1;return
+        specs,plan,target,owner,row=scope
+        if row is not None:
+            original=words;words,routed=route_record(words,plan,structured=True)
+            if routed!=target:self.counts['argument-routing-unresolved']+=1;return
+            if hasattr(specs.get((original[0],)),'argparse_contract'):words=ContractWords(words,original)
+        findings,matched=source_lint('',specs,shell_mode='structured',strict_options=True,records=[(line,words,target)],scan_plan=plan,on_check_status=lambda _,state:self.counts.update(['parser:'+state]))
+        if matched!=1: self.counts['argument-routing-unresolved']+=1;return
+        self.counts['argument-check-attempted']+=1
+        if findings:self.counts['records-with-findings']+=1
+        for f in findings:
+            self.counts['findings']+=1
+            if len(self.findings)>=MAX_FINDINGS:self.truncated=True;continue
+            # Existing linter emits names, not values; retain only bounded
+            # spelling and position. Never include pasted arguments or text.
+            from docflags_discovery import OPAQUE_NAME
+            flag=str(f.get('flag',''))
+            flag=flag if len(flag)<=128 and not OPAQUE_NAME.fullmatch(flag.lstrip('-')) and OPAQUE not in flag else '<redacted>'
+            result={'file':location['file'],'line':f.get('flag_line',line),'command':f.get('command',name),'flag':flag,'kind':f.get('kind','unknown-option')}
+            if 'column' in f:result['column']=f['column']
+            if f.get('suggestion'):result['suggestion']=f['suggestion']
+            self.findings.append(result)
+
+    def report(self):
+        return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
+                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated}

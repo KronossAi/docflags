@@ -179,6 +179,7 @@ const SAMPLES={
  'ripgrep-16.0.0':['rg --print0 needle .','rg --null needle .'],
  'kind-0.33.0':['kind create cluster --cluster demo','kind create cluster --name demo'],
  'task-3.55.0':['task --dry-run build','task --dry build'],
+ 'curl-8.14.1':['curl --locatioon https://example.invalid','curl --location https://example.invalid'],
  'pip-25.3':['python -m pip install --only-deps package','python -m pip install --no-deps package'],
  'pip-26.3':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
  'pip-26.3.1':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
@@ -214,6 +215,7 @@ const USAGE_SAMPLES={
  'ripgrep-16.0.0':['rg [--print0] [pattern]','rg [--null] [pattern]'],
  'kind-0.33.0':['kind create cluster [--cluster NAME]','kind create cluster [--name NAME]'],
  'task-3.55.0':['task [--dry-run] [TASK]','task [--dry] [TASK]'],
+ 'curl-8.14.1':['curl [--locatioon] [URL]','curl [--location] [URL]'],
  'pip-25.3':['pip install [--only-deps] [package]','pip install [--no-deps] [package]'],
  'pip-26.3':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
  'pip-26.3.1':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
@@ -234,6 +236,7 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
+const UNRELEASED_PRESETS=new Set(["curl-8.14.1"]);
 const NEW_150_PRESETS=new Set(["uv-0.14.0", "task-3.55.0", "kind-0.33.0", "ripgrep-16.0.0", "pip-26.3.1", "buildx-0.20.1", "buildx-0.39.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
@@ -334,7 +337,7 @@ async function loadBrowserEngine(){
 export function starterSnippets(preset,version,shellMode='structured',documentPath=null){
  const names=Array.isArray(preset)?preset:[preset];
  if(!Object.hasOwn(REVIEWED_RELEASES,version)||!names.length||names.length>32||
-    names.some(name=>typeof name!=='string'||!Object.hasOwn(SAMPLES,name)||(version!=='1.5.0'&&NEW_150_PRESETS.has(name)))||
+    names.some(name=>typeof name!=='string'||!Object.hasOwn(SAMPLES,name)||UNRELEASED_PRESETS.has(name)||(version!=='1.5.0'&&NEW_150_PRESETS.has(name)))||
     new Set(names.map(presetFamily)).size!==names.length||
     (names.length>1&&version==='1.3.0')||!['structured','usage'].includes(shellMode)||(shellMode==='usage'&&version==='1.3.0'))return null;
  const path=documentPath??'README.md';

@@ -19,6 +19,7 @@ SHAPE = ("read", "checked", "uncatalogued", "ignored")
 RULE = "docflags/unknown-cli-option"
 EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
                "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help"),
+               "invalid-option-syntax": ("docflags/invalid-option-syntax", "Invalid syntax for verified option"),
                "invalid-option-value": ("docflags/invalid-option-value", "Value outside verified CLI choices"),
                "invalid-option-type": ("docflags/invalid-option-type", "Value incompatible with verified CLI type"),
                "unknown-subcommand": ("docflags/unknown-subcommand", "Subcommand absent from verified parser"),

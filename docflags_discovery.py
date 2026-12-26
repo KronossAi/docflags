@@ -23,7 +23,7 @@ SCHEMA = "docflags-command-discovery/v1"
 DEFINITION = ("Observed names are literal executable candidates in supported documentation blocks. "
               "Declared project scripts and entrypoints are metadata, not proof they are installed or executable. "
               "Catalog matches identify a known prefix, not command or flag validity. "
-              "Unknown positional words and option values are never reported as subcommands. "
+              "With source extraction exact exported command scopes resolve automatically and a closed required Argparse subparser can reject an unregistered child without exposing incoming values. Other unknown words stay unresolved. "
               "No project code, examples, help commands, installations or network requests run.")
 MAX_FILES = 1000
 MAX_ENTRIES = 30000
@@ -367,7 +367,8 @@ class SourceObservations:
                 "observations":sorted(self.rows.values(),key=lambda x:(-x["occurrences"],x["command"],x["framework"],x["flag"],x["source"]["file"],x["source"]["line"]))}
 
 
-def discover(root, *, presets=(), exclusions=(), include_source=False):
+def discover(root, *, presets=(), exclusions=(), include_source=False, interpret=False):
+    if interpret:include_source=True
     from docflags import command_records, compile_scan
     root=Path(root)
     if root.is_symlink():
@@ -391,20 +392,35 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
     rows={}
     status_counts=Counter()
     ignored=Counter()
-    source_reports={};observer=None
+    source_reports={};observer=None;resolver=None;exports=[];interpreter=None
     if include_source:
         from docflags_source_catalog import analyze
-        source_reports["source_discovery"]=analyze(root)[0]
-        entry_reports=[("python",source_reports["source_discovery"])]
+        from docflags_command_detection import SourceCommandResolver,builtin_command_resolution,KIND_ROOTS
+        def extract(family,field,analyze_source):
+            report,catalog=analyze_source(root);source_reports[field]=report;exports.append((family,report,catalog))
+        extract("python","source_discovery",analyze)
         if (root/"package.json").exists() or (root/"package.json").is_symlink():
             from docflags_commander import analyze as analyze_js
-            source_reports["javascript_source_discovery"]=analyze_js(root)[0]
-            entry_reports.append(("commander",source_reports["javascript_source_discovery"]))
-            from docflags_yargs import has_yargs, analyze as analyze_yargs
-            if has_yargs(root):
-                source_reports["yargs_source_discovery"]=analyze_yargs(root)[0]
-                entry_reports.append(("yargs",source_reports["yargs_source_discovery"]))
-        observer=SourceObservations(entry_reports)
+            extract("commander","javascript_source_discovery",analyze_js)
+            from docflags_yargs import has_yargs,analyze as analyze_yargs
+            if has_yargs(root):extract("yargs","yargs_source_discovery",analyze_yargs)
+        observer=SourceObservations([(family,report) for family,report,_ in exports])
+        if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
+            from docflags_cobra import analyze as analyze_go
+            extract("cobra","go_source_discovery",analyze_go)
+        if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
+            from docflags_clap import analyze as analyze_rust
+            extract("clap","rust_source_discovery",analyze_rust)
+        if any((root/f).exists() or (root/f).is_symlink() for f in ("pom.xml","build.gradle","build.gradle.kts")) or (root/"src/main/java").is_dir():
+            from docflags_picocli import analyze as analyze_java
+            extract("picocli","java_source_discovery",analyze_java)
+        if any(root.glob("*.csproj")):
+            from docflags_dotnet import analyze as analyze_dotnet
+            extract("dotnet","dotnet_source_discovery",analyze_dotnet)
+        resolver=SourceCommandResolver(exports,plan.lengths,observer.ambiguous)
+        if interpret:
+            from docflags_command_interpretation import CommandInterpreter
+            interpreter=CommandInterpreter(specs,plan,exports,resolver)
     for path in documents(root,exclusions,counts):
         if counts["documents_read"]>=MAX_FILES:
             counts["file_limit"]=1
@@ -429,8 +445,11 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
             counts["bytes_read"]+=actual
             counts["documents_read"]+=1
             relative=real.relative_to(root).as_posix()
-            for line,words,key,reason in command_records(text,specs,shell_mode="structured",
-                    document_format=format_for_path(real),scan_plan=plan,prompted_fences=True,with_diagnostics=True):
+            for record in command_records(text,specs,shell_mode="structured",
+                    document_format=format_for_path(real),scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source):
+                line,words,key,reason=record[:4]
+                opaque=not words and include_source and bool(record[4])
+                if opaque:words=record[4]
                 if counts["records"]>=MAX_RECORDS:
                     counts["record_limit"]=1
                     break
@@ -439,19 +458,39 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
                     ignored[reason or "nonliteral-executable"]+=1
                     continue
                 exe=str(words[0])
-                if observer:observer.consume(words,{"file":relative,"line":line},plan.lengths)
-                if not safe_name(exe):
+                special=include_source and (exe=="." or exe in {"<ambiguous-prompt>","<relative-template>"})
+                if observer and not opaque:observer.consume(words,{"file":relative,"line":line},plan.lengths)
+                if not safe_name(exe) and not special:
                     if exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
                         if exe not in local_files:local_files[exe]=local_file(root,exe)
-                    if not local_files.get(exe,False):
-                        ignored[reason or "nonliteral-executable"]+=1
-                        continue
+                    relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
+                    if not local_files.get(exe,False) and not (include_source and relative_candidate):
+                        ignored[reason or "nonliteral-executable"]+=1;continue
                 # Only expose a script argument if it exactly matches a
                 # manifest-declared name in an explicit runner invocation.
-                if exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
+                if special and exe==".":name=".";status="shell-builtin-candidate";available=[]
+                elif special and exe=="<relative-template>":name="./<template-command>";status="template-executable-unresolved";available=[]
+                elif special and exe=="<ambiguous-prompt>":
+                    candidate=words[1:];root_name=candidate[0];match=next((tuple(candidate[:n]) for n in lengths.get(root_name,()) if n<=len(candidate) and tuple(candidate[:n]) in prefixes),None)
+                    name=" ".join(match) if match else root_name if safe_name(root_name) else "<command>";status="ambiguous-prompt-candidate";available=sorted(prefixes[match]) if match else []
+                elif opaque:
+                    match=next((tuple(words[:n]) for n in lengths.get(exe,()) if n<=len(words) and tuple(words[:n]) in prefixes),None);source_match=resolver.positive_prefix(words) if resolver else None
+                    if match:name=" ".join(match);status="opaque-arguments-known-prefix";available=sorted(prefixes[match])
+                    elif source_match:name=" ".join(source_match);status="opaque-arguments-known-prefix";available=[]
+                    else:name=exe if safe_name(exe) else "./<relative-command>";status="opaque-arguments-unresolved";available=[]
+                elif exe.startswith("./") and not local_files.get(exe,False):name="./<relative-command>";status="project-relative-command-unresolved";available=[]
+                elif exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
                     name=f"{exe} {words[1]} {words[2]}"
                     status="project-script"
                     available=[]
+                elif resolver is not None and exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and safe_name(words[2],script=True) and any(x['file']=='package.json' and x['status']=='read' for x in sources):
+                    name=f"{exe} {words[1]}";status="project-script-unresolved";available=[]
+                elif resolver is not None and key is None and exe not in resolver.known_roots and (resolution:=builtin_command_resolution(words,selected_set)) is not None:
+                    name,status=resolution;available=["kind-0.33.0"]
+                elif interpreter is not None and (routed_resolution:=interpreter.resolve_routed(words)) is not None:
+                    name,status=routed_resolution;available=[]
+                elif resolver is not None and (resolved:=resolver.resolve(words)) is not None:
+                    name,status=resolved;available=[]
                 elif exe in local:
                     name=exe;status="project-cli"
                     available=[]
@@ -478,6 +517,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
                     else:
                         name=exe;status="uncovered-executable"
                         available=[]
+                if interpreter is not None:
+                    interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))
                 if group not in rows:
@@ -485,6 +526,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
                         counts["unlisted_records"]+=1
                         continue
                     rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
+                    if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=resolver.expected_children(name)
+                    elif status=="catalog-subcommand-rejected":rows[group]["expected_subcommands"]=sorted(x for x in KIND_ROOTS if not x.startswith('_'))
                 row=rows[group];row["occurrences"]+=1
                 location={"file":relative,"line":line}
                 if len(row["locations"])<MAX_SAMPLES and location not in row["locations"]:
@@ -505,31 +548,21 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
     if include_source:
         report.update(source_reports)
         report["source_observations"]=observer.report()
-        if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
-            from docflags_cobra import analyze as analyze_go
-            report["go_source_discovery"] = analyze_go(root)[0]
-        if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
-            from docflags_clap import analyze as analyze_rust
-            report["rust_source_discovery"] = analyze_rust(root)[0]
-        if any((root/f).exists() or (root/f).is_symlink() for f in ("pom.xml","build.gradle","build.gradle.kts")) or (root/"src/main/java").is_dir():
-            from docflags_picocli import analyze as analyze_java
-            report["java_source_discovery"] = analyze_java(root)[0]
-        if any(root.glob("*.csproj")):
-            from docflags_dotnet import analyze as analyze_dotnet
-            report["dotnet_source_discovery"] = analyze_dotnet(root)[0]
+    if interpreter is not None:report["interpretation"]=interpreter.report()
     return report
 
 
-def main(argv):
-    parser=argparse.ArgumentParser(prog="docflags discover",description=DEFINITION)
+def main(argv, *, detect=False):
+    parser=argparse.ArgumentParser(prog="docflags detect-commands" if detect else "docflags discover",description=DEFINITION)
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
     parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript, Rust, Java and .NET CLI declarations")
+    parser.add_argument("--interpret",action="store_true",help="also define resolved commands and check their arguments against verified schemas")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
-        report=discover(args.root,presets=args.preset,exclusions=args.exclude,include_source=args.source_options)
+        report=discover(args.root,presets=args.preset,exclusions=args.exclude,include_source=detect or args.source_options,interpret=detect or args.interpret)
     except (OSError,ValueError,RuntimeError):
         print("docflags discover: invalid root or overlapping catalog selection",file=sys.stderr)
         return 2
@@ -541,6 +574,9 @@ def main(argv):
         for row in report["commands"]:
             print(f"{row['occurrences']:>5}  {row['name']}  [{row['status']}]"
                   + (" — "+", ".join(row["catalogs"]) if row["catalogs"] else ""))
+            if detect and row.get("expected_subcommands"):print("       Expected: "+", ".join(row["expected_subcommands"]))
+            if detect and row["status"] not in {"source-command-resolved","selected-catalog-prefix","catalog-command-resolved"}:
+                print("       Locations: "+", ".join(f"{loc['file']}:{loc['line']}" for loc in row["locations"]))
         print("Project declarations:")
         for row in report["project_declarations"]:
             print(f"  {row['name']} [{row['kind']}, {row['file']}]")
@@ -577,4 +613,18 @@ def main(argv):
             print(f"Static .NET source: {ss['command_constructors']} commands, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
+    if detect:
+        details=report['interpretation']
+        if args.format!='json':
+            print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
+            for f in details['findings']:
+                print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")
+        if details['summary'].get('findings',0):return 1
+        counts=report['status_counts']
+        if any(counts.get(name,0) for name in ('source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected')):return 1
+        safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
+        if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
+        if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque')):return 2
+        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved'}
+        if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
     return 0

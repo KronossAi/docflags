@@ -375,7 +375,7 @@ def extract_argparse(tree, function, command):
                         if literal(kw.get("required")) is True:
                             scope["required_subcommand"]=True
                         variables[dest]=("subparsers",scope);continue
-                    if method=="add_parser" and kind=="subparsers" and dest and dest not in variables:
+                    if method=="add_parser" and kind=="subparsers" and (dest is None or dest not in variables):
                         val=literal(call.args[0]) if len(call.args)==1 else None
                         alias=literal(kw.get("aliases"),[]) if "aliases" in kw else []
                         if not safe_name(val) or not isinstance(alias,list) or not all(safe_name(x) for x in alias) or len({val,*alias})!=1+len(alias) or len(scopes)>=MAX_SCOPES:
@@ -392,7 +392,9 @@ def extract_argparse(tree, function, command):
                             scope["issues"].add("duplicate-subcommand");continue
                         child=new_scope(scope["prefix"]+(val,),call.lineno,scope,alias,help_flag,abbrev)
                         if hasattr(call,"_docflags_source"):child["source"]=call._docflags_source
-                        scope["children"].append(child);scopes.append(child);variables[dest]=("parser",child);continue
+                        scope["children"].append(child);scopes.append(child)
+                        if dest is not None:variables[dest]=("parser",child)
+                        continue
                     if method=="parse_args" and kind=="parser" and scope is root_scope:
                         if len(call.args)>1 or kw or (call.args and not (isinstance(call.args[0],ast.Name) or literal(call.args[0]) is None)):
                             issues.add("unsupported-parse-arguments")
@@ -1076,6 +1078,11 @@ def load_verified(catalog_file,document):
     _,expected=analyze(catalog_file.parent)
     if document!=expected or not expected["commands"]:
         raise ValueError("source catalog stale, tampered, or empty; regenerate and review it")
+    return _materialize_verified_export(expected)
+
+
+def _materialize_verified_export(expected):
+    """Internal: only call on a fresh trusted analyzer result or verified replay."""
     result=RoutedCatalog()
     for name,row in expected["commands"].items():
         key=tuple(name.split())

@@ -42,3 +42,11 @@ This is the **1.5.0 inventory**, not the 1.4.0 package. Each row represents a se
 [Exact capture proofs and parser boundaries](../fixtures/presets/README.md) · [Machine-readable inventory](../fixtures/presets/catalog-maintenance-snapshot.json) · [Benchmark](../BENCHMARK.md)
 
 Version choices are explicit. Verify the supported inventory of your installed release: `docflags --list-presets --summary-only --format json`.
+
+## Post-1.5.0 development catalog
+
+| Preset (unreleased) | Command-prefix entries | Per-entry option spellings |
+| --- | ---: | ---: |
+| `curl-8.14.1` | 1 | 596 |
+
+Candidate: 34 catalogs, 23 families, 11,529 prefixes, 380,586 spellings. The stable inventory remains unchanged.

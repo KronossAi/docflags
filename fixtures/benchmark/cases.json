@@ -753,13 +753,33 @@
     {
       "id": "shell-redirection",
       "preset": "gh-2.108.0",
-      "category": "unsupported",
+      "category": "invalid",
       "mode": "structured",
       "format": "markdown",
       "strict": false,
       "prompts": false,
       "variables": false,
       "document": "```bash\ngh pr list --unknown > output.txt\n```\n",
+      "expected_matched": 1,
+      "expected_findings": [
+        {
+          "line": 2,
+          "flag": "--unknown",
+          "kind": "unknown-option"
+        }
+      ],
+      "origin": "synthetic"
+    },
+    {
+      "id": "shell-fd-redirection",
+      "preset": "gh-2.108.0",
+      "category": "unsupported",
+      "mode": "structured",
+      "format": "markdown",
+      "strict": false,
+      "prompts": false,
+      "variables": false,
+      "document": "```bash\ngh pr list --unknown 2> output.txt\n```\n",
       "expected_matched": 0,
       "expected_findings": [],
       "origin": "synthetic"

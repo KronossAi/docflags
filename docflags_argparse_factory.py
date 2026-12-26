@@ -292,7 +292,10 @@ def extract_factory(root,module,tree,source,function,command,load):
                     # A resolved helper can deliberately return None.
                     target=resolve(stmt.value.func,unit,env,locals_bound) if isinstance(stmt.value,ast.Call) else None
                     if target is None:issues.add("unrecognized-factory-statement")
-                elif ret[1] is not None:issues.add("discarded-parser-object")
+                elif ret[1] is not None:
+                    call=stmt.value
+                    attached=(ret[1]=="parser" and isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute) and call.func.attr=="add_parser" and isinstance(call.func.value,ast.Name) and env.get(call.func.value.id,(None,None))[1]=="subparsers")
+                    if not attached:issues.add("discarded-parser-object")
                 continue
             if isinstance(stmt,ast.Assign) and len(stmt.targets)==1 and isinstance(stmt.targets[0],ast.Name):
                 dest=stmt.targets[0].id;expression=stmt.value

@@ -1,0 +1,192 @@
+{
+  "bash_sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f",
+  "binary_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+  "kind_version": "0.33.0",
+  "limitations": "Kind help-only root controls; nested unknown group is not asserted invalid. Authored Bash argv probe in scratch directory. No repository example execution.",
+  "native_controls": [
+    {
+      "argv": [
+        "__complete",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "d48a9530043fb4bc58a02cb3a6f86bcf82ad236004a86a2e5d1034f7b129e90a"
+    },
+    {
+      "argv": [
+        "__completeNoDesc",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "d48a9530043fb4bc58a02cb3a6f86bcf82ad236004a86a2e5d1034f7b129e90a"
+    },
+    {
+      "argv": [
+        "build",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "completion",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "create",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "delete",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "export",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "get",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "help",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "load",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "version",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "docflags-invented-command",
+        "--help"
+      ],
+      "expected_exit": 1,
+      "native_exit": 1,
+      "stderr_sha256": "dc9462a2e43dd1fd0f304908f13b3e7dcfd942096cdbdd1d2e646e2856b7d94c"
+    },
+    {
+      "argv": [
+        "--verbosity",
+        "1",
+        "docflags-invented-command",
+        "--help"
+      ],
+      "expected_exit": 1,
+      "native_exit": 1,
+      "stderr_sha256": "dc9462a2e43dd1fd0f304908f13b3e7dcfd942096cdbdd1d2e646e2856b7d94c"
+    },
+    {
+      "argv": [
+        "create",
+        "docflags-invented-command",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "native_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "root_commands": [
+    "__complete",
+    "__completeNoDesc",
+    "build",
+    "completion",
+    "create",
+    "delete",
+    "export",
+    "get",
+    "help",
+    "load",
+    "version"
+  ],
+  "root_source_sha256": "4524591d2bf29ebc58fec173bfbd82b9293d3a7ca10c9ad43a125626b676554d",
+  "stdout_controls": [
+    {
+      "matched": true,
+      "native_argv": [
+        "--flag"
+      ],
+      "suffix": "--flag > out.json"
+    },
+    {
+      "matched": true,
+      "native_argv": [
+        "--value",
+        "two words"
+      ],
+      "suffix": "--value \"two words\" >> out.json"
+    },
+    {
+      "matched": true,
+      "native_argv": [
+        "--value",
+        "a > b"
+      ],
+      "suffix": "--value \"a > b\" > out.json # harmless note"
+    },
+    {
+      "matched": true,
+      "native_argv": [
+        "--value=literal",
+        "--unknown"
+      ],
+      "suffix": "--value=literal --unknown > ./out.json"
+    },
+    {
+      "matched": true,
+      "native_argv": [
+        "--empty",
+        ""
+      ],
+      "suffix": "--empty \"\" > out.json"
+    }
+  ]
+}

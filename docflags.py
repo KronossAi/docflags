@@ -31,6 +31,7 @@ KUBECTL_GLOBAL_SECTION = "THE FOLLOWING OPTIONS CAN BE PASSED TO ANY COMMAND"
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SINGLE_LONG = re.compile(r"-[a-zA-Z][a-zA-Z0-9-]+\Z")
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session", "azurecli", "azurecli-interactive"}
+TRANSCRIPT_LANGUAGES = {"bash-session", "sh-session", "zsh-session", "terminal"}
 from docflags_powershell import LANGUAGES as POWERSHELL_LANGUAGES
 from docflags_alt_shells import LANGUAGES as ALT_SHELL_LANGUAGES
 # These commands stop their option parser at the first payload/positional token.
@@ -224,13 +225,16 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             fence_list_indent = list_indents[-1] if list_indents else 0
             info = m[2].strip().lower().split()
             kind = info[0] if info else ""
+            transcript = kind in TRANSCRIPT_LANGUAGES or (kind in SHELL and "docflags-transcript" in info[1:])
+            transcript_conflict = transcript and "docflags-commands" in info[1:]
+            if transcript:kind = "console"
             prompt_only = prompted_fences and kind in {"", "text", "plaintext"}
             powershell=kind in POWERSHELL_LANGUAGES
             if fence_events is not None:
                 # Only a top-level explicit shell fence can introduce a local
                 # version target. Every open/close still resets local state.
                 fence_events("open",lineno,m[2].strip() if not fence_depth and not fence_list_indent and (kind in SHELL or powershell or kind in ALT_SHELL_LANGUAGES) else "")
-            active = kind in SHELL or powershell or prompt_only or (structured and kind in ALT_SHELL_LANGUAGES)
+            active = not transcript_conflict and (kind in SHELL or powershell or prompt_only or (structured and kind in ALT_SHELL_LANGUAGES))
             inactive_reason = "unsupported-fence-lines"
             console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
             literal_state = frozenset() if with_literals and structured and not console and kind in {"bash", "sh", "shell", "azurecli", "azurecli-interactive"} else None
@@ -480,7 +484,7 @@ class ContractWords(list):
         self.original=original
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None):
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None, with_prefix_evidence=False):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
     Audit callers may request a fourth field with a bounded reason code.
@@ -499,7 +503,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
     if usage and document_format in {"dockerfile","github-workflow"}:
         if scope_events is not None:scope_events["usage-excluded-file-formats"]+=1
         return
-    def describe(lineno, tokens, key, reason=None):
+    if with_prefix_evidence and not with_diagnostics:raise ValueError("prefix evidence requires diagnostics")
+    def describe(lineno, tokens, key, reason=None,evidence=()):
         if not with_diagnostics:
             return lineno, tokens, key
         if key is not None:
@@ -510,7 +515,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
                       "unmatched-command-prefix" if tokens[0] in plan.lengths else "uncatalogued-executable")
         else:
             reason = reason or "empty-or-unparsed-record"
-        return lineno, tokens, key, reason
+        row=(lineno,tokens,key,reason)
+        return (*row,evidence) if with_prefix_evidence else row
 
     for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
         lineno, line = record[:2]
@@ -549,7 +555,12 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             if structured and record[-1] in SHELL and original and (not specs or
                     hasattr(specs.get((original[0],)),"argparse_contract") or hasattr(specs.get(key),"enum_contract")):
                 tokens=ContractWords(tokens,original)
-            yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
+            reason=reasons[index] if reasons and index<len(reasons) else None
+            evidence=()
+            if with_prefix_evidence and not tokens and record[-1] in SHELL and reason in {"unresolved-expansion","unsupported-glob-or-tilde-marker","unsupported-shell-operator"}:
+                from docflags_shell import leading_command_evidence
+                evidence=leading_command_evidence(line)
+            yield describe(lineno,tokens,key,reason,evidence)
 
 
 def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None, on_check_record=None):
@@ -594,6 +605,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         stash_show = git_revision and key == ("git","stash","show")
         optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else GIT_INVENTORY_OPTIONAL_SHORTS.get(" ".join(key), ()) if git_inventory else ()
         go_flags = owners.get(key, "").startswith("go-")
+        curl_flags = owners.get(key) == "curl-8.14.1"
         npm_flags = owners.get(key, "").startswith("npm-")
         pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
         if npm_flags:
@@ -625,6 +637,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if curl_flags and shell_mode != "usage" and sep and name.startswith("--") and name in flags:
+                strict_finding(name,"invalid-option-syntax",token,{"guidance":"curl long options take separate values, not an attached equals sign.","reference":"https://github.com/curl/curl/blob/fdb8a789d2b446b77bd7cdd2eff95f6cbc814cf4/src/tool_getparam.c"})
+                status="invalid-option-syntax";break
+            if curl_flags and shell_mode != "usage" and name in {"--help","-h","--manual","-M","--version","-V"}:
+                status="early-exit-option";break
             if name in getattr(flags,"conditional_options",{}) or (shell_mode == "structured" and conditional_short_cluster(token, flags)):
                 # Source-attested parsing does not prove availability or runtime semantics.
                 # Do not infer the documentation environment or claim a clean parse.
@@ -725,7 +742,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 if shell_mode == "usage":
                     continue
                 break
-            elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
+            elif LONG.fullmatch(name) or (curl_flags and re.fullmatch(r"--[A-Za-z0-9][A-Za-z0-9.-]*",name)) or (key in single_long and SINGLE_LONG.fullmatch(name)
                     and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags, optional_shorts) is not None)))):
                 positive = name.removeprefix("--no-")
                 case_matches=[f for f in flags if f.casefold()==name.casefold() and f not in getattr(flags,"conditional_options",{})]
@@ -758,6 +775,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             elif token.startswith("-") and token != "-":
                 # Unknown shorts may consume a following word; do not guess.
                 consume = short_cluster(token, flags, optional_shorts) if shell_mode == "structured" and not go_flags else None
+                if curl_flags and shell_mode == "structured":
+                    from docflags_shell import curl_short_cluster
+                    consume,early=curl_short_cluster(token,flags)
+                    if early:status="early-exit-option";break
                 if git_shell_wrapper:
                     # Shell case arms accept only explicitly attached value
                     # aliases; unlike parse-options, they do not split clusters.
@@ -808,6 +829,8 @@ def finding_message(item, *, short_label="flag"):
         text = f"{item['command']}: {item['flag']} conflicts with {', '.join(item.get('related_options',[]))}"
     elif kind == "missing-required-option-group":
         text = f"{item['command']}: requires one of {', '.join(item.get('related_options',[]))}"
+    elif kind == "invalid-option-syntax":
+        text = f"{item['command']}: invalid option syntax for {item['flag']}"
     elif kind == "invalid-option-type":
         text = f"{item['command']}: value for {item['flag']} is not a valid {item.get('expected_type','number')}"
     elif kind == "invalid-option-value":
@@ -839,9 +862,9 @@ def main(argv=None):
     if argv[:1] == ["source-catalog"]:
         from docflags_source_catalog import main as source_main
         return source_main(argv[1:])
-    if argv[:1] == ["discover"]:
+    if argv[:1] in (["discover"], ["detect-commands"]):
         from docflags_discovery import main as discover_main
-        return discover_main(argv[1:])
+        return discover_main(argv[1:],detect=argv[0]=="detect-commands")
     if argv[:1] == ["suggest-presets"]:
         from docflags_suggest import main as suggest_main
         return suggest_main(argv[1:])
@@ -884,7 +907,7 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset, preset_inventory
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags discover --help; docflags source-catalog --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags audit-targets --help; docflags codequality --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
+        description=__doc__, epilog="Setup: docflags detect-commands --help; docflags discover --help; docflags source-catalog --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags audit-targets --help; docflags codequality --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")

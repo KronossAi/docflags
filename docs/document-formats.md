@@ -82,3 +82,5 @@ combinations and value semantics are outside scope. See
 [the forwarding provenance](../fixtures/presets/git-forward-provenance.json).
 
 The composite Action also accepts `dockerfile` and `github-workflow` in `include-formats` for ordinary structured audits. For workflows, install the exact optional dependency (`docflags[workflows]`, PyYAML 6.0.3) in the runner before invoking the Action. The Action checks for that exact parser and fails closed if absent; it does not install packages implicitly. Document-target mode currently accepts Markdown plus optional rst/asciidoc only, not Dockerfile or workflow target declarations.
+
+Unreleased candidate: `bash-session`, `sh-session`, `zsh-session`, `terminal` or `bash docflags-transcript` require explicit `$ ` prompts and exclude unprompted output. Conflicting `docflags-commands` metadata suppresses the ambiguous fence. The structured lexer can also exclude one trailing literal `>` or `>>` stdout path from argv; compound, descriptor or dynamic redirects remain unsupported. The detector recognizes possible leading command prefixes and relative path templates without assuming argument validity.

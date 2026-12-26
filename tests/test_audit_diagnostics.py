@@ -68,11 +68,11 @@ arbitrary output
         self.assertEqual(diag["record_reasons"], {
             "noncommand-assignment": 1, "unresolved-expansion": 1,
             "unsupported-wrapper-or-control-flow": 1, "uncatalogued-executable": 1,
-            "unmatched-command-prefix": 1, "unsupported-shell-operator": 1,
+            "unmatched-command-prefix": 1,
             "unsupported-glob-or-tilde-marker": 1, "unsupported-shell-control-flow": 1,
         })
         self.assertEqual(diag["check_outcomes"], {
-            "scanned-to-parser-end": 2, "missing-terminal-value": 1,
+            "scanned-to-parser-end": 3, "missing-terminal-value": 1,
             "unresolved-short-option": 1, "unknown-option": 1,
             "explicit-end-of-options": 1, "positional-payload-boundary": 1,
         })

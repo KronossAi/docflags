@@ -73,7 +73,8 @@ class LocatedWord(str):
 def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=()):
     """Return decoded words per segment; return [] for unsupported syntax.
 
-    No expansion is attempted. Redirections, grouping, expansions, globbing,
+    No expansion is attempted. One trailing literal stdout redirect is excluded
+    from argv; other redirections, grouping, expansions, globbing,
     unsupported operators, and malformed logical lines are rejected atomically.
     Quoted operator characters are preserved as literal word content.
     """
@@ -175,6 +176,12 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
                         word.append(match[0])
                         i += len(match[0])
                         continue
+        if char == ">" and word is None and words and not segments and not last_separator:
+            if not any(not w[1] for w in words) or any(OPAQUE in w[0] for w in words):
+                return reject("unsupported-shell-operator")
+            if not re.fullmatch(r">{1,2}[ \t]+[A-Za-z0-9_./-]+(?:[ \t]+#.*)?[ \t]*",line[i:]):
+                return reject("unsupported-shell-operator")
+            i=len(line);break
         if char in "`$<>(){}*?[]~":
             return reject("unresolved-expansion" if char in "`$" else "unsupported-glob-or-tilde-marker" if char in "*?[]~" else "unsupported-shell-operator")
         if char in ";|&":
@@ -456,3 +463,32 @@ def usage_words(line, origins=None):
                 return [], []
             position += len(arm) + 1
     return (commands, options) if options else ([], [])
+
+
+_LEADING_EVIDENCE_WORD = re.compile(r"(?:\./[A-Za-z][A-Za-z0-9._/-]{0,127}|[A-Za-z][A-Za-z0-9._-]{0,63})(?=[ \t]|$)")
+def leading_command_evidence(line):
+    """Leading literal candidates only; never full argv or runtime validation."""
+    stripped=line.lstrip(" \t")
+    if stripped.startswith("> "):
+        inner=leading_command_evidence(stripped[2:]) if not stripped[2:].lstrip().startswith(">") else ()
+        return ("<ambiguous-prompt>",*inner) if inner and not inner[0].startswith("<") else ()
+    if re.match(r"^\./(?:[A-Za-z][A-Za-z0-9._-]{0,63}/){0,3}<[A-Za-z][A-Za-z0-9_-]{0,63}>[A-Za-z0-9._-]{0,32}(?=[ \t]|$)",stripped):return ("<relative-template>",)
+    words=[];i=0
+    for _ in range(8):
+        while i<len(line) and line[i] in " \t":i+=1
+        m=_LEADING_EVIDENCE_WORD.match(line,i)
+        if m is None:break
+        token=m[0]
+        if not words and token in _RESERVED:return ()
+        words.append(token);i=m.end()
+    return tuple(words)
+
+
+def curl_short_cluster(token,flags):
+    if not token.startswith('-') or token.startswith('--') or len(token)<3:return None,False
+    for index,letter in enumerate(token[1:],2):
+        name='-'+letter
+        if name not in flags or name in getattr(flags,'conditional_options',{}):return None,False
+        if name in {'-h','-M','-V'}:return False,True
+        if flags[name][1]:return index==len(token),False
+    return False,False
