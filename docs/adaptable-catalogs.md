@@ -127,3 +127,19 @@ operation runs. The Kustomize 5.4.2 catalog includes 42 checksum-verified
 advertised leaves that rejected an invented option in native help-only probes.
 Unverified parent/hidden dispatch is left unresolved. Simple home-directory
 paths for the exact Kustomize scope are opaque words, not expanded.
+
+For complex root-relative local text files, the detector now reports the
+source path and fresh SHA-256 digest even when it cannot establish a parser
+contract. An existing file is declaration evidence only, not a valid or
+installed command. A Makefile with balanced conditional blocks may expose
+literal rules outside those blocks; conditional rules, includes, dynamic
+grammar, and evaluated target names remain unresolved.
+
+In the detector, exact Docker/Buildx catalogs support a separate
+literal-prefix check before shell expansions or template words. Only unknown
+option spellings already present in the completed literal prefix can become
+findings; apparent missing values at the truncation boundary, all later
+arguments and runtime behavior remain unresolved. Prefix-only attempts are
+reported separately. An opaque single home-directory word may also be
+retained inside a simple pipeline for detector command separation. These
+additional detector paths do not alter the default lint benchmark.

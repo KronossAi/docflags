@@ -386,6 +386,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     selected_set=set(selected)
     local_files={}
     local_contracts={}
+    local_definitions={}
     declarations,sources=project_declarations(root)
     local={x["name"] for x in declarations if x["kind"]=="project-cli"}
     scripts={x["name"] for x in declarations if x["kind"]=="package-script"}
@@ -469,12 +470,16 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
                         ignored[reason or "nonliteral-executable"]+=1;continue
-                local_contract=None
+                local_contract=None;local_definition=None
                 if interpreter is not None and not opaque and local_files.get(exe,False):
                     if exe not in local_contracts and len(local_contracts)<MAX_DECLARATIONS:
                         from docflags_local_scripts import local_getopts
                         local_contracts[exe]=local_getopts(root,exe)
                     local_contract=local_contracts.get(exe)
+                    if local_contract is None and exe not in local_definitions and len(local_definitions)<MAX_DECLARATIONS:
+                        from docflags_local_scripts import describe_local_file
+                        local_definitions[exe]=describe_local_file(root,exe)
+                    local_definition=local_definitions.get(exe)
                 task=project_tasks.resolve(words) if project_tasks is not None and not opaque else None
                 missing_task=project_tasks.missing(words) if project_tasks is not None and not opaque and task is None else None
                 # Only expose a script argument if it exactly matches a
@@ -539,6 +544,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         interpreter.consume_project_task(task,words,line,{"file":relative,"line":line},project_tasks)
                     elif status=="project-local-script-resolved":
                         interpreter.consume_local_script(exe,local_contract,words,line,{"file":relative,"line":line})
+                    elif status=="project-local-file" and local_definition is not None:
+                        interpreter.consume_local_file(exe,local_definition)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))

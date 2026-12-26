@@ -70,7 +70,7 @@ class LocatedWord(str):
         return result
 
 
-def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=(), home_path_roots=()):
+def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=(), home_path_roots=(), allow_home_pipeline=False):
     """Return decoded words per segment; return [] for unsupported syntax.
 
     No expansion is attempted. One trailing literal stdout redirect or one
@@ -95,6 +95,8 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
     last_separator = None
     used_literal = False
     used_stdin = False
+    used_home = False
+    nonpipe_separator = False
 
     def flush():
         nonlocal word, size
@@ -186,7 +188,8 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             prefix = _unwrap(words)
             if prefix and prefix[0] in home_path_roots and re.match(r"~/[A-Za-z0-9_./-]+(?=[ \t]|$)", line[i:]):
                 word, word_start, assignment = [OPAQUE], i, False
-                used_literal = True
+                used_home = True
+                if not allow_home_pipeline:used_literal = True
                 i += 1
                 continue
         if char == "<" and word is None and words and not segments and not last_separator and not used_stdin:
@@ -215,6 +218,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
             segments.append(words)
             words = []
             last_separator = separator
+            if separator!="|":nonpipe_separator=True
             i += len(separator)
             continue
 
@@ -239,7 +243,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         segments.append(words)
     elif last_separator not in {None, ";"}:
         return reject("unsupported-shell-operator")
-    if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)) or (used_stdin and (len(segments) != 1 or last_separator is not None)):
+    if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)) or (used_stdin and (len(segments) != 1 or last_separator is not None)) or (used_home and nonpipe_separator):
         return reject("unsupported-shell-operator-or-limit")
     if used_literal and any(word.startswith('-') and OPAQUE in word.partition('=')[0]
                             for word,_,_,_ in segments[0]):
@@ -544,6 +548,48 @@ def usage_words(line, origins=None):
                 return [], []
             position += len(arm) + 1
     return (commands, options) if options else ([], [])
+
+
+
+def literal_docker_prefix_before_opaque(line, *, origins=None):
+    """Return completed literal argv before the first uncertain shell word.
+
+    Only a directly written Docker invocation is eligible. Nothing after the
+    boundary is parsed, and an earlier compound operator or redirect is not
+    crossed. Intended for partial detector evidence, not a complete lint record.
+    """
+    if len(line)>_MAX_LINE or not re.match(r"^[ \t]*docker[ \t]+",line):
+        return ()
+    quote=None
+    start=None
+    i=0
+    boundary=None
+    while i<len(line):
+        char=line[i];following=line[i+1:i+2]
+        if quote=="'":
+            if char=="'":quote=None
+            i+=1;continue
+        if quote=='"':
+            if char=='"':quote=None
+            elif char=="\\" and following and following in '"\\`$':i+=2;continue
+            elif char in "$`":boundary=start;break
+            i+=1;continue
+        if char in " \t":
+            start=None;i+=1;continue
+        if char=="#" and start is None:return ()
+        if char in ";|&" or char in "<>" and start is None:return ()
+        if start is None:start=i
+        if char in "'\"":quote=char
+        elif char=="\\":
+            if not following:return ()
+            i+=2;continue
+        elif char in "`$<>(){}*?[]~":
+            boundary=start;break
+        i+=1
+    if boundary is None or boundary<=0:return ()
+    segments=command_segments(line[:boundary],positions=True,origins=origins)
+    if len(segments)!=1 or not segments[0] or segments[0][0]!="docker":return ()
+    return tuple(segments[0])
 
 
 _LEADING_EVIDENCE_WORD = re.compile(r"(?:\./[A-Za-z][A-Za-z0-9._/-]{0,127}|[A-Za-z][A-Za-z0-9._-]{0,63})(?=[ \t]|$)")

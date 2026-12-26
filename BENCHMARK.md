@@ -372,3 +372,63 @@ intended versions of upstream examples.
 
 Reproduce by adding `--development-preset bash-5.2.37 --development-preset dpkg-1.22.22 --development-preset kustomize-5.4.2`
 to the preceding development selections.
+
+## Residual audit and source-aware augmentation (2026-12-26)
+
+Instead of changing the denominator or guessing catalog versions, the
+[residual review ledger](fixtures/benchmark/heldout-residual-review.json)
+manually classifies every one of the 55 still-unmatched records at the
+70.11% development baseline. Each entry is anchored to the exact repository
+revision, documentation path, line, record ordinal, and line digest.
+
+| Residual category | Records |
+| --- | ---: |
+| Output or non-command configuration | 11 |
+| Usage template or interactive completion | 12 |
+| Presentation boundary (prompt / Markdown blockquote) | 2 |
+| Missing exact catalog or dispatch route | 8 |
+| Repository-local source or build artifact | 9 |
+| Dynamic shell argument | 13 |
+| **Total** | **55** |
+
+The two presentation cases differ: one is an unlabelled greater-than prompt
+followed by version output, the other is a real Markdown-quoted pipeline whose
+home-path scalar previously caused the entire compound to abstain. No output,
+templates or ambiguous records are silently converted into validated commands.
+
+Three targeted improvements follow this review:
+
+1. The detector now checks the literal, exact Docker/Buildx option prefix before
+   an opaque argument boundary, without inspecting the remaining shell. The
+   [separate detector replay](fixtures/benchmark/command-interpretation-residual-review-replay.json)
+   records 15 prefix-only attempts (zero findings); these are **not included**
+   in the original flag benchmark's checked count.
+2. The Markdown-quoted pipeline can be split by the detector when the home
+   path is an opaque single word. The detector gains two checks (one reaching
+   the supported parser end and one partial), and its emitted record total
+   increases by one. The ordinary lint benchmark remains **129/184 (70.11%)**.
+3. Eight [pinned source files](fixtures/benchmark/heldout-local-source-manifest.json)
+   supplement the document-only corpus: seven genuine local scripts and the
+   actual Buildx Makefile. A [separate source-aware replay](fixtures/benchmark/heldout-local-source-augmentation.json)
+   establishes source digests for eight previously source-absent references.
+   No complete argument contract is inferred for those eight complex sources.
+   The generated GoReleaser executable was not retrieved at the pinned root
+   path. The original source-absent benchmark remains unchanged.
+
+Reproduce the residual review using the original pinned documentation corpus:
+
+```sh
+python tools/replay_residual_review.py --corpus /tmp/new-heldout-corpus
+```
+
+For the separate source-aware replay, fetch the eight exact files with
+`tools/fetch_heldout.py` and the local-source manifest into a new directory,
+copy the original corpus and the eight source files into the same
+repository-relative layout, and run:
+
+```sh
+python tools/replay_local_source_augmentation.py --corpus /tmp/source-enriched --output /tmp/source-evidence.json
+```
+
+The evaluator verifies every document and source digest, rejects extra files
+or links, and never executes any public script, task or document command.

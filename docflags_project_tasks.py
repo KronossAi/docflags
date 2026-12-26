@@ -38,19 +38,42 @@ def _choose(root, names, *, precedence=False):
 
 
 def _make(text, safe_name):
-    # Disable the whole grammar when top-level syntax can change what counts
-    # as a rule or conditionally define it. No make -p / -n: either can execute
-    # shell expansions, includes or recursive recipes in untrusted repositories.
-    if any(len(line)>4096 for line in text.splitlines()):
+    # No make -p / -n: either may evaluate shell expansions, includes or
+    # recursive recipes. Track only balanced top-level conditional boundaries.
+    # Literal rules outside those boundaries remain declarations; conditional
+    # rules, dynamic target names and recipe contents are never interpreted.
+    lines=text.splitlines()
+    if any(len(line)>4096 for line in lines):
         raise ValueError("make line limit")
-    if any(re.match(r"^\s*(?:define\b|endef\b|ifeq\b|ifneq\b|ifdef\b|ifndef\b|else\b|endif\b|\.RECIPEPREFIX\s*[:+?]?=)", line)
-           for line in text.splitlines() if not line.startswith("\t")):
-        raise ValueError("dynamic make grammar")
+    for line in lines:
+        if line.startswith("\t") or line.lstrip().startswith("#"):
+            continue
+        if re.match(r"^\s*(?:(?:override\s+|export\s+)*define(?:\s|$)|endef(?:\s|$)|(?:override\s+|export\s+)*\.RECIPEPREFIX\s*[:+?!]*=|(?:-?include|sinclude)(?:\s|$))",line) or re.search(r"\$[({]eval(?:\s|$)",line):
+            raise ValueError("dynamic make grammar")
     result = {}
     continuation = False
-    for i, line in enumerate(text.splitlines(), 1):
+    depth = 0
+    saw_conditional = False
+    for i, line in enumerate(lines, 1):
         previous, continuation = continuation, line.endswith("\\")
-        if previous or continuation or line.startswith("\t"):
+        if previous or line.startswith("\t") or line.lstrip().startswith("#"):
+            continue
+        directive=re.match(r"^ *(ifeq|ifneq|ifdef|ifndef|else|endif)(?=[ \t]|$)",line)
+        if directive:
+            if continuation:
+                raise ValueError("continued make conditional")
+            saw_conditional=True
+            kind=directive[1]
+            if kind in {"ifeq","ifneq","ifdef","ifndef"}:
+                depth+=1
+                if depth>32:raise ValueError("make conditional nesting limit")
+            elif kind=="else":
+                if depth==0:raise ValueError("unbalanced make conditional")
+            else:
+                if depth==0:raise ValueError("unbalanced make conditional")
+                depth-=1
+            continue
+        if depth or continuation:
             continue
         match = re.fullmatch(r" *([A-Za-z][A-Za-z0-9_.-]*(?: +[A-Za-z][A-Za-z0-9_.-]*)*)\s*:(?![:=])([^\n]*)", line)
         if not match or re.match(r"\s*[^#;]*?(?::=|\+=|\?=|::=|(?<![=])=)", match[2]):
@@ -60,6 +83,8 @@ def _make(text, safe_name):
                 result.setdefault(target, {"line": i})
         if len(result) > MAX_TASKS:
             raise ValueError("task limit")
+    if depth or (saw_conditional and not result):
+        raise ValueError("unresolved make conditional inventory")
     return result
 
 

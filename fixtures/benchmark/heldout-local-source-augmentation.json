@@ -1,0 +1,107 @@
+{
+  "complete_argument_contracts": 0,
+  "definition": "Eight formerly source-absent local references now have fresh, pinned declaration evidence. No full flag check or execution claim. Separate from original raw coverage benchmark.",
+  "definitions": [
+    {
+      "argument_contract": "declaration-only",
+      "documented_command": "make install",
+      "repository": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "project-task",
+      "source": {
+        "file": "Makefile",
+        "line": 28,
+        "sha256": "921f5eba4342aaa68f59c91751faa2270458477a2ce9950038d3ef4672caed46"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/bootstrap",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/bootstrap",
+        "sha256": "361a4607581dca8d36b2cd45eb4458c6aab0d2b7f48a1e9c5f25ed7408d500a8"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/steady/install",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/steady/install",
+        "sha256": "edbb9639dead011e43d958f25d7f97d38b774bcdae86e85e13c0fafa19a8837d"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/build",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/build",
+        "sha256": "39446cbd247058cb3800eb6f834def3dbcd7b22396f4de4ebe01ea4437e2126a"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/mock",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/mock",
+        "sha256": "9f7ca0078a71d8bd9e0022092186203231490ab9f55eda78fa75253c6484834a"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/test",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/test",
+        "sha256": "1538ab51e75e9f9265431934158e2f0e1d5743ba5a59772c92ad9bcdf02952bf"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/lint",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/lint",
+        "sha256": "079277e3bc8d69936e298e624179e77d0ee19edf902b5da6a147c95aaa3ef143"
+      }
+    },
+    {
+      "argument_contract": "not-established",
+      "documented_command": "./scripts/format",
+      "repository": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "runtime_behavior": "not-validated",
+      "scope_kind": "local-file-declaration",
+      "source": {
+        "file": "scripts/format",
+        "sha256": "85b9960c9e8929ca33701bcd0ad1c89d55077d5f3ad5b87a9a7c89573f9a7007"
+      }
+    }
+  ],
+  "references": 8,
+  "schema": "docflags-local-source-augmentation/v1",
+  "source_definitions_established": 8,
+  "source_manifest_sha256": "364cd0b0d9594db97fa74520969465a9629c21ae68e568f3ec2441dd3fb11538"
+}

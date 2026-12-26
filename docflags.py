@@ -548,7 +548,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
-            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots,home_path_roots=home_path_roots) if structured else [tokenize(line, reasons=reasons)]
+            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots,home_path_roots=home_path_roots,allow_home_pipeline=with_prefix_evidence) if structured else [tokenize(line, reasons=reasons)]
         if structured and not quoted_variables and not segments and record[-1] in SHELL:
             from docflags_shell import verified_quoted_values
             recovered=verified_quoted_values(line,specs,plan,origins=record[2])
@@ -568,8 +568,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             reason=reasons[index] if reasons and index<len(reasons) else None
             evidence=()
             if with_prefix_evidence and not tokens and record[-1] in SHELL and reason in {"unresolved-expansion","unsupported-glob-or-tilde-marker","unsupported-shell-operator"}:
-                from docflags_shell import leading_command_evidence
-                evidence=leading_command_evidence(line)
+                from docflags_shell import leading_command_evidence,literal_docker_prefix_before_opaque
+                evidence=literal_docker_prefix_before_opaque(line,origins=record[2]) or leading_command_evidence(line)
             yield describe(lineno,tokens,key,reason,evidence)
 
 

@@ -1,0 +1,70 @@
+{
+  "definition": "Pinned source-only augmentation for eight local-command references; not the original document-only benchmark. Files read as data, never executed.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "git_blob_sha1": "462c50d955583c8725d2bf5644c98dc330a2ad36",
+      "path": "scripts/bootstrap",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "361a4607581dca8d36b2cd45eb4458c6aab0d2b7f48a1e9c5f25ed7408d500a8",
+      "size": 477
+    },
+    {
+      "git_blob_sha1": "d1e5ad7d8494b6d0a2e0ae94dd5147a6f48dc744",
+      "path": "scripts/steady/install",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "edbb9639dead011e43d958f25d7f97d38b774bcdae86e85e13c0fafa19a8837d",
+      "size": 1651
+    },
+    {
+      "git_blob_sha1": "0a543c78cc3576195dcb06736649085b2d21f6c7",
+      "path": "scripts/build",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "39446cbd247058cb3800eb6f834def3dbcd7b22396f4de4ebe01ea4437e2126a",
+      "size": 399
+    },
+    {
+      "git_blob_sha1": "e91f6afd4c05edf53335fabf1a0a9d07e584662f",
+      "path": "scripts/mock",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "9f7ca0078a71d8bd9e0022092186203231490ab9f55eda78fa75253c6484834a",
+      "size": 2119
+    },
+    {
+      "git_blob_sha1": "7169051c4b374182f91e5aa8439d38042b44bc06",
+      "path": "scripts/test",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "1538ab51e75e9f9265431934158e2f0e1d5743ba5a59772c92ad9bcdf02952bf",
+      "size": 1688
+    },
+    {
+      "git_blob_sha1": "80076dee1d9e5b9300a8925c5501eec5d758fb32",
+      "path": "scripts/lint",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "079277e3bc8d69936e298e624179e77d0ee19edf902b5da6a147c95aaa3ef143",
+      "size": 383
+    },
+    {
+      "git_blob_sha1": "83ac3e0787e9b7d83100d2b0e8c6cc92a31b409a",
+      "path": "scripts/format",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "85b9960c9e8929ca33701bcd0ad1c89d55077d5f3ad5b87a9a7c89573f9a7007",
+      "size": 472
+    },
+    {
+      "git_blob_sha1": "8492c8a8506d3d45fe6d883f5a07badeae729c50",
+      "path": "Makefile",
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+      "sha256": "921f5eba4342aaa68f59c91751faa2270458477a2ce9950038d3ef4672caed46",
+      "size": 1184
+    }
+  ]
+}

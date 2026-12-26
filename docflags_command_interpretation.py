@@ -149,6 +149,20 @@ class CommandInterpreter:
         self.counts['project-task-delegated-check']+=1
         self._check_scope(scope,combined,line,location,task_name=name)
 
+    def consume_local_file(self,name,definition):
+        self.counts['records']+=1
+        self.counts['local-source-file-declared']+=1
+        self.counts['definition-unresolved']+=1
+        identity=(name,'local-file')
+        if identity not in self.definitions:
+            if len(self.definitions)>=MAX_DEFINITIONS:
+                self.truncated=True;return
+            self.definitions[identity]={'command':name,'provenance':{'kind':'static-project-source','source':definition['source'],'source_kind':definition['source_kind']},
+                'known_option_spellings':None,'options':[],'options_truncated':False,
+                'scope_kind':'local-file-declaration','argument_contract':'not-established',
+                'known_subcommands':[],'subcommands_complete':False,
+                'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
+
     def consume_local_script(self,name,contract,words,line,location):
         from docflags_local_scripts import check_getopts
         self.counts['records']+=1
@@ -188,10 +202,29 @@ class CommandInterpreter:
                 self.definitions[ident]={'command':'kind','provenance':{'kind':'exact-versioned-command-inventory','preset':'kind-0.33.0','source_urls':['https://github.com/kubernetes-sigs/kind/blob/407a9675e6d9af1200b5f57f9ca52ec6cdacce74/pkg/cmd/kind/root.go']},'known_subcommands':sorted(KIND_ROOTS),'known_option_spellings':None,'options':[],'options_truncated':False,'runtime_behavior':'not-validated'}
         if status in {'source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected'}:
             self.counts['command-rejected']+=1;return
-        if opaque:self.counts['arguments-opaque']+=1;return
+        if opaque:
+            self.counts['arguments-opaque']+=1
+            if scope:self._check_literal_prefix(scope,words,line,location)
+            return
         if not scope or status not in {'selected-catalog-prefix','source-command-resolved'}:
             self.counts['definition-unresolved']+=1;return
         self._check_scope(scope,words,line,location)
+
+    def _check_literal_prefix(self,scope,words,line,location):
+        specs,plan,target,owner,row=scope
+        if row is not None or owner not in {'docker-27.5.1','buildx-0.20.1','buildx-0.39.1'}:return
+        if not any(str(word).startswith('-') and word!='--' for word in words[len(target):]):return
+        routed,key=route_record(words,plan,structured=True)
+        if key!=target:return
+        found,matched=source_lint('',specs,shell_mode='structured',strict_options=True,
+                                  records=[(line,routed,target)],scan_plan=plan)
+        if matched!=1:return
+        self.counts['prefix-option-check-attempted']+=1
+        # The omitted word may have fulfilled a required value or changed the
+        # later parser state. Only proven earlier unknown spellings survive.
+        confirmed=[f for f in found if f.get('kind','unknown-option') in {'unknown-option','unknown-short-option'}]
+        self.counts['prefix-option-findings']+=len(confirmed)
+        self._record_findings(confirmed,' '.join(target),line,location,validation_scope='literal-prefix-only')
 
     def _check_scope(self,scope,words,line,location,task_name=None):
         specs,plan,target,owner,row=scope
@@ -203,6 +236,9 @@ class CommandInterpreter:
         findings,matched=source_lint('',specs,shell_mode='structured',strict_options=True,records=[(line,words,target)],scan_plan=plan,on_check_status=lambda _,state:self.counts.update(['parser:'+state]))
         if matched!=1: self.counts['argument-routing-unresolved']+=1;return
         self.counts['argument-check-attempted']+=1
+        self._record_findings(findings,name,line,location,task_name=task_name)
+
+    def _record_findings(self,findings,name,line,location,task_name=None,validation_scope=None):
         if findings:self.counts['records-with-findings']+=1
         for f in findings:
             self.counts['findings']+=1
@@ -214,6 +250,7 @@ class CommandInterpreter:
             flag=flag if len(flag)<=128 and not OPAQUE_NAME.fullmatch(flag.lstrip('-')) and OPAQUE not in flag else '<redacted>'
             result={'file':location['file'],'line':f.get('flag_line',line),'command':f.get('command',name),'flag':flag,'kind':f.get('kind','unknown-option')}
             if task_name is not None:result['project_task']=task_name
+            if validation_scope is not None:result['validation_scope']=validation_scope
             if 'column' in f:result['column']=f['column']
             if f.get('suggestion'):result['suggestion']=f['suggestion']
             self.findings.append(result)

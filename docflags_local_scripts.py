@@ -21,14 +21,8 @@ def _safe_var(name):
     return name not in (SENSITIVE | _SPECIAL_VARIABLES | {"OPTERR"}) and not name.startswith(("BASH", "ZSH"))
 
 
-def local_getopts(root, executable):
-    """Recognize only a closed, leading literal getopts loop.
-
-    Each recognized arm may assign a single ordinary variable, and unknown or
-    missing options must explicitly exit nonzero. Any preceding statement,
-    dynamic registration, source/include, or side-effecting arm abstains.
-    Subsequent script behavior and runtime environment are not validated.
-    """
+def _read_local(root, executable):
+    """Read one bounded, root-relative text source without following symlinks."""
     if not isinstance(executable, str) or not executable.startswith("./"):
         return None
     parts = executable[2:].split("/")
@@ -44,6 +38,30 @@ def local_getopts(root, executable):
         text = read_text(file, MAX_BYTES)
     except (OSError, ValueError, RuntimeError):
         return None
+    return file, text
+
+
+def describe_local_file(root, executable):
+    """Existence and source digest only; no inferred parser or runtime validity."""
+    loaded=_read_local(root,executable)
+    if loaded is None:return None
+    file,text=loaded
+    first=text.split("\n",1)[0]
+    language="shell" if first in SHEBANG else "other-or-unrecognized"
+    return {"source":{"file":file.relative_to(root).as_posix(),"sha256":sha256(text.encode("utf-8")).hexdigest()},"source_kind":language}
+
+
+def local_getopts(root, executable):
+    """Recognize only a closed, leading literal getopts loop.
+
+    Each recognized arm may assign a single ordinary variable, and unknown or
+    missing options must explicitly exit nonzero. Any preceding statement,
+    dynamic registration, source/include, or side-effecting arm abstains.
+    Subsequent script behavior and runtime environment are not validated.
+    """
+    loaded=_read_local(root,executable)
+    if loaded is None:return None
+    file,text=loaded
     lines = text.split("\n")
     if not lines or lines[0] not in SHEBANG or "\r" in text or "\0" in text:
         return None
