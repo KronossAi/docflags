@@ -949,16 +949,21 @@ def load_verified(catalog_file,document):
 
 
 def main(argv):
-    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go or JavaScript CLI registrations without executing project code.")
+    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go, JavaScript or Rust CLI registrations without executing project code.")
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--format",choices=("json","catalog"),default="json")
-    parser.add_argument("--language",choices=("python","go","javascript"),default=None,help="select Python, Go or JavaScript (auto-select by manifest)")
+    parser.add_argument("--language",choices=("python","go","javascript","rust"),default=None,help="select Python, Go, JavaScript or Rust (auto-select by manifest)")
     args=parser.parse_args(argv)
     language=args.language or ("go" if (args.root/"go.mod").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")) else "python")
     if args.language is None and language=="python" and (args.root/"package.json").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
         language="javascript"
+    if args.language is None and language=="python" and (args.root/"Cargo.toml").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
+        language="rust"
     try:
-        if language=="javascript":
+        if language=="rust":
+            from docflags_clap import analyze as analyze_rust
+            report,catalog=analyze_rust(args.root)
+        elif language=="javascript":
             from docflags_commander import analyze as analyze_js
             report,catalog=analyze_js(args.root)
         elif language=="go":

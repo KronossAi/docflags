@@ -1,0 +1,1527 @@
+{
+  "clap_version": "4.6.7",
+  "commit": "d5e53849ce96ee1dd8a9a8daa50942bc820d7811",
+  "declarations": [
+    {
+      "aliases": [],
+      "fields": [
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 56,
+          "name": "hidden",
+          "options": [
+            {
+              "canonical": "--hidden",
+              "file": "src/cli.rs",
+              "flag": "--hidden",
+              "global": false,
+              "line": 56,
+              "takes_value": false
+            },
+            {
+              "canonical": "--hidden",
+              "file": "src/cli.rs",
+              "flag": "-H",
+              "global": false,
+              "line": 56,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 60,
+          "name": "no_hidden",
+          "options": [
+            {
+              "canonical": "--no-hidden",
+              "file": "src/cli.rs",
+              "flag": "--no-hidden",
+              "global": false,
+              "line": 60,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 75,
+          "name": "no_ignore",
+          "options": [
+            {
+              "canonical": "--no-ignore",
+              "file": "src/cli.rs",
+              "flag": "--no-ignore",
+              "global": false,
+              "line": 75,
+              "takes_value": false
+            },
+            {
+              "canonical": "--no-ignore",
+              "file": "src/cli.rs",
+              "flag": "-I",
+              "global": false,
+              "line": 75,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 79,
+          "name": "ignore",
+          "options": [
+            {
+              "canonical": "--ignore",
+              "file": "src/cli.rs",
+              "flag": "--ignore",
+              "global": false,
+              "line": 79,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 90,
+          "name": "no_ignore_vcs",
+          "options": [
+            {
+              "canonical": "--no-ignore-vcs",
+              "file": "src/cli.rs",
+              "flag": "--no-ignore-vcs",
+              "global": false,
+              "line": 90,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 94,
+          "name": "ignore_vcs",
+          "options": [
+            {
+              "canonical": "--ignore-vcs",
+              "file": "src/cli.rs",
+              "flag": "--ignore-vcs",
+              "global": false,
+              "line": 94,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 112,
+          "name": "no_require_git",
+          "options": [
+            {
+              "canonical": "--no-require-git",
+              "file": "src/cli.rs",
+              "flag": "--no-require-git",
+              "global": false,
+              "line": 112,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 116,
+          "name": "require_git",
+          "options": [
+            {
+              "canonical": "--require-git",
+              "file": "src/cli.rs",
+              "flag": "--require-git",
+              "global": false,
+              "line": 116,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 127,
+          "name": "no_ignore_parent",
+          "options": [
+            {
+              "canonical": "--no-ignore-parent",
+              "file": "src/cli.rs",
+              "flag": "--no-ignore-parent",
+              "global": false,
+              "line": 127,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 131,
+          "name": "ignore_parent",
+          "options": [
+            {
+              "canonical": "--ignore-parent",
+              "file": "src/cli.rs",
+              "flag": "--ignore-parent",
+              "global": false,
+              "line": 131,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [],
+          "line": 135,
+          "name": "no_global_ignore_file",
+          "options": [
+            {
+              "canonical": "--no-global-ignore-file",
+              "file": "src/cli.rs",
+              "flag": "--no-global-ignore-file",
+              "global": false,
+              "line": 135,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 146,
+          "name": "rg_alias_hidden_ignore",
+          "options": [
+            {
+              "canonical": "--unrestricted",
+              "file": "src/cli.rs",
+              "flag": "--unrestricted",
+              "global": false,
+              "line": 146,
+              "takes_value": false
+            },
+            {
+              "canonical": "--unrestricted",
+              "file": "src/cli.rs",
+              "flag": "-u",
+              "global": false,
+              "line": 146,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 157,
+          "name": "case_sensitive",
+          "options": [
+            {
+              "canonical": "--case-sensitive",
+              "file": "src/cli.rs",
+              "flag": "--case-sensitive",
+              "global": false,
+              "line": 157,
+              "takes_value": false
+            },
+            {
+              "canonical": "--case-sensitive",
+              "file": "src/cli.rs",
+              "flag": "-s",
+              "global": false,
+              "line": 157,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 169,
+          "name": "ignore_case",
+          "options": [
+            {
+              "canonical": "--ignore-case",
+              "file": "src/cli.rs",
+              "flag": "--ignore-case",
+              "global": false,
+              "line": 169,
+              "takes_value": false
+            },
+            {
+              "canonical": "--ignore-case",
+              "file": "src/cli.rs",
+              "flag": "-i",
+              "global": false,
+              "line": 169,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 179,
+          "name": "glob",
+          "options": [
+            {
+              "canonical": "--glob",
+              "file": "src/cli.rs",
+              "flag": "--glob",
+              "global": false,
+              "line": 179,
+              "takes_value": false
+            },
+            {
+              "canonical": "--glob",
+              "file": "src/cli.rs",
+              "flag": "-g",
+              "global": false,
+              "line": 179,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 190,
+          "name": "regex",
+          "options": [
+            {
+              "canonical": "--regex",
+              "file": "src/cli.rs",
+              "flag": "--regex",
+              "global": false,
+              "line": 190,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 203,
+          "name": "fixed_strings",
+          "options": [
+            {
+              "canonical": "--fixed-strings",
+              "file": "src/cli.rs",
+              "flag": "--fixed-strings",
+              "global": false,
+              "line": 203,
+              "takes_value": false
+            },
+            {
+              "canonical": "--fixed-strings",
+              "file": "src/cli.rs",
+              "flag": "--literal",
+              "global": false,
+              "line": 203,
+              "takes_value": false
+            },
+            {
+              "canonical": "--fixed-strings",
+              "file": "src/cli.rs",
+              "flag": "-F",
+              "global": false,
+              "line": 203,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 216,
+          "name": "exact",
+          "options": [
+            {
+              "canonical": "--exact",
+              "file": "src/cli.rs",
+              "flag": "--exact",
+              "global": false,
+              "line": 216,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 229,
+          "name": "exprs",
+          "options": [
+            {
+              "canonical": "--and",
+              "file": "src/cli.rs",
+              "flag": "--and",
+              "global": false,
+              "line": 229,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting"
+          ],
+          "line": 239,
+          "name": "absolute_path",
+          "options": [
+            {
+              "canonical": "--absolute-path",
+              "file": "src/cli.rs",
+              "flag": "--absolute-path",
+              "global": false,
+              "line": 239,
+              "takes_value": false
+            },
+            {
+              "canonical": "--absolute-path",
+              "file": "src/cli.rs",
+              "flag": "-a",
+              "global": false,
+              "line": 239,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 243,
+          "name": "relative_path",
+          "options": [
+            {
+              "canonical": "--relative-path",
+              "file": "src/cli.rs",
+              "flag": "--relative-path",
+              "global": false,
+              "line": 243,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 256,
+          "name": "list_details",
+          "options": [
+            {
+              "canonical": "--list-details",
+              "file": "src/cli.rs",
+              "flag": "--list-details",
+              "global": false,
+              "line": 256,
+              "takes_value": false
+            },
+            {
+              "canonical": "--list-details",
+              "file": "src/cli.rs",
+              "flag": "-l",
+              "global": false,
+              "line": 256,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting"
+          ],
+          "line": 267,
+          "name": "follow",
+          "options": [
+            {
+              "canonical": "--follow",
+              "file": "src/cli.rs",
+              "flag": "--dereference",
+              "global": false,
+              "line": 267,
+              "takes_value": false
+            },
+            {
+              "canonical": "--follow",
+              "file": "src/cli.rs",
+              "flag": "--follow",
+              "global": false,
+              "line": 267,
+              "takes_value": false
+            },
+            {
+              "canonical": "--follow",
+              "file": "src/cli.rs",
+              "flag": "-L",
+              "global": false,
+              "line": 267,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 271,
+          "name": "no_follow",
+          "options": [
+            {
+              "canonical": "--no-follow",
+              "file": "src/cli.rs",
+              "flag": "--no-follow",
+              "global": false,
+              "line": 271,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 282,
+          "name": "full_path",
+          "options": [
+            {
+              "canonical": "--full-path",
+              "file": "src/cli.rs",
+              "flag": "--full-path",
+              "global": false,
+              "line": 282,
+              "takes_value": false
+            },
+            {
+              "canonical": "--full-path",
+              "file": "src/cli.rs",
+              "flag": "-p",
+              "global": false,
+              "line": 282,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 294,
+          "name": "null_separator",
+          "options": [
+            {
+              "canonical": "--print0",
+              "file": "src/cli.rs",
+              "flag": "--print0",
+              "global": false,
+              "line": 294,
+              "takes_value": false
+            },
+            {
+              "canonical": "--print0",
+              "file": "src/cli.rs",
+              "flag": "-0",
+              "global": false,
+              "line": 294,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting"
+          ],
+          "line": 306,
+          "name": "max_depth",
+          "options": [
+            {
+              "canonical": "--max-depth",
+              "file": "src/cli.rs",
+              "flag": "--max-depth",
+              "global": false,
+              "line": 306,
+              "takes_value": true
+            },
+            {
+              "canonical": "--max-depth",
+              "file": "src/cli.rs",
+              "flag": "--maxdepth",
+              "global": false,
+              "line": 306,
+              "takes_value": true
+            },
+            {
+              "canonical": "--max-depth",
+              "file": "src/cli.rs",
+              "flag": "-d",
+              "global": false,
+              "line": 306,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 318,
+          "name": "min_depth",
+          "options": [
+            {
+              "canonical": "--min-depth",
+              "file": "src/cli.rs",
+              "flag": "--min-depth",
+              "global": false,
+              "line": 318,
+              "takes_value": true
+            },
+            {
+              "canonical": "--min-depth",
+              "file": "src/cli.rs",
+              "flag": "--mindepth",
+              "global": false,
+              "line": 318,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 326,
+          "name": "exact_depth",
+          "options": [
+            {
+              "canonical": "--exact-depth",
+              "file": "src/cli.rs",
+              "flag": "--exact-depth",
+              "global": false,
+              "line": 326,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting"
+          ],
+          "line": 342,
+          "name": "exclude",
+          "options": [
+            {
+              "canonical": "--exclude",
+              "file": "src/cli.rs",
+              "flag": "--exclude",
+              "global": false,
+              "line": 342,
+              "takes_value": true
+            },
+            {
+              "canonical": "--exclude",
+              "file": "src/cli.rs",
+              "flag": "-E",
+              "global": false,
+              "line": 342,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 349,
+          "name": "prune",
+          "options": [
+            {
+              "canonical": "--prune",
+              "file": "src/cli.rs",
+              "flag": "--prune",
+              "global": false,
+              "line": 349,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 396,
+          "name": "filetype",
+          "options": [
+            {
+              "canonical": "--type",
+              "file": "src/cli.rs",
+              "flag": "--type",
+              "global": false,
+              "line": 396,
+              "takes_value": null
+            },
+            {
+              "canonical": "--type",
+              "file": "src/cli.rs",
+              "flag": "-t",
+              "global": false,
+              "line": 396,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "unsupported-option-arity"
+          ],
+          "line": 411,
+          "name": "extensions",
+          "options": [
+            {
+              "canonical": "--extension",
+              "file": "src/cli.rs",
+              "flag": "--extension",
+              "global": false,
+              "line": 411,
+              "takes_value": null
+            },
+            {
+              "canonical": "--extension",
+              "file": "src/cli.rs",
+              "flag": "-e",
+              "global": false,
+              "line": 411,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "duplicate-attribute-property",
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 435,
+          "name": "size",
+          "options": [
+            {
+              "canonical": "--size",
+              "file": "src/cli.rs",
+              "flag": "--size",
+              "global": false,
+              "line": 435,
+              "takes_value": null
+            },
+            {
+              "canonical": "--size",
+              "file": "src/cli.rs",
+              "flag": "-S",
+              "global": false,
+              "line": 435,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "duplicate-attribute-property",
+            "dynamic-help-setting"
+          ],
+          "line": 458,
+          "name": "changed_within",
+          "options": [
+            {
+              "canonical": "--changed-within",
+              "file": "src/cli.rs",
+              "flag": "--changed-after",
+              "global": false,
+              "line": 458,
+              "takes_value": true
+            },
+            {
+              "canonical": "--changed-within",
+              "file": "src/cli.rs",
+              "flag": "--changed-within",
+              "global": false,
+              "line": 458,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "duplicate-attribute-property",
+            "dynamic-help-setting"
+          ],
+          "line": 478,
+          "name": "changed_before",
+          "options": [
+            {
+              "canonical": "--changed-before",
+              "file": "src/cli.rs",
+              "flag": "--changed-before",
+              "global": false,
+              "line": 478,
+              "takes_value": true
+            },
+            {
+              "canonical": "--changed-before",
+              "file": "src/cli.rs",
+              "flag": "--older",
+              "global": false,
+              "line": 478,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "conditional-or-unsupported-attribute",
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 493,
+          "name": "owner",
+          "options": [
+            {
+              "canonical": "--owner",
+              "file": "src/cli.rs",
+              "flag": "--owner",
+              "global": false,
+              "line": 493,
+              "takes_value": null
+            },
+            {
+              "canonical": "--owner",
+              "file": "src/cli.rs",
+              "flag": "-o",
+              "global": false,
+              "line": 493,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 508,
+          "name": "format",
+          "options": [
+            {
+              "canonical": "--format",
+              "file": "src/cli.rs",
+              "flag": "--format",
+              "global": false,
+              "line": 508,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": "Exec",
+          "issues": [],
+          "line": 511,
+          "name": "exec",
+          "options": [],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 529,
+          "name": "batch_size",
+          "options": [
+            {
+              "canonical": "--batch-size",
+              "file": "src/cli.rs",
+              "flag": "--batch-size",
+              "global": false,
+              "line": 529,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 539,
+          "name": "ignore_file",
+          "options": [
+            {
+              "canonical": "--ignore-file",
+              "file": "src/cli.rs",
+              "flag": "--ignore-file",
+              "global": false,
+              "line": 539,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 551,
+          "name": "color",
+          "options": [
+            {
+              "canonical": "--color",
+              "file": "src/cli.rs",
+              "flag": "--color",
+              "global": false,
+              "line": 551,
+              "takes_value": null
+            },
+            {
+              "canonical": "--color",
+              "file": "src/cli.rs",
+              "flag": "-c",
+              "global": false,
+              "line": 551,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 569,
+          "name": "hyperlink",
+          "options": [
+            {
+              "canonical": "--hyperlink",
+              "file": "src/cli.rs",
+              "flag": "--hyper",
+              "global": false,
+              "line": 569,
+              "takes_value": null
+            },
+            {
+              "canonical": "--hyperlink",
+              "file": "src/cli.rs",
+              "flag": "--hyperlink",
+              "global": false,
+              "line": 569,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [],
+          "line": 573,
+          "name": "ignore_contain",
+          "options": [
+            {
+              "canonical": "--ignore-contain",
+              "file": "src/cli.rs",
+              "flag": "--ignore-contain",
+              "global": false,
+              "line": 573,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 579,
+          "name": "threads",
+          "options": [
+            {
+              "canonical": "--threads",
+              "file": "src/cli.rs",
+              "flag": "--threads",
+              "global": false,
+              "line": 579,
+              "takes_value": null
+            },
+            {
+              "canonical": "--threads",
+              "file": "src/cli.rs",
+              "flag": "-j",
+              "global": false,
+              "line": 579,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 586,
+          "name": "max_buffer_time",
+          "options": [
+            {
+              "canonical": "--max-buffer-time",
+              "file": "src/cli.rs",
+              "flag": "--max-buffer-time",
+              "global": false,
+              "line": 586,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 597,
+          "name": "max_results",
+          "options": [
+            {
+              "canonical": "--max-results",
+              "file": "src/cli.rs",
+              "flag": "--max-results",
+              "global": false,
+              "line": 597,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 608,
+          "name": "max_one_result",
+          "options": [
+            {
+              "canonical": "-1",
+              "file": "src/cli.rs",
+              "flag": "-1",
+              "global": false,
+              "line": 608,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 623,
+          "name": "quiet",
+          "options": [
+            {
+              "canonical": "--quiet",
+              "file": "src/cli.rs",
+              "flag": "--has-results",
+              "global": false,
+              "line": 623,
+              "takes_value": false
+            },
+            {
+              "canonical": "--quiet",
+              "file": "src/cli.rs",
+              "flag": "--quiet",
+              "global": false,
+              "line": 623,
+              "takes_value": false
+            },
+            {
+              "canonical": "--quiet",
+              "file": "src/cli.rs",
+              "flag": "-q",
+              "global": false,
+              "line": 623,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 633,
+          "name": "show_errors",
+          "options": [
+            {
+              "canonical": "--show-errors",
+              "file": "src/cli.rs",
+              "flag": "--show-errors",
+              "global": false,
+              "line": 633,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 648,
+          "name": "base_directory",
+          "options": [
+            {
+              "canonical": "--base-directory",
+              "file": "src/cli.rs",
+              "flag": "--base-directory",
+              "global": false,
+              "line": 648,
+              "takes_value": null
+            },
+            {
+              "canonical": "--base-directory",
+              "file": "src/cli.rs",
+              "flag": "-C",
+              "global": false,
+              "line": 648,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "unsupported-positional"
+          ],
+          "line": 659,
+          "name": "pattern",
+          "options": [],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 670,
+          "name": "path_separator",
+          "options": [
+            {
+              "canonical": "--path-separator",
+              "file": "src/cli.rs",
+              "flag": "--path-separator",
+              "global": false,
+              "line": 670,
+              "takes_value": true
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "unsupported-positional"
+          ],
+          "line": 680,
+          "name": "path",
+          "options": [],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 693,
+          "name": "search_path",
+          "options": [
+            {
+              "canonical": "--search-path",
+              "file": "src/cli.rs",
+              "flag": "--search-path",
+              "global": false,
+              "line": 693,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 708,
+          "name": "strip_cwd_prefix",
+          "options": [
+            {
+              "canonical": "--strip-cwd-prefix",
+              "file": "src/cli.rs",
+              "flag": "--strip-cwd-prefix",
+              "global": false,
+              "line": 708,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "conditional-or-unsupported-attribute",
+            "dynamic-alias",
+            "dynamic-help-setting",
+            "dynamic-or-unsupported-arg-settings"
+          ],
+          "line": 716,
+          "name": "one_file_system",
+          "options": [
+            {
+              "canonical": "--one-file-system",
+              "file": "src/cli.rs",
+              "flag": "--one-file-system",
+              "global": false,
+              "line": 716,
+              "takes_value": false
+            }
+          ],
+          "subcommand": null
+        },
+        {
+          "file": "src/cli.rs",
+          "flatten": null,
+          "issues": [
+            "conditional-or-unsupported-attribute",
+            "dynamic-or-unsupported-arg-settings",
+            "unsupported-option-arity"
+          ],
+          "line": 720,
+          "name": "gen_completions",
+          "options": [
+            {
+              "canonical": "--gen-completions",
+              "file": "src/cli.rs",
+              "flag": "--gen-completions",
+              "global": false,
+              "line": 720,
+              "takes_value": null
+            }
+          ],
+          "subcommand": null
+        }
+      ],
+      "file": "src/cli.rs",
+      "issues": [
+        "unsupported-command-settings"
+      ],
+      "kind": "Parser",
+      "line": 39,
+      "name": "fd",
+      "qualified_clap": false,
+      "type": "Opts",
+      "variants": [],
+      "version": true
+    }
+  ],
+  "file_evidence": [
+    {
+      "closed_main_candidate": false,
+      "declarations": 1,
+      "file": "src/cli.rs",
+      "issues": [
+        "conditional-import",
+        "no-closed-entrypoint",
+        "nonliteral-clap-import",
+        "other-import",
+        "other-type",
+        "unsupported-top-level-item"
+      ]
+    },
+    {
+      "closed_main_candidate": false,
+      "declarations": 0,
+      "file": "src/exec/mod.rs",
+      "issues": [
+        "no-clap-import"
+      ]
+    },
+    {
+      "closed_main_candidate": false,
+      "declarations": 0,
+      "file": "src/main.rs",
+      "issues": [
+        "conditional-import",
+        "dynamic-main",
+        "no-closed-entrypoint",
+        "nonliteral-clap-import",
+        "other-import",
+        "unsupported-top-level-item"
+      ]
+    }
+  ],
+  "issues": [
+    "build-or-toolchain-overrides",
+    "nonclosed-cargo-metadata"
+  ],
+  "repository": "https://github.com/sharkdp/fd",
+  "sources": [
+    {
+      "bytes": 3009,
+      "file": "Cargo.toml",
+      "sha256": "b28510ba5532e0f7ad2b2f357ff9d37deca838d6b1d1de7a050d66e214abbe0f"
+    },
+    {
+      "bytes": 20829,
+      "file": "Cargo.lock",
+      "sha256": "660953e61b46060cdb8fe499eead770688c9c019d2fd0f3251c15639f91b1ef9"
+    },
+    {
+      "bytes": 38702,
+      "file": "src/cli.rs",
+      "sha256": "b0b2f841d0bb24816812c3ea2f03f24620ffb525dd5c73868874868cd46bdd22"
+    },
+    {
+      "bytes": 14768,
+      "file": "src/exec/mod.rs",
+      "sha256": "c055499f09e8b28188c3e787aaf56ef8e5acabf139213dd249a617aa4b8830c3"
+    },
+    {
+      "bytes": 22533,
+      "file": "src/main.rs",
+      "sha256": "36b6ebba6e8e5e0b247c747df52a254867736f770c2e61803c1ca180e5dfe482"
+    }
+  ],
+  "summary": {
+    "declarations": 1,
+    "exportable_prefixes": 0,
+    "files": 3,
+    "option_spellings": 85
+  }
+}

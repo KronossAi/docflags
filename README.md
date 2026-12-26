@@ -109,6 +109,16 @@ docflags audit --root . --catalog source-catalog.json --shell-mode structured --
 
 Commander.js discovery follows literal package.json bin targets and recognizes named ESM imports and CommonJS destructuring, literal command trees, separate local Command objects linked with addCommand, chained options, aliases and version/help switches. Closed registration chains with a matching language mode, inert handlers and an exact verified Commander 14.0.3 or 15.1.0 dependency can be exported; a bounded npm lockfile can provide the exact version and verified package integrity. Parent options are accepted both before and after subcommands. Dynamic imports, callbacks, optional or variadic values, custom parser settings, ambiguous dependency resolution and unsupported code remain partial evidence only. Additional literal singleton registrations in complex scripts are reported separately and never used to reject unknown flags. [Pinned tldr source evidence](fixtures/benchmark/commander-source-discovery-smoke.json) captures 22 literal spellings while its dynamic registrations remain unverified. The loader re-extracts the catalog from the workspace and verifies source and manifest fingerprints. JavaScript-only repositories are selected automatically; use `--language javascript` in mixed repositories.
 
+Rust projects using Clap derive can be inspected with Python 3.11 or newer:
+
+```bash
+docflags source-catalog --root . --language rust --format json
+docflags source-catalog --root . --language rust --format catalog > source-catalog.json
+docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
+```
+
+Discovery reads bounded Cargo metadata and Rust sources without executing Rust, Cargo or macros. It recognizes Parser, Args and Subcommand derives, literal long/short flags and aliases, simple scalar and repeated options, and field provenance. A closed single-file CLI using verified Clap 4.6.7 can export a catalog, including local flattened arguments, enum subcommands, inherited global options and implicit help/version flags. Parent-local options are accepted before their subcommands, not after them. Custom builder methods, conditional compilation, dynamic arity, dependency overrides, local module setup and unsupported traits remain positive evidence only, not negative-checking authority. [Pinned fd source evidence](fixtures/benchmark/clap-source-discovery-smoke.json) captures 85 literal spellings, including hidden switches, without building the project's code. Exact lockfile and source changes invalidate exported catalogs. Rust-only manifests auto-select Rust; use `--language rust` in mixed repositories.
+
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 
