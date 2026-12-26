@@ -1293,6 +1293,8 @@ from docflags_task_presets import TASK_PRESETS
 PRESETS.update(TASK_PRESETS)
 from docflags_curl_presets import CURL_PRESETS
 PRESETS.update(CURL_PRESETS)
+from docflags_windows_presets import WINDOWS_PRESETS
+PRESETS.update(WINDOWS_PRESETS)
 from docflags_coreutils_presets import COREUTILS_PRESETS
 PRESETS.update(COREUTILS_PRESETS)
 from docflags_local_cli_presets import LOCAL_CLI_PRESETS

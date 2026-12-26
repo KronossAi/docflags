@@ -200,6 +200,14 @@ class CommandInterpreter:
             ident=('kind','kind-0.33.0')
             if ident not in self.definitions and len(self.definitions)<MAX_DEFINITIONS:
                 self.definitions[ident]={'command':'kind','provenance':{'kind':'exact-versioned-command-inventory','preset':'kind-0.33.0','source_urls':['https://github.com/kubernetes-sigs/kind/blob/407a9675e6d9af1200b5f57f9ca52ec6cdacce74/pkg/cmd/kind/root.go']},'known_subcommands':sorted(KIND_ROOTS),'known_option_spellings':None,'options':[],'options_truncated':False,'runtime_behavior':'not-validated'}
+        elif status=='catalog-subcommand-absent-built-in':
+            from docflags_command_detection import AZURE_BUILTIN_CHILDREN
+            ident=(name,'azure-cli-2.94.1')
+            if ident not in self.definitions and len(self.definitions)<MAX_DEFINITIONS:
+                self.definitions[ident]={'command':name,'provenance':{'kind':'exact-versioned-built-in-command-inventory','preset':'azure-cli-2.94.1','source_urls':['https://pypi.org/project/azure-cli/2.94.1/#files','https://pypi.org/project/azure-cli-core/2.94.1/#files']},'known_subcommands':list(AZURE_BUILTIN_CHILDREN[name]),'known_option_spellings':None,'options':[],'options_truncated':False,'scope_kind':'built-in-only','runtime_behavior':'not-validated','external_extensions':'not-evaluated'}
+            self.counts['built-in-subcommand-absent']+=1
+            self.counts['definition-unresolved']+=1
+            return
         if status in {'source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected'}:
             self.counts['command-rejected']+=1;return
         if opaque:

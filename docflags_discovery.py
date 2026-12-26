@@ -397,7 +397,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     source_reports={};observer=None;resolver=None;exports=[];interpreter=None;project_tasks=None
     if include_source:
         from docflags_source_catalog import analyze
-        from docflags_command_detection import SourceCommandResolver,builtin_command_resolution,KIND_ROOTS
+        from docflags_command_detection import SourceCommandResolver,builtin_command_resolution,KIND_ROOTS,AZURE_BUILTIN_CHILDREN
         def extract(family,field,analyze_source):
             report,catalog=analyze_source(root);source_reports[field]=report;exports.append((family,report,catalog))
         extract("python","source_discovery",analyze)
@@ -516,7 +516,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 elif resolver is not None and exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and safe_name(words[2],script=True) and any(x['file']=='package.json' and x['status']=='read' for x in sources):
                     name=f"{exe} {words[1]}";status="project-script-unresolved";available=[]
                 elif resolver is not None and key is None and exe not in resolver.known_roots and (resolution:=builtin_command_resolution(words,selected_set)) is not None:
-                    name,status=resolution;available=["kind-0.33.0"]
+                    name,status=resolution;available=["azure-cli-2.94.1" if status=="catalog-subcommand-absent-built-in" else "kind-0.33.0"]
                 elif interpreter is not None and (routed_resolution:=interpreter.resolve_routed(words)) is not None:
                     name,status=routed_resolution;available=[]
                 elif resolver is not None and (resolved:=resolver.resolve(words)) is not None:
@@ -566,6 +566,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
                     if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=resolver.expected_children(name)
                     elif status=="catalog-subcommand-rejected":rows[group]["expected_subcommands"]=sorted(x for x in KIND_ROOTS if not x.startswith('_'))
+                    elif status=="catalog-subcommand-absent-built-in":
+                        rows[group]["expected_subcommands"]=list(AZURE_BUILTIN_CHILDREN[name])[:32]
+                        rows[group]["scope_note"]="Absent from verified built-in group; external extensions are not evaluated."
                     elif missing_task is not None:rows[group]["project_task_evidence"]=missing_task
                 row=rows[group];row["occurrences"]+=1
                 location={"file":relative,"line":line}

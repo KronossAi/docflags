@@ -14,6 +14,10 @@
       "sha256": "8b69b4b3b2875b254e663c35e6b3dca24a0248363807c895c177c4059c7b1e4a"
     },
     {
+      "file": "azure-command-inventory-provenance.json",
+      "sha256": "8585c03e41eba1e4bb41361f5e2f800d9b88a0ad65f962768ae874d7ba8e0780"
+    },
+    {
       "file": "azure-group-help-provenance.json",
       "sha256": "6bb37b0e09674a12a5d6486d8a6cc0c7c30bbd4a86c12cf2023ba1e0a9954f33"
     },
@@ -182,6 +186,10 @@
       "sha256": "46f3d0df79ab5448030eeeb2212ac7a1853fead5fc9c8c5649e274522e285790"
     },
     {
+      "file": "windows-native-provenance.json",
+      "sha256": "b42f5fc5a183ae95cf01d013308c5b3dc7f25aa7b4c13d1e3629d5ec5a601183"
+    },
+    {
       "file": "yarn-provenance.json",
       "sha256": "eb39ada0c6d8a842da47688d7e4dcafdcc419251990fb7f4fa60a0c6db797c6f"
     }
@@ -276,6 +284,17 @@
       "version": "1.101.0"
     },
     {
+      "catalog_digest": "sha256:fcf6c8d6c51a61680a4a487cd13e4284ec8daf59c181176cc5f32c55cf4fa223",
+      "command_prefixes": 1,
+      "family": "choco-windows",
+      "option_spellings": 1,
+      "preset": "choco-windows-2.8.0",
+      "source_digest": "sha256:f25fbc33e8128750310472231d25188d52dbe0d894860ad2b2583b7ab78c4840",
+      "source_references": 1,
+      "unique_source_references": 1,
+      "version": "2.8.0"
+    },
+    {
       "catalog_digest": "sha256:ccab3d3acea4f6d4c5c0483a9a89f947dfd56757d6bd6739b2c8f9ccf0f1c94c",
       "command_prefixes": 76,
       "family": "compose",
@@ -307,6 +326,17 @@
       "source_references": 2,
       "unique_source_references": 2,
       "version": "8.14.1"
+    },
+    {
+      "catalog_digest": "sha256:70bcecc3857fa6d4816223b60333cff275ba52ac387564cc936470162e973175",
+      "command_prefixes": 1,
+      "family": "curl-windows",
+      "option_spellings": 605,
+      "preset": "curl-windows-8.21.0",
+      "source_digest": "sha256:4066f8f23782d558ce57112fe52e402d3ecf1579e04869948e7ee0dbb70dd2c3",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "8.21.0"
     },
     {
       "catalog_digest": "sha256:c9dc1e7a0e589bd96b19b9c2b039930399711025a28e5de30a1aef57f52f0641",
@@ -527,6 +557,17 @@
       "source_references": 420,
       "unique_source_references": 4,
       "version": "12.30.1"
+    },
+    {
+      "catalog_digest": "sha256:6caaf67a6579314b09a6c1ec0e3cacd457b3ae2e691d298dad6e60fb26ba531d",
+      "command_prefixes": 1,
+      "family": "powershell-windows",
+      "option_spellings": 39,
+      "preset": "powershell-windows-7.6.11",
+      "source_digest": "sha256:91a57b9604841b997e176d7f4281803785da3b372e38e6deadcb1271e20451b7",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "7.6.11"
     },
     {
       "catalog_digest": "sha256:919ac877d9ff0ef4e12da96864a806d26003927c43999bfd67ca8f71baff5b55",

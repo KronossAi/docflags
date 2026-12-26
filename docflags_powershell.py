@@ -92,3 +92,61 @@ def may_open_multiline_data(line):
         elif c in ')}]' and stack:stack.pop()
         i+=1
     return quote is not None or bool(stack) or line[:i].rstrip().endswith(('|','&&','||'))
+
+
+def filesystem_move_item(words, flags):
+    """Check only literal Windows FileSystem cmdlet binding, not provider behavior.
+
+    PowerShell binds named parameters case-insensitively and accepts unique
+    abbreviations. Unknown-provider/dynamic or ambiguous shapes abstain.
+    No command, file operation, or PowerShell engine is run.
+    """
+    path_pattern=re.compile(r'(?:[A-Za-z]:[\\/]|\.{1,2}[\\/])[^*?\[\]<>|:\x00\r\n]+\Z')
+    lookup={name.casefold():spec for name,spec in flags.items()}
+    paths=[];positional=[];unknown=None;seen=set();i=1
+    while i<len(words):
+        token=words[i];name,sep,value=str(token).partition(':')
+        if str(token).startswith('-'):
+            if not re.fullmatch(r'-[A-Za-z][A-Za-z0-9]{0,63}',name):return 'powershell-binding-unresolved',None
+            folded=name.casefold();spec=lookup.get(folded)
+            if spec is None:
+                matches={v for k,v in lookup.items() if k.startswith(folded)}
+                if len(matches)==1:spec=next(iter(matches))
+                elif matches:return 'powershell-ambiguous-parameter',None
+                else:
+                    if unknown is not None or sep:return 'powershell-binding-unresolved',None
+                    unknown=token;i+=1;continue
+            canonical,takes=spec
+            if canonical in seen:return 'powershell-binding-unresolved',None
+            seen.add(canonical)
+            if not takes:
+                if sep:return 'powershell-binding-unresolved',None
+            else:
+                if not sep:
+                    i+=1
+                    if i>=len(words) or str(words[i]).startswith('-'):return 'powershell-binding-unresolved',None
+                    value=str(words[i])
+                if canonical in {'-Path','-LiteralPath','-Destination'}:
+                    if not path_pattern.fullmatch(value):return 'powershell-provider-unresolved',None
+                    paths.append((canonical,value))
+                else:
+                    # No value semantics or binding of specialized types claimed.
+                    if not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',value):return 'powershell-binding-unresolved',None
+        else:
+            if not path_pattern.fullmatch(str(token)):return 'powershell-provider-unresolved',None
+            positional.append(str(token))
+        i+=1
+    named={p for p,_ in paths}
+    if '-Path' in named and '-LiteralPath' in named:return 'powershell-binding-unresolved',None
+    if unknown is not None:
+        # A native FileSystem WhatIf control established NamedParameterNotFound;
+        # require a literal filesystem path shape, not an arbitrary provider.
+        if not (paths or positional):return 'powershell-provider-unresolved',None
+        return 'unknown-option',unknown
+    # Destination is optional, but only two explicitly bound literal paths
+    # reach the supported parser end in this bounded contract.
+    required_positional=(not bool(named & {'-Path','-LiteralPath'}))+('-Destination' not in named)
+    if len(positional)!=required_positional or ('-LiteralPath' in named and len(positional)>1):
+        return 'powershell-binding-unresolved',None
+    if len(paths)+len(positional)!=2:return 'powershell-binding-unresolved',None
+    return 'scanned-to-parser-end',None

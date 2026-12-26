@@ -478,3 +478,49 @@ Reproduce the fixed-corpus comparison without executing the examples:
 python tools/replay_residual_review.py --corpus /tmp/new-heldout-corpus --allow-resolved
 python tools/replay_command_scope.py --corpus /tmp/new-heldout-corpus --output /tmp/command-scope.json
 ```
+
+
+### Windows-native coverage and Azure built-in command identity
+
+The Windows Actions job captured exact `curl.exe` 8.21.0 (Schannel), PowerShell
+Core 7.6.11, Windows PowerShell 5.1.26100.34029 and Chocolatey 2.8.0 metadata.
+The [native evidence](fixtures/presets/windows-native-provenance.json) includes
+binary hashes and fixed help/WhatIf controls. The 8.21.0 curl registration source
+is pinned at `68720b4837284335b2d63cb358f8f6ce65f5bc55`; all 274 visible native
+help rows agree with its option arities. Its Windows executable is deliberately
+separate from the POSIX curl catalog and bare PowerShell `curl` alias.
+
+PowerShell Core `Move-Item` uses an explicit Windows FileSystem binding subset:
+case-insensitive parameter names and aliases, unambiguous prefix matching,
+literal source/destination paths, no expression evaluation or provider-specific
+runtime validation. Chocolatey `install` is only an identity/help and one
+literal package-name boundary, not a full option parser or package availability
+check. The older Windows PowerShell evidence is retained but its distinct
+parameter set is not silently conflated with Core.
+
+The [new fixed corpus replay](fixtures/benchmark/heldout-windows-command-scope-replay.json)
+adds these explicit version selections with no document or denominator changes:
+
+| Metric | Prior | Candidate |
+| --- | ---: | ---: |
+| Historical raw matches | 131/184 (71.20%) | 136/184 (73.91%) |
+| Reviewed command examples matched | 131/161 (81.37%) | 136/161 (84.47%) |
+| Supported parser end on command examples | 112/161 | 116/161 |
+| Top-level executable candidate recall | 162/162 | 162/162 |
+| Reviewed output/config lines presented as executable candidates | 0/11 | 0/11 |
+
+Five Windows references are newly matched, four reach the supported parser end,
+and Chocolatey is partial. Twenty-five command examples still lack a match.
+Reproduce with:
+
+```sh
+python tools/replay_command_scope.py --corpus /tmp/new-heldout-corpus --output /tmp/windows-scope.json --additional-preset curl-windows-8.21.0 --additional-preset powershell-windows-7.6.11 --additional-preset choco-windows-2.8.0
+```
+
+Separately, [native Azure command inventory evidence](fixtures/presets/azure-command-inventory-provenance.json)
+provides 358 immediate built-in child names across 23 exact groups. Fixed unknown
+child help requests fail under the isolated extension-disabled configuration.
+Seven inconsistent help/registration groups are deliberately excluded; unknown
+root commands, installed extensions and nested command scopes are not inferred.
+The detector reports `catalog-subcommand-absent-built-in`, never an unconditional
+runtime rejection for a possible extension.

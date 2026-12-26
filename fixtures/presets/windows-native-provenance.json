@@ -1,0 +1,2351 @@
+{
+  "choco": {
+    "binary_sha256": "97b6f0ec84f8a7e07187b0a9bd8077a2ed897746f4627bc150232e6664133ffe",
+    "declaration_lines": [
+      "--online",
+      "-d, --debug",
+      "-v, --verbose",
+      "--trace",
+      "--nocolor, --no-color",
+      "--acceptlicense, --accept-license",
+      "-y, --yes, --confirm",
+      "-f, --force",
+      "--noop, --whatif, --what-if",
+      "-r, --limitoutput, --limit-output",
+      "--include-headers",
+      "--timeout, --execution-timeout=VALUE",
+      "-c, --cache, --cachelocation, --cache-location=VALUE",
+      "--allowunofficial, --allow-unofficial, --allowunofficialbuild, --allow-unofficial-build",
+      "--failstderr, --failonstderr, --fail-on-stderr, --fail-on-standard-error, --fail-on-error-output",
+      "--use-system-powershell",
+      "--no-progress",
+      "--proxy=VALUE",
+      "--proxy-user=VALUE",
+      "--proxy-***",
+      "--proxy-bypass-list=VALUE",
+      "--proxy-bypass-on-local",
+      "--log-file=VALUE",
+      "--skipcompatibilitychecks, --skip-compatibility-checks",
+      "--ignore-http-cache",
+      "-s, --source=VALUE",
+      "--version=VALUE",
+      "--pre, --prerelease",
+      "--x86, --forcex86",
+      "--ia, --installargs, --install-args, --installarguments, --install-arguments=VALUE",
+      "-o, --override, --overrideargs, --overridearguments, --override-arguments",
+      "--notsilent, --not-silent",
+      "--params, --parameters, --pkgparameters, --packageparameters, --package-parameters=VALUE",
+      "--argsglobal, --args-global, --installargsglobal, --install-args-global, --applyargstodependencies, --apply-args-to-dependencies, --apply-install-arguments-to-d",
+      "--paramsglobal, --params-global, --packageparametersglobal, --package-parameters-global, --applyparamstodependencies, --apply-params-to-dependencies, --apply-pa",
+      "--allowdowngrade, --allow-downgrade",
+      "-i, --ignoredependencies, --ignore-dependencies",
+      "-x, --forcedependencies, --force-dependencies",
+      "-n, --skippowershell, --skip-powershell, --skipscripts, --skip-scripts, --skip-automation-scripts",
+      "-u, --user=VALUE",
+      "-p, --***",
+      "--cert=VALUE",
+      "--cp, --certpassword=VALUE",
+      "--ignorechecksum, --ignore-checksum, --ignorechecksums, --ignore-checksums",
+      "--allowemptychecksum, --allowemptychecksums, --allow-empty-checksums",
+      "--allowemptychecksumsecure, --allowemptychecksumssecure, --allow-empty-checksums-secure",
+      "--requirechecksum, --requirechecksums, --require-checksums",
+      "--checksum, --downloadchecksum, --download-checksum=VALUE",
+      "--checksum64, --checksumx64, --downloadchecksumx64, --download-checksum-x64=VALUE",
+      "--checksumtype, --checksum-type, --downloadchecksumtype, --download-checksum-type=VALUE",
+      "--checksumtype64, --checksumtypex64, --checksum-type-x64, --downloadchecksumtypex64, --download-checksum-type-x64=VALUE",
+      "--ignorepackagecodes, --ignorepackageexitcodes, --ignore-package-codes, --ignore-package-exit-codes",
+      "--usepackagecodes, --usepackageexitcodes, --use-package-codes, --use-package-exit-codes",
+      "--stoponfirstfailure, --stop-on-first-failure, --stop-on-first-package-failure",
+      "--exitwhenrebootdetected, --exit-when-reboot-detected",
+      "--ignoredetectedreboot, --ignore-detected-reboot",
+      "--disable-repository-optimizations, --disable-package-repository-optimizations",
+      "--pin, --pinpackage, --pin-package",
+      "--skiphooks, --skip-hooks",
+      "--include-configured-sources"
+    ],
+    "help_only": true,
+    "help_sha256": "cadf64619bb8e637f5575e3805325904bb49fc5cfba83e79fe4dde3698c3bd29",
+    "version": "2.8.0"
+  },
+  "curl.exe": {
+    "binary_sha256": "73d24149ff289afc49ec41f08918ef9faa727d39ad993e929757dc2ddafab805",
+    "declarations": [
+      {
+        "long": "--abstract-unix-socket",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--alt-svc",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--anyauth",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--append",
+        "requires_value": false,
+        "short": "-a"
+      },
+      {
+        "long": "--aws-sigv4",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--basic",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ca-native",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--cacert",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--capath",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--cert",
+        "requires_value": true,
+        "short": "-E"
+      },
+      {
+        "long": "--cert-status",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--cert-type",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ciphers",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--compressed",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--compressed-ssh",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--config",
+        "requires_value": true,
+        "short": "-K"
+      },
+      {
+        "long": "--connect-timeout",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--connect-to",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--continue-at",
+        "requires_value": true,
+        "short": "-C"
+      },
+      {
+        "long": "--cookie",
+        "requires_value": true,
+        "short": "-b"
+      },
+      {
+        "long": "--cookie-jar",
+        "requires_value": true,
+        "short": "-c"
+      },
+      {
+        "long": "--create-dirs",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--create-file-mode",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--crlf",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--crlfile",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--curves",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--data",
+        "requires_value": true,
+        "short": "-d"
+      },
+      {
+        "long": "--data-ascii",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--data-binary",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--data-raw",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--data-urlencode",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--delegation",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--digest",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--disable",
+        "requires_value": false,
+        "short": "-q"
+      },
+      {
+        "long": "--disable-eprt",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--disable-epsv",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--disallow-username-in-url",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--dns-interface",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--dns-ipv4-addr",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--dns-ipv6-addr",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--dns-servers",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--doh-cert-status",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--doh-insecure",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--doh-url",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--dump-ca-embed",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--dump-header",
+        "requires_value": true,
+        "short": "-D"
+      },
+      {
+        "long": "--ech",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--egd-file",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--engine",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--etag-compare",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--etag-save",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--expect100-timeout",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--fail",
+        "requires_value": false,
+        "short": "-f"
+      },
+      {
+        "long": "--fail-early",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--fail-with-body",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--false-start",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--follow",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--form",
+        "requires_value": true,
+        "short": "-F"
+      },
+      {
+        "long": "--form-escape",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--form-string",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ftp-account",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ftp-alternative-to-user",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ftp-create-dirs",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ftp-method",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ftp-pasv",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ftp-port",
+        "requires_value": true,
+        "short": "-P"
+      },
+      {
+        "long": "--ftp-pret",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ftp-skip-pasv-ip",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ftp-ssl-ccc",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ftp-ssl-ccc-mode",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ftp-ssl-control",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--get",
+        "requires_value": false,
+        "short": "-G"
+      },
+      {
+        "long": "--globoff",
+        "requires_value": false,
+        "short": "-g"
+      },
+      {
+        "long": "--happy-eyeballs-timeout-ms",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--haproxy-clientip",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--haproxy-protocol",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--head",
+        "requires_value": false,
+        "short": "-I"
+      },
+      {
+        "long": "--header",
+        "requires_value": true,
+        "short": "-H"
+      },
+      {
+        "long": "--help",
+        "requires_value": false,
+        "short": "-h"
+      },
+      {
+        "long": "--hostpubmd5",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--hostpubsha256",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--hsts",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--http0.9",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--http1.0",
+        "requires_value": false,
+        "short": "-0"
+      },
+      {
+        "long": "--http1.1",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--http2",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--http2-prior-knowledge",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--http3",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--http3-only",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ignore-content-length",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--insecure",
+        "requires_value": false,
+        "short": "-k"
+      },
+      {
+        "long": "--interface",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ip-tos",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ipfs-gateway",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ipv4",
+        "requires_value": false,
+        "short": "-4"
+      },
+      {
+        "long": "--ipv6",
+        "requires_value": false,
+        "short": "-6"
+      },
+      {
+        "long": "--json",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--junk-session-cookies",
+        "requires_value": false,
+        "short": "-j"
+      },
+      {
+        "long": "--keepalive-cnt",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--keepalive-time",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--key",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--key-type",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--knownhosts",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--krb",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--libcurl",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--limit-rate",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--list-only",
+        "requires_value": false,
+        "short": "-l"
+      },
+      {
+        "long": "--local-port",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--location",
+        "requires_value": false,
+        "short": "-L"
+      },
+      {
+        "long": "--location-trusted",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--login-options",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--mail-auth",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--mail-from",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--mail-rcpt",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--mail-rcpt-allowfails",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--manual",
+        "requires_value": false,
+        "short": "-M"
+      },
+      {
+        "long": "--max-filesize",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--max-redirs",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--max-time",
+        "requires_value": true,
+        "short": "-m"
+      },
+      {
+        "long": "--metalink",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--mptcp",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--negotiate",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--netrc",
+        "requires_value": false,
+        "short": "-n"
+      },
+      {
+        "long": "--netrc-file",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--netrc-optional",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--next",
+        "requires_value": false,
+        "short": "-:"
+      },
+      {
+        "long": "--no-alpn",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--no-buffer",
+        "requires_value": false,
+        "short": "-N"
+      },
+      {
+        "long": "--no-clobber",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--no-keepalive",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--no-npn",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--no-progress-meter",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--no-sessionid",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--noproxy",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--ntlm",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ntlm-wb",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--oauth2-bearer",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--out-null",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--output",
+        "requires_value": true,
+        "short": "-o"
+      },
+      {
+        "long": "--output-dir",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--parallel",
+        "requires_value": false,
+        "short": "-Z"
+      },
+      {
+        "long": "--parallel-immediate",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--parallel-max",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--parallel-max-host",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--pass",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--path-as-is",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--pinnedpubkey",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--post301",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--post302",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--post303",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--preproxy",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--progress-bar",
+        "requires_value": false,
+        "short": "-#"
+      },
+      {
+        "long": "--proto",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proto-default",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proto-redir",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy",
+        "requires_value": true,
+        "short": "-x"
+      },
+      {
+        "long": "--proxy-anyauth",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-basic",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-ca-native",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-cacert",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-capath",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-cert",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-cert-type",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-ciphers",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-crlfile",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-digest",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-header",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-http2",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-http3",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-insecure",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-key",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-key-type",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-negotiate",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-ntlm",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-pass",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-pinnedpubkey",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-service-name",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-ssl-allow-beast",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-ssl-auto-client-cert",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-tls13-ciphers",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-tlsauthtype",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-tlspassword",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-tlsuser",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxy-tlsv1",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--proxy-user",
+        "requires_value": true,
+        "short": "-U"
+      },
+      {
+        "long": "--proxy1.0",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--proxytunnel",
+        "requires_value": false,
+        "short": "-p"
+      },
+      {
+        "long": "--pubkey",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--quote",
+        "requires_value": true,
+        "short": "-Q"
+      },
+      {
+        "long": "--random-file",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--range",
+        "requires_value": true,
+        "short": "-r"
+      },
+      {
+        "long": "--rate",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--raw",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--referer",
+        "requires_value": true,
+        "short": "-e"
+      },
+      {
+        "long": "--remote-header-name",
+        "requires_value": false,
+        "short": "-J"
+      },
+      {
+        "long": "--remote-name",
+        "requires_value": false,
+        "short": "-O"
+      },
+      {
+        "long": "--remote-name-all",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--remote-time",
+        "requires_value": false,
+        "short": "-R"
+      },
+      {
+        "long": "--remove-on-error",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--request",
+        "requires_value": true,
+        "short": "-X"
+      },
+      {
+        "long": "--request-target",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--resolve",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--retry",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--retry-all-errors",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--retry-connrefused",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--retry-delay",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--retry-max-time",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--sasl-authzid",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--sasl-ir",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--service-name",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--show-error",
+        "requires_value": false,
+        "short": "-S"
+      },
+      {
+        "long": "--show-headers",
+        "requires_value": false,
+        "short": "-i"
+      },
+      {
+        "long": "--sigalgs",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--silent",
+        "requires_value": false,
+        "short": "-s"
+      },
+      {
+        "long": "--skip-existing",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--socks4",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--socks4a",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--socks5",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--socks5-basic",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--socks5-gssapi",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--socks5-gssapi-nec",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--socks5-gssapi-service",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--socks5-hostname",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--speed-limit",
+        "requires_value": true,
+        "short": "-Y"
+      },
+      {
+        "long": "--speed-time",
+        "requires_value": true,
+        "short": "-y"
+      },
+      {
+        "long": "--ssl",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-allow-beast",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-auto-client-cert",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-no-revoke",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-reqd",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-revoke-best-effort",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--ssl-sessions",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--sslv2",
+        "requires_value": false,
+        "short": "-2"
+      },
+      {
+        "long": "--sslv3",
+        "requires_value": false,
+        "short": "-3"
+      },
+      {
+        "long": "--stderr",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--styled-output",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--suppress-connect-headers",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tcp-fastopen",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tcp-nodelay",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--telnet-option",
+        "requires_value": true,
+        "short": "-t"
+      },
+      {
+        "long": "--tftp-blksize",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tftp-no-options",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--time-cond",
+        "requires_value": true,
+        "short": "-z"
+      },
+      {
+        "long": "--tls-earlydata",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tls-max",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tls13-ciphers",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tlsauthtype",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tlspassword",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tlsuser",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--tlsv1",
+        "requires_value": false,
+        "short": "-1"
+      },
+      {
+        "long": "--tlsv1.0",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tlsv1.1",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tlsv1.2",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tlsv1.3",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--tr-encoding",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--trace",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--trace-ascii",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--trace-config",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--trace-ids",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--trace-time",
+        "requires_value": false,
+        "short": null
+      },
+      {
+        "long": "--unix-socket",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--upload-file",
+        "requires_value": true,
+        "short": "-T"
+      },
+      {
+        "long": "--upload-flags",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--url",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--url-query",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--use-ascii",
+        "requires_value": false,
+        "short": "-B"
+      },
+      {
+        "long": "--user",
+        "requires_value": true,
+        "short": "-u"
+      },
+      {
+        "long": "--user-agent",
+        "requires_value": true,
+        "short": "-A"
+      },
+      {
+        "long": "--variable",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--verbose",
+        "requires_value": false,
+        "short": "-v"
+      },
+      {
+        "long": "--version",
+        "requires_value": false,
+        "short": "-V"
+      },
+      {
+        "long": "--vlan-priority",
+        "requires_value": true,
+        "short": null
+      },
+      {
+        "long": "--write-out",
+        "requires_value": true,
+        "short": "-w"
+      },
+      {
+        "long": "--xattr",
+        "requires_value": false,
+        "short": null
+      }
+    ],
+    "help_sha256": "51b7e83f738c7694086c0771937610ca6906964b43621ebaf8d5f67224fd7d7c",
+    "unknown_flag_exit": 2,
+    "valid_cluster_exit": 0,
+    "version": "curl 8.21.0 (Windows) libcurl/8.21.0 Schannel zlib/1.3.2 WinIDN WinLDAP"
+  },
+  "powershell_core": {
+    "binary_sha256": "d654a4b483453f5dde56c8529100387e3996023dce1c4b414156fdc0cc44b734",
+    "edition": "Core",
+    "module": "Microsoft.PowerShell.Management",
+    "module_version": "7.0.0.0",
+    "native_controls": {
+      "case_insensitive": {
+        "error": "",
+        "exit": 0
+      },
+      "literal_path": {
+        "error": "",
+        "exit": 0
+      },
+      "positional": {
+        "error": "",
+        "exit": 0
+      },
+      "unknown_parameter": {
+        "error": "NamedParameterNotFound,Microsoft.PowerShell.Commands.MoveItemCommand",
+        "exit": 7
+      }
+    },
+    "parameter_sets": [
+      {
+        "name": "LiteralPath",
+        "parameters": [
+          {
+            "mandatory": false,
+            "name": "Confirm",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Credential",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Debug",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Destination",
+            "position": 1
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Exclude",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Filter",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Force",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Include",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": true,
+            "name": "LiteralPath",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutBuffer",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PassThru",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PipelineVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ProgressAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Verbose",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WhatIf",
+            "position": -2147483648
+          }
+        ]
+      },
+      {
+        "name": "Path",
+        "parameters": [
+          {
+            "mandatory": false,
+            "name": "Confirm",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Credential",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Debug",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Destination",
+            "position": 1
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Exclude",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Filter",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Force",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Include",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutBuffer",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PassThru",
+            "position": -2147483648
+          },
+          {
+            "mandatory": true,
+            "name": "Path",
+            "position": 0
+          },
+          {
+            "mandatory": false,
+            "name": "PipelineVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ProgressAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Verbose",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WhatIf",
+            "position": -2147483648
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "aliases": [
+          "cf"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Confirm",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Credential",
+        "type": "System.Management.Automation.PSCredential"
+      },
+      {
+        "aliases": [
+          "db"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Debug",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Destination",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "ea"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "ErrorAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "ev"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "ErrorVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Exclude",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Filter",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Force",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Include",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "infa"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "InformationAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "iv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "InformationVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "LP",
+          "PSPath"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "LiteralPath",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "ob"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "OutBuffer",
+        "type": "System.Int32"
+      },
+      {
+        "aliases": [
+          "ov"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "OutVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "PassThru",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Path",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "pv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "PipelineVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "proga"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "ProgressAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "vb"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Verbose",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [
+          "wa"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "WarningAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "wv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "WarningVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "wi"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "WhatIf",
+        "type": "System.Management.Automation.SwitchParameter"
+      }
+    ],
+    "version": "7.6.11"
+  },
+  "schema": "docflags-windows-native-proof/v1",
+  "windows_powershell": {
+    "binary_sha256": "c604343dbc68f6c3816cb9595ef86cb39fdfbf5ee60342ca5349c9324767497e",
+    "edition": "Desktop",
+    "module": "Microsoft.PowerShell.Management",
+    "module_version": "7.0.0.0",
+    "native_controls": {
+      "case_insensitive": {
+        "error": "",
+        "exit": 0
+      },
+      "literal_path": {
+        "error": "",
+        "exit": 0
+      },
+      "positional": {
+        "error": "",
+        "exit": 0
+      },
+      "unknown_parameter": {
+        "error": "NamedParameterNotFound,Microsoft.PowerShell.Commands.MoveItemCommand",
+        "exit": 7
+      }
+    },
+    "parameter_sets": [
+      {
+        "name": "LiteralPath",
+        "parameters": [
+          {
+            "mandatory": false,
+            "name": "Confirm",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Credential",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Debug",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Destination",
+            "position": 1
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Exclude",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Filter",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Force",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Include",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": true,
+            "name": "LiteralPath",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutBuffer",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PassThru",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PipelineVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "UseTransaction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Verbose",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WhatIf",
+            "position": -2147483648
+          }
+        ]
+      },
+      {
+        "name": "Path",
+        "parameters": [
+          {
+            "mandatory": false,
+            "name": "Confirm",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Credential",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Debug",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Destination",
+            "position": 1
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "ErrorVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Exclude",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Filter",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Force",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Include",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "InformationVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutBuffer",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "OutVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "PassThru",
+            "position": -2147483648
+          },
+          {
+            "mandatory": true,
+            "name": "Path",
+            "position": 0
+          },
+          {
+            "mandatory": false,
+            "name": "PipelineVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "UseTransaction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "Verbose",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningAction",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WarningVariable",
+            "position": -2147483648
+          },
+          {
+            "mandatory": false,
+            "name": "WhatIf",
+            "position": -2147483648
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "aliases": [
+          "cf"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Confirm",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Credential",
+        "type": "System.Management.Automation.PSCredential"
+      },
+      {
+        "aliases": [
+          "db"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Debug",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Destination",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "ea"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "ErrorAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "ev"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "ErrorVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Exclude",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Filter",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Force",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Include",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "infa"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "InformationAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "iv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "InformationVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "PSPath"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "LiteralPath",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "ob"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "OutBuffer",
+        "type": "System.Int32"
+      },
+      {
+        "aliases": [
+          "ov"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "OutVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "PassThru",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "Path",
+        "type": "System.String[]"
+      },
+      {
+        "aliases": [
+          "pv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "PipelineVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "usetx"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "UseTransaction",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [
+          "vb"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "Verbose",
+        "type": "System.Management.Automation.SwitchParameter"
+      },
+      {
+        "aliases": [
+          "wa"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "WarningAction",
+        "type": "System.Management.Automation.ActionPreference"
+      },
+      {
+        "aliases": [
+          "wv"
+        ],
+        "dynamic": false,
+        "is_switch": false,
+        "name": "WarningVariable",
+        "type": "System.String"
+      },
+      {
+        "aliases": [
+          "wi"
+        ],
+        "dynamic": false,
+        "is_switch": true,
+        "name": "WhatIf",
+        "type": "System.Management.Automation.SwitchParameter"
+      }
+    ],
+    "version": "5.1.26100.34029"
+  }
+}

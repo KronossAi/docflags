@@ -541,6 +541,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             prefix, options = usage_words(line, record[2])
             key = tuple(prefix)
             if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
+            if plan.owners.get(key) in {'curl-windows-8.21.0','powershell-windows-7.6.11','choco-windows-2.8.0'}:key=None
             if key and plan.owners.get(key)=='azure-cli-2.94.1':
                 from docflags_presets import AZURE_GROUP_HELP
                 if ' '.join(key) in AZURE_GROUP_HELP:key=None
@@ -580,7 +581,13 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
                     segments = [['docker','buildx','build',*segments[0][len(prefix):]]]
         for index, tokens in enumerate(segments or [[]]):
             original=tokens
+            if (structured and record[-1] in POWERSHELL_LANGUAGES and tokens and str(tokens[0]).casefold()=='move-item'
+                    and plan.owners.get(('Move-Item',))=='powershell-windows-7.6.11'):
+                tokens=['Move-Item',*tokens[1:]]
             tokens,key=route_record(tokens,plan,structured=structured)
+            if plan.owners.get(key)=='powershell-windows-7.6.11' and (not structured or record[-1] not in POWERSHELL_LANGUAGES):key=None
+            if plan.owners.get(key)=='curl-windows-8.21.0' and (not structured or record[-1] not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'}):key=None
+            if plan.owners.get(key)=='choco-windows-2.8.0' and (not structured or record[-1] not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'} or len(tokens)!=3 or not (tokens[2]=='--help' or re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}',tokens[2]))):key=None
             if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
             if structured and record[-1] in SHELL and original and (not specs or
                     hasattr(specs.get((original[0],)),"argparse_contract") or hasattr(specs.get(key),"enum_contract")):
@@ -613,6 +620,22 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             if ' '.join(key) in AZURE_GROUP_HELP and (shell_mode=='usage' or list(tokens[len(key):]) not in [['-h'],['--help']]):
                 continue
         flags = specs[key]
+        if owners.get(key)=='choco-windows-2.8.0':
+            if len(tokens)!=3 or not (tokens[2]=='--help' or re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}',tokens[2])):continue
+            matched+=1
+            status='early-exit-option' if tokens[2]=='--help' else 'positional-payload-boundary'
+            if on_check_status is not None:on_check_status(lineno,status)
+            if on_check_record is not None:on_check_record(key,status,0)
+            continue
+        if owners.get(key)=='powershell-windows-7.6.11':
+            from docflags_powershell import filesystem_move_item
+            status,bad=filesystem_move_item(tokens,flags)
+            matched+=1
+            if bad is not None:
+                findings.append({'line':lineno,'command':'Move-Item','flag':str(bad),'suggestion':None,'kind':'unknown-option',**getattr(bad,'location',{})})
+            if on_check_status is not None:on_check_status(lineno,status)
+            if on_check_record is not None:on_check_record(key,status,int(bad is not None))
+            continue
         git_revision = owners.get(key) == "git-2.56.1" and key in {
             ("git","log"), ("git","show"), ("git","diff"), ("git","rev-list"),
             ("git","stash","list"), ("git","stash","show"), ("git","reflog"), ("git","reflog","show")}
@@ -639,7 +662,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         stash_show = git_revision and key == ("git","stash","show")
         optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else GIT_INVENTORY_OPTIONAL_SHORTS.get(" ".join(key), ()) if git_inventory else ()
         go_flags = owners.get(key, "").startswith("go-")
-        curl_flags = owners.get(key) == "curl-8.14.1"
+        curl_flags = owners.get(key) in {"curl-8.14.1", "curl-windows-8.21.0"}
         coreutils_flags = owners.get(key) == "coreutils-9.7"
         python_venv = owners.get(key) == "python-3.13.5"
         procps = owners.get(key) == "procps-4.0.4"
@@ -705,7 +728,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     status="invalid-option-syntax";break
                 if not sep and name in {"--help","--version"}:
                     status="early-exit-option";break
-            if curl_flags and shell_mode != "usage" and sep and name.startswith("--") and name in flags:
+            if owners.get(key)=="curl-8.14.1" and shell_mode != "usage" and sep and name.startswith("--") and name in flags:
                 strict_finding(name,"invalid-option-syntax",token,{"guidance":"curl long options take separate values, not an attached equals sign.","reference":"https://github.com/curl/curl/blob/fdb8a789d2b446b77bd7cdd2eff95f6cbc814cf4/src/tool_getparam.c"})
                 status="invalid-option-syntax";break
             if curl_flags and shell_mode != "usage" and name in {"--help","-h","--manual","-M","--version","-V"}:
