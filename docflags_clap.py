@@ -9,7 +9,7 @@ from docflags_source_catalog import read_local, valid_flag, MAX_MANIFEST_BYTES, 
 
 REPORT_SCHEMA = "docflags-rust-source-discovery/v1"
 CATALOG_SCHEMA = "docflags-rust-source-catalog/v1"
-DEFINITION = "Literal Clap derive registrations are positive source evidence. Only closed single-file parsers with verified dependency versions can reject undocumented option spellings. No Cargo build, Rust macro or repository code is executed."
+DEFINITION = "Literal Clap derive registrations are positive source evidence. Only closed single-file derive or builder parsers with verified dependency versions can reject undocumented option spellings. No Cargo build, Rust macro or repository code is executed."
 VERIFIED = {"4.6.7": "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"}
 SCALAR = {"String", "bool", "u8", "u16", "u32", "u64", "usize", "i8", "i16", "i32", "i64", "isize", "f32", "f64"}
 DERIVES = {"Parser", "Args", "Subcommand"}
@@ -420,11 +420,12 @@ def analyze(root):
     root=Path(root)
     if root.is_symlink():raise ValueError("symlink root")
     root=root.resolve(strict=True)
-    sources=[];rows=[];file_evidence=[];issues=set();catalog={};version=None;bins={};units={};total=0
+    sources=[];rows=[];file_evidence=[];issues=set();catalog={};version=None;bins={};units={};total=0;builder_units=[];derive_enabled=False;builder_count=0
     def read(path,limit):
         data,digest=read_local(root,path,limit)
         s={"file":path.relative_to(root).as_posix(),"sha256":digest,"bytes":len(data.encode())}
         return data,s
+    from docflags_clap_builder import evidence as builder_evidence, export as builder_export
     try:
         try:import tomllib
         except ModuleNotFoundError:raise ValueError("TOML reader unavailable")
@@ -432,8 +433,11 @@ def analyze(root):
         doc=tomllib.loads(raw);package=doc.get("package",{});deps=doc.get("dependencies",{})
         if not isinstance(package,dict) or not isinstance(deps,dict):raise ValueError("manifest")
         name=package.get("name");clap=deps.get("clap",{})
+        if isinstance(clap,str):clap={"version":clap}
         if not isinstance(clap,dict):clap={}
         declared=clap.get("version")
+        features=clap.get("features",[])
+        derive_enabled=isinstance(features,list) and "derive" in features
         if isinstance(declared,str) and declared.startswith("=") and declared[1:] in VERIFIED:version=declared[1:]
         if not isinstance(declared,str):issues.add("no-declared-clap")
         lock_path=root/"Cargo.lock"
@@ -445,6 +449,7 @@ def analyze(root):
                 pinned={}
                 for n in ("clap","clap_builder","clap_derive"):
                     selected=[p for p in entries if p.get("name")==n]
+                    if not selected and n=="clap_derive" and not derive_enabled:continue
                     if len(selected)!=1:raise ValueError("ambiguous dependency")
                     pinned[n]=selected[0]
                 exact=pinned["clap"]["version"]
@@ -457,7 +462,7 @@ def analyze(root):
             except (OSError,ValueError,TypeError,KeyError,AttributeError,RecursionError):issues.add("unverified-cargo-lock")
         # Closed manifest: no feature-selected source, build scripts, alternate
         # registry, other dependencies, workspaces or source overrides.
-        if set(doc)&{"workspace","target","patch","replace","build-dependencies","dev-dependencies","features","lib"} or set(deps)!={"clap"} or set(clap)-{"version","features"} or clap.get("features")!=["derive"] or any(k in package for k in ("build","autolib")):
+        if set(doc)&{"workspace","target","patch","replace","build-dependencies","dev-dependencies","features","lib"} or set(deps)!={"clap"} or set(clap)-{"version","features"} or features not in ([],["derive"]) or any(k in package for k in ("build","autolib")):
             issues.add("nonclosed-cargo-metadata")
         forbidden=("build.rs","src/lib.rs",".cargo/config",".cargo/config.toml","rust-toolchain","rust-toolchain.toml")
         if any((root/p).exists() or (root/p).is_symlink() for p in forbidden):issues.add("build-or-toolchain-overrides")
@@ -497,9 +502,15 @@ def analyze(root):
             if total>MAX_TOTAL_SOURCE_BYTES:raise ValueError("source limit")
             if "clap" not in raw:continue
             found,main,reasons=scan(raw,src["file"])
+            built=builder_evidence(raw,src["file"])
+            if built["commands"] or built["arguments"]:
+                builder_count+=sum(len(a["options"]) for a in built["arguments"])
+                if builder_count>MAX_TOTAL_OPTIONS or sum(len(b["commands"])+len(b["arguments"]) for b in builder_units)+len(built["commands"])+len(built["arguments"])>MAX_TOTAL_OPTIONS:
+                    issues.add("builder-evidence-limit")
+                else:builder_units.append(built)
             sources.append(src)
             if sum(len(r["fields"])+sum(len(v["fields"]) for v in r["variants"]) for r in found)>MAX_TOTAL_OPTIONS or len(rows)+len(found)>MAX_TOTAL_SCOPES:raise ValueError("registration limit")
-            rows.extend(found);units[p]=(found,main,reasons,src)
+            rows.extend(found);units[p]=(found,main,reasons,src,raw)
             file_evidence.append({"file":src["file"],"issues":sorted(reasons),"closed_main_candidate":not reasons,"declarations":len(found)})
         except (OSError,ValueError,RuntimeError,RecursionError):issues.add("unreadable-or-excess-rust-source")
     if version not in VERIFIED:issues.add("unverified-clap-version")
@@ -507,19 +518,21 @@ def analyze(root):
         for name,path in sorted(bins.items()):
             unit=units.get(root/path)
             if unit is None:continue
-            found,main,reasons,src=unit
-            if reasons:continue
+            found,main,reasons,src,raw=unit
             try:
-                candidate=build_catalog(found,main,name,src)
-                if set(candidate)&set(catalog):raise ValueError("duplicate prefix")
-                catalog.update(candidate)
-            except ValueError:issues.add("unsupported-or-ambiguous-derive-graph")
+                candidate=build_catalog(found,main,name,src) if not reasons and derive_enabled and found else {}
+                built=builder_export(raw,name,src)
+                if candidate and built:raise ValueError("ambiguous framework")
+                entry=candidate or built
+                if set(entry)&set(catalog):raise ValueError("duplicate prefix")
+                catalog.update(entry)
+            except ValueError:issues.add("unsupported-or-ambiguous-rust-graph")
     if len(catalog)>MAX_TOTAL_SCOPES or sum(len(c["options"]) for c in catalog.values())>MAX_TOTAL_OPTIONS:issues.add("catalog-limit")
     count=sum(sum(len(f["options"]) for f in r["fields"])+sum(sum(len(f["options"]) for f in v["fields"]) for v in r["variants"]) for r in rows)
     if count>MAX_TOTAL_OPTIONS:issues.add("evidence-limit");rows=[];count=0
     if issues:catalog={}
     report={"schema":REPORT_SCHEMA,"definition":DEFINITION,"clap_version":version,"issues":sorted(issues),"sources":sources,"file_evidence":file_evidence,
-            "binaries":sorted(bins),"declarations":[display(r) for r in rows],"exportable_prefixes":sorted(catalog),
+            "binaries":sorted(bins),"declarations":[display(r) for r in rows],"builder_discovery":{"files":builder_units,"summary":{"command_constructors":sum(len(b["commands"]) for b in builder_units),"argument_constructors":sum(len(b["arguments"]) for b in builder_units),"option_spellings":sum(len(a["options"]) for b in builder_units for a in b["arguments"]) }},"exportable_prefixes":sorted(catalog),
             "summary":{"files":len(units),"declarations":len(rows),"option_spellings":count,"exportable_prefixes":len(catalog)}}
     return report,{"schema":CATALOG_SCHEMA,"clap_version":version,"sources":sources,"commands":catalog}
 

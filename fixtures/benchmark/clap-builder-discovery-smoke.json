@@ -1,0 +1,1375 @@
+{
+  "builder_discovery": {
+    "files": [
+      {
+        "arguments": [
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "FILE",
+            "issues": [
+              "dynamic-arg-metadata",
+              "optional-or-variadic-arity",
+              "uncertain-option-arity",
+              "unsupported-arg-method"
+            ],
+            "line": 41,
+            "options": []
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "show-all",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 51,
+            "options": [
+              {
+                "canonical": "--show-all",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--show-all",
+                "global": false,
+                "line": 51,
+                "takes_value": false
+              },
+              {
+                "canonical": "--show-all",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--show-nonprintable",
+                "global": false,
+                "line": 51,
+                "takes_value": false
+              },
+              {
+                "canonical": "--show-all",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-A",
+                "global": false,
+                "line": 51,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "nonprintable-notation",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 66,
+            "options": [
+              {
+                "canonical": "--nonprintable-notation",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--nonprintable-notation",
+                "global": false,
+                "line": 66,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "binary",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 83,
+            "options": [
+              {
+                "canonical": "--binary",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--binary",
+                "global": false,
+                "line": 83,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "plain",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 100,
+            "options": [
+              {
+                "canonical": "--plain",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--plain",
+                "global": false,
+                "line": 100,
+                "takes_value": false
+              },
+              {
+                "canonical": "--plain",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-p",
+                "global": false,
+                "line": 100,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "language",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 115,
+            "options": [
+              {
+                "canonical": "--language",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--language",
+                "global": false,
+                "line": 115,
+                "takes_value": true
+              },
+              {
+                "canonical": "--language",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-l",
+                "global": false,
+                "line": 115,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "fallback-syntax",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 128,
+            "options": [
+              {
+                "canonical": "--fallback-syntax",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--fallback-language",
+                "global": false,
+                "line": 128,
+                "takes_value": true
+              },
+              {
+                "canonical": "--fallback-syntax",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--fallback-syntax",
+                "global": false,
+                "line": 128,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "highlight-line",
+            "issues": [
+              "dynamic-arg-metadata"
+            ],
+            "line": 140,
+            "options": [
+              {
+                "canonical": "--highlight-line",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--highlight-line",
+                "global": false,
+                "line": 140,
+                "takes_value": true
+              },
+              {
+                "canonical": "--highlight-line",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-H",
+                "global": false,
+                "line": 140,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "file-name",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 157,
+            "options": [
+              {
+                "canonical": "--file-name",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--file-name",
+                "global": false,
+                "line": 157,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "diff",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 175,
+            "options": [
+              {
+                "canonical": "--diff",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--diff",
+                "global": false,
+                "line": 175,
+                "takes_value": false
+              },
+              {
+                "canonical": "--diff",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-d",
+                "global": false,
+                "line": 175,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "diff-context",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 188,
+            "options": [
+              {
+                "canonical": "--diff-context",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--diff-context",
+                "global": false,
+                "line": 188,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "tabs",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 208,
+            "options": [
+              {
+                "canonical": "--tabs",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--tabs",
+                "global": false,
+                "line": 208,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "wrap",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 227,
+            "options": [
+              {
+                "canonical": "--wrap",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--wrap",
+                "global": false,
+                "line": 227,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "chop-long-lines",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 240,
+            "options": [
+              {
+                "canonical": "--chop-long-lines",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--chop-long-lines",
+                "global": false,
+                "line": 240,
+                "takes_value": false
+              },
+              {
+                "canonical": "--chop-long-lines",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-S",
+                "global": false,
+                "line": 240,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "terminal-width",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 248,
+            "options": [
+              {
+                "canonical": "--terminal-width",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--terminal-width",
+                "global": false,
+                "line": 248,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "number",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 276,
+            "options": [
+              {
+                "canonical": "--number",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--number",
+                "global": false,
+                "line": 276,
+                "takes_value": false
+              },
+              {
+                "canonical": "--number",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-n",
+                "global": false,
+                "line": 276,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "number-nonblank",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 288,
+            "options": [
+              {
+                "canonical": "--number-nonblank",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--number-nonblank",
+                "global": false,
+                "line": 288,
+                "takes_value": false
+              },
+              {
+                "canonical": "--number-nonblank",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-b",
+                "global": false,
+                "line": 288,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "color",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 305,
+            "options": [
+              {
+                "canonical": "--color",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--color",
+                "global": false,
+                "line": 305,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "italic-text",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 321,
+            "options": [
+              {
+                "canonical": "--italic-text",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--italic-text",
+                "global": false,
+                "line": 321,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "decorations",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 332,
+            "options": [
+              {
+                "canonical": "--decorations",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--decorations",
+                "global": false,
+                "line": 332,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "force-colorization",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 348,
+            "options": [
+              {
+                "canonical": "--force-colorization",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--force-colorization",
+                "global": false,
+                "line": 348,
+                "takes_value": false
+              },
+              {
+                "canonical": "--force-colorization",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-f",
+                "global": false,
+                "line": 348,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "paging",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 361,
+            "options": [
+              {
+                "canonical": "--paging",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--paging",
+                "global": false,
+                "line": 361,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "no-paging",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 378,
+            "options": [
+              {
+                "canonical": "--no-paging",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--no-pager",
+                "global": false,
+                "line": 378,
+                "takes_value": false
+              },
+              {
+                "canonical": "--no-paging",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--no-paging",
+                "global": false,
+                "line": 378,
+                "takes_value": false
+              },
+              {
+                "canonical": "--no-paging",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-P",
+                "global": false,
+                "line": 378,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "pager",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 389,
+            "options": [
+              {
+                "canonical": "--pager",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--pager",
+                "global": false,
+                "line": 389,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "map-syntax",
+            "issues": [
+              "dynamic-arg-metadata"
+            ],
+            "line": 404,
+            "options": [
+              {
+                "canonical": "--map-syntax",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--map-syntax",
+                "global": false,
+                "line": 404,
+                "takes_value": true
+              },
+              {
+                "canonical": "--map-syntax",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-m",
+                "global": false,
+                "line": 404,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "ignored-suffix",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 419,
+            "options": [
+              {
+                "canonical": "--ignored-suffix",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--ignored-suffix",
+                "global": false,
+                "line": 419,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "theme",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 429,
+            "options": [
+              {
+                "canonical": "--theme",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--theme",
+                "global": false,
+                "line": 429,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "theme-light",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 449,
+            "options": [
+              {
+                "canonical": "--theme-light",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--theme-light",
+                "global": false,
+                "line": 449,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "theme-dark",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 461,
+            "options": [
+              {
+                "canonical": "--theme-dark",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--theme-dark",
+                "global": false,
+                "line": 461,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "list-themes",
+            "issues": [],
+            "line": 473,
+            "options": [
+              {
+                "canonical": "--list-themes",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--list-themes",
+                "global": false,
+                "line": 473,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "squeeze-blank",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 480,
+            "options": [
+              {
+                "canonical": "--squeeze-blank",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--squeeze-blank",
+                "global": false,
+                "line": 480,
+                "takes_value": false
+              },
+              {
+                "canonical": "--squeeze-blank",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-s",
+                "global": false,
+                "line": 480,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "squeeze-limit",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 489,
+            "options": [
+              {
+                "canonical": "--squeeze-limit",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--squeeze-limit",
+                "global": false,
+                "line": 489,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "strip-ansi",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 497,
+            "options": [
+              {
+                "canonical": "--strip-ansi",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--strip-ansi",
+                "global": false,
+                "line": 497,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "sanitize",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 512,
+            "options": [
+              {
+                "canonical": "--sanitize",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--sanitize",
+                "global": false,
+                "line": 512,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "style",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 533,
+            "options": [
+              {
+                "canonical": "--style",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--style",
+                "global": false,
+                "line": 533,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "line-range",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 581,
+            "options": [
+              {
+                "canonical": "--line-range",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--line-range",
+                "global": false,
+                "line": 581,
+                "takes_value": true
+              },
+              {
+                "canonical": "--line-range",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-r",
+                "global": false,
+                "line": 581,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "list-languages",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 602,
+            "options": [
+              {
+                "canonical": "--list-languages",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--list-languages",
+                "global": false,
+                "line": 602,
+                "takes_value": false
+              },
+              {
+                "canonical": "--list-languages",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-L",
+                "global": false,
+                "line": 602,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "unbuffered",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 611,
+            "options": [
+              {
+                "canonical": "--unbuffered",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--unbuffered",
+                "global": false,
+                "line": 611,
+                "takes_value": false
+              },
+              {
+                "canonical": "--unbuffered",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-u",
+                "global": false,
+                "line": 611,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "no-config",
+            "issues": [],
+            "line": 627,
+            "options": [
+              {
+                "canonical": "--no-config",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--no-config",
+                "global": false,
+                "line": 627,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "no-custom-assets",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 634,
+            "options": [
+              {
+                "canonical": "--no-custom-assets",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--no-custom-assets",
+                "global": false,
+                "line": 634,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "completion",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 645,
+            "options": [
+              {
+                "canonical": "--completion",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--completion",
+                "global": false,
+                "line": 645,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "lessopen",
+            "issues": [],
+            "line": 657,
+            "options": [
+              {
+                "canonical": "--lessopen",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--lessopen",
+                "global": false,
+                "line": 657,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "no-lessopen",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 663,
+            "options": [
+              {
+                "canonical": "--no-lessopen",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--no-lessopen",
+                "global": false,
+                "line": 663,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "config-file",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 674,
+            "options": [
+              {
+                "canonical": "--config-file",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--config-file",
+                "global": false,
+                "line": 674,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "generate-config-file",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 683,
+            "options": [
+              {
+                "canonical": "--generate-config-file",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--generate-config-file",
+                "global": false,
+                "line": 683,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "config-dir",
+            "issues": [],
+            "line": 692,
+            "options": [
+              {
+                "canonical": "--config-dir",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--config-dir",
+                "global": false,
+                "line": 692,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "cache-dir",
+            "issues": [],
+            "line": 699,
+            "options": [
+              {
+                "canonical": "--cache-dir",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--cache-dir",
+                "global": false,
+                "line": 699,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "diagnostic",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 706,
+            "options": [
+              {
+                "canonical": "--diagnostic",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--diagnostic",
+                "global": false,
+                "line": 706,
+                "takes_value": false
+              },
+              {
+                "canonical": "--diagnostic",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--diagnostics",
+                "global": false,
+                "line": 706,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "quiet-empty",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 714,
+            "options": [
+              {
+                "canonical": "--quiet-empty",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--quiet-empty",
+                "global": false,
+                "line": 714,
+                "takes_value": false
+              },
+              {
+                "canonical": "--quiet-empty",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-E",
+                "global": false,
+                "line": 714,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "acknowledgements",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 727,
+            "options": [
+              {
+                "canonical": "--acknowledgements",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--acknowledgements",
+                "global": false,
+                "line": 727,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "set-terminal-title",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 734,
+            "options": [
+              {
+                "canonical": "--set-terminal-title",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--set-terminal-title",
+                "global": false,
+                "line": 734,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "help",
+            "issues": [],
+            "line": 742,
+            "options": [
+              {
+                "canonical": "--help",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--help",
+                "global": false,
+                "line": 742,
+                "takes_value": false
+              },
+              {
+                "canonical": "--help",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-h",
+                "global": false,
+                "line": 742,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "version",
+            "issues": [
+              "uncertain-option-arity",
+              "unsupported-action"
+            ],
+            "line": 750,
+            "options": [
+              {
+                "canonical": "--version",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--version",
+                "global": false,
+                "line": 750,
+                "takes_value": null
+              },
+              {
+                "canonical": "--version",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-V",
+                "global": false,
+                "line": 750,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "help",
+            "issues": [
+              "uncertain-option-arity",
+              "unsupported-action"
+            ],
+            "line": 768,
+            "options": [
+              {
+                "canonical": "--help",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--help",
+                "global": false,
+                "line": 768,
+                "takes_value": null
+              },
+              {
+                "canonical": "--help",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-h",
+                "global": false,
+                "line": 768,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "build",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 775,
+            "options": [
+              {
+                "canonical": "--build",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--build",
+                "global": false,
+                "line": 775,
+                "takes_value": false
+              },
+              {
+                "canonical": "--build",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-b",
+                "global": false,
+                "line": 775,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "clear",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 787,
+            "options": [
+              {
+                "canonical": "--clear",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--clear",
+                "global": false,
+                "line": 787,
+                "takes_value": false
+              },
+              {
+                "canonical": "--clear",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "-c",
+                "global": false,
+                "line": 787,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "source",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 795,
+            "options": [
+              {
+                "canonical": "--source",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--source",
+                "global": false,
+                "line": 795,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "target",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 802,
+            "options": [
+              {
+                "canonical": "--target",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--target",
+                "global": false,
+                "line": 802,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "blank",
+            "issues": [
+              "dynamic-arg-metadata",
+              "unsupported-arg-method"
+            ],
+            "line": 811,
+            "options": [
+              {
+                "canonical": "--blank",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--blank",
+                "global": false,
+                "line": 811,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/bin/bat/clap_app.rs",
+            "id": "acknowledgements",
+            "issues": [
+              "unsupported-arg-method"
+            ],
+            "line": 821,
+            "options": [
+              {
+                "canonical": "--acknowledgements",
+                "file": "src/bin/bat/clap_app.rs",
+                "flag": "--acknowledgements",
+                "global": false,
+                "line": 821,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "aliases": [],
+            "file": "src/bin/bat/clap_app.rs",
+            "issues": [
+              "dynamic-command-metadata",
+              "dynamic-command-name",
+              "unsupported-command-method"
+            ],
+            "line": 28,
+            "name": null
+          },
+          {
+            "aliases": [],
+            "file": "src/bin/bat/clap_app.rs",
+            "issues": [
+              "unsupported-command-method"
+            ],
+            "line": 763,
+            "name": "cache"
+          }
+        ],
+        "file": "src/bin/bat/clap_app.rs",
+        "issues": []
+      }
+    ],
+    "summary": {
+      "argument_constructors": 60,
+      "command_constructors": 2,
+      "option_spellings": 84
+    }
+  },
+  "clap_version": null,
+  "commit": "fe0ba833ee0f7fe3935b24546e6a95a7ac0edae6",
+  "issues": [
+    "build-or-toolchain-overrides",
+    "implicit-additional-bins",
+    "no-known-binary",
+    "nonclosed-cargo-metadata",
+    "unverified-cargo-lock",
+    "unverified-clap-version"
+  ],
+  "repository": "https://github.com/sharkdp/bat",
+  "sources": [
+    {
+      "bytes": 3791,
+      "file": "Cargo.toml",
+      "sha256": "62554574736946cc87b162d5b56ffb57a8522ce68e6a6cbffb3d1e4eae2deca5"
+    },
+    {
+      "bytes": 74490,
+      "file": "Cargo.lock",
+      "sha256": "b9129c49a693fb18ca4a902f169501098caeab278d2a80a25e008785c178e353"
+    },
+    {
+      "bytes": 29269,
+      "file": "src/bin/bat/app.rs",
+      "sha256": "4f5f508a704788dd6a1ab8e36d0396955a38a57c0c620e599509210cc5a74b68"
+    },
+    {
+      "bytes": 3689,
+      "file": "src/bin/bat/assets.rs",
+      "sha256": "307a4b83594d9010a6a4eae78fb15de8f15c2f69f824a1a1d52ed9cb952f44b2"
+    },
+    {
+      "bytes": 37936,
+      "file": "src/bin/bat/clap_app.rs",
+      "sha256": "7c160ab57f662b43cc9903632ddd3e1fcbeec85a74609c09ef8c01850a0bf56f"
+    },
+    {
+      "bytes": 18205,
+      "file": "src/bin/bat/main.rs",
+      "sha256": "8ed8c3addbb989ce85a1e0d9a8cd3aa0b644e6de10eacc98ac6e487a29e3e465"
+    }
+  ],
+  "summary": {
+    "declarations": 0,
+    "exportable_prefixes": 0,
+    "files": 4,
+    "option_spellings": 0
+  }
+}

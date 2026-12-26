@@ -393,6 +393,9 @@ def main(argv):
         if "rust_source_discovery" in report:
             ss=report["rust_source_discovery"]["summary"]
             print(f"Static Rust source: {ss['declarations']} declarations, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
+            builder=report["rust_source_discovery"].get("builder_discovery",{}).get("summary")
+            if builder:
+                print(f"Clap Builder evidence: {builder['command_constructors']} command constructors, {builder['argument_constructors']} argument constructors, {builder['option_spellings']} literal spellings.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0
