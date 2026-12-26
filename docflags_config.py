@@ -58,6 +58,11 @@ def validate_catalog_references(root,catalog,allow_internal_parent=False):
     doc=read_json(catalog,MAX_CATALOG_BYTES)
     if not isinstance(doc,dict) or not doc:
         raise ValueError('catalog must be a nonempty object')
+    if doc.get('schema')=='docflags-java-source-catalog/v1':
+        workspace_path(root,catalog,file=True)
+        from docflags_picocli import load_verified
+        load_verified(catalog,doc)
+        return
     if doc.get('schema')=='docflags-rust-source-catalog/v1':
         workspace_path(root,catalog,file=True)
         from docflags_clap import load_verified

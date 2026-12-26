@@ -350,6 +350,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
         if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
             from docflags_clap import analyze as analyze_rust
             report["rust_source_discovery"] = analyze_rust(root)[0]
+        if any((root/f).exists() or (root/f).is_symlink() for f in ("pom.xml","build.gradle","build.gradle.kts")) or (root/"src/main/java").is_dir():
+            from docflags_picocli import analyze as analyze_java
+            report["java_source_discovery"] = analyze_java(root)[0]
     return report
 
 
@@ -358,7 +361,7 @@ def main(argv):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
-    parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript and Rust CLI declarations")
+    parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript, Rust and Java CLI declarations")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
@@ -396,6 +399,9 @@ def main(argv):
             builder=report["rust_source_discovery"].get("builder_discovery",{}).get("summary")
             if builder:
                 print(f"Clap Builder evidence: {builder['command_constructors']} command constructors, {builder['argument_constructors']} argument constructors, {builder['option_spellings']} literal spellings.")
+        if "java_source_discovery" in report:
+            ss=report["java_source_discovery"]["summary"]
+            print(f"Static Java source: {ss['declarations']} declarations, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

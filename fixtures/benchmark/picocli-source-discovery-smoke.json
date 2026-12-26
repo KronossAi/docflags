@@ -1,0 +1,3972 @@
+{
+  "commit": "8ca848b80870d2c91c42e258714516fba8d57a80",
+  "module": "plugins/jreleaser",
+  "report": {
+    "declarations": [
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/AbstractCommand.java",
+        "issues": [
+          "dynamic-command-name",
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 38,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractCommand"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+        "issues": [
+          "dynamic-command-name",
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractDistributionModelCommand"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+        "issues": [],
+        "line": 52,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 53,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 53,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+                "flag": "-d",
+                "global": false,
+                "line": 53,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractDistributionModelCommand.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+        "issues": [],
+        "line": 58,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 59,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 59,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractDistributionModelCommand.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 44,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [],
+            "line": 47,
+            "options": [
+              {
+                "canonical": "--debug",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--debug",
+                "global": false,
+                "line": 47,
+                "takes_value": false
+              },
+              {
+                "canonical": "--debug",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "-g",
+                "global": false,
+                "line": 47,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [],
+            "line": 50,
+            "options": [
+              {
+                "canonical": "--info",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--info",
+                "global": false,
+                "line": 50,
+                "takes_value": false
+              },
+              {
+                "canonical": "--info",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "-i",
+                "global": false,
+                "line": 50,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [],
+            "line": 53,
+            "options": [
+              {
+                "canonical": "--warn",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--warn",
+                "global": false,
+                "line": 53,
+                "takes_value": false
+              },
+              {
+                "canonical": "--warn",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "-w",
+                "global": false,
+                "line": 53,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [],
+            "line": 56,
+            "options": [
+              {
+                "canonical": "--quiet",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--quiet",
+                "global": false,
+                "line": 56,
+                "takes_value": false
+              },
+              {
+                "canonical": "--quiet",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "-q",
+                "global": false,
+                "line": 56,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 59,
+            "options": [
+              {
+                "canonical": "--basedir",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--basedir",
+                "global": false,
+                "line": 59,
+                "takes_value": null
+              },
+              {
+                "canonical": "--basedir",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "-b",
+                "global": false,
+                "line": 59,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 62,
+            "options": [
+              {
+                "canonical": "--output-directory",
+                "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+                "flag": "--output-directory",
+                "global": false,
+                "line": 62,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractLoggingCommand"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 54,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 55,
+            "options": [
+              {
+                "canonical": "--config-file",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--config-file",
+                "global": false,
+                "line": 55,
+                "takes_value": null
+              },
+              {
+                "canonical": "--config-file",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "-c",
+                "global": false,
+                "line": 55,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 58,
+            "options": [
+              {
+                "canonical": "--settings-file",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--settings-file",
+                "global": false,
+                "line": 58,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names"
+            ],
+            "line": 61,
+            "options": [
+              {
+                "canonical": "--git-root-search",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--git-root-search",
+                "global": false,
+                "line": 61,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [],
+            "line": 64,
+            "options": [
+              {
+                "canonical": "--yolo",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--yolo",
+                "global": false,
+                "line": 64,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [],
+            "line": 67,
+            "options": [
+              {
+                "canonical": "--strict",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--strict",
+                "global": false,
+                "line": 67,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [],
+            "line": 70,
+            "options": [
+              {
+                "canonical": "--reproducible",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--reproducible",
+                "global": false,
+                "line": 70,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 73,
+            "options": [
+              {
+                "canonical": "--set-property",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "--set-property",
+                "global": false,
+                "line": 73,
+                "takes_value": null
+              },
+              {
+                "canonical": "--set-property",
+                "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+                "flag": "-P",
+                "global": false,
+                "line": 73,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractModelCommand"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+        "issues": [
+          "dynamic-command-name",
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractPackagerModelCommand"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+        "issues": [],
+        "line": 60,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 61,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 61,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "-d",
+                "global": false,
+                "line": 61,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 65,
+            "options": [
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "--packager",
+                "global": false,
+                "line": 65,
+                "takes_value": null
+              },
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "-p",
+                "global": false,
+                "line": 65,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractPackagerModelCommand.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+        "issues": [],
+        "line": 70,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 71,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 71,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 75,
+            "options": [
+              {
+                "canonical": "--exclude-packager",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+                "flag": "--exclude-packager",
+                "global": false,
+                "line": 75,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractPackagerModelCommand.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+        "issues": [
+          "dynamic-command-name",
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names"
+            ],
+            "line": 34,
+            "options": [
+              {
+                "canonical": "--select-current-platform",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+                "flag": "--select-current-platform",
+                "global": false,
+                "line": 34,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 37,
+            "options": [
+              {
+                "canonical": "--select-platform",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+                "flag": "--select-platform",
+                "global": false,
+                "line": 37,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 41,
+            "options": [
+              {
+                "canonical": "--reject-platform",
+                "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+                "flag": "--reject-platform",
+                "global": false,
+                "line": 41,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "AbstractPlatformAwareModelCommand"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Announce.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": "announce",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Announce.java",
+            "issues": [],
+            "line": 34,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Announce.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 34,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Announce"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Announce.java",
+        "issues": [],
+        "line": 58,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Announce.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 59,
+            "options": [
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/Announce.java",
+                "flag": "--announcer",
+                "global": false,
+                "line": 59,
+                "takes_value": null
+              },
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/Announce.java",
+                "flag": "-a",
+                "global": false,
+                "line": 59,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Announce.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Announce.java",
+        "issues": [],
+        "line": 64,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Announce.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 65,
+            "options": [
+              {
+                "canonical": "--exclude-announcer",
+                "file": "src/main/java/org/jreleaser/cli/Announce.java",
+                "flag": "--exclude-announcer",
+                "global": false,
+                "line": 65,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Announce.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": "assemble",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Assemble"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+        "issues": [],
+        "line": 63,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 64,
+            "options": [
+              {
+                "canonical": "--assembler",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "--assembler",
+                "global": false,
+                "line": 64,
+                "takes_value": null
+              },
+              {
+                "canonical": "--assembler",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "-s",
+                "global": false,
+                "line": 64,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 68,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 68,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "-d",
+                "global": false,
+                "line": 68,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Assemble.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+        "issues": [],
+        "line": 73,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 74,
+            "options": [
+              {
+                "canonical": "--exclude-assembler",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "--exclude-assembler",
+                "global": false,
+                "line": 74,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 78,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 78,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Assemble.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/BaseCommand.java",
+        "issues": [
+          "dynamic-command-name",
+          "unsupported-class-shape",
+          "unsupported-command-settings",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/BaseCommand.java",
+            "issues": [
+              "nonclosed-field",
+              "unsupported-option-settings",
+              "unverified-option-arity"
+            ],
+            "line": 45,
+            "options": [
+              {
+                "canonical": "-D",
+                "file": "src/main/java/org/jreleaser/cli/BaseCommand.java",
+                "flag": "-D",
+                "global": false,
+                "line": 45,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": true,
+        "subcommands": [],
+        "type": "BaseCommand"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 32,
+        "main": false,
+        "mixins": [],
+        "name": "catalog",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Catalog"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+        "issues": [],
+        "line": 78,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 79,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 79,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 83,
+            "options": [
+              {
+                "canonical": "--cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--cataloger",
+                "global": false,
+                "line": 83,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 87,
+            "options": [
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--deployer",
+                "global": false,
+                "line": 87,
+                "takes_value": null
+              },
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "-y",
+                "global": false,
+                "line": 87,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 91,
+            "options": [
+              {
+                "canonical": "--deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--deployer-name",
+                "global": false,
+                "line": 91,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Catalog.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+        "issues": [],
+        "line": 96,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 97,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 97,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 101,
+            "options": [
+              {
+                "canonical": "--exclude-cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--exclude-cataloger",
+                "global": false,
+                "line": 101,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 105,
+            "options": [
+              {
+                "canonical": "--exclude-deployer",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--exclude-deployer",
+                "global": false,
+                "line": 105,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 109,
+            "options": [
+              {
+                "canonical": "--exclude-deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+                "flag": "--exclude-deployer-name",
+                "global": false,
+                "line": 109,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Catalog.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Changelog.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 31,
+        "main": false,
+        "mixins": [],
+        "name": "changelog",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Changelog.java",
+            "issues": [],
+            "line": 32,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Changelog.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 32,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Changelog"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Checksum.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "checksum",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Checksum"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Config.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 34,
+        "main": false,
+        "mixins": [],
+        "name": "config",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 35,
+            "options": [
+              {
+                "canonical": "--full",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--full",
+                "global": false,
+                "line": 35,
+                "takes_value": false
+              },
+              {
+                "canonical": "--full",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "-f",
+                "global": false,
+                "line": 35,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Config"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Config.java",
+        "issues": [],
+        "line": 41,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 42,
+            "options": [
+              {
+                "canonical": "--announce",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--announce",
+                "global": false,
+                "line": 42,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 45,
+            "options": [
+              {
+                "canonical": "--assembly",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--assembly",
+                "global": false,
+                "line": 45,
+                "takes_value": false
+              },
+              {
+                "canonical": "--assembly",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "-a",
+                "global": false,
+                "line": 45,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 48,
+            "options": [
+              {
+                "canonical": "--changelog",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--changelog",
+                "global": false,
+                "line": 48,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 51,
+            "options": [
+              {
+                "canonical": "--download",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--download",
+                "global": false,
+                "line": 51,
+                "takes_value": false
+              },
+              {
+                "canonical": "--download",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "-d",
+                "global": false,
+                "line": 51,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Config.java",
+            "issues": [],
+            "line": 54,
+            "options": [
+              {
+                "canonical": "--deploy",
+                "file": "src/main/java/org/jreleaser/cli/Config.java",
+                "flag": "--deploy",
+                "global": false,
+                "line": 54,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Config.Exclusive"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 35,
+        "main": false,
+        "mixins": [],
+        "name": "deploy",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+            "issues": [],
+            "line": 36,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 36,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Deploy"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+        "issues": [],
+        "line": 68,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 69,
+            "options": [
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "--deployer",
+                "global": false,
+                "line": 69,
+                "takes_value": null
+              },
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "-y",
+                "global": false,
+                "line": 69,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 73,
+            "options": [
+              {
+                "canonical": "--deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "--deployer-name",
+                "global": false,
+                "line": 73,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Deploy.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+        "issues": [],
+        "line": 78,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 79,
+            "options": [
+              {
+                "canonical": "--exclude-deployer",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "--exclude-deployer",
+                "global": false,
+                "line": 79,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 83,
+            "options": [
+              {
+                "canonical": "--exclude-deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+                "flag": "--exclude-deployer-name",
+                "global": false,
+                "line": 83,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Deploy.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Download.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": "download",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Download.java",
+            "issues": [],
+            "line": 34,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 34,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Download"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Download.java",
+        "issues": [],
+        "line": 66,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Download.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 67,
+            "options": [
+              {
+                "canonical": "--downloader",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "--downloader",
+                "global": false,
+                "line": 67,
+                "takes_value": null
+              },
+              {
+                "canonical": "--downloader",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "-d",
+                "global": false,
+                "line": 67,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Download.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 71,
+            "options": [
+              {
+                "canonical": "--downloader-name",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "--downloader-name",
+                "global": false,
+                "line": 71,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Download.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Download.java",
+        "issues": [],
+        "line": 76,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Download.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 77,
+            "options": [
+              {
+                "canonical": "--exclude-downloader",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "--exclude-downloader",
+                "global": false,
+                "line": 77,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Download.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 81,
+            "options": [
+              {
+                "canonical": "--exclude-downloader-name",
+                "file": "src/main/java/org/jreleaser/cli/Download.java",
+                "flag": "--exclude-downloader-name",
+                "global": false,
+                "line": 81,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Download.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Env.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 37,
+        "main": false,
+        "mixins": [],
+        "name": "env",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Env.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 38,
+            "options": [
+              {
+                "canonical": "--settings-file",
+                "file": "src/main/java/org/jreleaser/cli/Env.java",
+                "flag": "--settings-file",
+                "global": false,
+                "line": 38,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Env"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 32,
+        "main": false,
+        "mixins": [],
+        "name": "full-release",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [],
+            "line": 33,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 33,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "FullRelease"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+        "issues": [],
+        "line": 113,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 114,
+            "options": [
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--deployer",
+                "global": false,
+                "line": 114,
+                "takes_value": null
+              },
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "-y",
+                "global": false,
+                "line": 114,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 118,
+            "options": [
+              {
+                "canonical": "--deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--deployer-name",
+                "global": false,
+                "line": 118,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 122,
+            "options": [
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--uploader",
+                "global": false,
+                "line": 122,
+                "takes_value": null
+              },
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "-u",
+                "global": false,
+                "line": 122,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 126,
+            "options": [
+              {
+                "canonical": "--uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--uploader-name",
+                "global": false,
+                "line": 126,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 130,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 130,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "-d",
+                "global": false,
+                "line": 130,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 134,
+            "options": [
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--packager",
+                "global": false,
+                "line": 134,
+                "takes_value": null
+              },
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "-p",
+                "global": false,
+                "line": 134,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 138,
+            "options": [
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--announcer",
+                "global": false,
+                "line": 138,
+                "takes_value": null
+              },
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "-a",
+                "global": false,
+                "line": 138,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 142,
+            "options": [
+              {
+                "canonical": "--cataloger",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--cataloger",
+                "global": false,
+                "line": 142,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "FullRelease.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+        "issues": [],
+        "line": 147,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 148,
+            "options": [
+              {
+                "canonical": "--exclude-deployer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-deployer",
+                "global": false,
+                "line": 148,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 152,
+            "options": [
+              {
+                "canonical": "--exclude-deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-deployer-name",
+                "global": false,
+                "line": 152,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 156,
+            "options": [
+              {
+                "canonical": "--exclude-uploader",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-uploader",
+                "global": false,
+                "line": 156,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 160,
+            "options": [
+              {
+                "canonical": "--exclude-uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-uploader-name",
+                "global": false,
+                "line": 160,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 164,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 164,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 168,
+            "options": [
+              {
+                "canonical": "--exclude-packager",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-packager",
+                "global": false,
+                "line": 168,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 172,
+            "options": [
+              {
+                "canonical": "--exclude-announcer",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-announcer",
+                "global": false,
+                "line": 172,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 176,
+            "options": [
+              {
+                "canonical": "--exclude-cataloger",
+                "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+                "flag": "--exclude-cataloger",
+                "global": false,
+                "line": 176,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "FullRelease.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Init.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 31,
+        "main": false,
+        "mixins": [],
+        "name": "init",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Init.java",
+            "issues": [],
+            "line": 32,
+            "options": [
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/Init.java",
+                "flag": "--overwrite",
+                "global": false,
+                "line": 32,
+                "takes_value": false
+              },
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/Init.java",
+                "flag": "-o",
+                "global": false,
+                "line": 32,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Init.java",
+            "issues": [],
+            "line": 35,
+            "options": [
+              {
+                "canonical": "--format",
+                "file": "src/main/java/org/jreleaser/cli/Init.java",
+                "flag": "--format",
+                "global": false,
+                "line": 35,
+                "takes_value": true
+              },
+              {
+                "canonical": "--format",
+                "file": "src/main/java/org/jreleaser/cli/Init.java",
+                "flag": "-f",
+                "global": false,
+                "line": 35,
+                "takes_value": true
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Init"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/JsonSchema.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 28,
+        "main": false,
+        "mixins": [],
+        "name": "json-schema",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "JsonSchema"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Main.java",
+        "issues": [
+          "active-or-duplicate-run",
+          "dynamic-main",
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 38,
+        "main": false,
+        "mixins": [],
+        "name": "jreleaser",
+        "options": [],
+        "run": true,
+        "standard_help": false,
+        "subcommands": [
+          "Env",
+          "Init",
+          "Config",
+          "Template",
+          "Download",
+          "Assemble",
+          "Changelog",
+          "Catalog",
+          "Checksum",
+          "Sign",
+          "Deploy",
+          "Upload",
+          "Release",
+          "Prepare",
+          "Package",
+          "Publish",
+          "Announce",
+          "FullRelease",
+          "AutoComplete.GenerateCompletion",
+          "JsonSchema"
+        ],
+        "type": "Main"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Package.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "package",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Package.java",
+            "issues": [],
+            "line": 31,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Package.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 31,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Package"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Prepare.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "prepare",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Prepare"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Publish.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "publish",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Publish.java",
+            "issues": [],
+            "line": 31,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Publish.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 31,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Publish"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Release.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 37,
+        "main": false,
+        "mixins": [],
+        "name": "release",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 38,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 38,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Release"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Release.java",
+        "issues": [],
+        "line": 110,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 111,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 111,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "-d",
+                "global": false,
+                "line": 111,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 115,
+            "options": [
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--deployer",
+                "global": false,
+                "line": 115,
+                "takes_value": null
+              },
+              {
+                "canonical": "--deployer",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "-y",
+                "global": false,
+                "line": 115,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 119,
+            "options": [
+              {
+                "canonical": "--deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--deployer-name",
+                "global": false,
+                "line": 119,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 123,
+            "options": [
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--uploader",
+                "global": false,
+                "line": 123,
+                "takes_value": null
+              },
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "-u",
+                "global": false,
+                "line": 123,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 127,
+            "options": [
+              {
+                "canonical": "--uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--uploader-name",
+                "global": false,
+                "line": 127,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 131,
+            "options": [
+              {
+                "canonical": "--cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--cataloger",
+                "global": false,
+                "line": 131,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Release.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Release.java",
+        "issues": [],
+        "line": 136,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 137,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 137,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 141,
+            "options": [
+              {
+                "canonical": "--exclude-deployer",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-deployer",
+                "global": false,
+                "line": 141,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 145,
+            "options": [
+              {
+                "canonical": "--exclude-deployer-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-deployer-name",
+                "global": false,
+                "line": 145,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 149,
+            "options": [
+              {
+                "canonical": "--exclude-uploader",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-uploader",
+                "global": false,
+                "line": 149,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 153,
+            "options": [
+              {
+                "canonical": "--exclude-uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-uploader-name",
+                "global": false,
+                "line": 153,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 157,
+            "options": [
+              {
+                "canonical": "--exclude-cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--exclude-cataloger",
+                "global": false,
+                "line": 157,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Release.Exclude"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Release.java",
+        "issues": [],
+        "line": 162,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 163,
+            "options": [
+              {
+                "canonical": "--auto-config",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--auto-config",
+                "global": false,
+                "line": 163,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 166,
+            "options": [
+              {
+                "canonical": "--project-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-name",
+                "global": false,
+                "line": 166,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 169,
+            "options": [
+              {
+                "canonical": "--project-version",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-version",
+                "global": false,
+                "line": 169,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 172,
+            "options": [
+              {
+                "canonical": "--project-version-pattern",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-version-pattern",
+                "global": false,
+                "line": 172,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 175,
+            "options": [
+              {
+                "canonical": "--project-snapshot-pattern",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-snapshot-pattern",
+                "global": false,
+                "line": 175,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 178,
+            "options": [
+              {
+                "canonical": "--project-snapshot-label",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-snapshot-label",
+                "global": false,
+                "line": 178,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 181,
+            "options": [
+              {
+                "canonical": "--project-snapshot-full-changelog",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-snapshot-full-changelog",
+                "global": false,
+                "line": 181,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 184,
+            "options": [
+              {
+                "canonical": "--project-copyright",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-copyright",
+                "global": false,
+                "line": 184,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 187,
+            "options": [
+              {
+                "canonical": "--project-description",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-description",
+                "global": false,
+                "line": 187,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 190,
+            "options": [
+              {
+                "canonical": "--project-inception-year",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-inception-year",
+                "global": false,
+                "line": 190,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 193,
+            "options": [
+              {
+                "canonical": "--project-stereotype",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--project-stereotype",
+                "global": false,
+                "line": 193,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 196,
+            "options": [
+              {
+                "canonical": "--author",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--author",
+                "global": false,
+                "line": 196,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 200,
+            "options": [
+              {
+                "canonical": "--tag-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--tag-name",
+                "global": false,
+                "line": 200,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 203,
+            "options": [
+              {
+                "canonical": "--previous-tag-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--previous-tag-name",
+                "global": false,
+                "line": 203,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 206,
+            "options": [
+              {
+                "canonical": "--release-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--release-name",
+                "global": false,
+                "line": 206,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 209,
+            "options": [
+              {
+                "canonical": "--milestone-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--milestone-name",
+                "global": false,
+                "line": 209,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 212,
+            "options": [
+              {
+                "canonical": "--prerelease",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--prerelease",
+                "global": false,
+                "line": 212,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 215,
+            "options": [
+              {
+                "canonical": "--prerelease-pattern",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--prerelease-pattern",
+                "global": false,
+                "line": 215,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 218,
+            "options": [
+              {
+                "canonical": "--draft",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--draft",
+                "global": false,
+                "line": 218,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 221,
+            "options": [
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--overwrite",
+                "global": false,
+                "line": 221,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 224,
+            "options": [
+              {
+                "canonical": "--update",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--update",
+                "global": false,
+                "line": 224,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 227,
+            "options": [
+              {
+                "canonical": "--update-section",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--update-section",
+                "global": false,
+                "line": 227,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 231,
+            "options": [
+              {
+                "canonical": "--skip-tag",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--skip-tag",
+                "global": false,
+                "line": 231,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 234,
+            "options": [
+              {
+                "canonical": "--skip-release",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--skip-release",
+                "global": false,
+                "line": 234,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 237,
+            "options": [
+              {
+                "canonical": "--skip-checksums",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--skip-checksums",
+                "global": false,
+                "line": 237,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 240,
+            "options": [
+              {
+                "canonical": "--branch",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--branch",
+                "global": false,
+                "line": 240,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 243,
+            "options": [
+              {
+                "canonical": "--changelog",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--changelog",
+                "global": false,
+                "line": 243,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 246,
+            "options": [
+              {
+                "canonical": "--changelog-formatted",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--changelog-formatted",
+                "global": false,
+                "line": 246,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 249,
+            "options": [
+              {
+                "canonical": "--username",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--username",
+                "global": false,
+                "line": 249,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 252,
+            "options": [
+              {
+                "canonical": "--commit-author-name",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--commit-author-name",
+                "global": false,
+                "line": 252,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 255,
+            "options": [
+              {
+                "canonical": "--commit-author-email",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--commit-author-email",
+                "global": false,
+                "line": 255,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 258,
+            "options": [
+              {
+                "canonical": "--signing-enabled",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--signing-enabled",
+                "global": false,
+                "line": 258,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [],
+            "line": 261,
+            "options": [
+              {
+                "canonical": "--signing-armored",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--signing-armored",
+                "global": false,
+                "line": 261,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 264,
+            "options": [
+              {
+                "canonical": "--file",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--file",
+                "global": false,
+                "line": 264,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Release.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 268,
+            "options": [
+              {
+                "canonical": "--glob",
+                "file": "src/main/java/org/jreleaser/cli/Release.java",
+                "flag": "--glob",
+                "global": false,
+                "line": 268,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Release.AutoConfigGroup"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Sign.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "sign",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Sign"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Template.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 30,
+        "main": false,
+        "mixins": [],
+        "name": "template",
+        "options": [],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [
+          "TemplateGenerate",
+          "TemplateEval"
+        ],
+        "type": "Template"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 33,
+        "main": false,
+        "mixins": [],
+        "name": "eval",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 62,
+            "options": [
+              {
+                "canonical": "--target-directory",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--target-directory",
+                "global": false,
+                "line": 62,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [],
+            "line": 65,
+            "options": [
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--overwrite",
+                "global": false,
+                "line": 65,
+                "takes_value": false
+              },
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "-o",
+                "global": false,
+                "line": 65,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateEval"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+        "issues": [],
+        "line": 37,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [],
+            "line": 38,
+            "options": [
+              {
+                "canonical": "--announce",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--announce",
+                "global": false,
+                "line": 38,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [],
+            "line": 41,
+            "options": [
+              {
+                "canonical": "--assembly",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--assembly",
+                "global": false,
+                "line": 41,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [],
+            "line": 44,
+            "options": [
+              {
+                "canonical": "--changelog",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--changelog",
+                "global": false,
+                "line": 44,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [],
+            "line": 47,
+            "options": [
+              {
+                "canonical": "--download",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--download",
+                "global": false,
+                "line": 47,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateEval.Exclusive"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+        "issues": [],
+        "line": 54,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 55,
+            "options": [
+              {
+                "canonical": "--input-file",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--input-file",
+                "global": false,
+                "line": 55,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 58,
+            "options": [
+              {
+                "canonical": "--input-directory",
+                "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+                "flag": "--input-directory",
+                "global": false,
+                "line": 58,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateEval.Composite"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 34,
+        "main": false,
+        "mixins": [],
+        "name": "generate",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [],
+            "line": 116,
+            "options": [
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--overwrite",
+                "global": false,
+                "line": 116,
+                "takes_value": false
+              },
+              {
+                "canonical": "--overwrite",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "-o",
+                "global": false,
+                "line": 116,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [
+              "dynamic-or-invalid-names"
+            ],
+            "line": 119,
+            "options": [
+              {
+                "canonical": "--snapshot",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--snapshot",
+                "global": false,
+                "line": 119,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateGenerate"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+        "issues": [],
+        "line": 76,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [
+              "unsupported-option-settings"
+            ],
+            "line": 77,
+            "options": [
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--announcer",
+                "global": false,
+                "line": 77,
+                "takes_value": true
+              },
+              {
+                "canonical": "--announcer",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "-a",
+                "global": false,
+                "line": 77,
+                "takes_value": true
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateGenerate.Announcers"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+        "issues": [],
+        "line": 84,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unsupported-option-settings"
+            ],
+            "line": 85,
+            "options": [
+              {
+                "canonical": "--assembler-type",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--assembler-type",
+                "global": false,
+                "line": 85,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [
+              "unsupported-option-settings"
+            ],
+            "line": 91,
+            "options": [
+              {
+                "canonical": "--assembler-name",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--assembler-name",
+                "global": false,
+                "line": 91,
+                "takes_value": true
+              },
+              {
+                "canonical": "--assembler-name",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "-s",
+                "global": false,
+                "line": 91,
+                "takes_value": true
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateGenerate.Assemblers"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+        "issues": [],
+        "line": 98,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [],
+            "line": 99,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 99,
+                "takes_value": true
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "-d",
+                "global": false,
+                "line": 99,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [],
+            "line": 104,
+            "options": [
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--packager",
+                "global": false,
+                "line": 104,
+                "takes_value": true
+              },
+              {
+                "canonical": "--packager",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "-p",
+                "global": false,
+                "line": 104,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 109,
+            "options": [
+              {
+                "canonical": "--distribution-type",
+                "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+                "flag": "--distribution-type",
+                "global": false,
+                "line": 109,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "TemplateGenerate.Packagers"
+      },
+      {
+        "aliases": [],
+        "command": true,
+        "file": "src/main/java/org/jreleaser/cli/Upload.java",
+        "issues": [
+          "unsupported-class-shape",
+          "unsupported-member"
+        ],
+        "line": 32,
+        "main": false,
+        "mixins": [],
+        "name": "upload",
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [],
+            "line": 33,
+            "options": [
+              {
+                "canonical": "--dry-run",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--dry-run",
+                "global": false,
+                "line": 33,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Upload"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Upload.java",
+        "issues": [],
+        "line": 81,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 82,
+            "options": [
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--uploader",
+                "global": false,
+                "line": 82,
+                "takes_value": null
+              },
+              {
+                "canonical": "--uploader",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "-u",
+                "global": false,
+                "line": 82,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 86,
+            "options": [
+              {
+                "canonical": "--uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--uploader-name",
+                "global": false,
+                "line": 86,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 90,
+            "options": [
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--distribution",
+                "global": false,
+                "line": 90,
+                "takes_value": null
+              },
+              {
+                "canonical": "--distribution",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "-d",
+                "global": false,
+                "line": 90,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 93,
+            "options": [
+              {
+                "canonical": "--cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--cataloger",
+                "global": false,
+                "line": 93,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Upload.Include"
+      },
+      {
+        "aliases": [],
+        "command": false,
+        "file": "src/main/java/org/jreleaser/cli/Upload.java",
+        "issues": [],
+        "line": 98,
+        "main": false,
+        "mixins": [],
+        "name": null,
+        "options": [
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 99,
+            "options": [
+              {
+                "canonical": "--exclude-uploader",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--exclude-uploader",
+                "global": false,
+                "line": 99,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 103,
+            "options": [
+              {
+                "canonical": "--exclude-uploader-name",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--exclude-uploader-name",
+                "global": false,
+                "line": 103,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "dynamic-or-invalid-names",
+              "unverified-option-arity"
+            ],
+            "line": 107,
+            "options": [
+              {
+                "canonical": "--exclude-distribution",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--exclude-distribution",
+                "global": false,
+                "line": 107,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "src/main/java/org/jreleaser/cli/Upload.java",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "line": 110,
+            "options": [
+              {
+                "canonical": "--exclude-cataloger",
+                "file": "src/main/java/org/jreleaser/cli/Upload.java",
+                "flag": "--exclude-cataloger",
+                "global": false,
+                "line": 110,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "run": false,
+        "standard_help": false,
+        "subcommands": [],
+        "type": "Upload.Exclude"
+      }
+    ],
+    "definition": "Literal Picocli annotations are source evidence; only a closed Java entrypoint with verified dependency metadata is exportable. No Java, Maven or Gradle code is executed.",
+    "exportable_prefixes": [],
+    "issues": [
+      "gradle-build-not-static",
+      "unverified-picocli-version"
+    ],
+    "picocli_version": null,
+    "schema": "docflags-java-source-discovery/v1",
+    "sources": [
+      {
+        "bytes": 710,
+        "file": "gradle.properties",
+        "sha256": "04f167cd754913a9bd767a471fb0cacc83901ac5ae180fd18aaa769e2671f7e9"
+      },
+      {
+        "bytes": 6027,
+        "file": "jreleaser.gradle",
+        "sha256": "68936b4113b308da6374ce1fda282d343e4050dd84e741f22d226ea2a2e55e16"
+      },
+      {
+        "bytes": 4955,
+        "file": "src/main/java/org/jreleaser/cli/AbstractCommand.java",
+        "sha256": "b3432246eab871cd30d78d0297a01af617be0c07540b956c8afb8fc6d54bdafb"
+      },
+      {
+        "bytes": 2590,
+        "file": "src/main/java/org/jreleaser/cli/AbstractDistributionModelCommand.java",
+        "sha256": "2ca7bd94d982066c85de2fc5e5ac7d16c4ef96cdc1757cf442a906e098d9b2c3"
+      },
+      {
+        "bytes": 4373,
+        "file": "src/main/java/org/jreleaser/cli/AbstractLoggingCommand.java",
+        "sha256": "a44319e9f92fbc11d64476ed6e7a061d808dbf01fff72e1975e32bde5789c52d"
+      },
+      {
+        "bytes": 10448,
+        "file": "src/main/java/org/jreleaser/cli/AbstractModelCommand.java",
+        "sha256": "f2301552c550291f4b8ac6c10581a9c82befbbf1de64ec3f8a403f1bbc337827"
+      },
+      {
+        "bytes": 3436,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPackagerModelCommand.java",
+        "sha256": "6eb002d33d8668c1c52af5c8cc4f7936ea8377782bd6a400faace9af944b52da"
+      },
+      {
+        "bytes": 2777,
+        "file": "src/main/java/org/jreleaser/cli/AbstractPlatformAwareModelCommand.java",
+        "sha256": "d53b8655beccf32f1a4c70a5715fd0d96e2e7d3aa431c760d2dc12164e8b5b42"
+      },
+      {
+        "bytes": 3043,
+        "file": "src/main/java/org/jreleaser/cli/Announce.java",
+        "sha256": "7b2cbc309acb70bd790700eccba5748540443c5db85b4e8efbd8c8583c9b01cf"
+      },
+      {
+        "bytes": 3813,
+        "file": "src/main/java/org/jreleaser/cli/Assemble.java",
+        "sha256": "f72a13bb4da95224a081d1a98a8b173def2828a5eb563506fc88654788a709f0"
+      },
+      {
+        "bytes": 1830,
+        "file": "src/main/java/org/jreleaser/cli/BaseCommand.java",
+        "sha256": "70e3eccdabdd27216d83f38685c0f0f5274e29238d986a455e197443face2193"
+      },
+      {
+        "bytes": 5123,
+        "file": "src/main/java/org/jreleaser/cli/Catalog.java",
+        "sha256": "a4302d8e242067f4b5dcfc3757779b3a21a94c040011b6c0745a24245358ec5c"
+      },
+      {
+        "bytes": 1525,
+        "file": "src/main/java/org/jreleaser/cli/Changelog.java",
+        "sha256": "ddbfd84f654dffa07091d09afd9b18cf66db1637929ff497fba12ccc336201da"
+      },
+      {
+        "bytes": 1285,
+        "file": "src/main/java/org/jreleaser/cli/Checksum.java",
+        "sha256": "20539ce58c3f58c10d922446c98bec4d588a0a7bd8fe8b7b5c05231f5318b781"
+      },
+      {
+        "bytes": 3240,
+        "file": "src/main/java/org/jreleaser/cli/Config.java",
+        "sha256": "e9f361963f55a0f64102e04d4f5eb4923913c1e1ee150e8e5eafdf111161aca4"
+      },
+      {
+        "bytes": 4015,
+        "file": "src/main/java/org/jreleaser/cli/Deploy.java",
+        "sha256": "025893adfecf8a27dbfaffb29b57de4bd63da535b6e14e03b6aaed3b3bc03dfa"
+      },
+      {
+        "bytes": 4021,
+        "file": "src/main/java/org/jreleaser/cli/Download.java",
+        "sha256": "17bbee0d253272d0c9a6d66d991be42d097b92a219859a6074a3bb5d95acf4eb"
+      },
+      {
+        "bytes": 1986,
+        "file": "src/main/java/org/jreleaser/cli/Env.java",
+        "sha256": "67d17094d9cc40b96b076697b99aa5976cb42beb9636617c45a90fe0beaf7354"
+      },
+      {
+        "bytes": 8964,
+        "file": "src/main/java/org/jreleaser/cli/FullRelease.java",
+        "sha256": "8ceb3bc354a671276729a3cbf8f3bf8d139ef3898f3a83be23ec1023b0d2a27d"
+      },
+      {
+        "bytes": 1832,
+        "file": "src/main/java/org/jreleaser/cli/Init.java",
+        "sha256": "9622b192bba5aa34ae63cc5eb44eb6a3c94d69baa27defa2aa2e38b5e2bded04"
+      },
+      {
+        "bytes": 1150,
+        "file": "src/main/java/org/jreleaser/cli/JsonSchema.java",
+        "sha256": "1ae75c086457aa5040a20749fdb4deabef291b1bd378ba3b458a7262ec2bc3a1"
+      },
+      {
+        "bytes": 2945,
+        "file": "src/main/java/org/jreleaser/cli/Main.java",
+        "sha256": "127e71481f494f7ca7f8b7cd25eae16b39ce7598dcb81d63340daeb5bf6c8be5"
+      },
+      {
+        "bytes": 1429,
+        "file": "src/main/java/org/jreleaser/cli/Package.java",
+        "sha256": "52e04dbbbb941d9a19fa16eb23b05ad481bb6becc1c01ce9e2f671e252339aa5"
+      },
+      {
+        "bytes": 1277,
+        "file": "src/main/java/org/jreleaser/cli/Prepare.java",
+        "sha256": "cf280e3113392125cf03c6c1d21a74aae06fed7e211ed003c99b94b17df8c535"
+      },
+      {
+        "bytes": 1422,
+        "file": "src/main/java/org/jreleaser/cli/Publish.java",
+        "sha256": "16a4a296d111ae0ff32a9e122e235ba4f6f097e17d00c1467ef059682a22fe91"
+      },
+      {
+        "bytes": 15392,
+        "file": "src/main/java/org/jreleaser/cli/Release.java",
+        "sha256": "20865f1eb94597830055eade2a5f4435b1c6a8c4c7b287c31815a3eff8a34e67"
+      },
+      {
+        "bytes": 1269,
+        "file": "src/main/java/org/jreleaser/cli/Sign.java",
+        "sha256": "1293f3147d227dc07e8c4ace982b6ec4b344d9526bca14d775ddc53f893992d7"
+      },
+      {
+        "bytes": 1433,
+        "file": "src/main/java/org/jreleaser/cli/Template.java",
+        "sha256": "40b2c116aefd425da17fc070fcd4dd5ef32d274a3d7c4cb6cb6f956e9774f511"
+      },
+      {
+        "bytes": 3557,
+        "file": "src/main/java/org/jreleaser/cli/TemplateEval.java",
+        "sha256": "1b86ed56d7aa46c0a670c3c653a9ec355176b8e2fbfbe6aa70ce9a4548d1df8f"
+      },
+      {
+        "bytes": 6127,
+        "file": "src/main/java/org/jreleaser/cli/TemplateGenerate.java",
+        "sha256": "aad911977d67593ca30c3da643d0ae837313f4f7fd896f7efa590819f614cf42"
+      },
+      {
+        "bytes": 5440,
+        "file": "src/main/java/org/jreleaser/cli/Upload.java",
+        "sha256": "04ef10bb7ce710e59b7e2a291375f23b0c9c61feb1cd3978c8d0493883ff8dc9"
+      },
+      {
+        "bytes": 1266,
+        "file": "src/main/java/org/jreleaser/cli/Versions.java",
+        "sha256": "65e9e031aaba379540f3ceb2d7804da35641f17a202dd5e966a1e9d9d5431553"
+      },
+      {
+        "bytes": 1174,
+        "file": "src/main/java/org/jreleaser/cli/internal/CliJReleaserModelPrinter.java",
+        "sha256": "38cb0684718fd3e9151e73c3563fa401c5e1a6cda02676b417e8c34e091eb376"
+      },
+      {
+        "bytes": 6349,
+        "file": "src/main/java/org/jreleaser/cli/internal/ColorizedJReleaserLoggerAdapter.java",
+        "sha256": "26cddccf9332c3cdb4f285e9abbef9d69b0ffe67e9c2fb1ba7c11e890eef4f70"
+      },
+      {
+        "bytes": 1058,
+        "file": "src/main/java/org/jreleaser/cli/internal/Colorizer.java",
+        "sha256": "289d162863704877a0319f3df818d866b4d317036f3a49e53397fc74d8fb51b8"
+      }
+    ],
+    "summary": {
+      "declarations": 56,
+      "exportable_prefixes": 0,
+      "files": 33,
+      "option_spellings": 187
+    }
+  },
+  "repository": "https://github.com/jreleaser/jreleaser",
+  "root_version_evidence": {
+    "declared_property": "picocliVersion",
+    "file": "gradle.properties",
+    "sha256": "e3e0538e1ee6394cf1eb3672aea2a29918974a993da496cd3d323c28a11ee711",
+    "version": "4.7.7"
+  }
+}

@@ -949,18 +949,23 @@ def load_verified(catalog_file,document):
 
 
 def main(argv):
-    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go, JavaScript or Rust CLI registrations without executing project code.")
+    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go, JavaScript, Rust or Java CLI registrations without executing project code.")
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--format",choices=("json","catalog"),default="json")
-    parser.add_argument("--language",choices=("python","go","javascript","rust"),default=None,help="select Python, Go, JavaScript or Rust (auto-select by manifest)")
+    parser.add_argument("--language",choices=("python","go","javascript","rust","java"),default=None,help="select Python, Go, JavaScript, Rust or Java (auto-select by manifest)")
     args=parser.parse_args(argv)
     language=args.language or ("go" if (args.root/"go.mod").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")) else "python")
     if args.language is None and language=="python" and (args.root/"package.json").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
         language="javascript"
     if args.language is None and language=="python" and (args.root/"Cargo.toml").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
         language="rust"
+    if args.language is None and language=="python" and any((args.root/f).is_file() for f in ("pom.xml","build.gradle","build.gradle.kts")) and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
+        language="java"
     try:
-        if language=="rust":
+        if language=="java":
+            from docflags_picocli import analyze as analyze_java
+            report,catalog=analyze_java(args.root)
+        elif language=="rust":
             from docflags_clap import analyze as analyze_rust
             report,catalog=analyze_rust(args.root)
         elif language=="javascript":
