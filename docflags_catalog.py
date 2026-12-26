@@ -37,7 +37,7 @@ def valid_metadata(value):
     )
 
 
-def parse_manifest(catalog_file, document, parse_help):
+def parse_manifest(catalog_file, document, parse_help, *, snapshot_reader=read_snapshot):
     """Parse a manifest with explicit same-version sources and hash checks."""
     if document.get("schema") != SCHEMA or set(document) != {"schema", "commands"}:
         raise ValueError("unrecognized catalog manifest schema")
@@ -67,7 +67,7 @@ def parse_manifest(catalog_file, document, parse_help):
                 raise ValueError(f"{command}: cannot merge snapshots from different versions")
             version = snapshot["version"]
             path = catalog_file.parent / snapshot["path"]
-            text, actual = read_snapshot(path)
+            text, actual = snapshot_reader(path)
             if actual != snapshot["sha256"]:
                 raise ValueError(f"{command}: snapshot checksum mismatch: {path}")
             options = parse_help(text, help_format=snapshot["format"])
@@ -119,3 +119,96 @@ def import_catalog(argv, parse_help):
         return 2
     print(f"Wrote {args.output} ({len(document['commands'])} command(s)). Keep the referenced help files.")
     return 0
+
+
+# Detector imports are deliberately stricter than explicit ordinary local lint.
+# They are evidence only, not a closed-world parser or installed-version claim.
+DETECTOR_MAX_BYTES = 4 * 1024 * 1024
+DETECTOR_MAX_COMMANDS = 128
+DETECTOR_MAX_SNAPSHOTS = 64
+DETECTOR_MAX_OPTIONS = 8192
+
+
+def detector_help_catalog(root, path):
+    from docflags import parse_help
+    from docflags_discovery import safe_name, OPAQUE_NAME
+    from docflags_io import read_text, reject_duplicate_keys
+    root = Path(root)
+    if root.is_symlink():
+        raise ValueError("scan root must not be a symlink")
+    root = root.resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("scan root must be a directory")
+    total = 0
+
+    def safe_file(candidate):
+        candidate = Path(candidate)
+        safe_path_text(candidate)
+        if not candidate.is_absolute():
+            candidate = root / candidate
+        if not candidate.is_relative_to(root):
+            raise ValueError("help catalog path outside scan root")
+        relative = candidate.relative_to(root)
+        if not relative.parts or any(p == ".." or p.casefold() == ".git" for p in relative.parts):
+            raise ValueError("invalid help catalog path")
+        current = root
+        for part in relative.parts:
+            current = current / part
+            if current.is_symlink():
+                raise ValueError("help catalog symlink")
+        if not current.is_file():
+            raise ValueError("help catalog input must be a regular file")
+        return current
+
+    def snapshot(candidate):
+        nonlocal total
+        real = safe_file(candidate)
+        value = read_text(real, DETECTOR_MAX_BYTES - total)
+        payload = value.encode("utf-8")
+        total += len(payload)
+        return value, hashlib.sha256(payload).hexdigest()
+
+    manifest = safe_file(path)
+    raw, digest = snapshot(manifest)
+    doc = json.loads(raw, object_pairs_hook=reject_duplicate_keys)
+    if not isinstance(doc, dict) or doc.get("schema") != SCHEMA:
+        raise ValueError("detector requires an explicit hash-pinned help manifest")
+    commands = doc.get("commands")
+    if not isinstance(commands, dict) or not 1 <= len(commands) <= DETECTOR_MAX_COMMANDS:
+        raise ValueError("help command count limit")
+    versions, provenance = {}, {}
+    count = 0
+    for name, rows in commands.items():
+        key = tuple(name.split(" "))
+        if not 1 <= len(key) <= 16 or not all(safe_name(part) for part in key):
+            raise ValueError("unsupported help command prefix")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("invalid help snapshot list")
+        count += len(rows)
+        if count > DETECTOR_MAX_SNAPSHOTS:
+            raise ValueError("help snapshot count limit")
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("invalid help snapshot")
+            version = row.get("version")
+            if not isinstance(version, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version):
+                raise ValueError("unsupported declared version")
+            if key[0] in versions and versions[key[0]] != version:
+                raise ValueError("conflicting declared versions for executable")
+            versions[key[0]] = version
+            ref = row.get("path")
+            if not isinstance(ref, str) or Path(ref).is_absolute():
+                raise ValueError("help snapshot path must be relative")
+        provenance[key] = {"kind": "operator-supplied-help", "declared_version": versions[key[0]],
+                           "manifest_sha256": digest, "snapshot_sha256": [r.get("sha256") for r in rows],
+                           "formats": sorted({r.get("format") for r in rows if isinstance(r.get("format"), str)}),
+                           "version_verified": False, "completeness_verified": False}
+    specs = parse_manifest(manifest, doc, parse_help, snapshot_reader=snapshot)
+    if sum(map(len, specs.values())) > DETECTOR_MAX_OPTIONS:
+        raise ValueError("help option count limit")
+    for flags in specs.values():
+        for spelling,(canonical,_) in flags.items():
+            if any(not re.fullmatch(r"--?[A-Za-z0-9?.][A-Za-z0-9_.?-]{0,63}",name)
+                   or OPAQUE_NAME.fullmatch(name.lstrip("-")) for name in (spelling,canonical)):
+                raise ValueError("unsupported or sensitive help option spelling")
+    return specs, provenance

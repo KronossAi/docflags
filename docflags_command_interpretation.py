@@ -36,7 +36,7 @@ class CommandInterpreter:
             source=materialize(family,export)
             self.sources[family]=(source,compile_scan(source,'structured'))
             self.source_metadata[family]={k:v for k,v in export.items() if k.endswith('_version') and isinstance(v,str) and len(v)<=32 and all(c.isdigit() or c=='.' for c in v)}
-        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={}
+        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={};self.help_observations=[]
 
     def resolve_routed(self,words):
         """Use established framework-specific routing, never guess parent arity."""
@@ -99,6 +99,53 @@ class CommandInterpreter:
             'options_truncated':len(options)<len(flags),'known_subcommands':children,'required_subcommand':True if contract.get('required_subcommand') is True else None,
             'subcommands_complete':row is not None, 'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
             'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
+
+    def consume_supplied_help(self,target,specs,provenance,words,location,opaque):
+        """Recognize only literal spellings; an incomplete help list is not a parser."""
+        name=' '.join(target);identity=(name,'operator-supplied-help');flags=specs[target]
+        self.counts['records']+=1
+        self.counts['supplied-help-prefix']+=1
+        self.counts['definition-unresolved']+=1
+        if identity not in self.definitions:
+            if len(self.definitions)>=MAX_DEFINITIONS:self.truncated=True
+            else:
+                options=[]
+                for flag,(canonical,takes) in sorted(flags.items()):
+                    if self.option_count>=MAX_OPTIONS or len(options)>=MAX_PER_DEFINITION:self.truncated=True;break
+                    options.append({'spelling':flag,'canonical':canonical,
+                        'arity':'documented-value' if takes is True else 'no-documented-required-separate-value'})
+                    self.option_count+=1
+                self.definitions[identity]={'command':name,'provenance':provenance[target],
+                    'known_option_spellings':len(flags),'options':options,'options_truncated':len(options)<len(flags),
+                    'known_subcommands':sorted({k[len(target)] for k in specs if k[:len(target)]==target and len(k)>len(target)})[:32],
+                    'subcommands_complete':False,'scope_kind':'help-snapshot-only',
+                    'argument_contract':'positive-evidence-only','positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
+        if opaque:
+            self.counts['arguments-opaque']+=1
+            return
+        tail=words[len(target):]
+        # Record spellings along a conservative leading option run. Never
+        # report values, infer clusters, or claim the parser reached a token.
+        from docflags_discovery import OPAQUE_NAME
+        import re
+        i=0
+        while i<len(tail):
+            token=str(tail[i]);flag,sep,_=token.partition('=')
+            if flag=='--' or not re.fullmatch(r'--?[A-Za-z0-9][A-Za-z0-9_-]{0,63}',flag) or OPAQUE_NAME.fullmatch(flag.lstrip('-')):
+                break
+            # A multi-character short form might be a cluster or attached
+            # argument, so only observe it if the exact spelling is listed.
+            if not flag.startswith('--') and len(flag)>2 and flag not in flags:break
+            status='documented-spelling' if flag in flags else 'spelling-not-observed'
+            self.counts['supplied-help:'+status]+=1
+            if len(self.help_observations)>=MAX_FINDINGS:self.truncated=True
+            else:self.help_observations.append({**location,'command':name,'flag':flag,'status':status})
+            if flag not in flags or flag in {'-h','--help','--version'}:break
+            i+=1
+            if flags[flag][1] is True and not sep:
+                if i>=len(tail) or str(tail[i]).startswith('-'):break
+                i+=1
+            elif sep and flags[flag][1] is not True:break
 
     def consume_project_task(self, task, words, line, location, project_tasks):
         self.counts['records'] += 1
@@ -323,5 +370,5 @@ class CommandInterpreter:
             self.findings.append(result)
 
     def report(self):
-        return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
-                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated}
+        return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source; explicitly supplied help is positive evidence only. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
+                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated,**({'supplied_help_observations':self.help_observations} if self.help_observations else {})}

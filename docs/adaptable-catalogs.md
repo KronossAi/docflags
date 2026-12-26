@@ -240,3 +240,39 @@ abstain. No Go compiler is invoked on repository code. Native comparison
 tests compile only an inert authored fixture; the verified local control
 used the official Go 1.27.5 linux/amd64 toolchain (checksum recorded in
 `fixtures/presets/release-metadata-observation-2026-12-26.json`).
+
+### Extend detection to arbitrary external CLI help
+
+A tool does not need a built-in preset or a recognized source language to
+appear in the detector. Save its actual help text and explicitly import it
+as a hash-pinned manifest using the existing `import-catalog` command:
+
+```sh
+docflags import-catalog --output tool-help.json --entry "custom-tool run" tool-run.txt 2.3.4 "reviewed upstream help" argparse
+docflags detect-commands --root . --help-catalog tool-help.json --format json
+```
+
+The version and origin in this example are declarations supplied by the
+operator; DocFlags does not invoke the tool, check an installed version, or
+fetch the source. The detector verifies the SHA-256 of every snapshot and
+uses exact literal command prefixes (including nested commands). The report
+contains the declared version, manifest and snapshot digests, known option
+spellings and aliases, and a conservative leading option run with
+`documented-spelling` or `spelling-not-observed` observations. Attached
+values are not reported or claimed valid. Unknown options, optional payloads,
+hidden flags and unobserved subcommands are not asserted invalid. Help alone
+is not a complete parser contract, so such a match remains unresolved
+(exit 2 unless an independently proved finding causes exit 1). In contrast,
+the ordinary explicit `--catalog` linter continues to operate as before.
+
+The manifest is supplied explicitly, never auto-loaded from a repository.
+Its path is relative to the scan root (or an absolute path inside it).
+Snapshot paths must be relative to the manifest and cannot traverse parent
+directories; symlinks, .git paths, out-of-root files, duplicate JSON keys,
+hash mismatches, and mixed versions of the same executable are rejected.
+The manifest and snapshots share a 4 MiB budget, up to 128 command scopes,
+64 snapshots and 8,192 option spellings. Selected built-in catalogs cannot
+share an executable with the imported manifest; locally declared source
+commands take precedence. With `--all-projects`, the explicitly chosen
+manifest is applied independently to each project, without merging local
+source contracts. No repository code, example, or help command is executed.
