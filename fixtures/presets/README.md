@@ -322,3 +322,9 @@ The [complete top-level inventory](git-inventory-provenance.json) distinguishes 
 ### Release metadata observations (developer-only)
 
 `release-metadata-observation-2026-12-26.json` records a digest-matched offline replay of official metadata from all supported families, including separately retrieved published checksum metadata where applicable. These are review suggestions, not installed or tested new catalogs. `tools/plan_catalog_updates.py` accepts fixed `--source` identities and requires either explicit `--fetch` or local `--metadata-dir`; it never installs or executes CLI tools and never changes the preset inventory. Source tags are bounded observations, not proof of global latest. The original raw capture archive is retained separately; the normalized report records its SHA-256, and every metadata response has an individual digest and capture time.
+
+`tools/review_catalog_update.py` checks supplied artifact bytes against the digest-matched metadata capture, compares exact bundled source/target presets, and fails if historical presets or evidence were changed or removed. `pip-26-3-1-provenance.json` is the separately captured native parser evidence for the 26.3.1 wheel; `pip-26-3-1-update-review.json` reports the exact version addition and no old-version drift. This does not certify target runtime behavior. The developer-only `tools/capture_pip_catalog.py` can rebuild the parser evidence from the same verified official wheel and exact-version metadata JSON without installing pip:
+
+```sh
+python tools/capture_pip_catalog.py --version 26.3.1 --wheel /path/to/verified-wheel.whl --metadata-dir /path/to/captures --release-metadata /path/to/exact-pypi.json --output-dir /new/empty/path
+```

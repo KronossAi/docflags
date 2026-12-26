@@ -1,0 +1,68 @@
+[
+  {
+    "argv": [
+      "install",
+      "--only-deps",
+      "--help"
+    ],
+    "native_exit": 0,
+    "checked": 1,
+    "flags": []
+  },
+  {
+    "argv": [
+      "install",
+      "--all-releases",
+      "example",
+      "--help"
+    ],
+    "native_exit": 0,
+    "checked": 1,
+    "flags": []
+  },
+  {
+    "argv": [
+      "--no-proxy-env",
+      "list",
+      "--help"
+    ],
+    "native_exit": 0,
+    "checked": 1,
+    "flags": []
+  },
+  {
+    "argv": [
+      "download",
+      "--destination-directory",
+      "/tmp",
+      "--help"
+    ],
+    "native_exit": 0,
+    "checked": 1,
+    "flags": []
+  },
+  {
+    "argv": [
+      "install",
+      "--docflags-absent-fixture",
+      "--help"
+    ],
+    "native_exit": 2,
+    "checked": 1,
+    "flags": [
+      "--docflags-absent-fixture"
+    ]
+  },
+  {
+    "argv": [
+      "list",
+      "--docflags-absent-fixture",
+      "--help"
+    ],
+    "native_exit": 2,
+    "checked": 1,
+    "flags": [
+      "--docflags-absent-fixture"
+    ]
+  }
+]

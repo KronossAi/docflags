@@ -12,11 +12,11 @@ class MaintenanceSnapshotTests(unittest.TestCase):
     def setUpClass(cls):cls.current=snapshot();cls.reference=json.loads((ROOT/'fixtures/presets/catalog-maintenance-snapshot.json').read_text())
     def test_exact_inventory_gate(self):
         self.assertEqual(self.current,self.reference)
-        self.assertEqual(len(self.current['presets']),27)
-        self.assertEqual(sum(r['command_prefixes'] for r in self.current['presets']),11331)
-        self.assertEqual(sum(r['option_spellings'] for r in self.current['presets']),370555)
-        self.assertEqual(sum(r['source_references'] for r in self.current['presets']),22021)
-        self.assertEqual(len(self.current['evidence_files']),33)
+        self.assertEqual(len(self.current['presets']),28)
+        self.assertEqual(sum(r['command_prefixes'] for r in self.current['presets']),11416)
+        self.assertEqual(sum(r['option_spellings'] for r in self.current['presets']),374825)
+        self.assertEqual(sum(r['source_references'] for r in self.current['presets']),22191)
+        self.assertEqual(len(self.current['evidence_files']),34)
         self.assertFalse(any(compare(self.reference,self.current).values()))
         kubectl=next(r for r in self.current['presets'] if r['preset']=='kubectl-1.35');self.assertEqual(kubectl['version'],'1.35.0')
     def test_drift_classifies_version_addition_separately(self):

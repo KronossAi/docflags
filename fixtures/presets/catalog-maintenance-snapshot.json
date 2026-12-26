@@ -102,6 +102,10 @@
       "sha256": "9f7c362b0409e0022da4ee13f9acf5a4510477018693d831a851bc09b7d7870b"
     },
     {
+      "file": "pip-26-3-1-provenance.json",
+      "sha256": "91a6b543ebf20904976f2e790c280aaf5aadff802daa1f7daf1c03014e7b26c0"
+    },
+    {
       "file": "pip-provenance.json",
       "sha256": "779f280133a4ac198230b52aeb0f1b668bcc21648def9f0519ed859ca055c700"
     },
@@ -365,6 +369,17 @@
       "source_references": 170,
       "unique_source_references": 2,
       "version": "26.3"
+    },
+    {
+      "catalog_digest": "sha256:8fd9be3351415667b71ca8ab1d76582cd7270cc5127660692ff26f04bb86bf8d",
+      "command_prefixes": 85,
+      "family": "pip",
+      "option_spellings": 4270,
+      "preset": "pip-26.3.1",
+      "source_digest": "sha256:bcd594a5ba4210c5f9be9fd5f28478b29f386e619df58b5f6f6ebc328c4b0e2d",
+      "source_references": 170,
+      "unique_source_references": 2,
+      "version": "26.3.1"
     },
     {
       "catalog_digest": "sha256:70693793ed4bfcdaac7f7a8f2dad7419405fdb0d423a5fe855381514afa507bd",

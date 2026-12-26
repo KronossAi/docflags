@@ -462,6 +462,16 @@ PIP_GLOBALS = {'pip-25.3': 'cache-dir= cert= client-cert= debug disable-pip-vers
              'isolated keyring-provider= log= no-cache-dir no-color no-input no-proxy-env '
              'no-python-version-warning proxy= q:quiet require-virtualenv resume-retries= retries= '
              'timeout= trusted-host= use-deprecated= use-feature= v:verbose'}
+# Independently re-captured pip 26.3.1 from its SHA-verified wheel: all 17
+# native command registrations, aliases and global option shapes matched 26.3.
+# Retain a separate exact version and source identity, not a version range.
+_PIP_OPTIONS['26.3.1'] = dict(_PIP_OPTIONS['26.3'])
+_PIP_ALIASES['26.3.1'] = {name: dict(aliases) for name, aliases in _PIP_ALIASES['26.3'].items()}
+_PIP_SOURCES['26.3.1'] = (
+    'https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl',
+    'https://pypi.org/pypi/pip/26.3.1/json',
+)
+PIP_GLOBALS['pip-26.3.1'] = PIP_GLOBALS['pip-26.3']
 _PREFIXES = ['pip', 'pip3', 'python -m pip', 'python3 -m pip', 'py -m pip']
 
 PIP_PRESETS = {
