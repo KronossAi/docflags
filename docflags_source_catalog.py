@@ -188,6 +188,19 @@ def attest_required(scope,names,kw):
         scope.setdefault("required_options",[]).append({"flag":canonical,"aliases":sorted(set(names))})
 
 
+def integer_choice_values(node):
+    if not isinstance(node,(ast.List,ast.Tuple)) or not 0<len(node.elts)<=64:return None
+    result=[]
+    for value in node.elts:
+        sign=1
+        if isinstance(value,ast.UnaryOp) and isinstance(value.op,(ast.USub,ast.UAdd)):
+            sign=-1 if isinstance(value.op,ast.USub) else 1
+            value=value.operand
+        if not isinstance(value,ast.Constant) or type(value.value) is not int or abs(value.value)>2**53-1:return None
+        result.append(sign*value.value)
+    return sorted(set(result))
+
+
 def argparse_option(scope,call,aliases):
     kw=kwargs(call)
     vals=[literal(x) for x in call.args]
@@ -232,9 +245,18 @@ def argparse_option(scope,call,aliases):
     if action in ("help","version"):
         scope.setdefault("early_options",set()).update(vals)
     elif takes is not None:attest_required(scope,vals,kw)
-    # Only a bounded, literal, string-valued set is independently attested.
-    # Numeric conversions, custom types, computed containers and multiple
-    # values are outside this contract; retain the existing spelling evidence.
+    # Closed source proves the built-in type and one-value action. Only
+    # bounded ASCII inputs and exact finite integer choices are checked;
+    # custom/complex types and floating-point choice equality are not inferred.
+    value_type=name_of(kw["type"],aliases) if "type" in kw else "str"
+    if takes is True and action in ("store","append") and value_type in ("int","float"):
+        numeric_choices=integer_choice_values(kw.get("choices")) if value_type=="int" else None
+        for name in vals:
+            if name in scope["options"]:
+                scope.setdefault("numeric_types",{})[name]=value_type
+                if numeric_choices is not None:scope.setdefault("integer_choices",{})[name]=numeric_choices
+                elif "choices" in kw:scope.setdefault("unverified_numeric_choices",set()).add(name)
+    # A bounded, literal, string-valued set is independently attested.
     choices=literal(kw.get("choices"))
     if (takes is True and action in ("store","append") and
         ("type" not in kw or name_of(kw["type"],aliases)=="str") and
@@ -279,7 +301,7 @@ def extract_argparse(tree, function, command):
                 bound.update(aliases)
     if set(aliases)&bound:
         return [],{"shadowed-parser-import"},False
-    scopes=[];variables={};issues=set();parsed=False;root_scope=None
+    scopes=[];variables={};mutex_groups={};issues=set();parsed=False;root_scope=None
     for stmt in function.body:
         dest=None;call=None
         if isinstance(stmt,ast.Assign) and len(stmt.targets)==1 and isinstance(stmt.targets[0],ast.Name):
@@ -318,6 +340,20 @@ def extract_argparse(tree, function, command):
                         scope["issues"].add("dynamic-parser-registration");continue
                     if method=="add_argument" and kind in {"parser","group"} and dest is None:
                         previous=set(scope["options"]);argparse_option(scope,call,aliases)
+                        member_group=mutex_groups.get(call.func.value.id)
+                        if member_group is not None:
+                            names=[literal(x) for x in call.args]
+                            action=literal(kw.get("action"))
+                            # Only default-free built-in switches have stable
+                            # seen-action semantics across supported Argparse
+                            # versions. A single unproved member disables the group.
+                            if (action in ("store_true","store_false") and names and all(valid_flag(n) for n in names)
+                                    and set(names)==set(scope["options"])-previous
+                                    and not set(kw)-{"action","help","dest","required"}
+                                    and ("required" not in kw or literal(kw["required"]) is False)):
+                                canonical=next((x for x in names if x.startswith("--")),names[0])
+                                member_group["actions"].append({"flag":canonical,"aliases":sorted(set(names))})
+                            else:member_group["supported"]=False
                         if hasattr(call,"_docflags_source"):
                             for option in set(scope["options"])-previous:scope["options"][option]["source"]=call._docflags_source
                         continue
@@ -325,8 +361,13 @@ def extract_argparse(tree, function, command):
                         accepted={"title","description"} if method=="add_argument_group" else {"required"}
                         if set(kw)-accepted or (method=="add_mutually_exclusive_group" and call.args):
                             scope["issues"].add("unsupported-group-settings")
+                        if method=="add_mutually_exclusive_group":
+                            required=literal(kw["required"]) if "required" in kw else False
+                            group={"required":required is True,"supported":type(required) is bool,"actions":[]}
+                            mutex_groups[dest]=group;scope.setdefault("mutex_candidates",[]).append(group)
                         variables[dest]=("group",scope);continue
                     if method=="set_defaults" and kind=="parser" and dest is None and not call.args and all(isinstance(v,(ast.Name,ast.Constant)) for v in kw.values()):
+                        scope["defaults_mutated"]=True
                         continue
                     if method=="add_subparsers" and kind=="parser" and dest and dest not in variables:
                         if any(k=="subparsers" and s is scope for k,s in variables.values()) or call.args or set(kw)-{"dest","required","title","description","help","metavar"}:
@@ -367,6 +408,10 @@ def extract_argparse(tree, function, command):
         issues.add("nonlinear-or-unrecognized-setup")
     if not parsed:issues.add("no-direct-parse-args")
     for scope in scopes:
+        if not scope.get("defaults_mutated"):
+            groups=[{"required":g["required"],"actions":g["actions"]} for g in scope.get("mutex_candidates",())
+                    if g["supported"] and g["actions"] and (g["required"] or len(g["actions"])>1)]
+            if groups:scope["exclusive_groups"]=groups
         if scope["help_flag"]:
             add_options(scope,["-h","--help"],False,scope["line"],"argparse-default-help")
             scope.setdefault("early_options",set()).update(("-h","--help"))
@@ -977,7 +1022,7 @@ def analyze(root):
                 todo=[(scopes[0],(command,))]
                 entry={}
                 has_contracts=(row["framework"]=="argparse" and any(
-                    scope.get("literal_choices") or scope.get("required_options") or
+                    scope.get("literal_choices") or scope.get("numeric_types") or scope.get("required_options") or scope.get("exclusive_groups") or
                     (scope.get("required_subcommand") and scope["children"]) for scope in scopes))
                 while todo:
                     scope,key=todo.pop()
@@ -995,6 +1040,12 @@ def analyze(root):
                             entry[" ".join(key)]["argparse_contract"]["required_subcommand"]=True
                         if scope.get("required_options"):
                             entry[" ".join(key)]["argparse_contract"]["required_options"]=sorted(scope["required_options"],key=lambda x:x["flag"])
+                        if scope.get("exclusive_groups"):
+                            entry[" ".join(key)]["argparse_contract"]["exclusive_groups"]=scope["exclusive_groups"]
+                        for field in ("numeric_types","integer_choices"):
+                            if scope.get(field):entry[" ".join(key)]["argparse_contract"][field]=dict(sorted(scope[field].items()))
+                        if scope.get("unverified_numeric_choices"):
+                            entry[" ".join(key)]["argparse_contract"]["unverified_numeric_choices"]=sorted(scope["unverified_numeric_choices"])
                     if "source_dependencies" in row:entry[" ".join(key)]["source_dependencies"]=row["source_dependencies"]
                     for child in scope["children"]:
                         for part in [child["prefix"][-1],*child["aliases"]]:

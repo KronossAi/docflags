@@ -92,7 +92,7 @@ class ArgparseContractTests(unittest.TestCase):
         docs='''```bash
  demo run --format "$TOKEN"
 demo run --format 'a long value'
-demo --count 3 run --format text
+demo --count 2 run --format text
 demo run --format --profile slow
 demo run --profile '<profile>'
 demo run -v -- --format invalid

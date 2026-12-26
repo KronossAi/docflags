@@ -149,6 +149,9 @@ function findingMessage(f) {
     f.kind==='unknown-subcommand'?'Subcommand absent from verified parser':
     f.kind==='missing-subcommand'?'Required subcommand missing':
     f.kind==='missing-required-option'?'Required option missing: '+f.flag:
+    f.kind==='conflicting-options'?f.flag+' conflicts with '+(Array.isArray(f.related_options)?f.related_options:[]).join(', '):
+    f.kind==='missing-required-option-group'?'Requires one of '+(Array.isArray(f.related_options)?f.related_options:[]).join(', '):
+    f.kind==='invalid-option-type'?'Invalid '+(f.expected_type||'number')+' for '+f.flag:
     f.kind==='invalid-option-value'?'Value outside verified choices for '+f.flag:
     f.kind==='unknown-short-option'?'Short option absent from captured help: '+f.flag:'Unknown CLI option '+f.flag;
   if(typeof f.suggestion==='string') message+='; possible fix: '+f.suggestion;

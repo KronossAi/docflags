@@ -20,9 +20,12 @@ RULE = "docflags/unknown-cli-option"
 EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
                "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help"),
                "invalid-option-value": ("docflags/invalid-option-value", "Value outside verified CLI choices"),
+               "invalid-option-type": ("docflags/invalid-option-type", "Value incompatible with verified CLI type"),
                "unknown-subcommand": ("docflags/unknown-subcommand", "Subcommand absent from verified parser"),
                "missing-subcommand": ("docflags/missing-subcommand", "Required subcommand missing"),
-               "missing-required-option": ("docflags/missing-required-option", "Required CLI option missing")}
+               "missing-required-option": ("docflags/missing-required-option", "Required CLI option missing"),
+               "conflicting-options": ("docflags/conflicting-options", "Mutually exclusive CLI options"),
+               "missing-required-option-group": ("docflags/missing-required-option-group", "Required exclusive CLI option group missing")}
 DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples in structured mode); "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "

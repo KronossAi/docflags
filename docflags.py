@@ -577,12 +577,14 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
         before_findings = len(findings)
+        contract_partial=False
         if strict_options and isinstance(tokens,ContractWords):
             from docflags_contracts import argparse_contracts, native_enum_choices
             if hasattr(flags,"enum_contract"):
                 outcome,item=native_enum_choices(lineno,tokens,key,flags)
             else:outcome,item=argparse_contracts(lineno,tokens.original,specs)
-            if outcome:
+            if outcome=="contract-abstained":contract_partial=True
+            elif outcome:
                 if item:findings.append(item)
                 if on_check_status is not None:on_check_status(lineno,outcome)
                 if on_check_record is not None:on_check_record(key,outcome,len(findings)-before_findings)
@@ -756,6 +758,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"
                 break
+        if contract_partial and status=="scanned-to-parser-end":status="contract-abstained"
         if on_check_status is not None:
             on_check_status(lineno, status)
         if on_check_record is not None:
@@ -773,6 +776,12 @@ def finding_message(item, *, short_label="flag"):
         text = f"{item['command']}: required subcommand missing"
     elif kind == "missing-required-option":
         text = f"{item['command']}: required option {item['flag']} missing"
+    elif kind == "conflicting-options":
+        text = f"{item['command']}: {item['flag']} conflicts with {', '.join(item.get('related_options',[]))}"
+    elif kind == "missing-required-option-group":
+        text = f"{item['command']}: requires one of {', '.join(item.get('related_options',[]))}"
+    elif kind == "invalid-option-type":
+        text = f"{item['command']}: value for {item['flag']} is not a valid {item.get('expected_type','number')}"
     elif kind == "invalid-option-value":
         text = f"{item['command']}: value for {item['flag']} is outside the verified choices"
     elif kind == "unknown-short-option":

@@ -38,6 +38,9 @@ test('precise physical lines and UTF-16 ranges for Unicode source',()=>{
   assert.match(findingMessage({kind:'unknown-subcommand',flag:'<subcommand>'}),/Subcommand absent/);
   assert.match(findingMessage({kind:'missing-subcommand',flag:'<subcommand>'}),/Required subcommand missing/);
   assert.match(findingMessage({kind:'missing-required-option',flag:'--account'}),/Required option missing/);
+  assert.match(findingMessage({kind:'conflicting-options',flag:'--slow',related_options:['--fast']}),/--slow conflicts with --fast/);
+  assert.match(findingMessage({kind:'missing-required-option-group',flag:'<one-of>',related_options:['--fast','--slow']}),/Requires one of --fast, --slow/);
+  assert.match(findingMessage({kind:'invalid-option-type',flag:'--count',expected_type:'integer'}),/Invalid integer/);
   assert.equal(readReport(null,'{"findings":[],"matched_examples":0}','').matched,0);
 });
 

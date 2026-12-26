@@ -31,6 +31,8 @@ class Finding:
     end_column: int | None = None
     guidance: str | None = None
     reference: str | None = None
+    related_options: list[str] | None = None
+    expected_type: str | None = None
 
 
 @dataclass
