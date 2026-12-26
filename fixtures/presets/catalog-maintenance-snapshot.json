@@ -126,6 +126,10 @@
       "sha256": "95dde9cc7f2a8473d40f4c5d20380827020f6c43215adf3245bc06e72e351a8d"
     },
     {
+      "file": "rg16-provenance.json",
+      "sha256": "c79529edd83c8c9faa6bbc159c1cd88e1045fa3eba2717ff8c260313f4ba1f0f"
+    },
+    {
       "file": "terraform-provenance.json",
       "sha256": "082bf6bf0471a29a93aa4e84895440bd464f712e928cc0139c141bdac3306121"
     },
@@ -428,6 +432,17 @@
       "source_references": 3,
       "unique_source_references": 3,
       "version": "15.2.0"
+    },
+    {
+      "catalog_digest": "sha256:e0271f318ed2a0891358ade17bf4ad92f1cbbaaa9192051f002aa9ef76679cf1",
+      "command_prefixes": 1,
+      "family": "ripgrep",
+      "option_spellings": 194,
+      "preset": "ripgrep-16.0.0",
+      "source_digest": "sha256:3d6eddf4fd5daee1a0f78c1e7a3e3ce144a36a42bd7bc2516441f494288fa0e2",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "16.0.0"
     },
     {
       "catalog_digest": "sha256:4f7879a9fb23f4756313839e0c156277e1fc88847060d5a8da9b54b4d54afa50",

@@ -328,3 +328,8 @@ The [complete top-level inventory](git-inventory-provenance.json) distinguishes 
 ```sh
 python tools/capture_pip_catalog.py --version 26.3.1 --wheel /path/to/verified-wheel.whl --metadata-dir /path/to/captures --release-metadata /path/to/exact-pypi.json --output-dir /new/empty/path
 ```
+
+
+### ripgrep 16.0.0 (candidate)
+
+The independently verified upstream release has 108 literal registered flags, 194 spellings and 150 visible help spellings. Five additions (`--glob-not`, `-G`, `--in`, `--in0`, `--max-bytes`), no removed/shared-shape changes; the earlier 15.2.0 catalog is untouched. Exact tag commit `669cb4c755db20b26c3af3d923c042ae224c7496`; official archive checksum `54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0`. `tools/capture_rg16_catalog.py` verifies source, binary and help digests and 146 benign help-only controls, never searches or executes examples. `--max-bytes 10K` is natively rejected as nonnumeric; `1000` is accepted. Static spelling/arity does not certify value types. Two identical captures; see `rg16-provenance.json`.

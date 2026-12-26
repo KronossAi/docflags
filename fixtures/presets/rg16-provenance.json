@@ -1,0 +1,2357 @@
+{
+  "archive": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+  "archive_sha256": "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0",
+  "binary_sha256": "a60f4ad2206cb0234c077d9789231fd8a0f9895ff2e2dbbb3d2c944dc14b2613",
+  "help_sha256": "b7ff2e2d4d1a8ff165d837da62c4e2a9f60517d165f8c0ad58bef8e3c52d82db",
+  "limitations": "Exact static spellings and arity. Help-only benign probes, no search; --max-bytes 10K rejected by native numeric parser, numeric validation is not inferred by spelling coverage.",
+  "literal_registrations": [
+    {
+      "aliases": [],
+      "long": "regexp",
+      "negated": null,
+      "short": "e",
+      "takes_value": true,
+      "type": "Regexp"
+    },
+    {
+      "aliases": [],
+      "long": "file",
+      "negated": null,
+      "short": "f",
+      "takes_value": true,
+      "type": "File"
+    },
+    {
+      "aliases": [],
+      "long": "after-context",
+      "negated": null,
+      "short": "A",
+      "takes_value": true,
+      "type": "AfterContext"
+    },
+    {
+      "aliases": [],
+      "long": "before-context",
+      "negated": null,
+      "short": "B",
+      "takes_value": true,
+      "type": "BeforeContext"
+    },
+    {
+      "aliases": [],
+      "long": "binary",
+      "negated": "no-binary",
+      "short": null,
+      "takes_value": false,
+      "type": "Binary"
+    },
+    {
+      "aliases": [],
+      "long": "block-buffered",
+      "negated": "no-block-buffered",
+      "short": null,
+      "takes_value": false,
+      "type": "BlockBuffered"
+    },
+    {
+      "aliases": [],
+      "long": "byte-offset",
+      "negated": "no-byte-offset",
+      "short": "b",
+      "takes_value": false,
+      "type": "ByteOffset"
+    },
+    {
+      "aliases": [],
+      "long": "case-sensitive",
+      "negated": null,
+      "short": "s",
+      "takes_value": false,
+      "type": "CaseSensitive"
+    },
+    {
+      "aliases": [],
+      "long": "color",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Color"
+    },
+    {
+      "aliases": [],
+      "long": "colors",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Colors"
+    },
+    {
+      "aliases": [],
+      "long": "column",
+      "negated": "no-column",
+      "short": null,
+      "takes_value": false,
+      "type": "Column"
+    },
+    {
+      "aliases": [],
+      "long": "context",
+      "negated": null,
+      "short": "C",
+      "takes_value": true,
+      "type": "Context"
+    },
+    {
+      "aliases": [],
+      "long": "context-separator",
+      "negated": "no-context-separator",
+      "short": null,
+      "takes_value": true,
+      "type": "ContextSeparator"
+    },
+    {
+      "aliases": [],
+      "long": "count",
+      "negated": null,
+      "short": "c",
+      "takes_value": false,
+      "type": "Count"
+    },
+    {
+      "aliases": [],
+      "long": "count-matches",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "CountMatches"
+    },
+    {
+      "aliases": [],
+      "long": "crlf",
+      "negated": "no-crlf",
+      "short": null,
+      "takes_value": false,
+      "type": "Crlf"
+    },
+    {
+      "aliases": [],
+      "long": "debug",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "Debug"
+    },
+    {
+      "aliases": [],
+      "long": "dfa-size-limit",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "DfaSizeLimit"
+    },
+    {
+      "aliases": [],
+      "long": "encoding",
+      "negated": "no-encoding",
+      "short": "E",
+      "takes_value": true,
+      "type": "Encoding"
+    },
+    {
+      "aliases": [],
+      "long": "engine",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Engine"
+    },
+    {
+      "aliases": [],
+      "long": "field-context-separator",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "FieldContextSeparator"
+    },
+    {
+      "aliases": [],
+      "long": "field-match-separator",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "FieldMatchSeparator"
+    },
+    {
+      "aliases": [],
+      "long": "files",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "Files"
+    },
+    {
+      "aliases": [],
+      "long": "files-with-matches",
+      "negated": null,
+      "short": "l",
+      "takes_value": false,
+      "type": "FilesWithMatches"
+    },
+    {
+      "aliases": [],
+      "long": "files-without-match",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "FilesWithoutMatch"
+    },
+    {
+      "aliases": [],
+      "long": "fixed-strings",
+      "negated": "no-fixed-strings",
+      "short": "F",
+      "takes_value": false,
+      "type": "FixedStrings"
+    },
+    {
+      "aliases": [],
+      "long": "follow",
+      "negated": "no-follow",
+      "short": "L",
+      "takes_value": false,
+      "type": "Follow"
+    },
+    {
+      "aliases": [],
+      "long": "generate",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Generate"
+    },
+    {
+      "aliases": [],
+      "long": "glob",
+      "negated": null,
+      "short": "g",
+      "takes_value": true,
+      "type": "Glob"
+    },
+    {
+      "aliases": [],
+      "long": "glob-case-insensitive",
+      "negated": "no-glob-case-insensitive",
+      "short": null,
+      "takes_value": false,
+      "type": "GlobCaseInsensitive"
+    },
+    {
+      "aliases": [],
+      "long": "glob-not",
+      "negated": null,
+      "short": "G",
+      "takes_value": true,
+      "type": "GlobNot"
+    },
+    {
+      "aliases": [],
+      "long": "heading",
+      "negated": "no-heading",
+      "short": null,
+      "takes_value": false,
+      "type": "Heading"
+    },
+    {
+      "aliases": [],
+      "long": "help",
+      "negated": null,
+      "short": "h",
+      "takes_value": false,
+      "type": "Help"
+    },
+    {
+      "aliases": [],
+      "long": "hidden",
+      "negated": "no-hidden",
+      "short": ".",
+      "takes_value": false,
+      "type": "Hidden"
+    },
+    {
+      "aliases": [],
+      "long": "hostname-bin",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "HostnameBin"
+    },
+    {
+      "aliases": [],
+      "long": "hyperlink-format",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "HyperlinkFormat"
+    },
+    {
+      "aliases": [],
+      "long": "iglob",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "IGlob"
+    },
+    {
+      "aliases": [],
+      "long": "ignore-case",
+      "negated": null,
+      "short": "i",
+      "takes_value": false,
+      "type": "IgnoreCase"
+    },
+    {
+      "aliases": [],
+      "long": "ignore-file",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "IgnoreFile"
+    },
+    {
+      "aliases": [],
+      "long": "ignore-file-case-insensitive",
+      "negated": "no-ignore-file-case-insensitive",
+      "short": null,
+      "takes_value": false,
+      "type": "IgnoreFileCaseInsensitive"
+    },
+    {
+      "aliases": [],
+      "long": "in",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "In"
+    },
+    {
+      "aliases": [],
+      "long": "in0",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "In0"
+    },
+    {
+      "aliases": [],
+      "long": "include-zero",
+      "negated": "no-include-zero",
+      "short": null,
+      "takes_value": false,
+      "type": "IncludeZero"
+    },
+    {
+      "aliases": [],
+      "long": "invert-match",
+      "negated": "no-invert-match",
+      "short": "v",
+      "takes_value": false,
+      "type": "InvertMatch"
+    },
+    {
+      "aliases": [],
+      "long": "json",
+      "negated": "no-json",
+      "short": null,
+      "takes_value": false,
+      "type": "JSON"
+    },
+    {
+      "aliases": [],
+      "long": "line-buffered",
+      "negated": "no-line-buffered",
+      "short": null,
+      "takes_value": false,
+      "type": "LineBuffered"
+    },
+    {
+      "aliases": [],
+      "long": "line-number",
+      "negated": null,
+      "short": "n",
+      "takes_value": false,
+      "type": "LineNumber"
+    },
+    {
+      "aliases": [],
+      "long": "no-line-number",
+      "negated": null,
+      "short": "N",
+      "takes_value": false,
+      "type": "LineNumberNo"
+    },
+    {
+      "aliases": [],
+      "long": "line-regexp",
+      "negated": null,
+      "short": "x",
+      "takes_value": false,
+      "type": "LineRegexp"
+    },
+    {
+      "aliases": [],
+      "long": "max-bytes",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "MaxBytes"
+    },
+    {
+      "aliases": [],
+      "long": "max-columns",
+      "negated": null,
+      "short": "M",
+      "takes_value": true,
+      "type": "MaxColumns"
+    },
+    {
+      "aliases": [],
+      "long": "max-columns-preview",
+      "negated": "no-max-columns-preview",
+      "short": null,
+      "takes_value": false,
+      "type": "MaxColumnsPreview"
+    },
+    {
+      "aliases": [],
+      "long": "max-count",
+      "negated": null,
+      "short": "m",
+      "takes_value": true,
+      "type": "MaxCount"
+    },
+    {
+      "aliases": [
+        "maxdepth"
+      ],
+      "long": "max-depth",
+      "negated": null,
+      "short": "d",
+      "takes_value": true,
+      "type": "MaxDepth"
+    },
+    {
+      "aliases": [],
+      "long": "max-filesize",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "MaxFilesize"
+    },
+    {
+      "aliases": [],
+      "long": "mmap",
+      "negated": "no-mmap",
+      "short": null,
+      "takes_value": false,
+      "type": "Mmap"
+    },
+    {
+      "aliases": [],
+      "long": "multiline",
+      "negated": "no-multiline",
+      "short": "U",
+      "takes_value": false,
+      "type": "Multiline"
+    },
+    {
+      "aliases": [],
+      "long": "multiline-dotall",
+      "negated": "no-multiline-dotall",
+      "short": null,
+      "takes_value": false,
+      "type": "MultilineDotall"
+    },
+    {
+      "aliases": [],
+      "long": "no-config",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "NoConfig"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore",
+      "negated": "ignore",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnore"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-dot",
+      "negated": "ignore-dot",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreDot"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-exclude",
+      "negated": "ignore-exclude",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreExclude"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-files",
+      "negated": "ignore-files",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreFiles"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-global",
+      "negated": "ignore-global",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreGlobal"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-messages",
+      "negated": "ignore-messages",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreMessages"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-parent",
+      "negated": "ignore-parent",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreParent"
+    },
+    {
+      "aliases": [],
+      "long": "no-ignore-vcs",
+      "negated": "ignore-vcs",
+      "short": null,
+      "takes_value": false,
+      "type": "NoIgnoreVcs"
+    },
+    {
+      "aliases": [],
+      "long": "no-messages",
+      "negated": "messages",
+      "short": null,
+      "takes_value": false,
+      "type": "NoMessages"
+    },
+    {
+      "aliases": [],
+      "long": "no-require-git",
+      "negated": "require-git",
+      "short": null,
+      "takes_value": false,
+      "type": "NoRequireGit"
+    },
+    {
+      "aliases": [],
+      "long": "no-unicode",
+      "negated": "unicode",
+      "short": null,
+      "takes_value": false,
+      "type": "NoUnicode"
+    },
+    {
+      "aliases": [],
+      "long": "null",
+      "negated": null,
+      "short": "0",
+      "takes_value": false,
+      "type": "Null"
+    },
+    {
+      "aliases": [],
+      "long": "null-data",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "NullData"
+    },
+    {
+      "aliases": [],
+      "long": "one-file-system",
+      "negated": "no-one-file-system",
+      "short": null,
+      "takes_value": false,
+      "type": "OneFileSystem"
+    },
+    {
+      "aliases": [],
+      "long": "only-matching",
+      "negated": null,
+      "short": "o",
+      "takes_value": false,
+      "type": "OnlyMatching"
+    },
+    {
+      "aliases": [],
+      "long": "path-separator",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "PathSeparator"
+    },
+    {
+      "aliases": [
+        "passthrough"
+      ],
+      "long": "passthru",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "Passthru"
+    },
+    {
+      "aliases": [],
+      "long": "pcre2",
+      "negated": "no-pcre2",
+      "short": "P",
+      "takes_value": false,
+      "type": "PCRE2"
+    },
+    {
+      "aliases": [],
+      "long": "pcre2-version",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "PCRE2Version"
+    },
+    {
+      "aliases": [],
+      "long": "pre",
+      "negated": "no-pre",
+      "short": null,
+      "takes_value": true,
+      "type": "Pre"
+    },
+    {
+      "aliases": [],
+      "long": "pre-glob",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "PreGlob"
+    },
+    {
+      "aliases": [],
+      "long": "pretty",
+      "negated": null,
+      "short": "p",
+      "takes_value": false,
+      "type": "Pretty"
+    },
+    {
+      "aliases": [],
+      "long": "quiet",
+      "negated": null,
+      "short": "q",
+      "takes_value": false,
+      "type": "Quiet"
+    },
+    {
+      "aliases": [],
+      "long": "regex-size-limit",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "RegexSizeLimit"
+    },
+    {
+      "aliases": [],
+      "long": "replace",
+      "negated": null,
+      "short": "r",
+      "takes_value": true,
+      "type": "Replace"
+    },
+    {
+      "aliases": [],
+      "long": "search-zip",
+      "negated": "no-search-zip",
+      "short": "z",
+      "takes_value": false,
+      "type": "SearchZip"
+    },
+    {
+      "aliases": [],
+      "long": "smart-case",
+      "negated": null,
+      "short": "S",
+      "takes_value": false,
+      "type": "SmartCase"
+    },
+    {
+      "aliases": [],
+      "long": "sort",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Sort"
+    },
+    {
+      "aliases": [],
+      "long": "sortr",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "Sortr"
+    },
+    {
+      "aliases": [],
+      "long": "stats",
+      "negated": "no-stats",
+      "short": null,
+      "takes_value": false,
+      "type": "Stats"
+    },
+    {
+      "aliases": [],
+      "long": "stop-on-nonmatch",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "StopOnNonmatch"
+    },
+    {
+      "aliases": [],
+      "long": "text",
+      "negated": "no-text",
+      "short": "a",
+      "takes_value": false,
+      "type": "Text"
+    },
+    {
+      "aliases": [],
+      "long": "threads",
+      "negated": null,
+      "short": "j",
+      "takes_value": true,
+      "type": "Threads"
+    },
+    {
+      "aliases": [],
+      "long": "trace",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "Trace"
+    },
+    {
+      "aliases": [],
+      "long": "trim",
+      "negated": "no-trim",
+      "short": null,
+      "takes_value": false,
+      "type": "Trim"
+    },
+    {
+      "aliases": [],
+      "long": "type",
+      "negated": null,
+      "short": "t",
+      "takes_value": true,
+      "type": "Type"
+    },
+    {
+      "aliases": [],
+      "long": "type-not",
+      "negated": null,
+      "short": "T",
+      "takes_value": true,
+      "type": "TypeNot"
+    },
+    {
+      "aliases": [],
+      "long": "type-add",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "TypeAdd"
+    },
+    {
+      "aliases": [],
+      "long": "type-clear",
+      "negated": null,
+      "short": null,
+      "takes_value": true,
+      "type": "TypeClear"
+    },
+    {
+      "aliases": [],
+      "long": "type-list",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "TypeList"
+    },
+    {
+      "aliases": [],
+      "long": "unrestricted",
+      "negated": null,
+      "short": "u",
+      "takes_value": false,
+      "type": "Unrestricted"
+    },
+    {
+      "aliases": [],
+      "long": "version",
+      "negated": null,
+      "short": "V",
+      "takes_value": false,
+      "type": "Version"
+    },
+    {
+      "aliases": [],
+      "long": "vimgrep",
+      "negated": null,
+      "short": null,
+      "takes_value": false,
+      "type": "Vimgrep"
+    },
+    {
+      "aliases": [],
+      "long": "with-filename",
+      "negated": null,
+      "short": "H",
+      "takes_value": false,
+      "type": "WithFilename"
+    },
+    {
+      "aliases": [],
+      "long": "no-filename",
+      "negated": null,
+      "short": "I",
+      "takes_value": false,
+      "type": "WithFilenameNo"
+    },
+    {
+      "aliases": [],
+      "long": "word-regexp",
+      "negated": null,
+      "short": "w",
+      "takes_value": false,
+      "type": "WordRegexp"
+    },
+    {
+      "aliases": [],
+      "long": "auto-hybrid-regex",
+      "negated": "no-auto-hybrid-regex",
+      "short": null,
+      "takes_value": false,
+      "type": "AutoHybridRegex"
+    },
+    {
+      "aliases": [],
+      "long": "no-pcre2-unicode",
+      "negated": "pcre2-unicode",
+      "short": null,
+      "takes_value": false,
+      "type": "NoPcre2Unicode"
+    },
+    {
+      "aliases": [],
+      "long": "sort-files",
+      "negated": "no-sort-files",
+      "short": null,
+      "takes_value": false,
+      "type": "SortFiles"
+    }
+  ],
+  "native_controls": [
+    {
+      "argv": [
+        "--auto-hybrid-regex",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--binary",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--block-buffered",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--byte-offset",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--case-sensitive",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--column",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--count",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--count-matches",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--crlf",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--debug",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--files",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--files-with-matches",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--files-without-match",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--fixed-strings",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--follow",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--glob-case-insensitive",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--heading",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--help",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--hidden",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-case",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-dot",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-exclude",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-file-case-insensitive",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-files",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-global",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-messages",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-parent",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--ignore-vcs",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--include-zero",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--invert-match",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--json",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--line-buffered",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--line-number",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--line-regexp",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--max-columns-preview",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--messages",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--mmap",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--multiline",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--multiline-dotall",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-auto-hybrid-regex",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-binary",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-block-buffered",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-byte-offset",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-column",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-config",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-context-separator",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-crlf",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-encoding",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-filename",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-fixed-strings",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-follow",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-glob-case-insensitive",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-heading",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-hidden",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-dot",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-exclude",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-file-case-insensitive",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-files",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-global",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-messages",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-parent",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-ignore-vcs",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-include-zero",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-invert-match",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-json",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-line-buffered",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-line-number",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-max-columns-preview",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-messages",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-mmap",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-multiline",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-multiline-dotall",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-one-file-system",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-pcre2",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-pcre2-unicode",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-pre",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-require-git",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-search-zip",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-sort-files",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-stats",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-text",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-trim",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--no-unicode",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--null",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--null-data",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--one-file-system",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--only-matching",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--passthrough",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--passthru",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--pcre2",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--pcre2-unicode",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--pcre2-version",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--pretty",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--quiet",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--require-git",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--search-zip",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--smart-case",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--sort-files",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--stats",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--stop-on-nonmatch",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--text",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--trace",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--trim",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--type-list",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--unicode",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--unrestricted",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--version",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--vimgrep",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--with-filename",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--word-regexp",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-.",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-0",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-F",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-H",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-I",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-L",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-N",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-P",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-S",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-U",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-V",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-a",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-b",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-c",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-h",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-i",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-l",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-n",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-o",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-p",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-q",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-s",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-u",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-v",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-w",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-x",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-z",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--glob-not",
+        "*.tmp",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-G",
+        "*.tmp",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--in",
+        "paths.txt",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--in0",
+        "paths0.txt",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--max-bytes",
+        "1000",
+        "--help"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--max-bytes",
+        "10K",
+        "--help"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "stderr_sha256": "b0b635b92a99de5848120b4f359e25725658fcaf54a474b3d2285d6adfee73de"
+    },
+    {
+      "argv": [
+        "--docflags-rg16-absent",
+        "--help"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "stderr_sha256": "5f89474f0f84d00ed8444b188edf5166f520c377c7c96e59a9c5932e1f04b832"
+    }
+  ],
+  "schema_version": 1,
+  "source": "https://github.com/BurntSushi/ripgrep/blob/669cb4c755db20b26c3af3d923c042ae224c7496/crates/core/flags/defs.rs",
+  "source_commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+  "source_sha256": "7a6644748b2a0d3f8272ed4fc7c32fa81fac316d3dc4a700a959fd91d5523167",
+  "source_spellings": 194,
+  "version": "16.0.0",
+  "visible_help_spellings": {
+    "--after-context": true,
+    "--auto-hybrid-regex": false,
+    "--before-context": true,
+    "--binary": false,
+    "--block-buffered": false,
+    "--byte-offset": false,
+    "--case-sensitive": false,
+    "--color": true,
+    "--colors": true,
+    "--column": false,
+    "--context": true,
+    "--context-separator": true,
+    "--count": false,
+    "--count-matches": false,
+    "--crlf": false,
+    "--debug": false,
+    "--dfa-size-limit": true,
+    "--encoding": true,
+    "--engine": true,
+    "--field-context-separator": true,
+    "--field-match-separator": true,
+    "--file": true,
+    "--files": false,
+    "--files-with-matches": false,
+    "--files-without-match": false,
+    "--fixed-strings": false,
+    "--follow": false,
+    "--generate": true,
+    "--glob": true,
+    "--glob-case-insensitive": false,
+    "--glob-not": true,
+    "--heading": false,
+    "--help": false,
+    "--hidden": false,
+    "--hostname-bin": true,
+    "--hyperlink-format": true,
+    "--iglob": true,
+    "--ignore-case": false,
+    "--ignore-file": true,
+    "--ignore-file-case-insensitive": false,
+    "--in": true,
+    "--in0": true,
+    "--include-zero": false,
+    "--invert-match": false,
+    "--json": false,
+    "--line-buffered": false,
+    "--line-number": false,
+    "--line-regexp": false,
+    "--max-bytes": true,
+    "--max-columns": true,
+    "--max-columns-preview": false,
+    "--max-count": true,
+    "--max-depth": true,
+    "--max-filesize": true,
+    "--mmap": false,
+    "--multiline": false,
+    "--multiline-dotall": false,
+    "--no-config": false,
+    "--no-filename": false,
+    "--no-ignore": false,
+    "--no-ignore-dot": false,
+    "--no-ignore-exclude": false,
+    "--no-ignore-files": false,
+    "--no-ignore-global": false,
+    "--no-ignore-messages": false,
+    "--no-ignore-parent": false,
+    "--no-ignore-vcs": false,
+    "--no-line-number": false,
+    "--no-messages": false,
+    "--no-pcre2-unicode": false,
+    "--no-require-git": false,
+    "--no-unicode": false,
+    "--null": false,
+    "--null-data": false,
+    "--one-file-system": false,
+    "--only-matching": false,
+    "--passthru": false,
+    "--path-separator": true,
+    "--pcre2": false,
+    "--pcre2-version": false,
+    "--pre": true,
+    "--pre-glob": true,
+    "--pretty": false,
+    "--quiet": false,
+    "--regex-size-limit": true,
+    "--regexp": true,
+    "--replace": true,
+    "--search-zip": false,
+    "--smart-case": false,
+    "--sort": true,
+    "--sort-files": false,
+    "--sortr": true,
+    "--stats": false,
+    "--stop-on-nonmatch": false,
+    "--text": false,
+    "--threads": true,
+    "--trace": false,
+    "--trim": false,
+    "--type": true,
+    "--type-add": true,
+    "--type-clear": true,
+    "--type-list": false,
+    "--type-not": true,
+    "--unrestricted": false,
+    "--version": false,
+    "--vimgrep": false,
+    "--with-filename": false,
+    "--word-regexp": false,
+    "-.": false,
+    "-0": false,
+    "-A": true,
+    "-B": true,
+    "-C": true,
+    "-E": true,
+    "-F": false,
+    "-G": true,
+    "-H": false,
+    "-I": false,
+    "-L": false,
+    "-M": true,
+    "-N": false,
+    "-P": false,
+    "-S": false,
+    "-T": true,
+    "-U": false,
+    "-V": false,
+    "-a": false,
+    "-b": false,
+    "-c": false,
+    "-d": true,
+    "-e": true,
+    "-f": true,
+    "-g": true,
+    "-h": false,
+    "-i": false,
+    "-j": true,
+    "-l": false,
+    "-m": true,
+    "-n": false,
+    "-o": false,
+    "-p": false,
+    "-q": false,
+    "-r": true,
+    "-s": false,
+    "-t": true,
+    "-u": false,
+    "-v": false,
+    "-w": false,
+    "-x": false,
+    "-z": false
+  }
+}

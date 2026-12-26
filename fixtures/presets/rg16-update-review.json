@@ -1,0 +1,103 @@
+{
+  "artifacts": [
+    {
+      "algorithm": "sha256",
+      "digest": "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0",
+      "filename": "ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+      "size_bytes": 2230229,
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+      "verification": "local-bytes-match-captured-checksum"
+    }
+  ],
+  "capture_parser_validation": "separate-native-or-source-proof-required",
+  "catalog_change_authorized": false,
+  "catalog_diff": {
+    "change_counts": {
+      "added": 5
+    },
+    "changes": [
+      {
+        "command": "rg",
+        "kind": "added",
+        "option": "--glob-not",
+        "source": null,
+        "target": {
+          "canonical": "--glob-not",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "rg",
+        "kind": "added",
+        "option": "--in",
+        "source": null,
+        "target": {
+          "canonical": "--in",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "rg",
+        "kind": "added",
+        "option": "--in0",
+        "source": null,
+        "target": {
+          "canonical": "--in0",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "rg",
+        "kind": "added",
+        "option": "--max-bytes",
+        "source": null,
+        "target": {
+          "canonical": "--max-bytes",
+          "takes_value": true
+        }
+      },
+      {
+        "command": "rg",
+        "kind": "added",
+        "option": "-G",
+        "source": null,
+        "target": {
+          "canonical": "--glob-not",
+          "takes_value": true
+        }
+      }
+    ],
+    "contract_evidence_gap_count": 0,
+    "contract_evidence_gaps": [],
+    "shared_commands": [
+      "rg"
+    ],
+    "source_only_coverage": [],
+    "target_only_coverage": []
+  },
+  "checksum_metadata": null,
+  "family": "ripgrep",
+  "from_catalog_digest": "sha256:4dceaffe86f57347f90ebf73bb563c169c938b5386021004f7d74e7f06d09afe",
+  "from_preset": "ripgrep-15.2.0",
+  "limitations": "Local bytes match saved metadata digests; offline metadata has not been independently authenticated. A missing catalog entry is a coverage difference, not runtime rejection. This review does not certify capture correctness or authorize publication.",
+  "metadata_captured_at": "2026-12-26T03:32:23+00:00",
+  "metadata_sha256": "15fcbd2ce16c3e9901077c29a2c6d3ca7183394fccd9d47d28a257346ca7437a",
+  "mode": "new-version-proposal",
+  "preservation": {
+    "changed_evidence_files": [],
+    "changed_existing_presets": [],
+    "new_evidence_files": [
+      "rg16-provenance.json"
+    ],
+    "new_presets": [
+      "ripgrep-16.0.0"
+    ],
+    "removed_evidence_files": [],
+    "removed_presets": []
+  },
+  "route_or_contract_scopes": [],
+  "schema": "docflags-catalog-update-review/v1",
+  "source": "ripgrep",
+  "to_catalog_digest": "sha256:e0271f318ed2a0891358ade17bf4ad92f1cbbaaa9192051f002aa9ef76679cf1",
+  "to_preset": "ripgrep-16.0.0"
+}

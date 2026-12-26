@@ -1283,6 +1283,8 @@ PRESETS.update(UV_PRESETS)
 from docflags_rg_presets import RG_PRESETS
 
 PRESETS.update(RG_PRESETS)
+from docflags_rg16_presets import RG16_PRESETS
+PRESETS.update(RG16_PRESETS)
 
 from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
 
