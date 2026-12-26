@@ -107,7 +107,7 @@ def parse_help(text, help_format="auto"):
     return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, target_events=None):
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, target_events=None, fence_events=None):
     from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues, leading_literal_names
 
     fence, active, console, pending, first = "", False, False, [], 0
@@ -147,6 +147,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         if fence and (quote_depth < fence_depth or (fence_list_indent and line.strip() and len(line)-len(line.lstrip(" "))<fence_list_indent)):
             # Leaving a blockquote or list item also ends its fence.
             if pending:excluded("abandoned-continuations")
+            if fence_events is not None:fence_events("close",lineno,"")
             fence, pending = "", []
             origins,pending_size = [],0
             heredoc = None
@@ -206,6 +207,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         if fence:
             if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
                 if pending:excluded("abandoned-continuations")
+                if fence_events is not None:fence_events("close",lineno,"")
                 fence, pending = "", []
                 origins,pending_size = [],0
                 heredoc = None
@@ -223,6 +225,10 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             kind = info[0] if info else ""
             prompt_only = prompted_fences and kind in {"", "text", "plaintext"}
             powershell=kind in POWERSHELL_LANGUAGES
+            if fence_events is not None:
+                # Only a top-level explicit shell fence can introduce a local
+                # version target. Every open/close still resets local state.
+                fence_events("open",lineno,m[2].strip() if not fence_depth and not fence_list_indent and (kind in SHELL or powershell) else "")
             active = kind in SHELL or powershell or prompt_only
             inactive_reason = "unsupported-fence-lines"
             console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
@@ -455,7 +461,7 @@ def route_record(tokens, plan, *, structured=False):
     return tokens,key
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None):
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
     Audit callers may request a fourth field with a bounded reason code.
@@ -484,7 +490,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             reason = reason or "empty-or-unparsed-record"
         return lineno, tokens, key, reason
 
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events):
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
         lineno, line = record[:2]
         if usage:
             from docflags_shell import usage_words

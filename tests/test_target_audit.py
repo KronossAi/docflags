@@ -126,6 +126,20 @@ npx pnpm@11.25.0 update --long
         self.assertEqual(conflict["document_source"]["line"],1)
         self.assertIsNone(conflict["preset"])
 
+    def test_fence_local_version_does_not_leak_to_next_example(self):
+        self.put("README.md",'''<!-- docflags:target pnpm=11.25.0 -->
+```bash docflags-target=pnpm@12.30.1
+pnpm update --long
+```
+```bash
+pnpm update --long
+```
+''')
+        r=audit_targets(self.root,require_targets=True)
+        self.assertEqual(r["summary"]["checked"],2)
+        self.assertEqual([(x["preset"],x["line"],x["target_declaration_line"]) for x in r["findings"]],[("pnpm-11.25.0",6,1)])
+        self.assertEqual(r["checks"]["failures"],[])
+
     def test_no_explicit_match_and_path_selection_gate(self):
         self.put("good.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list\n```\n")
         self.put("other.md","```bash\ngh pr list --made-up\n```\n")

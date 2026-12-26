@@ -24,7 +24,7 @@ DIRECTIVE=re.compile(r"<!-- docflags:target[ \t]+([^<>\r\n]+?)[ \t]*-->[ \t]*\Z"
 # matching bundled catalog. The pnpm 12 npm package pins the native binary.
 # See fixtures/benchmark/pinned-npm-invocation-evidence.json.
 PINNED_PACKAGE_PRESETS={('pnpm','11.25.0'):'pnpm-11.25.0',('pnpm','12.30.1'):'pnpm-12.30.1',('npm','12.2.3'):'npm-12.2.3'}
-DEFINITION=("Explicit Markdown target directives and supported literal exact npm package invocations describe the intended target version. "
+DEFINITION=("Explicit Markdown target directives, code-fence targets and supported literal exact npm package invocations describe the intended target version. "
             "Project metadata is a contextual candidate, never proof of a documented or installed version. "
             "Missing, conflicting, malformed and unsupported declarations are not guessed. "
             "No command, installer, project code or network request is run.")
@@ -36,7 +36,8 @@ def family_of(preset):
 
 class Targets:
     def __init__(self,file):
-        self.file=file;self.states={};self.count=0;self.malformed=0;self.blocked_line=None
+        self.file=file;self.states={};self.fence_states={};self.fence_blocked_line=None
+        self.count=0;self.malformed=0;self.blocked_line=None
 
     def record(self,line,text):
         self.count+=1
@@ -54,6 +55,9 @@ class Targets:
                 groups.setdefault(family,[]).append(exact_version(value,family))
         if not valid:
             self.malformed+=1;self.states.clear();self.blocked_line=line;return
+        self.apply(groups,self.states,line,"document-directive")
+
+    def apply(self,groups,destination,line,kind):
         for family,values in groups.items():
             versions=sorted({x for x in values if x is not None});preset=None
             if len(versions)>1 or versions and None in values:status="conflicting-document-targets"
@@ -61,10 +65,33 @@ class Targets:
             else:
                 preset=EXACT_PRESETS[family].get(versions[0])
                 status="exact-document-target" if preset else "target-catalog-unavailable"
-            self.states[family]={"status":status,"versions":versions,"preset":preset,
-                "source":{"kind":"document-directive","file":self.file,"line":line}}
+            destination[family]={"status":status,"versions":versions,"preset":preset,
+                "source":{"kind":kind,"file":self.file,"line":line}}
+
+    def fence_event(self,event,line,info):
+        self.fence_states.clear();self.fence_blocked_line=None
+        if event!="open" or not info:return
+        tokens=[x for x in info.split()[1:] if x=="docflags-target" or x.startswith("docflags-target=")]
+        if not tokens:return
+        self.count+=1
+        if self.count>MAX_DIRECTIVES:
+            self.states.clear();self.blocked_line=line;return
+        valid=len(tokens)<=16 and len(info)<=1024;groups={}
+        if valid:
+            for token in tokens:
+                key,sep,spec=token.partition("=");family,at,value=spec.partition("@")
+                if not sep or not at or not value or family not in EXACT_PRESETS:valid=False;break
+                groups.setdefault(family,[]).append(exact_version(value,family))
+        if not valid:
+            self.malformed+=1;self.fence_blocked_line=line;return
+        self.apply(groups,self.fence_states,line,"code-fence-target")
 
     def state(self,family):
+        if self.count<=MAX_DIRECTIVES:
+            if family in self.fence_states:return self.fence_states[family]
+            if self.fence_blocked_line is not None:
+                return {"status":"malformed-target-context","versions":[],"preset":None,
+                        "source":{"kind":"blocked-code-fence-target","file":self.file,"line":self.fence_blocked_line}}
         if family in self.states:return self.states[family]
         if self.blocked_line is not None:
             status="document-directive-limit" if self.count>MAX_DIRECTIVES else "malformed-target-context"
@@ -197,7 +224,7 @@ def scan_documents(root, *, exclusions=()):
             counts["bytes_read"]+=size;counts["documents_read"]+=1
             relative=real.relative_to(root).as_posix();targets=Targets(relative)
             for line,words,key,reason in command_records(text,specs,shell_mode="structured",document_format=format_for_path(real),
-                    prompted_fences=True,scan_plan=plan,with_diagnostics=True,target_events=targets.record):
+                    prompted_fences=True,scan_plan=plan,with_diagnostics=True,target_events=targets.record,fence_events=targets.fence_event):
                 if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
                 counts["records"]+=1
                 candidates,target,_=resolve_record_target(words,targets,prefixes,lengths,roots,line)

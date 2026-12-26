@@ -162,6 +162,44 @@ docker --context PRIVATE_CONTEXT compose ps
         native=next(x for x in evidence["packages"] if x["version"]=="12.30.1")
         self.assertEqual(native["native_optional_dependency"],{"@pnpm/exe.linux-x64":"12.30.1"})
 
+    def test_code_fence_target_overrides_only_its_scope_and_expires(self):
+        self.put("README.md",'''<!-- docflags:target gh=2.46.0 helm=3.17.3 -->
+```bash docflags-target=gh@2.108.0
+gh pr list
+helm list
+```
+```bash
+gh pr list
+```
+```bash docflags-target=gh@unknown
+gh pr list
+```
+```bash docflags-target=invalid
+helm list
+```
+> ```bash docflags-target=gh@2.108.0
+> gh pr list
+> ```
+```text docflags-target=gh@2.108.0
+$ gh pr list
+```
+```bash
+gh pr list
+```
+''')
+        r=scan_documents(self.root)
+        rows={line:x["target"] for x in r["documents"] for line in x["lines"]}
+        self.assertEqual(rows[3]["preset"],"gh-2.108.0")
+        self.assertEqual(rows[3]["source"],{"kind":"code-fence-target","file":"README.md","line":2})
+        self.assertEqual(rows[4]["preset"],"helm-3.17.3")
+        self.assertEqual(rows[7]["preset"],"gh-2.46.0")
+        self.assertEqual(rows[10]["status"],"unresolved-document-target")
+        self.assertEqual(rows[13]["status"],"malformed-target-context")
+        self.assertEqual(rows[16]["preset"],"gh-2.46.0")
+        self.assertEqual(rows[19]["preset"],"gh-2.46.0")
+        self.assertEqual(r["summary"]["directive_count"],4)
+        self.assertEqual(sum(row["occurrences"] for row in r["documents"] if row["target"]["preset"]=="gh-2.46.0"),4)
+
     def test_bounds_and_cli_opt_in(self):
         self.put("README.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list\n```\n")
         self.put("another.md","```bash\ngh repo list\n```\n")

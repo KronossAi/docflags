@@ -21,7 +21,7 @@ from docflags_version_targets import Targets, resolve_record_target, MAX_DOCUMEN
 
 SCHEMA="docflags-target-audit/v1"
 DEFINITION=("Structured shell records are checked only against an exact bundled catalog explicitly selected "
-            "by an active top-level document target directive or a verified literal npm package version invocation. Every catalog is routed separately; "
+            "by an active top-level document or code-fence target, or a verified literal npm package version invocation. Every catalog is routed separately; "
             "project/build metadata never selects targets. A checked record is not proof of runtime success.")
 
 
@@ -74,7 +74,7 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 entries=samples.setdefault(reason,[])
                 if len(entries)<3:entries.append({"file":relative,"line":line})
             for line,words,_,reason in command_records(text,empty,shell_mode="structured",document_format=document_format,
-                    prompted_fences=prompted_fences,scan_plan=empty_plan,with_diagnostics=True,target_events=targets.record):
+                    prompted_fences=prompted_fences,scan_plan=empty_plan,with_diagnostics=True,target_events=targets.record,fence_events=targets.fence_event):
                 if not words and comment_or_blank(lines[line-1]):continue
                 if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
                 counts["records"]+=1;local["read"]+=1

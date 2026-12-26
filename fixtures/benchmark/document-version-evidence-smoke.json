@@ -3,7 +3,7 @@
   "repositories": [
     {
       "partial": false,
-      "report_sha256": "9c0d14e99d5afd2b180634eb01891969d1e61d144acdb0bd2a854e1f97a42604",
+      "report_sha256": "2dcf25b21ae0d8929aa19867e7832dcf9183e5ac83ab8b1a7b11cca158fcdac0",
       "repository": "pnpm/pnpm.io",
       "sources": [
         {
@@ -88,7 +88,7 @@
     },
     {
       "partial": false,
-      "report_sha256": "61ad0b2bf179413dddc21a2413c1ad022c725b8d5640c86c991bcfcd495c9188",
+      "report_sha256": "a2be4c4a44d3dcc6dca03d977bdfc556233e04c44c74785321288e60d64a399f",
       "repository": "vitejs/vite",
       "sources": [
         {
