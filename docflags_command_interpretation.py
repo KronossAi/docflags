@@ -36,7 +36,7 @@ class CommandInterpreter:
             source=materialize(family,export)
             self.sources[family]=(source,compile_scan(source,'structured'))
             self.source_metadata[family]={k:v for k,v in export.items() if k.endswith('_version') and isinstance(v,str) and len(v)<=32 and all(c.isdigit() or c=='.' for c in v)}
-        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={};self.help_observations=[]
+        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={};self.help_observations=[];self.repository_help_observations=[]
 
     def resolve_routed(self,words):
         """Use established framework-specific routing, never guess parent arity."""
@@ -102,9 +102,12 @@ class CommandInterpreter:
 
     def consume_supplied_help(self,target,specs,provenance,words,location,opaque):
         """Recognize only literal spellings; an incomplete help list is not a parser."""
-        name=' '.join(target);identity=(name,'operator-supplied-help');flags=specs[target]
+        name=' '.join(target);identity=(name,provenance[target]['kind']);flags=specs[target]
+        repository=identity[1]=='repository-help-reference'
+        counter='repository-help' if repository else 'supplied-help'
+        observations=self.repository_help_observations if repository else self.help_observations
         self.counts['records']+=1
-        self.counts['supplied-help-prefix']+=1
+        self.counts[counter+'-prefix']+=1
         self.counts['definition-unresolved']+=1
         if identity not in self.definitions:
             if len(self.definitions)>=MAX_DEFINITIONS:self.truncated=True
@@ -137,9 +140,9 @@ class CommandInterpreter:
             # argument, so only observe it if the exact spelling is listed.
             if not flag.startswith('--') and len(flag)>2 and flag not in flags:break
             status='documented-spelling' if flag in flags else 'spelling-not-observed'
-            self.counts['supplied-help:'+status]+=1
-            if len(self.help_observations)>=MAX_FINDINGS:self.truncated=True
-            else:self.help_observations.append({**location,'command':name,'flag':flag,'status':status})
+            self.counts[counter+':'+status]+=1
+            if len(self.help_observations)+len(self.repository_help_observations)>=MAX_FINDINGS:self.truncated=True
+            else:observations.append({**location,'command':name,'flag':flag,'status':status})
             if flag not in flags or flag in {'-h','--help','--version'}:break
             i+=1
             if flags[flag][1] is True and not sep:
@@ -370,5 +373,5 @@ class CommandInterpreter:
             self.findings.append(result)
 
     def report(self):
-        return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source; explicitly supplied help is positive evidence only. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
-                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated,**({'supplied_help_observations':self.help_observations} if self.help_observations else {})}
+        return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source; supplied and discovered help reference files are positive evidence only. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
+                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated,**({'supplied_help_observations':self.help_observations} if self.help_observations else {}),**({'repository_help_observations':self.repository_help_observations} if self.repository_help_observations else {})}

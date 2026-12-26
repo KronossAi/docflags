@@ -276,3 +276,38 @@ share an executable with the imported manifest; locally declared source
 commands take precedence. With `--all-projects`, the explicitly chosen
 manifest is applied independently to each project, without merging local
 source contracts. No repository code, example, or help command is executed.
+
+### Automatically discover local CLI references
+
+`detect-commands` and `discover --interpret` now look for conventionally
+named help snapshots (`tool-help.txt`, `tool.help.txt`, `tool_help.txt`,
+or text files in a help directory) and uncompressed section-1 manuals
+(`tool.1`) within the scanned project. A reference is associated with a
+command only when its literal Usage/SYNOPSIS invocation agrees with its
+filename; e.g. `novel-tool run [OPTIONS]` in `novel-tool-run-help.txt`.
+Nested scopes can therefore be identified without a built-in preset.
+A stand-alone manual must have a matching section-1 title and a literal,
+single-line synopsis; only straightforward option tags under an OPTIONS,
+FLAGS or GLOBAL OPTIONS section are interpreted. Roff includes, macros
+and unsupported structure are never executed.
+
+Results appear in `repository_help_discovery`, with definitions sourced
+from the repository-relative file and its SHA-256. The corresponding
+`repository_help_observations` describe documented spellings or spellings
+not observed in that reference. A repository reference is not proof of
+an installed version, completeness, validity, or parser behavior. It never
+causes a failure for an unlisted option, and no raw argument values are
+returned. Identical duplicates may be coalesced; differing references for
+the same scope abstain rather than merge versions. Explicit supplied help
+and selected built-in catalogs take precedence, as do locally resolved
+source commands.
+
+The scan skips hidden directories, common dependencies, build output,
+tests, sample/fixture directories and symlinks. Per project it inspects
+at most 12,000 directory entries, 64 candidate files, 256 KiB per file,
+4 MiB total, and 8,192 option spellings. If enumeration exceeds a budget,
+automatic bindings are discarded and the report is partial. Use
+`--no-auto-help` to disable discovery; explicit hash-pinned help manifests
+still work. No program, script, shell completion or manual renderer runs,
+and no external reference is fetched. Arbitrary completion formats,
+compressed manuals and unrecognized structures remain unresolved.

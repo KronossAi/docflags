@@ -393,7 +393,7 @@ class SourceObservations:
 
 
 def discover(root, *, presets=(), exclusions=(), include_source=False, interpret=False,
-             repository_root=None, boundaries=frozenset(), budget=None, help_catalog=None):
+             repository_root=None, boundaries=frozenset(), budget=None, help_catalog=None, auto_help=True):
     if interpret:include_source=True
     from docflags import command_records, compile_scan
     root=Path(root)
@@ -408,10 +408,19 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     selected,blocked=select_presets(version_report,presets)
     specs=merge_presets(selected,load_preset)
     plan=compile_scan(specs,"structured")
-    help_specs,help_provenance=help_catalog or ({},{})
+    supplied_specs,supplied_provenance=help_catalog or ({},{})
+    help_specs,help_provenance=dict(supplied_specs),dict(supplied_provenance)
     help_roots={key[0] for key in help_specs}
     if help_roots & plan.lengths.keys():
         raise ValueError("help catalog overlaps a selected executable")
+    reference_report=None
+    if interpret and auto_help:
+        from docflags_help_discovery import discover_help
+        found,provenance,reference_report=discover_help(root,exclusions=exclusions,
+            repository_root=repository_root,boundaries=boundaries,blocked_roots=help_roots|plan.lengths.keys())
+        help_specs.update(found);help_provenance.update(provenance);help_roots.update(key[0] for key in found)
+    def help_status(key):
+        return "repository-help-prefix" if help_provenance[key]["kind"]=="repository-help-reference" else "supplied-help-prefix"
     def help_prefix(words):
         if not words or words[0] not in help_roots:return None
         return next((tuple(words[:n]) for n in range(min(len(words),16),0,-1)
@@ -665,7 +674,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 elif opaque:
                     match=next((tuple(words[:n]) for n in lengths.get(exe,()) if n<=len(words) and tuple(words[:n]) in prefixes),None);source_match=resolver.positive_prefix(words) if resolver and source_context else None
                     supplied_match=help_prefix(words) if not source_match and not (source_context and (exe in local or (resolver and exe in resolver.known_roots))) else None
-                    if supplied_match:name=" ".join(supplied_match);status="supplied-help-prefix";available=[]
+                    if supplied_match:name=" ".join(supplied_match);status=help_status(supplied_match);available=[]
                     elif match:name=" ".join(match);status="opaque-arguments-known-prefix";available=sorted(prefixes[match])
                     elif source_match:name=" ".join(source_match);status="opaque-arguments-known-prefix";available=[]
                     else:name=exe if safe_name(exe) else "./<relative-command>";status="opaque-arguments-unresolved";available=[]
@@ -703,7 +712,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     name=exe;status="project-local-file"
                     available=[]
                 elif (help_key:=help_prefix(words)) is not None:
-                    name=" ".join(help_key);status="supplied-help-prefix";available=[]
+                    name=" ".join(help_key);status=help_status(help_key);available=[]
                 elif key is not None:
                     name=" ".join(key);status="selected-catalog-prefix"
                     available=[specs.owners[key]]
@@ -733,7 +742,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         interpreter.consume_local_script(script_invocation,local_contract,script_words,line,{"file":relative,"line":line})
                     elif status=="project-local-file" and local_definition is not None:
                         interpreter.consume_local_file(script_invocation,local_definition)
-                    elif status=="supplied-help-prefix":
+                    elif status in {"supplied-help-prefix","repository-help-prefix"}:
                         target=tuple(name.split())
                         interpreter.consume_supplied_help(target,help_specs,help_provenance,words,{"file":relative,"line":line},opaque)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
@@ -768,9 +777,12 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             "summary":dict(sorted(counts.items())),"status_counts":dict(sorted(status_counts.items())),
             "ignored_reasons":dict(sorted(ignored.items())),
             "commands":sorted(rows.values(),key=lambda x:(-x["occurrences"],x["name"],x["status"]))}
-    if help_specs:
-        report["supplied_help_catalog"]={"commands":len(help_specs),"option_spellings":sum(map(len,help_specs.values())),
+    if supplied_specs:
+        report["supplied_help_catalog"]={"commands":len(supplied_specs),"option_spellings":sum(map(len,supplied_specs.values())),
                                          "validation":"positive-evidence-only"}
+    if reference_report and (reference_report["summary"].get("candidate_files") or reference_report["partial"]):
+        report["repository_help_discovery"]=reference_report
+        if reference_report["partial"]:report["partial"]=True
     if include_source:
         report.update(source_reports)
         report["source_observations"]=observer.report()
@@ -834,7 +846,7 @@ def detection_exit(report):
     return 0
 
 
-def discover_projects(root, *, presets=(), exclusions=(), include_source=True, interpret=True, help_catalog=None):
+def discover_projects(root, *, presets=(), exclusions=(), include_source=True, interpret=True, help_catalog=None, auto_help=True):
     """Explicit local-project context: each document uses its nearest manifest directory.
 
     Reports retain project-relative provenance and never combine identically
@@ -860,7 +872,7 @@ def discover_projects(root, *, presets=(), exclusions=(), include_source=True, i
             result["stop_reasons"].append("aggregate-input-limit");result["partial"]=True;break
         boundaries=frozenset(p for p in roots if p!=folder and p.is_relative_to(folder))
         report=discover(folder,presets=presets,exclusions=exclusions,include_source=include_source,
-                        interpret=interpret,repository_root=root,boundaries=boundaries,budget=budget,help_catalog=help_catalog)
+                        interpret=interpret,repository_root=root,boundaries=boundaries,budget=budget,help_catalog=help_catalog,auto_help=auto_help)
         row={"project_root":folder.relative_to(root).as_posix(),"markers":markers,"report":report}
         encoded_bytes+=len(json.dumps(row,ensure_ascii=True,separators=(',',':')).encode())
         if encoded_bytes>MAX_PROJECT_REPORT_BYTES:
@@ -882,6 +894,7 @@ def main(argv, *, detect=False):
     parser=argparse.ArgumentParser(prog="docflags detect-commands" if detect else "docflags discover",description=DEFINITION)
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
+    parser.add_argument("--no-auto-help",action="store_true",help="disable automatic local help/man page discovery")
     parser.add_argument("--help-catalog",type=Path,help="explicit hash-pinned help manifest inside root; positive evidence only, never executed")
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
     parser.add_argument("--all-projects",action="store_true",help="discover separate project roots and assume each document runs from its nearest marked project directory")
@@ -895,7 +908,7 @@ def main(argv, *, detect=False):
         if args.help_catalog:
             from docflags_catalog import detector_help_catalog
             help_catalog=detector_help_catalog(args.root,args.help_catalog)
-        report=scan(args.root,presets=args.preset,exclusions=args.exclude,include_source=detect or args.source_options,interpret=detect or args.interpret,help_catalog=help_catalog)
+        report=scan(args.root,presets=args.preset,exclusions=args.exclude,include_source=detect or args.source_options,interpret=detect or args.interpret,help_catalog=help_catalog,auto_help=not args.no_auto_help)
     except (OSError,ValueError,RuntimeError):
         print("docflags discover: invalid root, supplied help manifest or overlapping catalog selection",file=sys.stderr)
         return 2
@@ -910,7 +923,7 @@ def main(argv, *, detect=False):
                     print(f"  {row['occurrences']:>5}  {row['name']}  [{row['status']}]")
                 for finding in scoped.get("interpretation",{}).get("findings",[]):
                     print(f"  {finding['file']}:{finding['line']} {finding['command']} {finding['flag']} [{finding['kind']}]")
-                for observation in scoped.get("interpretation",{}).get("supplied_help_observations",[]):
+                for observation in [x for field in ("supplied_help_observations","repository_help_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
                     print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; help evidence only]")
                 if scoped["partial"]:print("  Partial inventory.")
             print(f"Scanned projects: {len(report['projects'])}; records: {report['summary'].get('records',0)}")
@@ -921,6 +934,7 @@ def main(argv, *, detect=False):
     else:
         print(DEFINITION)
         print("Selected catalogs: "+(", ".join(report["selected_presets"]) or "none"))
+        if "repository_help_discovery" in report:print(f"Repository help: {report['repository_help_discovery']['recognized_scopes']} command scopes (positive evidence only)")
         if "supplied_help_catalog" in report:print(f"Supplied help: {report['supplied_help_catalog']['commands']} command scopes (positive evidence only)")
         for row in report["commands"]:
             print(f"{row['occurrences']:>5}  {row['name']}  [{row['status']}]"
@@ -969,7 +983,7 @@ def main(argv, *, detect=False):
         details=report['interpretation']
         if args.format!='json':
             print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
-            for observation in details.get("supplied_help_observations",[]):
+            for observation in [x for field in ("supplied_help_observations","repository_help_observations") for x in details.get(field,[])]:
                 print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; help evidence only]")
             for f in details['findings']:
                 print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")
