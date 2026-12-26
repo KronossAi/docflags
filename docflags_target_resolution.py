@@ -1,5 +1,6 @@
 """Resolve explicit documented versions without merging incompatible catalogs."""
-from docflags_version_targets import resolve_record_target, family_of
+from docflags_version_targets import resolve_record_target, family_of, PINNED_PACKAGE_PRESETS
+from docflags_suggest import EXACT_PRESETS
 from docflags_onboarding import merge_presets
 from docflags_presets import load_preset
 
@@ -9,10 +10,13 @@ MAX_TARGET_OPTIONS = 500000
 
 
 class DetectorTargets:
-    def __init__(self,prefixes,lengths,roots,explicit_presets):
+    def __init__(self,prefixes,lengths,roots,explicit_presets,version_report=None):
         self.prefixes,self.lengths,self.roots=prefixes,lengths,roots
         self.explicit={family_of(p):p for p in explicit_presets}
         self.cache={};self.commands=0;self.options=0
+        self.version_report=version_report or {}
+        self.lock_groups={row["family"]:row for row in self.version_report.get("tools",[])}
+        self.lock_sources={row["file"]:row["status"] for row in self.version_report.get("sources",[])}
 
     def prepare(self,preset):
         from docflags import compile_scan
@@ -26,11 +30,51 @@ class DetectorTargets:
         self.cache[preset]=(specs,compile_scan(specs,"structured"))
         return self.cache[preset]
 
-    def resolve(self,words,targets,context,line,opaque=False):
+    def local_target(self,raw,targets,context,line,local_scope):
+        if not raw:return None
+        token=str(raw[0])
+        path=token[2:] if token.startswith("./") else token
+        if path not in {"node_modules/.bin/npm","node_modules/.bin/pnpm"}:return None
+        family=path.rsplit("/",1)[-1]
+        downstream=[family,*raw[1:]]
+        row=self.lock_groups.get(family,{})
+        versions=row.get("locked_versions",[])
+        bindings=[x for x in row.get("evidence",[]) if x.get("local_executable")==path]
+        files=sorted({x["file"] for x in bindings})
+        source={"kind":"locked-local-invocation","file":targets.file,"line":line,
+                "lockfiles":files,"executable":path,"scope":"expected-project-root-shim",
+                "runtime_verified":False}
+        state={"status":"unresolved-local-lock-target","versions":versions,"preset":None,"source":source}
+        # Do not use global manager versions as if they were local dependencies.
+        # Any competing lockfile or unreadable npm lock makes the shim ambiguous.
+        npm_locks={f for f in ("package-lock.json","npm-shrinkwrap.json") if f in self.lock_sources}
+        other_locks={f for f in ("pnpm-lock.yaml","yarn.lock") if f in self.lock_sources}
+        if (len(versions)>1 or len({x["version"] for x in bindings})>1
+                or other_locks or any(self.lock_sources[f]!="read" for f in npm_locks)):
+            state["status"]="conflicting-local-lock-target"
+        elif (not local_scope or not context.get("literal_local_lock_path") or
+              context.get("language") not in {"bash","sh","shell","zsh","console","shell-session",""}):
+            state["status"]="unsupported-local-lock-context"
+        elif bindings and len(versions)==1 and npm_locks==set(files):
+            version=versions[0]
+            preset=PINNED_PACKAGE_PRESETS.get((family,version))
+            if preset:state.update(status="exact-local-lock-target",preset=preset)
+            elif version in EXACT_PRESETS[family]:state["status"]="unverified-package-binary"
+            else:state["status"]="target-catalog-unavailable"
+        declared=targets.state(family)
+        if declared["status"]!="no-document-target":
+            state["document_source"]=declared["source"]
+            if (state["status"]!="exact-local-lock-target" or declared["versions"]!=versions
+                    or declared["status"]!="exact-document-target"):
+                state["status"]="conflicting-local-lock-target";state["preset"]=None
+        return [family],state,downstream
+
+    def resolve(self,words,targets,context,line,opaque=False,local_scope=False):
         from docflags import route_for_language,ContractWords,SHELL
         from docflags_discovery import safe_name
         raw=context.get("words") or words
-        families,target,downstream=resolve_record_target(raw,targets,self.prefixes,self.lengths,self.roots,line)
+        local=self.local_target(raw,targets,context,line,local_scope)
+        families,target,downstream=local if local is not None else resolve_record_target(raw,targets,self.prefixes,self.lengths,self.roots,line)
         if not families or target is None:return None
         # A family ambiguity without any declared target remains the ordinary
         # detector's responsibility. A declaration must never silently fall
@@ -53,11 +97,13 @@ class DetectorTargets:
         candidate=sorted(self.prefixes.get(prefix or (root,),self.roots.get(root,())))[:16]
         result={"name":name,"status":"document-target-unresolved","catalogs":[preset] if preset else candidate,
                 "target":target,"scope":None,"words":None}
-        if state in {"conflicting-document-targets","conflicting-invocation-target","ambiguous-command-family"}:
+        if state in {"conflicting-document-targets","conflicting-invocation-target","ambiguous-command-family","conflicting-local-lock-target"}:
             result["status"]="document-target-conflict";return result
         if state in {"target-catalog-unavailable","unverified-package-binary"}:
             result["status"]="document-target-unavailable";return result
-        if not preset or state not in {"exact-document-target","exact-invocation-target"}:return result
+        if state=="unsupported-local-lock-context":
+            result["status"]="document-target-unsupported-context";return result
+        if not preset or state not in {"exact-document-target","exact-invocation-target","exact-local-lock-target"}:return result
         explicit=self.explicit.get(family_of(preset))
         if explicit and explicit!=preset:
             result["status"]="document-target-conflict";result["target"]={**target,"explicit_preset":explicit}
@@ -73,6 +119,7 @@ class DetectorTargets:
             result["status"]="document-target-catalog-unmatched";return result
         if context["language"] in SHELL and hasattr(specs.get(key),"enum_contract"):
             routed=ContractWords(routed,downstream)
-        result.update(name=" ".join(key),status="document-version-resolved" if state=="exact-document-target" else "literal-invocation-version-resolved",
+        result.update(name=" ".join(key),status={"exact-document-target":"document-version-resolved","exact-invocation-target":"literal-invocation-version-resolved",
+                              "exact-local-lock-target":"locked-local-invocation-resolved"}[state],
                       scope=(specs,plan,key,preset,None),words=routed)
         return result

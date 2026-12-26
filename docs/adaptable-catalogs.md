@@ -513,3 +513,19 @@ passing a global preset, the detector resolved the same 37 ripgrep
 records against that exact catalog and kept nine other command records
 and five ignored records unresolved. The upstream documents were not
 modified; their version directive was added only to the local test copies.
+
+
+### Expected local npm lock targets
+
+For a literal unwrapped `./node_modules/.bin/pnpm` or
+`./node_modules/.bin/npm` in a root-level shell documentation example,
+`detect-commands` can resolve the expected catalog version from a matching
+npm manifest and lock. It proves a single explicit root bin claimant, checks
+the direct dependency's supported literal version constraint, and refuses
+competing lockfiles, mismatched declared targets, opaque wrappers or changed
+working directories. The report marks the source as `locked-local-invocation`
+and `runtime_verified: false`; its option findings concern that declared locked
+version. No installation, local executable execution or symlink traversal is
+performed. A bare executable still follows ordinary version selection, and
+pnpm, Yarn and Python lock dependency evidence remains contextual pending
+equivalent executable binding proof.

@@ -606,8 +606,13 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             if with_prefix_evidence and not tokens and record[-1] in SHELL and reason in {"unresolved-expansion","unsupported-glob-or-tilde-marker","unsupported-shell-operator"}:
                 from docflags_shell import leading_command_evidence,literal_docker_prefix_before_opaque
                 evidence=literal_docker_prefix_before_opaque(line,origins=record[2]) or leading_command_evidence(line)
-            context={"words":raw_segments[index] if index<len(raw_segments) else [],
-                     "language":record[-1],"recovered_for_plan":recovered_for_plan} if with_route_context else None
+            context=({"words":raw_segments[index] if index<len(raw_segments) else [],
+                     "language":record[-1],"recovered_for_plan":recovered_for_plan,
+                     # Local dependency shims require a literal, unwrapped path
+                     # at the start of one simple shell record.
+                     "literal_local_lock_path":len(raw_segments)==1 and bool(re.match(
+                        r"^[ \t]*(?:\./)?node_modules/\.bin/(?:npm|pnpm)(?=[ \t]|$)",line))}
+                     if with_route_context else None)
             yield describe(lineno,tokens,key,reason,evidence,context)
 
 

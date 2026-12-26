@@ -6,7 +6,7 @@ MAX_LOCATIONS = 3
 MAX_CATALOGS = 16
 SAFE_END = {"scanned-to-parser-end", "explicit-end-of-options", "early-exit-option", "early-parser-exit"}
 RESOLVED = {"source-command-resolved", "selected-catalog-prefix", "catalog-command-resolved",
-            "project-task-declared", "project-local-script-resolved","document-version-resolved","literal-invocation-version-resolved"}
+            "project-task-declared", "project-local-script-resolved","document-version-resolved","literal-invocation-version-resolved","locked-local-invocation-resolved"}
 REJECTED = {"source-subcommand-rejected","source-subcommand-missing","catalog-subcommand-rejected"}
 WATCH = {"findings","command-rejected","argument-routing-unresolved","definition-unresolved",
          "arguments-opaque","project-task-argument-unresolved",

@@ -67,8 +67,14 @@ schema 1 (`uv.lock` with `pyproject.toml`). Only recognized direct dependencies,
 matching root declarations, supported version constraints, and unambiguous canonical
 registry entries qualify. npm package aliases, links, peer/optional dependencies and
 workspace overrides, and uv extras, markers, alternative sources and split resolutions
-abstain. Locked versions are context only: a local npm dependency or a locked Python
-package does not establish what a bare executable on PATH resolves to. Conflicting
+abstain. Locked versions are context only for bare executables: a local npm dependency
+or a locked Python package does not establish what PATH resolves to. The detector
+can audit a literal `./node_modules/.bin/npm` or `./node_modules/.bin/pnpm`
+against the expected direct npm lock version when the paired manifest and
+lockfile prove a unique root shim and no competing lockfile or manager layout
+exists. It assumes the root of a root-level documentation example and abstains
+after directory changes or opaque statements. This is a declared local target,
+not proof that node_modules exists or that the shim actually runs. Conflicting
 locks and other version evidence are reported separately. Local lockfile reads are
 bounded to 2 MiB each; literal browser/MCP inputs retain the 256 KiB combined budget.
 
@@ -79,7 +85,10 @@ from the project dependency graph; boot and project records never overwrite one
 another. Only direct dependencies and matching registry package descriptors
 qualify; peer variants, patched/revised packages, local links and aliases abstain.
 Yarn requires a matching root workspace, literal npm locator, executable and
-checksum. The Yarn Classic format is not yet supported. These YAML readers
+checksum. Yarn Classic v1 is also read using the generated descriptor grammar,
+matching the direct manifest request, canonical npm/Yarn registry tarball and
+integrity metadata; it supplies context only, because it lacks a root bin map.
+The modern YAML readers
 require the optional `docflags[workflows]` extra and reject duplicate keys,
 anchors, aliases, explicit tags and unexpected document counts. Checksums are
 observed metadata, not downloaded or cryptographically attested artifacts.

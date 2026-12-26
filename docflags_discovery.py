@@ -438,7 +438,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     if interpret:
         from docflags_target_resolution import DetectorTargets
         from docflags_version_targets import Targets,MAX_DIRECTIVES
-        target_selector=DetectorTargets(prefixes,lengths,roots,presets)
+        target_selector=DetectorTargets(prefixes,lengths,roots,presets,version_report)
     selected_set=set(selected)
     local_files={}
     local_contracts={}
@@ -590,6 +590,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             from docflags_documents import terminal_output_candidates
             output_candidates=(terminal_output_candidates(text) if include_source and document_kind=='markdown' else {})
             doc_targets=Targets(relative) if target_selector else None
+            # A local dependency path only has a project-root interpretation
+            # in root-level documents without a prior unknown/cwd-changing step.
+            local_scope=source_context and "/" not in relative
             for record in command_records(text,specs,shell_mode="structured",
                     document_format=document_kind,scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source,
                     target_events=doc_targets.record if doc_targets else None,fence_events=doc_targets.fence_event if doc_targets else None,
@@ -611,6 +614,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         if planner:planner.ignored(output_candidates[line],{"file":relative,"line":line})
                         continue
                 if not words:
+                    local_scope=False
                     ignored[reason or "nonliteral-executable"]+=1
                     if planner:planner.ignored(reason or "nonliteral-executable",{"file":relative,"line":line})
                     continue
@@ -618,7 +622,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 # invocations route through their own isolated catalog plan.
                 # A non-resolvable declaration must never fall back silently.
                 if doc_targets:
-                    resolved_target=target_selector.resolve(words,doc_targets,record[5],line,opaque)
+                    if opaque or str(words[0]) in {"cd","pushd","popd","chdir","source",".","eval","exec","command","builtin"}:
+                        local_scope=False
+                    resolved_target=target_selector.resolve(words,doc_targets,record[5],line,opaque,local_scope)
                     if resolved_target is not None:
                         name,status,available=resolved_target["name"],resolved_target["status"],resolved_target["catalogs"]
                         location={"file":relative,"line":line}
@@ -906,7 +912,7 @@ def detection_exit(report):
     safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
     if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
     if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
-    resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved','document-version-resolved','literal-invocation-version-resolved'}
+    resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved','document-version-resolved','literal-invocation-version-resolved','locked-local-invocation-resolved'}
     if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
     return 0
 

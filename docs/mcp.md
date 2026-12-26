@@ -85,8 +85,8 @@ Allowed filenames are `package.json`, `.tool-versions`,
 `mise.toml`, `.mise.toml`, `pyproject.toml` and `Cargo.toml`. TOML parsing uses
 the Python 3.11+ standard library; on earlier versions these inputs abstain.
 Own package releases remain contextual, not selected presets. For lockfile context,
-include `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` or modern
-`yarn.lock` with `package.json` (YAML requires the workflows extra), or
+include `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` or
+`yarn.lock` (Classic or modern) with `package.json` (modern YAML requires the workflows extra), or
 `uv.lock` with `pyproject.toml`. A lockfile alone does not establish a direct
 dependency or an active executable.
 Send only necessary metadata; omit unrelated confidential fields. Combined

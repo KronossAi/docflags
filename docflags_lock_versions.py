@@ -6,6 +6,13 @@ Do not promote lockfile evidence to a selected catalog or follow registry URLs.
 import re
 
 NPM_BIN = {"npm":"npm", "pnpm":"pnpm"}
+# Independently observed registry package bin metadata for catalogled versions.
+# Other versions still supply lock context, not a local executable binding.
+NPM_LOCAL_BINS = {
+    ("npm","12.2.3"):"bin/npm-cli.js",
+    ("pnpm","11.25.0"):"bin/pnpm.mjs",
+    ("pnpm","12.30.1"):"pnpm",
+}
 PYPI_CLI = {"pip", "uv", "ansible-core", "awscli", "azure-cli"}
 NUMBER = r"(?:0|[1-9][0-9]{0,5})"
 NPM_VERSION = re.compile(rf"{NUMBER}\.{NUMBER}\.{NUMBER}\Z")
@@ -71,6 +78,23 @@ def py_matches(terms, version):
     return True
 
 
+def npm_local_bin_is_unique(packages, family, binary):
+    """Prove a single expected root node_modules bin claimant in the lock."""
+    claims=[]
+    for path,entry in packages.items():
+        if not re.fullmatch(r"node_modules/(?:@[^/]+/)?[^/]+",path):continue
+        if not isinstance(entry,dict) or entry.get("link"):return False
+        bins=entry.get("bin",{})
+        if isinstance(bins,str):
+            # A string-form bin can derive its name from an aliased package.
+            # Without the explicit mapping the root shim is not unique proof.
+            return False
+        elif isinstance(bins,dict):
+            if binary in bins:claims.append(path)
+        else:return False
+    return claims==["node_modules/"+family]
+
+
 def npm_evidence(lock, manifest, file):
     from docflags_suggest import evidence
     if type(lock.get("lockfileVersion")) is not int or lock["lockfileVersion"] not in (2,3):
@@ -108,7 +132,16 @@ def npm_evidence(lock, manifest, file):
                 or not isinstance(entry.get("integrity"),str)
                 or not re.fullmatch(r"sha(?:256|384|512)-[A-Za-z0-9+/=]{32,100}",entry["integrity"])):
             continue
-        result.append(evidence(family,version,file,"root."+field,"lockfile-candidate"))
+        row=evidence(family,version,file,"root."+field,"lockfile-candidate")
+        pm=manifest.get("packageManager")
+        dev=manifest.get("devEngines",{})
+        dev_manager=dev.get("packageManager") if isinstance(dev,dict) else None
+        manager_compatible=(pm is None or isinstance(pm,str) and pm.startswith("npm@"))
+        manager_compatible=manager_compatible and (dev_manager is None or isinstance(dev_manager,dict) and dev_manager.get("name")=="npm")
+        if (manager_compatible and NPM_LOCAL_BINS.get((family,version))==bins[binary]
+                and npm_local_bin_is_unique(packages,family,binary)):
+            row["local_executable"]="node_modules/.bin/"+binary
+        result.append(row)
     return result
 
 
@@ -305,6 +338,8 @@ def pnpm_evidence(text, manifest, file):
 
 def yarn_evidence(text,manifest,file):
     from docflags_suggest import evidence
+    if "# yarn lockfile v1" in text.splitlines()[:8]:
+        return classic_yarn_evidence(text,manifest,file)
     lock=yaml_documents(text,1)[0]
     meta=lock.get("__metadata")
     if not isinstance(meta,dict) or meta.get("version") not in {"8","10"}:
@@ -336,4 +371,71 @@ def yarn_evidence(text,manifest,file):
         if not isinstance(bins,dict) or not isinstance(bins.get(binary),str) or not bins[binary]:continue
         if not isinstance(checksum,str) or not YARN_CHECKSUM.fullmatch(checksum):continue
         result.append(evidence(family,version,file,"root."+field,"lockfile-candidate"))
+    return result
+
+
+def classic_yarn_entries(text):
+    """Read generated Yarn v1 lock syntax without a YAML or shell evaluator."""
+    import shlex
+    if "# yarn lockfile v1" not in text.splitlines()[:8]:
+        raise ValueError("unrecognized Yarn Classic header")
+    entries={};current=None
+    for i,raw in enumerate(text.splitlines()):
+        if i>=100000 or len(raw)>65536:raise ValueError("classic lock limit")
+        if not raw.strip() or raw.lstrip().startswith("#"):continue
+        if raw.startswith("\t"):raise ValueError("invalid indentation")
+        if not raw.startswith(" "):
+            if not raw.endswith(":"):raise ValueError("invalid classic descriptor")
+            lexer=shlex.shlex(raw[:-1],posix=True,punctuation_chars=",")
+            lexer.whitespace_split=True;lexer.commenters=""
+            group=list(lexer)
+            if not group or len(group)>255 or len(group)%2!=1 or any(x!="," for x in group[1::2]):
+                raise ValueError("invalid descriptor group")
+            current={}
+            for descriptor in group[::2]:
+                if not descriptor or descriptor in entries:raise ValueError("duplicate descriptor")
+                entries[descriptor]=current
+            continue
+        if current is None:raise ValueError("unattached classic field")
+        indent=len(raw)-len(raw.lstrip(" "))
+        if indent==2:
+            line=raw[2:]
+            if line.endswith(":"):
+                field=line[:-1]
+                if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*",field) or field in current:raise ValueError("duplicate field")
+                current[field]=None
+            else:
+                tokens=shlex.split(line,comments=False,posix=True)
+                if len(tokens)!=2 or tokens[0] in current:raise ValueError("ambiguous classic field")
+                current[tokens[0]]=tokens[1]
+        elif indent<4 or indent%2:
+            raise ValueError("invalid classic indentation")
+        # Nested dependency tables do not establish direct project dependency
+        # identity. Only exact top-level descriptor metadata is consumed.
+    return entries
+
+
+def classic_yarn_evidence(text,manifest,file):
+    from docflags_suggest import evidence
+    entries=classic_yarn_entries(text)
+    if not manifest or manifest.get("resolutions") or manifest.get("workspaces"):return []
+    result=[]
+    for package,(family,_) in JS_LOCK_PACKAGES.items():
+        direct=direct_js(manifest,package)
+        if not direct:continue
+        field,spec=direct
+        if not isinstance(spec,str):continue
+        entry=entries.get(package+"@"+spec)
+        if not isinstance(entry,dict):continue
+        version=entry.get("version")
+        if not isinstance(version,str) or not npm_matches(spec,version):continue
+        tarball=package.rsplit("/",1)[-1]+"-"+version+".tgz"
+        resolved=entry.get("resolved")
+        if not isinstance(resolved,str):continue
+        url,sep,digest=resolved.partition("#")
+        expected={f"https://{host}/{package}/-/{tarball}" for host in ("registry.npmjs.org","registry.yarnpkg.com")}
+        if url not in expected or sep and not re.fullmatch(r"[0-9a-f]{40}",digest):continue
+        integrity=entry.get("integrity")
+        if not isinstance(integrity,str) or not SRI.fullmatch(integrity):continue
+        result.append(evidence(family,version,file,"manifest."+field,"lockfile-candidate"))
     return result
