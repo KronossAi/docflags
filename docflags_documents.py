@@ -1,7 +1,7 @@
 """Conservative discovery of shell documentation blocks and explicit AWS examples."""
 import re
 
-SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive'}
+SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive','fish','cmd','batch','bat'}
 FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}}
 RST_DIRECTIVE = re.compile(r'^(?P<indent> *)\.\. (?:code-block|sourcecode|code)::(?:[ \t]+(?P<language>[^ \t]+))?[ \t]*$')
 AWS_RST_INTRO = re.compile(r"The following ``([a-z0-9][a-z0-9-]*)`` (?:example|command) (.+?)\s*::$")

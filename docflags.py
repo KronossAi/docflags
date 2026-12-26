@@ -32,6 +32,7 @@ LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SINGLE_LONG = re.compile(r"-[a-zA-Z][a-zA-Z0-9-]+\Z")
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session", "azurecli", "azurecli-interactive"}
 from docflags_powershell import LANGUAGES as POWERSHELL_LANGUAGES
+from docflags_alt_shells import LANGUAGES as ALT_SHELL_LANGUAGES
 # These commands stop their option parser at the first payload/positional token.
 PAYLOAD_BOUNDARIES = {
     ("docker", "run"), ("docker", "container", "run"),
@@ -228,8 +229,8 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             if fence_events is not None:
                 # Only a top-level explicit shell fence can introduce a local
                 # version target. Every open/close still resets local state.
-                fence_events("open",lineno,m[2].strip() if not fence_depth and not fence_list_indent and (kind in SHELL or powershell) else "")
-            active = kind in SHELL or powershell or prompt_only
+                fence_events("open",lineno,m[2].strip() if not fence_depth and not fence_list_indent and (kind in SHELL or powershell or kind in ALT_SHELL_LANGUAGES) else "")
+            active = kind in SHELL or powershell or prompt_only or (structured and kind in ALT_SHELL_LANGUAGES)
             inactive_reason = "unsupported-fence-lines"
             console = prompt_only or kind in {"powershell-session","pwsh-session"} or (kind in {"console", "shell-session"} and "docflags-commands" not in info[1:])
             literal_state = frozenset() if with_literals and structured and not console and kind in {"bash", "sh", "shell", "azurecli", "azurecli-interactive"} else None
@@ -262,7 +263,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
                     continue
                 if match:
                     base_col+=len(cmd)-len(prompt)+match.end();cmd=prompt[match.end():]
-            else:
+            elif kind not in ALT_SHELL_LANGUAGES:
                 if console and not prompt.startswith("$ "):
                     if prompt:excluded("console-output-lines")
                     continue
@@ -280,6 +281,16 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             active=False;pending=[];origins=[];pending_size=0
             inactive_reason="suppressed-shell-lines"
             excluded("logical-limit-events")
+            continue
+        if kind in ALT_SHELL_LANGUAGES:
+            from docflags_alt_shells import comment,multiline_boundary
+            if comment(cmd,kind):
+                excluded('alternate-shell-comment-lines');continue
+            record=(lineno,cmd,[(0,lineno,base_col)]) if with_origins else (lineno,cmd)
+            if with_literals:record=(*record,frozenset())
+            yield (*record,kind) if with_language else record
+            if multiline_boundary(cmd,kind):
+                active=False;inactive_reason='suppressed-alternate-shell-lines'
             continue
         if powershell:
             if pending and console and (continuation:=re.match(r"^ *>>[ \t]+",cmd)):
@@ -512,7 +523,10 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             yield describe(lineno, prefix + options, key if key in specs else None, "not-supported-usage-template")
             continue
         reasons = [] if with_diagnostics else None
-        if record[-1] in POWERSHELL_LANGUAGES:
+        if record[-1] in ALT_SHELL_LANGUAGES:
+            from docflags_alt_shells import tokens as alt_tokens
+            segments=[alt_tokens(line,record[-1],positions=structured,origins=record[2] if structured else None,reasons=reasons)]
+        elif record[-1] in POWERSHELL_LANGUAGES:
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:

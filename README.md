@@ -274,6 +274,8 @@ DocFlags checks static option names and selected arity/compatibility facts, not 
 
 Exit status: `0` no gating findings, `1` findings (or requested review/migration gate), `2` input, configuration or coverage-gate error. See each command's help for precise behavior.
 
+Explicit `fish`, `cmd`, `bat` and `batch` fences support a conservative literal native-command subset in structured mode. Dynamic shell constructs and ambiguous command bodies are skipped, not executed.
+
 ## Contributing
 
 Report a minimal reproducible example, exact CLI version, source/help evidence and expected vs. actual result in the [issue tracker](https://github.com/KronossAi/docflags/issues). Redact tokens and private data. See [contribution guidance](CONTRIBUTING.md) and [security reporting](SECURITY.md).
