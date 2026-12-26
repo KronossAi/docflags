@@ -949,10 +949,10 @@ def load_verified(catalog_file,document):
 
 
 def main(argv):
-    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go, JavaScript, Rust or Java CLI registrations without executing project code.")
+    parser=argparse.ArgumentParser(prog="docflags source-catalog",description="Discover literal Python, Go, JavaScript, Rust, Java or .NET CLI registrations without executing project code.")
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--format",choices=("json","catalog"),default="json")
-    parser.add_argument("--language",choices=("python","go","javascript","rust","java","yargs"),default=None,help="select Python, Go, JavaScript, Rust or Java (auto-select by manifest)")
+    parser.add_argument("--language",choices=("python","go","javascript","rust","java","yargs","dotnet"),default=None,help="select Python, Go, JavaScript, Rust, Java or .NET (auto-select by manifest)")
     args=parser.parse_args(argv)
     language=args.language or ("go" if (args.root/"go.mod").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")) else "python")
     if args.language is None and language=="python" and (args.root/"package.json").is_file() and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
@@ -961,11 +961,16 @@ def main(argv):
         language="rust"
     if args.language is None and language=="python" and any((args.root/f).is_file() for f in ("pom.xml","build.gradle","build.gradle.kts")) and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
         language="java"
+    if args.language is None and language=="python" and any(args.root.glob("*.csproj")) and not any((args.root/f).is_file() for f in ("pyproject.toml","setup.cfg")):
+        language="dotnet"
     if language=="javascript":
         from docflags_yargs import has_yargs
         if has_yargs(args.root,prefer=True):language="yargs"
     try:
-        if language=="yargs":
+        if language=="dotnet":
+            from docflags_dotnet import analyze as analyze_dotnet
+            report,catalog=analyze_dotnet(args.root)
+        elif language=="yargs":
             from docflags_yargs import analyze as analyze_yargs
             report,catalog=analyze_yargs(args.root)
         elif language=="java":

@@ -345,6 +345,9 @@ def tokenize(line, *, reasons=None):
 def normalize_catalog(catalog_file):
     from docflags_io import read_text, MAX_CATALOG_BYTES, MAX_HELP_BYTES, reject_duplicate_keys
     catalog = json.loads(read_text(catalog_file, MAX_CATALOG_BYTES), object_pairs_hook=reject_duplicate_keys)
+    if isinstance(catalog,dict) and catalog.get("schema") == "docflags-dotnet-source-catalog/v1":
+        from docflags_dotnet import load_verified
+        return load_verified(catalog_file,catalog)
     if isinstance(catalog,dict) and catalog.get("schema") == "docflags-yargs-source-catalog/v1":
         from docflags_yargs import load_verified
         return load_verified(catalog_file,catalog)

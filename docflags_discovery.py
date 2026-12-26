@@ -355,6 +355,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
         if any((root/f).exists() or (root/f).is_symlink() for f in ("pom.xml","build.gradle","build.gradle.kts")) or (root/"src/main/java").is_dir():
             from docflags_picocli import analyze as analyze_java
             report["java_source_discovery"] = analyze_java(root)[0]
+        if any(root.glob("*.csproj")):
+            from docflags_dotnet import analyze as analyze_dotnet
+            report["dotnet_source_discovery"] = analyze_dotnet(root)[0]
     return report
 
 
@@ -363,7 +366,7 @@ def main(argv):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
-    parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript, Rust and Java CLI declarations")
+    parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript, Rust, Java and .NET CLI declarations")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
@@ -407,6 +410,9 @@ def main(argv):
         if "yargs_source_discovery" in report:
             ss=report["yargs_source_discovery"]["summary"]
             print(f"Static Yargs source: {ss['scopes']} scopes, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
+        if "dotnet_source_discovery" in report:
+            ss=report["dotnet_source_discovery"]["summary"]
+            print(f"Static .NET source: {ss['command_constructors']} commands, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

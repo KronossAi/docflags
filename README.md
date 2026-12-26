@@ -141,6 +141,16 @@ docflags audit --root . --catalog source-catalog.json --shell-mode structured --
 
 Discovery recognizes literal Yargs option maps, aliases, command objects and simple builder functions, including direct literal bin-to-module import evidence. An export requires a closed strict parser, an exact npm lockfile for Yargs 17.7.2 or 18.2.1 and its independently verified yargs-parser dependency, known value arity, and source fingerprints. The native parser checks verify camel-case aliases, short/long aliases, boolean-negation spellings (including negation of value options), implicit help/version and custom disabling. Unlike Clap/Cobra, a Yargs parent option declared global:false is rejected even before a child command. Dynamic defaults, spread objects, optional/variadic values, custom parser settings and external builders are evidence only. [Pinned semantic-release evidence](fixtures/benchmark/yargs-source-discovery-smoke.json) captures 31 literal option spellings in the bin-linked CLI module without executing it or promoting its non-strict parser into an audit catalog.
 
+.NET System.CommandLine projects can be inspected with:
+
+```bash
+docflags source-catalog --root . --language dotnet --format json
+docflags source-catalog --root . --language dotnet --format catalog > source-catalog.json
+docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
+```
+
+Discovery recognizes literal C# RootCommand, Command and Option<T> constructors, including target-typed new expressions, aliases, recursive options and literal arity. Closed top-level parsers with verified System.CommandLine 2.0.16 or 3.0.1 NuGet dependency metadata can export source-fingerprinted catalogs: local options apply only to their own command, recursive options inherit, help flags include -? / -h / --help, and --version is a root option. Quote '-?' in shell examples to avoid glob expansion. Custom parsers, delegates, class factories, project references, dynamic arity and external MSBuild settings remain positive evidence only. [Pinned dotnet-trace evidence](fixtures/benchmark/dotnet-source-discovery-smoke.json) captures seven command constructors, 27 option constructors and 34 literal spellings without building the actual diagnostics repository. .NET-only manifests auto-select .NET; use `--language dotnet` in mixed repositories.
+
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 

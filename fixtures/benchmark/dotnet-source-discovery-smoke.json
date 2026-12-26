@@ -1,0 +1,701 @@
+{
+  "commit": "0efbec1d64a1f8c2e950e0b89b6e0b9b1a2b2259",
+  "module": "src/Tools/dotnet-trace",
+  "report": {
+    "binary": "dotnet-trace",
+    "definition": "Literal System.CommandLine registrations; only a closed top-level C# parser with a verified dependency is exportable. No C#, .NET application or MSBuild project is executed.",
+    "exportable_prefixes": [],
+    "files": [
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [
+              "unsupported-initializer"
+            ],
+            "kind": "Command",
+            "line": 542,
+            "name": "collect"
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [
+              "dynamic-description",
+              "unsupported-option-settings"
+            ],
+            "kind": "Option",
+            "line": 602,
+            "options": [
+              {
+                "canonical": "--buffersize",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--buffersize",
+                "global": false,
+                "line": 602,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 609,
+            "options": [
+              {
+                "canonical": "--diagnostic-port",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--diagnostic-port",
+                "global": false,
+                "line": 609,
+                "takes_value": true
+              },
+              {
+                "canonical": "--diagnostic-port",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--dport",
+                "global": false,
+                "line": 609,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 615,
+            "options": [
+              {
+                "canonical": "--show-child-io",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--show-child-io",
+                "global": false,
+                "line": 615,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [
+              "unsupported-option-settings"
+            ],
+            "kind": "Option",
+            "line": 621,
+            "options": [
+              {
+                "canonical": "--resume-runtime",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--resume-runtime",
+                "global": false,
+                "line": 621,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 628,
+            "options": [
+              {
+                "canonical": "--stopping-event-provider-name",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--stopping-event-provider-name",
+                "global": false,
+                "line": 628,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 634,
+            "options": [
+              {
+                "canonical": "--stopping-event-event-name",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--stopping-event-event-name",
+                "global": false,
+                "line": 634,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 640,
+            "options": [
+              {
+                "canonical": "--stopping-event-payload-filter",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--stopping-event-payload-filter",
+                "global": false,
+                "line": 640,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 646,
+            "options": [
+              {
+                "canonical": "--rundown",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--rundown",
+                "global": false,
+                "line": 646,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [
+              "unsupported-option-settings",
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 652,
+            "options": [
+              {
+                "canonical": "--buffering-mode",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--buffering-mode",
+                "global": false,
+                "line": 652,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 659,
+            "options": [
+              {
+                "canonical": "--dsrouter",
+                "file": "CommandLine/Commands/CollectCommand.cs",
+                "flag": "--dsrouter",
+                "global": false,
+                "line": 659,
+                "takes_value": true
+              }
+            ]
+          }
+        ],
+        "file": "CommandLine/Commands/CollectCommand.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+            "issues": [
+              "unsupported-initializer"
+            ],
+            "kind": "Command",
+            "line": 157,
+            "name": "collect-linux"
+          },
+          {
+            "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 588,
+            "options": [
+              {
+                "canonical": "--perf-events",
+                "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+                "flag": "--perf-events",
+                "global": false,
+                "line": 588,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 594,
+            "options": [
+              {
+                "canonical": "--probe",
+                "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+                "flag": "--probe",
+                "global": false,
+                "line": 594,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 600,
+            "options": [
+              {
+                "canonical": "--max-memory",
+                "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+                "flag": "--max-memory",
+                "global": false,
+                "line": 600,
+                "takes_value": true
+              }
+            ]
+          }
+        ],
+        "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/ConvertCommand.cs",
+            "issues": [
+              "dynamic-command-constructor",
+              "dynamic-command-name",
+              "unsupported-initializer"
+            ],
+            "kind": "Command",
+            "line": 96,
+            "name": null
+          },
+          {
+            "file": "CommandLine/Commands/ConvertCommand.cs",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 125,
+            "options": [
+              {
+                "canonical": "--output",
+                "file": "CommandLine/Commands/ConvertCommand.cs",
+                "flag": "--output",
+                "global": false,
+                "line": 125,
+                "takes_value": null
+              },
+              {
+                "canonical": "--output",
+                "file": "CommandLine/Commands/ConvertCommand.cs",
+                "flag": "-o",
+                "global": false,
+                "line": 125,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "file": "CommandLine/Commands/ConvertCommand.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/ListProfilesCommandHandler.cs",
+            "issues": [
+              "dynamic-command-constructor",
+              "dynamic-command-name"
+            ],
+            "kind": "Command",
+            "line": 54,
+            "name": null
+          }
+        ],
+        "file": "CommandLine/Commands/ListProfilesCommandHandler.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/ReportCommand.cs",
+            "issues": [
+              "dynamic-command-constructor",
+              "dynamic-command-name",
+              "unsupported-initializer"
+            ],
+            "kind": "Command",
+            "line": 104,
+            "name": null
+          },
+          {
+            "aliases": [],
+            "file": "CommandLine/Commands/ReportCommand.cs",
+            "issues": [
+              "dynamic-command-constructor",
+              "dynamic-command-name",
+              "unsupported-initializer"
+            ],
+            "kind": "Command",
+            "line": 120,
+            "name": null
+          },
+          {
+            "file": "CommandLine/Commands/ReportCommand.cs",
+            "issues": [
+              "unsupported-option-settings"
+            ],
+            "kind": "Option",
+            "line": 140,
+            "options": [
+              {
+                "canonical": "--number",
+                "file": "CommandLine/Commands/ReportCommand.cs",
+                "flag": "--number",
+                "global": false,
+                "line": 140,
+                "takes_value": true
+              },
+              {
+                "canonical": "--number",
+                "file": "CommandLine/Commands/ReportCommand.cs",
+                "flag": "-n",
+                "global": false,
+                "line": 140,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/ReportCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 147,
+            "options": [
+              {
+                "canonical": "--inclusive",
+                "file": "CommandLine/Commands/ReportCommand.cs",
+                "flag": "--inclusive",
+                "global": false,
+                "line": 147,
+                "takes_value": false
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Commands/ReportCommand.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 153,
+            "options": [
+              {
+                "canonical": "--verbose",
+                "file": "CommandLine/Commands/ReportCommand.cs",
+                "flag": "--verbose",
+                "global": false,
+                "line": 153,
+                "takes_value": false
+              },
+              {
+                "canonical": "--verbose",
+                "file": "CommandLine/Commands/ReportCommand.cs",
+                "flag": "-v",
+                "global": false,
+                "line": 153,
+                "takes_value": false
+              }
+            ]
+          }
+        ],
+        "file": "CommandLine/Commands/ReportCommand.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [
+              "dynamic-description"
+            ],
+            "kind": "Option",
+            "line": 13,
+            "options": [
+              {
+                "canonical": "--providers",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--providers",
+                "global": false,
+                "line": 13,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 26,
+            "options": [
+              {
+                "canonical": "--clreventlevel",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--clreventlevel",
+                "global": false,
+                "line": 26,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 32,
+            "options": [
+              {
+                "canonical": "--clrevents",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--clrevents",
+                "global": false,
+                "line": 32,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 38,
+            "options": [
+              {
+                "canonical": "--profile",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--profile",
+                "global": false,
+                "line": 38,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [
+              "dynamic-description",
+              "unsupported-option-settings",
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 46,
+            "options": [
+              {
+                "canonical": "--format",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--format",
+                "global": false,
+                "line": 46,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [
+              "dynamic-description",
+              "unsupported-option-settings",
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 55,
+            "options": [
+              {
+                "canonical": "--output",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--output",
+                "global": false,
+                "line": 55,
+                "takes_value": null
+              },
+              {
+                "canonical": "--output",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "-o",
+                "global": false,
+                "line": 55,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 62,
+            "options": [
+              {
+                "canonical": "--duration",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--duration",
+                "global": false,
+                "line": 62,
+                "takes_value": null
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 68,
+            "options": [
+              {
+                "canonical": "--name",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--name",
+                "global": false,
+                "line": 68,
+                "takes_value": true
+              },
+              {
+                "canonical": "--name",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "-n",
+                "global": false,
+                "line": 68,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [],
+            "kind": "Option",
+            "line": 74,
+            "options": [
+              {
+                "canonical": "--process-id",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--process-id",
+                "global": false,
+                "line": 74,
+                "takes_value": true
+              },
+              {
+                "canonical": "--process-id",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "-p",
+                "global": false,
+                "line": 74,
+                "takes_value": true
+              }
+            ]
+          },
+          {
+            "file": "CommandLine/Options/CommonOptions.cs",
+            "issues": [
+              "dynamic-description",
+              "unverified-option-arity"
+            ],
+            "kind": "Option",
+            "line": 80,
+            "options": [
+              {
+                "canonical": "--format",
+                "file": "CommandLine/Options/CommonOptions.cs",
+                "flag": "--format",
+                "global": false,
+                "line": 80,
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "file": "CommandLine/Options/CommonOptions.cs",
+        "issues": []
+      },
+      {
+        "declarations": [
+          {
+            "aliases": [],
+            "file": "Program.cs",
+            "issues": [
+              "unsupported-initializer"
+            ],
+            "kind": "RootCommand",
+            "line": 19,
+            "name": "dotnet-trace"
+          }
+        ],
+        "file": "Program.cs",
+        "issues": []
+      }
+    ],
+    "issues": [
+      "nonclosed-msbuild-metadata",
+      "unverified-system-commandline-version"
+    ],
+    "schema": "docflags-dotnet-source-discovery/v1",
+    "sources": [
+      {
+        "bytes": 2669,
+        "file": "dotnet-trace.csproj",
+        "sha256": "0fb3fa78a85756cccad1a9aad058869b799cba47c076559e3bc154898d893ae7"
+      },
+      {
+        "bytes": 36529,
+        "file": "CommandLine/Commands/CollectCommand.cs",
+        "sha256": "4b70a1f82ac45a845601e2d5179ccb25b5a2dbab0720aa84fa541af7f144d10f"
+      },
+      {
+        "bytes": 30497,
+        "file": "CommandLine/Commands/CollectLinuxCommand.cs",
+        "sha256": "7104ba5715b0e5530c7b36ba73c76a92fffd29f7c8946028276667b5a38d1135"
+      },
+      {
+        "bytes": 4778,
+        "file": "CommandLine/Commands/ConvertCommand.cs",
+        "sha256": "a328066de676979a75ba3256ab9aecf56862126847f64380b1fab57446726f89"
+      },
+      {
+        "bytes": 8791,
+        "file": "CommandLine/Commands/ListProfilesCommandHandler.cs",
+        "sha256": "95b29d83c820e74d9b80e44b06f2eeab8f19a036be265cda72ec7231e318578b"
+      },
+      {
+        "bytes": 5572,
+        "file": "CommandLine/Commands/ReportCommand.cs",
+        "sha256": "9ad78a5b0d095c26fd63237fb9cc938499fcb80841aa716ce9281bab6e26592b"
+      },
+      {
+        "bytes": 4135,
+        "file": "CommandLine/Options/CommonOptions.cs",
+        "sha256": "5a68038117fc00d2db5cfaf7d3b31e12930c7b2bf2ba8f30a4e5490aa1a1c59a"
+      },
+      {
+        "bytes": 1644,
+        "file": "Program.cs",
+        "sha256": "a7de3d74fde395fa784dda7c23a4257ebf55b05b3f0445c9795c31284245ccf2"
+      }
+    ],
+    "summary": {
+      "command_constructors": 7,
+      "exportable_prefixes": 0,
+      "files": 7,
+      "option_constructors": 27,
+      "option_spellings": 34
+    },
+    "system_commandline_version": null
+  },
+  "repository": "https://github.com/dotnet/diagnostics"
+}
