@@ -60,3 +60,10 @@ gh pr list --state %MODE% --unknown
                     self.assertEqual(result.returncode,0,result.stderr)
                     self.assertEqual(json.loads(result.stdout),expected)
                     self.assertEqual(tokens('tool '+raw,'cmd')[1:],expected)
+
+    @unittest.skipUnless(os.name=='nt','Windows native metadata unavailable')
+    def test_native_windows_cli_metadata(self):
+        from tools.capture_windows_shell_proof import capture
+        proof=capture()
+        self.assertEqual(proof['schema'],'docflags-windows-native-proof/v1')
+        print('DOCFLAGS_WINDOWS_NATIVE_PROOF='+json.dumps(proof,sort_keys=True,separators=(',',':')),flush=True)
