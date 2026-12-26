@@ -25,7 +25,7 @@ Prepared copy for a coordinated update; this document does not announce a releas
 
 ## Platform-specific listing copy
 
-All copy is in English, with explicit version boundaries. The public package is currently 1.4.0 (14 catalogs, 501 versioned command-prefix entries). The 1.5.0 candidate is on GitHub but not yet released. Do not copy candidate figures into a listing that only distributes the stable binary.
+All copy is in English, with explicit version boundaries. DocFlags 1.5.0 is released on GitHub and PyPI (33 catalogs, 11,528 versioned command-prefix entries). Version 1.4.0 remains installable. Do not copy the 1.5.0 figures into a listing that only distributes an older binary.
 
 | Channel | Presentation and next step |
 | --- | --- |
@@ -57,7 +57,7 @@ All copy is in English, with explicit version boundaries. The public package is 
 
 > DocFlags checks documented command-line options against explicitly selected CLI versions or supplied help snapshots. It reports findings, source locations and coverage gaps without executing commands or making server-side network or filesystem requests. Compare supported versions and review deprecations using structured output. MIT licensed; local stdio installation. Use the supported tools in the installed release and review unsupported or ambiguous examples separately.
 
-**Candidate extension after actual 1.5.0 publication**: eight local MCP tools, exact version suggestions from supplied metadata and audits of explicitly versioned document examples. The candidate includes 33 catalogs across 22 CLI families, 11,528 versioned prefixes and 379,990 per-entry option spellings with explicit limitations.
+**Version 1.5.0**: eight local MCP tools, exact version suggestions from supplied metadata and audits of explicitly versioned document examples. The release includes 33 catalogs across 22 CLI families, 11,528 versioned prefixes and 379,990 per-entry option spellings with explicit limitations.
 
 ### Agent skill marketplace (Agensi / compatible directories)
 
@@ -71,9 +71,9 @@ All copy is in English, with explicit version boundaries. The public package is 
 
 ### DEV / release announcement draft (not posted)
 
-> Documentation drift breaks copy-and-paste commands even when the prose and formatting look fine. DocFlags checks documented CLI options against exact versioned catalogs without executing the examples. The new 1.5.0 candidate contains 33 catalogs across 22 CLI families, expands coverage and introduces exact per-document version targets, source-registration discovery and conservative parser boundaries. The core stays local and dependency-free. The public stable version remains 1.4.0 until the reviewed release. Try the live demo and share a reproducible example: https://kronossai.github.io/docflags/
+> Documentation drift breaks copy-and-paste commands even when the prose and formatting look fine. DocFlags checks documented CLI options against exact versioned catalogs without executing the examples. The new 1.5.0 release contains 33 catalogs across 22 CLI families, expands coverage and introduces exact per-document version targets, source-registration discovery and conservative parser boundaries. The core stays local and dependency-free. Available on [PyPI](https://pypi.org/project/docflags/1.5.0/) and [GitHub](https://github.com/KronossAi/docflags/releases/tag/v1.5.0). Try the live demo and share a reproducible example: https://kronossai.github.io/docflags/
 
-After publication, replace the candidate/stable sentences with the verified released version and link its changelog; do not promise universal coverage, independent users or registry certification.
+When using this draft, verify the released version and link its changelog; do not promise universal coverage, independent users or registry certification.
 
 ## Release transition checklist
 

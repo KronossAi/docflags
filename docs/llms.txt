@@ -8,12 +8,12 @@
 - [PyPI package](https://pypi.org/project/docflags/): published release versions; install in a virtual environment with `python -m pip install docflags`.
 - [GitHub Action](https://github.com/marketplace/actions/docflags): version-pinned CI integration.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags): local stdio server discovery.
-- [Browser playground](https://kronossai.github.io/docflags/): local document input, verified engine wheel, displays its actual loaded version. The 1.4.0 engine also checks explicit bracketed usage declarations in a dedicated mode. The browser can import one bounded default-branch README from a public GitHub repository and generate read-only CI starter snippets for its verified path. No CLI version is inferred.
+- [Browser playground](https://kronossai.github.io/docflags/): local document input, verified engine wheel, displays its actual loaded version. The 1.5.0 engine checks explicit bracketed usage declarations in a dedicated mode. The browser can import one bounded default-branch README from a public GitHub repository and generate read-only CI starter snippets for its verified path. No CLI version is inferred.
 
 ## Version and evidence
 
 - Version 1.4.0: 14 exact versioned catalogs and 501 command-prefix entries.
-- Version 1.5.0 source and release metadata, with 33 catalogs across 22 CLI families, 11,528 versioned command-prefix entries and 379,990 per-entry option spellings. Aliases and repeated options are counted by entry; these are not unique flags or universal coverage.
+- Published version 1.5.0, with 33 catalogs across 22 CLI families, 11,528 versioned command-prefix entries and 379,990 per-entry option spellings. Aliases and repeated options are counted by entry; these are not unique flags or universal coverage.
 - [Exact 1.5.0 inventory](https://github.com/KronossAi/docflags/blob/main/docs/catalog-coverage.md). New features require 1.5.0; check actual package and browser-engine availability independently.
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags): editor integration with a separately installed local CLI.
 - [Glama server listing](https://glama.ai/mcp/servers/KronossAi/docflags): local MCP discovery.

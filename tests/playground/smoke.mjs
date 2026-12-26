@@ -11,7 +11,7 @@ const doc=fixture(),el=id=>doc.getElementById(id);let copied;
 await wirePlayground(doc,{loadEngine:async()=>({engine:py,metadata}),clipboard:{writeText:async text=>{copied=text;}}});
 assert.equal(el('source').value,'helm-3.17.3');assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,1);assert.match(el('result').textContent,/--name/);
 el('good').onclick();assert.equal(el('matched').textContent,1);assert.equal(el('findings').textContent,0);
-if(['1.3.0','1.4.0'].includes(metadata.version)) {await el('copy-workflow').onclick();assert.match(copied,/preset: helm-3.17.3/);assert.match(copied,/persist-credentials: false/);}
+if(['1.3.0','1.4.0','1.5.0'].includes(metadata.version)) {await el('copy-workflow').onclick();assert.match(copied,/preset: helm-3.17.3/);assert.match(copied,/persist-credentials: false/);}
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
@@ -105,7 +105,7 @@ if(['1.4.0','1.5.0'].includes(metadata.version)){
   assert.equal(el('matched').textContent,1,preset.name+' bad usage match');assert.equal(el('findings').textContent,1,preset.name+' bad usage finding');
   el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
  }
- if(metadata.version==='1.4.0'){await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,/3a9836c8a25ff95b904fbbdac2238264f77293eb/);}else{assert.equal(el('starter-panel').hidden,true);}
+ await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,metadata.version==='1.4.0'?/3a9836c8a25ff95b904fbbdac2238264f77293eb/:/6a340f8cd486b1f810f6c02c68a92c811189150f/);
  const mixed=runCheck(py,{mode:'usage',format:'markdown',source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});
  assert.equal(mixed.matched,0);
  console.log('all '+metadata.presets.length+' bracketed usage sample pairs pass with the verified WASM engine');
@@ -191,7 +191,7 @@ const imported=fixture(),imp=id=>imported.getElementById(id);
 await wirePlayground(imported,{loadEngine:async()=>({engine:py,metadata}),loadReadme:async()=>({owner:'example',repo:'demo',url:'https://github.com/example/demo',path:'.github/README.rst',format:'rst',sha:'a'.repeat(40),text:'.. code-block:: bash\n\n   helm install --name sample ./chart\n'})});
 imp('repo-url').value='https://github.com/example/demo';imp('source').value='helm-3.17.3';imp('source').onchange();await imp('repo-load').onclick();
 assert.equal(imp('matched').textContent,1);assert.equal(imp('findings').textContent,1);assert.match(imp('result').textContent,/--name/);
-if(metadata.version==='1.4.0'){assert.match(imp('starter-workflow').textContent,/files: \.github\/README.rst/);assert.match(imp('starter-workflow').textContent,/workflow_dispatch:/);}
+if(['1.4.0','1.5.0'].includes(metadata.version)){assert.match(imp('starter-workflow').textContent,/files: \.github\/README.rst/);assert.match(imp('starter-workflow').textContent,/workflow_dispatch:/);}
 imp('document').value='.. code-block:: bash\n\n   helm install sample ./chart\n';imp('document').oninput();imp('run').onclick();
 assert.equal(imp('matched').textContent,1);assert.equal(imp('findings').textContent,0);assert.match(imp('repo-source').textContent,/edited copy/);
 console.log('repository import wiring with real WASM engine passed');

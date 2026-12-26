@@ -31,7 +31,9 @@ test('local multi-file metadata, explicit selection, no document replacement or 
  el('metadata-preset').value='pnpm-12.30.1';el('metadata-preset').onchange();assert.equal(el('metadata-apply').disabled,false);
  el('metadata-apply').onclick();assert.equal(el('source').value,'pnpm-12.30.1');
  assert.equal(el('document').value,'keep my documentation');assert.equal(count,1);assert.equal(el('matched').textContent,'—');
- assert.equal(el('starter-panel').hidden,true);
+ assert.equal(el('starter-panel').hidden,false);
+ assert.match(el('starter-cli').textContent,/docflags==1.5.0/);
+ assert.match(el('starter-cli').textContent,/--preset pnpm-12.30.1/);
  el('metadata-text').value='different version';el('metadata-text').oninput();
  assert.equal(el('metadata-apply').disabled,true);assert.equal(el('metadata-result').hidden,true);
  el('metadata-clear').onclick();assert.equal(el('metadata-text').value,'');assert.match(el('metadata-status').textContent,/0 metadata/);

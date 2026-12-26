@@ -1,4 +1,5 @@
 """Public presentation stays synchronized with the reviewed catalog inventory."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -50,7 +51,13 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'id="bad"',page)),1)
         self.assertIn("example execution",(ROOT/"README.md").read_text())
         current=json.loads((ROOT/"docs/playground-config.json").read_text())
-        self.assertEqual(current["version"],"1.4.0")
+        self.assertEqual(current["version"],"1.5.0")
+        self.assertEqual(current["wheel"],"./assets/docflags-1.5.0-py3-none-any.whl")
+        self.assertEqual(current["sha256"],"62de4aa0bae1ee3a06488b1e75076974bb199d9979f1c2284a667890e61770e0")
+        # Release sdists deliberately exclude generated site wheels.
+        wheel=ROOT/"docs"/current["wheel"]
+        if wheel.is_file():
+            self.assertEqual(hashlib.sha256(wheel.read_bytes()).hexdigest(),current["sha256"])
 
 
 if __name__ == "__main__":

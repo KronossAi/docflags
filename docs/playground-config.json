@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.4.0",
-  "wheel": "./assets/docflags-1.4.0-py3-none-any.whl",
-  "sha256": "8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65"
+  "version": "1.5.0",
+  "wheel": "./assets/docflags-1.5.0-py3-none-any.whl",
+  "sha256": "62de4aa0bae1ee3a06488b1e75076974bb199d9979f1c2284a667890e61770e0"
 }

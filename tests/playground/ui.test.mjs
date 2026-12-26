@@ -107,11 +107,21 @@ test('coverage reasons show partial inspection and clear on input or mode change
  assert.equal(starterSnippets('git-2.56.1','1.4.0'),null);
 });
 
-test('new development catalog versions cannot generate old released-install snippets',()=>{
+test('new 1.5.0 catalog versions cannot generate old released-install snippets',()=>{
  assert.equal(starterSnippets('pip-26.3.1','1.4.0'),null);
  assert.equal(starterSnippets('ripgrep-16.0.0','1.4.0'),null);
  assert.equal(starterSnippets('kind-0.33.0','1.4.0'),null);
  assert.equal(starterSnippets('task-3.55.0','1.4.0'),null);
  assert.equal(starterSnippets('uv-0.14.0','1.4.0'),null);
  assert.equal(starterSnippets('buildx-0.39.1','1.4.0'),null);
+});
+
+test('released 1.5.0 starters pin the reviewed commit and support new catalogs',()=>{
+ const starter=starterSnippets(['helm-3.17.3','git-2.56.1'],'1.5.0','usage');
+ assert.match(starter.cli,/docflags==1.5.0/);
+ assert.match(starter.cli,/--preset git-2.56.1/);
+ assert.match(starter.workflow,/6a340f8cd486b1f810f6c02c68a92c811189150f # v1.5.0/);
+ assert.match(starter.workflow,/shell-mode: usage/);
+ assert.equal(starterSnippets(['helm-3.17.3','helm-3.17.2'],'1.5.0'),null);
+ assert.equal(starterSnippets('git-2.56.1','1.5.0.dev1'),null);
 });
