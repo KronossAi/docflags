@@ -11,6 +11,8 @@ import sys
 COMMAND = re.compile(r"[A-Za-z0-9_./-]+(?: [A-Za-z0-9_./-]+)*\Z")
 IGNORED = {".git", ".hg", ".svn", ".venv", "venv", "node_modules", "__pycache__", "build", "dist"}
 MARKDOWN = {".md", ".markdown", ".mdown", ".mkd", ".mdx"}
+MAX_SELECTION_ENTRIES=50_000
+MAX_SELECTION_FILES=2048
 
 
 def init_catalog(argv, parse_help):
@@ -52,11 +54,14 @@ def init_catalog(argv, parse_help):
 
 
 def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
-    """Expand directories only on opt-in, never following discovered symlinks."""
+    """Bound directory expansion before materializing large entry lists."""
+    if len(paths)>MAX_SELECTION_FILES or len(exclusions)>128:
+        raise ValueError('selection limit exceeded; narrow the selection')
     if not recursive:
         return paths
     from docflags_documents import selected_document,allowed_hidden_document
     result, seen = [], set()
+    visited=0
 
     def add(file):
         from docflags_io import safe_path_text
@@ -65,6 +70,7 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
         if not real.is_file():
             raise ValueError(f"{file}: expected a regular file")
         if real not in seen:
+            if len(result)>=MAX_SELECTION_FILES:raise ValueError("document selection budget exceeded; narrow the selection")
             seen.add(real)
             result.append(file)
 
@@ -74,32 +80,39 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
             "/" not in pattern and fnmatchcase(file.name, pattern)
         ) for pattern in exclusions)
 
-    def fail(err):
-        raise err
-
     for path in paths:
         if not path.is_dir():
             add(path)
             continue
         if path.is_symlink():
             raise ValueError(f"{path}: recursive scan roots cannot be symlinks")
-        real_root = path.resolve(strict=True)
-        for directory, names, files in os.walk(path, topdown=True, followlinks=False, onerror=fail):
-            folder = Path(directory)
+        real_root=path.resolve(strict=True);stack=[path]
+        while stack:
+            folder=stack.pop()
+            if folder.is_symlink() or not folder.resolve(strict=True).is_relative_to(real_root):
+                raise ValueError(f"{folder}: directory escaped the scan root")
             hidden_workflow='.github' in folder.relative_to(path).parts
-            names[:] = sorted(n for n in names
-                              if n not in IGNORED and (not n.startswith(".") or (n=='.github' and 'github-workflow' in include_formats))
-                              and (not hidden_workflow or folder.name=='.github' and n=='workflows')
-                              and not (folder / n).is_symlink()
-                              and not excluded(folder / n, path))
-            for name in sorted(files):
-                file = folder / name
-                if (not selected_document(file,include_formats) or (hidden_workflow and not allowed_hidden_document(file,include_formats)) or excluded(file, path)
-                        or file.is_symlink() or not file.is_file()):
-                    continue
-                if not file.resolve(strict=True).is_relative_to(real_root):
+            dirs=[];files=[]
+            # os.walk first materializes the entire directory. Stop while
+            # scanning each entry instead, even for excluded/non-doc names.
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    visited+=1
+                    if visited>MAX_SELECTION_ENTRIES:raise ValueError('directory entry budget exceeded; narrow the selection')
+                    if entry.is_symlink():continue
+                    file=folder/entry.name
+                    if excluded(file,path):continue
+                    if entry.is_dir(follow_symlinks=False):
+                        n=entry.name
+                        if n not in IGNORED and (not n.startswith('.') or (n=='.github' and 'github-workflow' in include_formats)) and (not hidden_workflow or folder.name=='.github' and n=='workflows'):
+                            dirs.append(file)
+                    elif selected_document(file,include_formats) and (not hidden_workflow or allowed_hidden_document(file,include_formats)) and entry.is_file(follow_symlinks=False):
+                        files.append(file)
+            for file in sorted(files):
+                if file.is_symlink() or not file.resolve(strict=True).is_relative_to(real_root):
                     raise ValueError(f"{file}: resolved outside the scan root")
                 add(file)
+            stack.extend(sorted(dirs,reverse=True))
     if not result:
         raise ValueError("no Markdown files discovered in the supplied paths")
     return result

@@ -283,7 +283,7 @@ def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences
 def inspect_document(text, specs, *, shell_mode="conservative", document_format="markdown",
                      strict_options=False, prompted_fences=False, quoted_variables=False,
                      scan_plan=None, source_lint_fn=None, command_records_fn=None,
-                     on_prefix=None, lines=None, catalog_summary=None):
+                     on_prefix=None, lines=None, catalog_summary=None, budget=None):
     """Inspect literal documentation once, with bounded, content-free coverage diagnostics.
 
     No filesystem or network access. The optional prefix observer is used only
@@ -310,6 +310,7 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
         observe(outcomes, status, lineno)
 
     def checked_record(key, status, finding_count):
+        if budget is not None:budget.observe_findings(finding_count)
         catalogs.observe(key, status, finding_count)
         if catalog_summary is not None:
             catalog_summary.observe(key, status, finding_count)
@@ -321,6 +322,7 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
                 scan_plan=scan_plan, with_diagnostics=True, scope_events=events):
             if not tokens and comment_or_blank(lines[lineno - 1]):
                 continue
+            if budget is not None:budget.observe_records()
             status = "checked" if key else "uncatalogued" if tokens else "ignored"
             counts[status] += 1
             if status != "checked":
@@ -361,18 +363,24 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
     from docflags import compile_scan
     scan_plan = compile_scan(specs,shell_mode)
     all_catalogs = CatalogCoverage(specs)
+    from docflags_io import DocumentBudget,validate_document_shape
+    budget=DocumentBudget()
     from docflags import source_lint as native_lint, command_records as native_records
     # Custom callbacks may have side effects or mutable behavior. Only memoize
-    # the built-in deterministic scanner using this invocation's fixed plan.
+    # the deterministic built-in scanner. A direct `python docflags.py` run
+    # defines these functions in __main__, not the separately imported module.
+    def same_builtin(fn,expected):
+        return fn is expected or (getattr(fn,'__module__',None)=='__main__'
+            and getattr(fn,'__code__',None)==expected.__code__
+            and Path(fn.__globals__.get('__file__','')).resolve()==Path(expected.__globals__['__file__']).resolve())
     memo=_ExactDocumentCache((SCHEMA_VERSION,scope["digest"],shell_mode,strict_options,prompted_fences,quoted_variables,id(scan_plan)),
-                            cache and source_lint is native_lint and command_records is native_records,cache_stats)
+                            cache and same_builtin(source_lint,native_lint) and same_builtin(command_records,native_records),cache_stats)
     for path in paths:
         real = path.resolve(strict=True)
         if not real.is_relative_to(root):
             raise ValueError(f"{path}: file is outside the audit root")
         file = real.relative_to(root).as_posix()
-        from docflags_io import read_text, validate_document_shape
-        text = read_text(path)
+        text = budget.read(path)
         validate_document_shape(text)
         lines = text.splitlines()
         from docflags_documents import format_for_path
@@ -390,13 +398,17 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
                     strict_options=strict_options,prompted_fences=prompted_fences,
                     quoted_variables=quoted_variables,scan_plan=scan_plan,
                     source_lint_fn=source_lint,command_records_fn=command_records,
-                    on_prefix=on_prefix,lines=lines,catalog_summary=local_catalogs)
+                    on_prefix=on_prefix,lines=lines,catalog_summary=local_catalogs,budget=budget)
             except ValueError as exc:
                 raise ValueError(f"{file}: {exc}") from exc
             matched=sorted(key for keys in local_catalogs.prefixes.values() for key in keys)
             memo.remember(key,{"inspected":inspected,"prefixes":prefixes,"matched":matched})
         else:
             inspected=cached["inspected"];prefixes={name:Counter(counts) for name,counts in cached["prefixes"].items()};matched=cached["matched"]
+            try:
+                budget.observe_records(inspected["summary"]["read"])
+                budget.observe_findings(len(inspected["findings"]))
+            except ValueError as exc:raise ValueError(f"{file}: {exc}") from exc
         for name,counts in prefixes.items():
             all_prefixes.setdefault(name,Counter()).update(counts)
         all_catalogs.merge_document(inspected["coverage_diagnostics"]["catalogs"],matched)

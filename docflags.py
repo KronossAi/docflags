@@ -941,28 +941,33 @@ def main(argv=None):
     try:
         from docflags_onboarding import markdown_files, merge_presets
         from docflags_documents import format_for_path
-        from docflags_io import read_text, validate_workspace, workspace_path
+        from docflags_io import DocumentBudget, validate_workspace, workspace_path
         workspace = validate_workspace(args.workspace_root, args.files, catalog=args.catalog) if args.workspace_root else None
 
         specs = merge_presets(args.preset, load_preset) if args.preset else normalize_catalog(args.catalog)
         scan_plan = compile_scan(specs,args.shell_mode)
+        budget=DocumentBudget()
 
         for file in markdown_files(args.files, args.recursive, args.exclude, args.include_format):
             if workspace is not None:
                 workspace_path(workspace,file,file=True)
-            text = read_text(file)
+            text = budget.read(file)
             options = dict(shell_mode=args.shell_mode, strict_options=args.strict_options,
                            document_format=format_for_path(file), prompted_fences=args.prompted_fences,
                            quoted_variables=args.quoted_variables, scan_plan=scan_plan)
             if args.coverage_diagnostics:
                 from docflags_report import DEFINITION, inspect_document
                 report = inspect_document(text, specs, source_lint_fn=source_lint,
-                                          command_records_fn=command_records, **options)
+                                          command_records_fn=command_records,budget=budget, **options)
                 items, count = report["findings"], report["summary"]["checked"]
                 extra = {"coverage": {**report["summary"], "definition": DEFINITION},
                          "coverage_diagnostics": report["coverage_diagnostics"]}
             else:
-                items, count = source_lint(text, specs, **options)
+                def bounded_records():
+                    record_options={k:v for k,v in options.items() if k!='strict_options'}
+                    for record in command_records(text,specs,**record_options):
+                        budget.observe_records();yield record
+                items,count=source_lint(text,specs,records=bounded_records(),on_check_record=lambda _,status,n:budget.observe_findings(n),**options)
             matched += count
             findings += [{"file": str(file), **item} for item in items]
         if args.require_match and not matched:

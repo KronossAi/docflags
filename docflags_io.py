@@ -9,6 +9,38 @@ MAX_BASELINE_BYTES = 32 * 1024 * 1024
 MAX_HELP_BYTES = 16 * 1024 * 1024
 MAX_DOCUMENT_LINES = 200_000
 
+# Aggregate limits for ordinary lint/audit invocations. Target/discovery modes
+# retain their own smaller, explicit partial-report budgets.
+MAX_SCAN_FILES=2048
+MAX_SCAN_BYTES=128*1024*1024
+MAX_SCAN_RECORDS=100_000
+MAX_SCAN_FINDINGS=20_000
+
+
+class DocumentBudget:
+    """One invocation's input and output limits; never a partial success."""
+    def __init__(self):
+        self.files=0;self.bytes=0;self.records=0;self.findings=0
+
+    def read(self,path):
+        if self.files>=MAX_SCAN_FILES:raise ValueError('document count budget exceeded; narrow the selection')
+        remaining=MAX_SCAN_BYTES-self.bytes
+        try:text=read_text(path,min(MAX_DOCUMENT_BYTES,remaining))
+        except ValueError as exc:
+            if remaining<MAX_DOCUMENT_BYTES and 'input exceeds' in str(exc):
+                raise ValueError('total input byte budget exceeded; narrow the selection') from exc
+            raise
+        self.files+=1;self.bytes+=len(text.encode('utf-8'))
+        return text
+
+    def observe_records(self,count=1):
+        if self.records+count>MAX_SCAN_RECORDS:raise ValueError('audit record budget exceeded; narrow the selection')
+        self.records+=count
+
+    def observe_findings(self,count):
+        if self.findings+count>MAX_SCAN_FINDINGS:raise ValueError('audit finding budget exceeded; narrow the selection')
+        self.findings+=count
+
 
 def reject_duplicate_keys(pairs):
     out={}

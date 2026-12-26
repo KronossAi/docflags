@@ -49,6 +49,20 @@ and no cross-invocation reuse; use `--no-cache` to disable the memo. Partial
 version-target results are never cached. The output schema and exit codes do
 not change when caching is enabled.
 
+## Resource boundaries
+
+Recursive discovery stops after 50,000 directory entries or 2,048 selected
+files, including excluded entries in the traversal budget. Ordinary lint,
+audit, migration and review stop when the invocation exceeds 2,048 input
+files, 128 MiB of UTF-8 input, 100,000 emitted/analyzed records or 20,000
+findings; single documents retain their own byte/line/parser bounds. An exceeded
+budget is exit **2**, never a successful partial validation. Narrow the file
+selection or use the changed-file scope. Identical-document cache hits consume
+all of the same logical input, record and finding budgets. Reported diff
+previews are same-physical-line replacements with bounded 8 MiB output and
+linear hunk generation, not a fuzzy rewrite. Document-target and discovery
+modes retain their separate smaller limits and explicit partial states.
+
 ## Understand what was not checked
 
 The additive `coverage_diagnostics` object reconciles with the existing totals:

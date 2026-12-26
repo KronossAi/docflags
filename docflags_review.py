@@ -1,6 +1,5 @@
 """Read-only deprecation review and explicitly attested patch previews."""
 import argparse
-import difflib
 import json
 from pathlib import Path
 import sys
@@ -10,7 +9,7 @@ from docflags_migration import used_options
 from docflags_onboarding import markdown_files, merge_presets
 from docflags_presets import PRESETS, load_preset
 from docflags_documents import format_for_path
-from docflags_io import read_text, workspace_path, validate_document_shape
+from docflags_io import DocumentBudget, read_text, workspace_path, validate_document_shape
 
 # Source-attested rules use exact spellings, not canonical names: a
 # normalized deprecated alias must never make its current spelling deprecated.
@@ -64,13 +63,15 @@ def review_scope(specs):
     return sorted(' '.join(key) for key in specs if (owners.get(key),key) in _DEPRECATED)
 
 
-def review_document(text,specs,*,document_format='markdown',prompted_fences=False,quoted_variables=False,scan_plan=None):
+def review_document(text,specs,*,document_format='markdown',prompted_fences=False,quoted_variables=False,scan_plan=None,budget=None):
     if scan_plan is None:scan_plan=compile_scan(specs,'structured')
+    if budget is None:budget=DocumentBudget()
     owners=getattr(specs,'owners',{});findings=[];matched=reviewed=0
     validate_document_shape(text)
     lines=text.splitlines(keepends=True)
     edits=[]
     for line,tokens,key in command_records(text,specs,shell_mode='structured',document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=scan_plan):
+        budget.observe_records()
         if key is None:continue
         matched+=1; rules=_DEPRECATED.get((owners.get(key),key),{})
         if not rules:continue
@@ -103,6 +104,7 @@ def review_document(text,specs,*,document_format='markdown',prompted_fences=Fals
                     record['preview_replacement']=replacement
                     record['preview_status']='pending-validation'
                     edits.append((row,start,end,replacement))
+            budget.observe_findings(1)
             findings.append(record)
     ordered=sorted(edits)
     if any(a[0]==b[0] and a[2]>b[1] for a,b in zip(ordered,ordered[1:])):
@@ -114,8 +116,8 @@ def review_document(text,specs,*,document_format='markdown',prompted_fences=Fals
     if edits:
         opts=dict(shell_mode='structured',strict_options=True,document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=scan_plan)
         before_states=[];after_states=[]
-        before,before_n=source_lint(text,specs,**opts,on_check_record=lambda *row:before_states.append(row))
-        after,after_n=source_lint(candidate,specs,**opts,on_check_record=lambda *row:after_states.append(row))
+        before,before_n=_bounded_recheck(text,specs,opts,before_states)
+        after,after_n=_bounded_recheck(candidate,specs,opts,after_states)
         signature=lambda items:[(x['line'],x.get('flag_line'),x['command'],x['flag'],x.get('kind'),x.get('expected_type'),x.get('related_options')) for x in items]
         if before_n!=after_n or before_states!=after_states or signature(before)!=signature(after):
             candidate=text;edits=[]
@@ -148,9 +150,10 @@ def _choice_edit(lines, token, value_offset, value, choices):
     return (row,col,col+len(value),matches[0]),'pending-validation'
 
 
-def review_source_choices(text,specs,*,document_format='markdown',prompted_fences=False,quoted_variables=False):
+def review_source_choices(text,specs,*,document_format='markdown',prompted_fences=False,quoted_variables=False,budget=None):
     """Review only source-verified case-sensitive literal choices, without executing source."""
     from docflags_contracts import argparse_contracts
+    if budget is None:budget=DocumentBudget()
     validate_document_shape(text)
     lines=text.splitlines(keepends=True);plan=compile_scan(specs,'structured')
     opts=dict(shell_mode='structured',strict_options=True,document_format=document_format,
@@ -161,6 +164,7 @@ def review_source_choices(text,specs,*,document_format='markdown',prompted_fence
         return [(x['line'],x.get('flag_line'),x['command'],x['flag'],x.get('kind'),x.get('expected_type'),x.get('related_options')) for x in items]
     for line,tokens,key in command_records(text,specs,shell_mode='structured',document_format=document_format,
             prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=plan):
+        budget.observe_records()
         if key is None:continue
         index=record_index;record_index+=1
         if not isinstance(tokens,ContractWords):continue
@@ -177,6 +181,7 @@ def review_source_choices(text,specs,*,document_format='markdown',prompted_fence
             row,start,end,replacement=edit
             record.update(preview_replacement=replacement,value_line=row+1,value_column=start+1,value_end_column=end+1)
             edits.append(edit);changed.add(index)
+        budget.observe_findings(1)
         findings.append(record)
     ordered=sorted(edits)
     if any(a[0]==b[0] and a[2]>b[1] for a,b in zip(ordered,ordered[1:])):edits=[]
@@ -184,8 +189,8 @@ def review_source_choices(text,specs,*,document_format='markdown',prompted_fence
     for row,start,end,replacement in sorted(edits,reverse=True):result[row]=result[row][:start]+replacement+result[row][end:]
     preview=''.join(result)
     if edits:
-        before,before_n=source_lint(text,specs,**opts,on_check_record=lambda *row:before_rows.append(row))
-        after,after_n=source_lint(preview,specs,**opts,on_check_record=lambda *row:after_rows.append(row))
+        before,before_n=_bounded_recheck(text,specs,opts,before_rows)
+        after,after_n=_bounded_recheck(preview,specs,opts,after_rows)
         expected=[(key,'scanned-to-parser-end',0) if i in changed else (key,state,n) for i,(key,state,n) in enumerate(before_rows)]
         remaining=[];offset=0
         for i,(key,state,n) in enumerate(before_rows):
@@ -200,13 +205,50 @@ def review_source_choices(text,specs,*,document_format='markdown',prompted_fence
                 for key in ('preview_replacement','value_line','value_column','value_end_column'):finding.pop(key,None)
     return {'matched_examples':record_index,'reviewed_examples':reviewed,'findings':findings,'preview_edits':len(edits)},preview
 
+
+def _bounded_recheck(text,specs,opts,rows):
+    budget=DocumentBudget()
+    def observe(*row):
+        budget.observe_records();budget.observe_findings(row[-1]);rows.append(row)
+    return source_lint(text,specs,**opts,on_check_record=observe)
+
+
+MAX_PATCH_BYTES=8*1024*1024
+
 def unified_patch(original,candidate,label):
-    """Produce ordinary reviewable unified diff including final EOF markers."""
-    for line in difflib.unified_diff(original.splitlines(keepends=True),candidate.splitlines(keepends=True),fromfile='a/'+label,tofile='b/'+label):
-        if line.endswith('\n'):
-            yield line
-        else:
-            yield line+'\n\\ No newline at end of file\n'
+    """Linear, exact same-line replacement diff (no fuzzy matching).
+
+    Preview rules only replace literal spans; they cannot insert or delete
+    physical lines. Reject a changed line count instead of inferring an edit.
+    Count LF-delimited lines as Git does, preserving CRLF and final EOF.
+    """
+    validate_document_shape(original);validate_document_shape(candidate)
+    def physical(text):
+        parts=text.split('\n')
+        return [line+'\n' for line in parts[:-1]]+([parts[-1]] if parts[-1] else [])
+    before,after=physical(original),physical(candidate)
+    if len(before)!=len(after):raise ValueError('diff preview changed physical line count')
+    hunks=[]
+    for i,(old,new) in enumerate(zip(before,after)):
+        if old==new:continue
+        start,end=max(0,i-3),min(len(before),i+4)
+        if hunks and start<=hunks[-1][1]:hunks[-1][1]=end
+        else:hunks.append([start,end])
+    if not hunks:return
+    yield '--- a/'+label+'\n';yield '+++ b/'+label+'\n'
+    def row(prefix,value):
+        yield prefix+value if value.endswith('\n') else prefix+value+'\n\\ No newline at end of file\n'
+    for start,end in hunks:
+        yield f'@@ -{start+1},{end-start} +{start+1},{end-start} @@\n'
+        i=start
+        while i<end:
+            if before[i]==after[i]:
+                yield from row(' ',before[i]);i+=1;continue
+            j=i+1
+            while j<end and before[j]!=after[j]:j+=1
+            for old in before[i:j]:yield from row('-',old)
+            for new in after[i:j]:yield from row('+',new)
+            i=j
 
 
 def main(argv):
@@ -237,18 +279,22 @@ def main(argv):
         scan_plan=compile_scan(specs,'structured')
         scoped=[workspace_path(root,root/path) for path in paths]
         docs=markdown_files(scoped,True,args.exclude,args.include_format)
-        results=[];patches=[];matched=reviewed=edits=findings=0
+        results=[];patches=[];matched=reviewed=edits=findings=patch_bytes=0
+        budget=DocumentBudget()
         for doc in docs:
             path=workspace_path(root,doc,file=True);label=path.relative_to(root).as_posix()
-            original=read_text(path)
+            original=budget.read(path)
             if args.catalog:
-                result,candidate=review_source_choices(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables)
+                result,candidate=review_source_choices(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables,budget=budget)
                 result['review_rule_prefixes']=[]
-            else:result,candidate=review_document(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables,scan_plan=scan_plan)
+            else:result,candidate=review_document(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables,scan_plan=scan_plan,budget=budget)
             matched+=result['matched_examples'];reviewed+=result['reviewed_examples'];edits+=result['preview_edits'];findings+=len(result['findings'])
             results.append({'file':label,**result})
-            if candidate!=original and (not args.catalog or args.format=='diff'):
-                patches.extend(unified_patch(original,candidate,label))
+            if candidate!=original and (args.format=='diff' or args.format=='json' and not args.catalog):
+                for patch_line in unified_patch(original,candidate,label):
+                    patch_bytes+=len(patch_line.encode('utf-8'))
+                    if patch_bytes>MAX_PATCH_BYTES:raise ValueError('diff preview byte budget exceeded; narrow the selection')
+                    patches.append(patch_line)
         if args.require_match and not reviewed:raise ValueError('no examples matched a supported review rule' if args.catalog else 'no examples matched a supported deprecation rule')
     except (OSError,ValueError) as err:
         print(f'docflags review: {err}',file=sys.stderr);return 2
