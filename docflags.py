@@ -625,6 +625,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if name in getattr(flags,"conditional_options",{}):
+                # Presence is source-attested only in a conditional parser context.
+                # Do not infer the documentation environment or claim a clean parse.
+                status = "conditional-option-unverified"
+                break
             if git_bisect and key[-1] == "run":
                 # Only the very first optional reset switch belongs to the
                 # bisect parser. Everything else names an arbitrary command.
@@ -723,7 +728,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             elif LONG.fullmatch(name) or (key in single_long and SINGLE_LONG.fullmatch(name)
                     and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags, optional_shorts) is not None)))):
                 positive = name.removeprefix("--no-")
-                case_matches=[f for f in flags if f.casefold()==name.casefold()]
+                case_matches=[f for f in flags if f.casefold()==name.casefold() and f not in getattr(flags,"conditional_options",{})]
                 if len(case_matches)==1:
                     suggestion=case_matches[0]
                 elif (name.startswith("--no-") and "--"+positive in flags and not flags["--"+positive][1]
@@ -735,7 +740,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     prefix = "--" if name.startswith("--") else "-"
                     polarity = flag_polarity(name[len(prefix):])
                     candidates = [flag[len(prefix):] for flag in flags if (LONG if prefix == "--" else SINGLE_LONG).fullmatch(flag)
-                                  and flag_polarity(flag[len(prefix):]) == polarity]
+                                  and flag_polarity(flag[len(prefix):]) == polarity and flag not in getattr(flags,"conditional_options",{})]
                     close = difflib.get_close_matches(name[len(prefix):], candidates, n=1, cutoff=.77)
                     suggestion = prefix + close[0] if close else None
                 guidance = get_guidance(owners.get(key), key, name)

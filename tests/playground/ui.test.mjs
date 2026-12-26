@@ -111,5 +111,6 @@ test('new development catalog versions cannot generate old released-install snip
  assert.equal(starterSnippets('pip-26.3.1','1.4.0'),null);
  assert.equal(starterSnippets('ripgrep-16.0.0','1.4.0'),null);
  assert.equal(starterSnippets('kind-0.33.0','1.4.0'),null);
+ assert.equal(starterSnippets('task-3.55.0','1.4.0'),null);
  assert.equal(starterSnippets('buildx-0.39.1','1.4.0'),null);
 });

@@ -80,6 +80,7 @@ copied into the diagnostics.
   ambiguous wrappers/control flow, assignments without a command, malformed
   quoting, conservative-mode expansion markers, and parser-specific limits.
   They describe the actual rejection, not a guessed repair.
+- `conditional-option-unverified` means a flag is source-attested only under a particular parser configuration. The scan stops rather than declaring it invalid or assuming the experiment is enabled. For example, Task 3.55.0 accepts `--force-all` under its Gentle Force experiment, but the default parser rejects it. A literal-looking environment assignment alone does not establish effective configuration; do not treat this partial check as parser-end validation.
 - `scanned-to-parser-end` means the option scan reached the end of the record;
   this does **not** certify it. Other outcomes identify a stop at an unknown
   option, unresolved short option, abbreviation, opaque argument, missing

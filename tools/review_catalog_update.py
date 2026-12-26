@@ -70,7 +70,7 @@ def changed_scopes(before, after):
         changes = []
         for attribute in ('routes', 'drop_routes'):
             if getattr(before, attribute, {}).get(key, {}) != getattr(after, attribute, {}).get(key, {}): changes.append(attribute)
-        for attribute in ('source_parent', 'allows_abbrev', 'argparse_contract', 'enum_contract'):
+        for attribute in ('source_parent', 'allows_abbrev', 'argparse_contract', 'enum_contract', 'conditional_options'):
             if getattr(before[key], attribute, None) != getattr(after[key], attribute, None): changes.append(attribute)
         if changes: rows.append({'command': ' '.join(key), 'fields': changes})
     return rows

@@ -39,6 +39,14 @@ class CatalogUpdatePlanTests(unittest.TestCase):
         obj['assets'][0]['browser_download_url']='https://example.org/kind-linux-amd64'
         with self.assertRaises(ValueError):planner.proposal('kind',encoded(obj))
 
+    def test_task_published_asset_identity(self):
+        tag='v3.55.1';name='task_linux_amd64.tar.gz';repo='go-task/task'
+        obj={'tag_name':tag,'draft':False,'prerelease':False,'html_url':f'https://github.com/{repo}/releases/tag/{tag}',
+             'assets':[{'name':name,'browser_download_url':f'https://github.com/{repo}/releases/download/{tag}/{name}','digest':'sha256:'+'1'*64}]}
+        p=planner.proposal('task',encoded(obj))['observations'][0]
+        self.assertEqual(p['version'],'3.55.1');self.assertEqual(p['artifact']['filename'],name)
+        self.assertEqual(p['comparison_version'],'3.55.0')
+
     def test_numeric_comparison_and_major_line_no_mutation(self):
         p = planner.proposal('gh', encoded(gh_release()))
         self.assertEqual(p['observations'][0]['status'], 'newer-in-major-review-required')
@@ -195,7 +203,11 @@ class CatalogUpdatePlanTests(unittest.TestCase):
         self.assertEqual(kind['sources'][0]['observations'][0]['version'],'0.33.0')
         self.assertEqual(kind['sources'][0]['transport'],'offline-digest-matched')
         self.assertFalse(kind['sources'][0]['catalog_change_authorized'])
-        self.assertEqual(set(s['source'] for s in d['sources']+kind['sources']), set(planner.ENDPOINTS))
+        task=json.loads((path.parent/'task-release-metadata-observation.json').read_text())
+        self.assertEqual([s['source'] for s in task['sources']],['task'])
+        self.assertEqual(task['sources'][0]['observations'][0]['version'],'3.55.0')
+        self.assertTrue(all(s['transport']=='offline-digest-matched' and not s['catalog_change_authorized'] for s in task['sources']))
+        self.assertEqual(set(s['source'] for s in d['sources']+kind['sources']+task['sources']), set(planner.ENDPOINTS))
         self.assertEqual(len({s['family'] for s in d['sources']}), 20)
         self.assertTrue(all(s['transport']=='offline-digest-matched' and not s['catalog_change_authorized'] for s in d['sources']))
         observations=[o for s in d['sources'] for o in s['observations']]

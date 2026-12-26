@@ -1,0 +1,178 @@
+{
+  "archive_sha256": "82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03",
+  "archive_url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz",
+  "binary_sha256": "bc5b1cace9ba23da6ace6c9213524387129dc77c3e8885863d7d39688464d2a2",
+  "conditional_options": {
+    "--force-all": "TASK_X_GENTLE_FORCE=1 or equivalent taskrc experiment"
+  },
+  "conditional_spellings": 68,
+  "default_help_sha256": "2b120f98c3417720a751ccd3212e0ab16f7b2750b01df195aa433cd79c262172",
+  "default_rows": [
+    "--cacert string",
+    "--cert string",
+    "--cert-key string",
+    "--clear-cache[=true|false]",
+    "-c, --color[=true|false]",
+    "--completion string",
+    "-C, --concurrency int",
+    "-d, --dir string",
+    "--disable-fuzzy[=true|false]",
+    "--download[=true|false]",
+    "-n, --dry[=true|false]",
+    "-x, --exit-code[=true|false]",
+    "--experiments[=true|false]",
+    "--expiry duration",
+    "-F, --failfast[=true|false]",
+    "-f, --force[=true|false]",
+    "-g, --global[=true|false]",
+    "-h, --help[=true|false]",
+    "-i, --init[=true|false]",
+    "--insecure[=true|false]",
+    "--interactive[=true|false]",
+    "-I, --interval duration",
+    "-j, --json[=true|false]",
+    "-l, --list[=true|false]",
+    "-a, --list-all[=true|false]",
+    "--nested[=true|false]",
+    "--no-status[=true|false]",
+    "--offline[=true|false]",
+    "-o, --output string",
+    "--output-group-begin string",
+    "--output-group-end string",
+    "--output-group-error-only[=true|false]",
+    "-p, --parallel[=true|false]",
+    "--remote-cache-dir string",
+    "-s, --silent[=true|false]",
+    "--sort string",
+    "--status[=true|false]",
+    "--summary[=true|false]",
+    "-t, --taskfile string",
+    "--temp-dir string",
+    "--timeout duration",
+    "--trusted-hosts strings",
+    "-v, --verbose[=true|false]",
+    "--version[=true|false]",
+    "-w, --watch[=true|false]",
+    "-y, --yes[=true|false]"
+  ],
+  "default_spellings": 67,
+  "experiment_help_sha256": "b64559380690fec7fbe741de7e9db4f255fc2be65f628e8ce9fbeaf2ed6e24b1",
+  "experiment_rows": [
+    "--cacert string",
+    "--cert string",
+    "--cert-key string",
+    "--clear-cache[=true|false]",
+    "-c, --color[=true|false]",
+    "--completion string",
+    "-C, --concurrency int",
+    "-d, --dir string",
+    "--disable-fuzzy[=true|false]",
+    "--download[=true|false]",
+    "-n, --dry[=true|false]",
+    "-x, --exit-code[=true|false]",
+    "--experiments[=true|false]",
+    "--expiry duration",
+    "-F, --failfast[=true|false]",
+    "-f, --force[=true|false]",
+    "--force-all[=true|false]",
+    "-g, --global[=true|false]",
+    "-h, --help[=true|false]",
+    "-i, --init[=true|false]",
+    "--insecure[=true|false]",
+    "--interactive[=true|false]",
+    "-I, --interval duration",
+    "-j, --json[=true|false]",
+    "-l, --list[=true|false]",
+    "-a, --list-all[=true|false]",
+    "--nested[=true|false]",
+    "--no-status[=true|false]",
+    "--offline[=true|false]",
+    "-o, --output string",
+    "--output-group-begin string",
+    "--output-group-end string",
+    "--output-group-error-only[=true|false]",
+    "-p, --parallel[=true|false]",
+    "--remote-cache-dir string",
+    "-s, --silent[=true|false]",
+    "--sort string",
+    "--status[=true|false]",
+    "--summary[=true|false]",
+    "-t, --taskfile string",
+    "--temp-dir string",
+    "--timeout duration",
+    "--trusted-hosts strings",
+    "-v, --verbose[=true|false]",
+    "--version[=true|false]",
+    "-w, --watch[=true|false]",
+    "-y, --yes[=true|false]"
+  ],
+  "limitations": "Only CLI option spelling and arity; project-defined task names and experimental enablement are not inferred. No Taskfile or task executed.",
+  "native_controls": [
+    {
+      "argv": [
+        "--force-all",
+        "--help"
+      ],
+      "exit": 2,
+      "experiment": false,
+      "stderr_sha256": "4b99299fd592c6f53017623eae420150fdd78c6ade1e73d1c6bf3cac4c02f020"
+    },
+    {
+      "argv": [
+        "--force-all",
+        "--help"
+      ],
+      "exit": 0,
+      "experiment": true,
+      "stderr_sha256": "b64559380690fec7fbe741de7e9db4f255fc2be65f628e8ce9fbeaf2ed6e24b1"
+    },
+    {
+      "argv": [
+        "build",
+        "--docflags-task-absent",
+        "--help"
+      ],
+      "exit": 2,
+      "experiment": false,
+      "stderr_sha256": "ae5632c0edb90e6e4bb27f66b495d14e3bc69a867c22ba3fb0b0f7fdf3c37f34"
+    },
+    {
+      "argv": [
+        "build",
+        "--dry",
+        "--help"
+      ],
+      "exit": 0,
+      "experiment": false,
+      "stderr_sha256": "2b120f98c3417720a751ccd3212e0ab16f7b2750b01df195aa433cd79c262172"
+    },
+    {
+      "argv": [
+        "--help",
+        "--",
+        "--docflags-task-absent"
+      ],
+      "exit": 0,
+      "experiment": false,
+      "stderr_sha256": "2b120f98c3417720a751ccd3212e0ab16f7b2750b01df195aa433cd79c262172"
+    },
+    {
+      "argv": [
+        "--concurrency",
+        "2",
+        "--help"
+      ],
+      "exit": 0,
+      "experiment": false,
+      "stderr_sha256": "2b120f98c3417720a751ccd3212e0ab16f7b2750b01df195aa433cd79c262172"
+    }
+  ],
+  "release_metadata_sha256": "7e3c3454aa18679e1102673677497514e023f2d072608150e64de516cab0fa04",
+  "source_commit": "19bf8757e1f557c36fe074eb947b44d443af3016",
+  "source_hashes": {
+    "cmd/task/task.go": "3002c058cb51224d4d6949caa0725283c586ce60f29f2617dadde78d7b419aab",
+    "experiments/experiments.go": "b02803cef27d44a703a686e14e48d995b935f77b4f1823d6c96f43eb29b090a8",
+    "internal/flags/flags.go": "a019196e419e1c592e9c6bf140e9c985f0470e10ffc2b775ebc2b34d35e0323b"
+  },
+  "version": "3.55.0"
+}

@@ -100,7 +100,7 @@ def used_options(tokens, key, flags, structured=False):
         if token == '--':
             return
         name, sep, _ = token.partition('=')
-        if OPAQUE in name:
+        if OPAQUE in name or name in getattr(flags,"conditional_options",{}):
             return
         if name in flags:
             yield name, token

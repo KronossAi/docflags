@@ -1,0 +1,79 @@
+{
+  "definition": "Published metadata observations only; no artifact download, verification, installation or catalog change.",
+  "schema": "docflags-catalog-update-plan/v1",
+  "sources": [
+    {
+      "bundled_versions": [
+        "3.55.0"
+      ],
+      "captured_at": "2026-12-26T05:09:28+00:00",
+      "catalog_change_authorized": false,
+      "family": "task",
+      "metadata_sha256": "3e5f8871e42b6a4c0d8d69cb668c424aab85f0243fcd633679985f1ca80925a6",
+      "metadata_url": "https://api.github.com/repos/go-task/task/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03",
+            "filename": "task_linux_amd64.tar.gz",
+            "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "3.55.0",
+          "status": "already-bundled",
+          "version": "3.55.0"
+        }
+      ],
+      "source": "task",
+      "transport": "offline-digest-matched"
+    }
+  ],
+  "unobserved_families": [
+    "ansible-core",
+    "awscli",
+    "azure-cli",
+    "buildx",
+    "cargo",
+    "compose",
+    "docker",
+    "gcloud",
+    "gh",
+    "git",
+    "go",
+    "helm",
+    "kind",
+    "kubectl",
+    "npm",
+    "pip",
+    "pnpm",
+    "ripgrep",
+    "terraform",
+    "uv",
+    "yarn"
+  ],
+  "unobserved_sources": [
+    "ansible-core",
+    "awscli-v1",
+    "awscli-v2",
+    "azure-cli",
+    "buildx",
+    "cargo",
+    "compose",
+    "docker",
+    "gcloud",
+    "gh",
+    "git",
+    "go",
+    "helm",
+    "kind",
+    "kubectl",
+    "npm",
+    "pip",
+    "pnpm",
+    "ripgrep",
+    "terraform",
+    "uv",
+    "yarn"
+  ]
+}

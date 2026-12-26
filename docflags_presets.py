@@ -1287,6 +1287,8 @@ from docflags_rg16_presets import RG16_PRESETS
 PRESETS.update(RG16_PRESETS)
 from docflags_kind_presets import KIND_PRESETS, KIND_ROUTES
 PRESETS.update(KIND_PRESETS)
+from docflags_task_presets import TASK_PRESETS
+PRESETS.update(TASK_PRESETS)
 
 from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
 
@@ -1529,6 +1531,13 @@ def load_preset(name):
                 raise ValueError("enum contract no longer matches pinned option arity")
             flags.enum_contract={"comparison":"ascii-case-insensitive",
                 "choices":{alias:list(choices[canonical]) for alias,(canonical,takes) in flags.items() if takes and canonical in choices}}
+        conditional=PRESETS[name].get("conditional_options",{}).get(command)
+        if conditional:
+            from docflags_help import FlagSpecs
+            if any(option not in flags or not isinstance(reason,str) or not reason for option,reason in conditional.items()):
+                raise ValueError("conditional option no longer matches pinned spellings")
+            if not isinstance(flags,FlagSpecs):flags=FlagSpecs(flags)
+            flags.conditional_options=dict(conditional)
         result[tuple(command.split())] = flags
     from docflags_routes import RoutedCatalog
     drops={key:{(2 if key[0] == "docker" else 1):COMPOSE_PREFIX_ONLY.copy()} for key in result} if name=="compose-2.39.4" else ({key:{1:DOCKER_ROOT_OPTIONS.copy()} for key in result} if name=="docker-27.5.1" else {})

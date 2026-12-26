@@ -248,6 +248,9 @@ def catalog_scope(specs, shell_mode="conservative"):
     enums=[[list(prefix),flags.enum_contract] for prefix,flags in ordered_specs if hasattr(flags,"enum_contract")]
     if enums:
         canonical='{"effective_catalog":'+canonical+',"versioned_enum_contracts":'+_scope_json(enums)+"}"
+    conditional=[[list(prefix),flags.conditional_options] for prefix,flags in ordered_specs if hasattr(flags,"conditional_options")]
+    if conditional:
+        canonical='{"effective_catalog":'+canonical+',"conditional_options":'+_scope_json(conditional)+"}"
     return {"digest":"sha256:"+hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "prefixes":[" ".join(prefix) for prefix,_ in ordered_specs]}
 

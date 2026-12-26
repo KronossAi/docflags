@@ -42,6 +42,7 @@ GITHUB = {
     'compose': ('docker/compose', r'docker-compose-linux-x86_64'),
     'buildx': ('docker/buildx', r'buildx-v{v}\.linux-amd64'),
     'kind': ('kubernetes-sigs/kind', r'kind-linux-amd64'),
+    'task': ('go-task/task', r'task_linux_amd64\.tar\.gz'),
     'terraform': ('hashicorp/terraform', None),  # HashiCorp release index is separate
 }
 NPM = {'npm': 'npm', 'pnpm': 'pnpm', 'yarn': '@yarnpkg/cli-dist'}

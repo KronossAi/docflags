@@ -2,7 +2,7 @@
 
 ## Unreleased — candidate 1.5.0
 
-- Expand from 501 to 11,462 explicit command/version prefixes across 31 presets and 21 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
+- Expand from 501 to 11,463 explicit command/version prefixes across 32 presets and 22 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
 - Extend GitHub CLI 2.108.0 from 40 to 205 documented canonical leaf commands (1,330 added option spellings); exclude Copilot and extension dispatch, preserve existing hidden flags and verify inherited routing.
 - Expand kubectl 1.35.0 to 95 advertised leaves plus existing apply parent, Helm 3.17.3 to 48 leaves, adding 3,545 per-entry spellings. Preserve historical catalogs; check optional values and shadowed inherited flags, and preserve source-attested hidden deprecated flags accepted by help-only probes.
 - Expand Docker CLI 27.5.1 to 193 explicit prefixes using tagged generated documentation and source registrations, excluding four Buildx-forwarded paths; expand Compose 2.39.4 to 76 prefixes, covering all 37 advertised leaves in both invocation forms plus a verified alias. Add 988 per-entry spellings and preserve prefix-local and payload boundaries.
@@ -28,7 +28,7 @@
 - Add VS Code workspace catalog discovery with read-only evidence, explicit selection and confirmation before folder-scoped editor updates, stale evidence rechecks, and legacy CLI lint compatibility. Verify every packaged runtime JavaScript module in release preflight.
 - Verify every new command prefix with a deliberately unknown flag, preserve existing tests, and record bounded public-document smoke evidence.
 
-- Add exact kind 0.33.0 (17 leaves, 138 option spellings, four new matched records in an explicitly marked development replay) and ripgrep 16.0.0 (194 spellings, five new relative to the prior version).
+- Add Task 3.55.0 (67 default spellings, one explicit conditional experiment spelling with abstention and catalog-bound semantics). Add exact kind 0.33.0 (17 leaves, 138 option spellings, four new matched records in an explicitly marked development replay) and ripgrep 16.0.0 (194 spellings, five new relative to the prior version).
 - Add isolated explicit document/fence/package-version target audit, version-bound baselines and SARIF/GitHub/Code Quality output; no project metadata selects a target silently. Candidate VS Code saved-file mode and text-only MCP target audit share explicit gates, including an abstention when no exact target is supported.
 - Extend proof-limited source discovery for closed literal parser/import graphs, strict independently attested enum, required group, mutex and numeric contracts, and exact case-only/static correction previews. Dynamic graph evidence remains partial.
 - Add literal Fish, CMD/batch and Zsh examples, explicit Dockerfile RUN parsing and optional conservative GitHub workflow YAML run parsing. No documented command executes.

@@ -134,6 +134,10 @@
       "sha256": "c79529edd83c8c9faa6bbc159c1cd88e1045fa3eba2717ff8c260313f4ba1f0f"
     },
     {
+      "file": "task-355-provenance.json",
+      "sha256": "bd2a102d174cc6f3b9902bab338f813a551ef210bb5ee6c796f1ce60545389e1"
+    },
+    {
       "file": "terraform-provenance.json",
       "sha256": "082bf6bf0471a29a93aa4e84895440bd464f712e928cc0139c141bdac3306121"
     },
@@ -458,6 +462,17 @@
       "source_references": 2,
       "unique_source_references": 2,
       "version": "16.0.0"
+    },
+    {
+      "catalog_digest": "sha256:3a774b39cda2c84a01db00d83b0c92bb015bbc8d8532172a1f4e95b734811098",
+      "command_prefixes": 1,
+      "family": "task",
+      "option_spellings": 68,
+      "preset": "task-3.55.0",
+      "source_digest": "sha256:cda7e016916fa871a8a3ebad3daf477cd592a1433492c57ba0ff332dcac4d6de",
+      "source_references": 4,
+      "unique_source_references": 4,
+      "version": "3.55.0"
     },
     {
       "catalog_digest": "sha256:4f7879a9fb23f4756313839e0c156277e1fc88847060d5a8da9b54b4d54afa50",
