@@ -259,7 +259,7 @@ def audit_document_targets(document: str, document_format: Literal["markdown", "
 
     Markdown document directives (<!-- docflags:target gh=2.108.0 -->),
     supported code-fence docflags-target attributes, and supported literal exact
-    package invocations (npm/pnpm/Yarn/uv/pipx supported shapes) select separate exact catalogs per record. Different
+    package invocations (npm/pnpm/Yarn/uv/pipx/Go supported shapes) select separate exact catalogs per record. Different
     versions may coexist. No global preset or project metadata fallback. Unknown,
     unsupported, or conflicting targets are not checked; gate_failures and
     recognized_unchecked explain incomplete evidence. Zero matched is not validation.

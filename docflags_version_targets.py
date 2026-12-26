@@ -45,6 +45,18 @@ PYTHON_PACKAGE_VERSIONS={
 # raw wheel script files (uv/aws/az) remain uvx targets only.
 PIPX_CONSOLE_PACKAGES={"pip","ansible-core"}
 JS_PACKAGE_ROOTS={"npm":("npm",("npm",)), "pnpm":("pnpm",("pnpm",)), "@yarnpkg/cli-dist":("yarn",("yarn",))}
+# Exact main-package paths, not repository names or guessed basename aliases.
+# See fixtures/benchmark/pinned-go-invocation-evidence.json for the verified
+# module archives, checksums and release source entry points.
+GO_PACKAGE_ROOTS={
+    "sigs.k8s.io/kind": ("kind", {"0.33.0"}),
+    "helm.sh/helm/v3/cmd/helm": ("helm", {"3.17.2","3.17.3"}),
+    "sigs.k8s.io/kustomize/kustomize/v5": ("kustomize", {"5.4.2"}),
+    "github.com/go-task/task/v3/cmd/task": ("task", {"3.55.0"}),
+    "github.com/cli/cli/v2/cmd/gh": ("gh", {"2.46.0","2.108.0"}),
+}
+GO_VERSION=re.compile(r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
+
 DEFINITION=("Explicit Markdown target directives, code-fence targets and supported literal exact package invocations describe the intended target version. "
             "Project metadata is a contextual candidate, never proof of a documented or installed version. "
             "Missing, conflicting, malformed and unsupported declarations are not guessed. "
@@ -297,6 +309,19 @@ def _finish_invocation(family,commands,command,version,preset,wrapper,args):
     return family,version,preset,status,wrapper,downstream
 
 
+def _go_invocation(words):
+    # go run's versioned package argument selects a main package independently
+    # of the surrounding go.mod. Compiler flags, patterns, local source files
+    # and additional package selectors are outside this literal grammar.
+    if tuple(words[:2])!=("go","run") or len(words)<3:return None
+    package,sep,request=str(words[2]).rpartition("@")
+    if not sep or package not in GO_PACKAGE_ROOTS:return None
+    family,versions=GO_PACKAGE_ROOTS[package]
+    version=exact_version(request,family) if GO_VERSION.fullmatch(request) else None
+    preset=EXACT_PRESETS[family].get(version) if version in versions else None
+    return _finish_invocation(family,(family,),family,version,preset,"go run",words[3:])
+
+
 def literal_package_invocation(words):
     """Literal temporary package invocation; never fetch or run the wrapper.
 
@@ -305,7 +330,7 @@ def literal_package_invocation(words):
     Unsupported flags, local paths, aliases, URLs and version ranges abstain.
     """
     if not words:return None
-    return _js_invocation(words) or _python_invocation(words)
+    return _js_invocation(words) or _python_invocation(words) or _go_invocation(words)
 
 
 def resolve_record_target(words,targets,prefixes,lengths,roots,line):

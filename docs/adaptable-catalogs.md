@@ -562,3 +562,12 @@ registry wheel metadata and exact catalog must both identify that executable.
 These checks use the declared target only, never invoke the tool or assume the
 temporary environment was actually created. Registry overrides, multi-package
 wrappers, unverified binaries and ambiguous version expressions abstain.
+
+The same routing recognizes literal `go run <main-package>@vX.Y.Z arguments`
+for five source-attested CLI families. It requires the complete canonical
+import path and a reviewed module release, not a guessed executable basename.
+The [Go module evidence](../fixtures/benchmark/pinned-go-invocation-evidence.json)
+records module checksums and main-package source digests for every selected
+version. Compile flags, dynamic package patterns, local source and unknown tags
+receive no inferred downstream catalog. DocFlags neither builds nor runs Go
+modules during analysis.
