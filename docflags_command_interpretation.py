@@ -36,7 +36,7 @@ class CommandInterpreter:
             source=materialize(family,export)
             self.sources[family]=(source,compile_scan(source,'structured'))
             self.source_metadata[family]={k:v for k,v in export.items() if k.endswith('_version') and isinstance(v,str) and len(v)<=32 and all(c.isdigit() or c=='.' for c in v)}
-        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={};self.help_observations=[];self.repository_help_observations=[];self.repository_completion_observations=[]
+        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={};self.help_observations=[];self.repository_help_observations=[];self.repository_completion_observations=[];self.repository_cross_reference_observations=[]
 
     def resolve_routed(self,words):
         """Use established framework-specific routing, never guess parent arity."""
@@ -105,8 +105,9 @@ class CommandInterpreter:
         name=' '.join(target);identity=(name,provenance[target]['kind']);flags=specs[target]
         repository=identity[1]=='repository-help-reference'
         completion=identity[1]=='repository-completion-reference'
-        counter='repository-completion' if completion else 'repository-help' if repository else 'supplied-help'
-        observations=self.repository_completion_observations if completion else self.repository_help_observations if repository else self.help_observations
+        cross=identity[1]=='repository-cross-reference'
+        counter='repository-cross-reference' if cross else 'repository-completion' if completion else 'repository-help' if repository else 'supplied-help'
+        observations=self.repository_cross_reference_observations if cross else self.repository_completion_observations if completion else self.repository_help_observations if repository else self.help_observations
         self.counts['records']+=1
         self.counts[counter+'-prefix']+=1
         self.counts['definition-unresolved']+=1
@@ -116,13 +117,15 @@ class CommandInterpreter:
                 options=[]
                 for flag,(canonical,takes) in sorted(flags.items()):
                     if self.option_count>=MAX_OPTIONS or len(options)>=MAX_PER_DEFINITION:self.truncated=True;break
-                    options.append({'spelling':flag,'canonical':canonical,
-                        'arity':('completion-suggests-value' if takes is True else 'unknown') if completion else 'documented-value' if takes is True else 'no-documented-required-separate-value'})
+                    option={'spelling':flag,'canonical':canonical,
+                        'arity':'unknown' if cross else ('completion-suggests-value' if takes is True else 'unknown') if completion else 'documented-value' if takes is True else 'no-documented-required-separate-value'}
+                    if cross:option['reference_evidence']=flags.reference_details[flag]
+                    options.append(option)
                     self.option_count+=1
                 self.definitions[identity]={'command':name,'provenance':provenance[target],
                     'known_option_spellings':len(flags),'options':options,'options_truncated':len(options)<len(flags),
                     'known_subcommands':sorted({k[len(target)] for k in specs if k[:len(target)]==target and len(k)>len(target)})[:32],
-                    'subcommands_complete':False,'scope_kind':'completion-suggestions-only' if completion else 'help-snapshot-only',
+                    'subcommands_complete':False,'scope_kind':'cross-reference-evidence-only' if cross else 'completion-suggestions-only' if completion else 'help-snapshot-only',
                     'argument_contract':'positive-evidence-only','positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
         if opaque:
             self.counts['arguments-opaque']+=1
@@ -140,11 +143,14 @@ class CommandInterpreter:
             # A multi-character short form might be a cluster or attached
             # argument, so only observe it if the exact spelling is listed.
             if not flag.startswith('--') and len(flag)>2 and flag not in flags:break
-            status=('suggested-spelling' if completion else 'documented-spelling') if flag in flags else 'spelling-not-observed'
+            status=(flags.reference_details[flag]['status'] if cross else 'suggested-spelling' if completion else 'documented-spelling') if flag in flags else 'spelling-not-observed'
             self.counts[counter+':'+status]+=1
-            if len(self.help_observations)+len(self.repository_help_observations)+len(self.repository_completion_observations)>=MAX_FINDINGS:self.truncated=True
-            else:observations.append({**location,'command':name,'flag':flag,'status':status})
-            if flag not in flags or flag in {'-h','--help','--version'} or completion:break
+            if len(self.help_observations)+len(self.repository_help_observations)+len(self.repository_completion_observations)+len(self.repository_cross_reference_observations)>=MAX_FINDINGS:self.truncated=True
+            else:
+                observation={**location,'command':name,'flag':flag,'status':status}
+                if cross and flag in flags:observation['reference_evidence']=flags.reference_details[flag]
+                observations.append(observation)
+            if flag not in flags or flag in {'-h','--help','--version'} or completion or cross:break
             i+=1
             if flags[flag][1] is True and not sep:
                 if i>=len(tail) or str(tail[i]).startswith('-'):break
@@ -375,4 +381,4 @@ class CommandInterpreter:
 
     def report(self):
         return {'schema':'docflags-command-interpretation/v1','definition':'Command definitions and attempted option checks from exact catalog or freshly verified static source; supplied help, discovered manuals and completion reference files are positive evidence only. Unresolved data stays unknown; no argument values, project execution, or inferred runtime success.','summary':dict(sorted(self.counts.items())),
-                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated,**({'supplied_help_observations':self.help_observations} if self.help_observations else {}),**({'repository_help_observations':self.repository_help_observations} if self.repository_help_observations else {}),**({'repository_completion_observations':self.repository_completion_observations} if self.repository_completion_observations else {})}
+                'definitions':sorted(self.definitions.values(),key=lambda d:(d['command'],str(d['provenance']))),'findings':self.findings,'truncated':self.truncated,**({'supplied_help_observations':self.help_observations} if self.help_observations else {}),**({'repository_help_observations':self.repository_help_observations} if self.repository_help_observations else {}),**({'repository_completion_observations':self.repository_completion_observations} if self.repository_completion_observations else {}),**({'repository_cross_reference_observations':self.repository_cross_reference_observations} if self.repository_cross_reference_observations else {})}

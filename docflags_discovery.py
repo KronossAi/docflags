@@ -417,12 +417,14 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     if interpret and auto_help:
         from docflags_help_discovery import discover_help
         found,provenance,reference_report=discover_help(root,exclusions=exclusions,
-            repository_root=repository_root,boundaries=boundaries,blocked_roots=help_roots|plan.lengths.keys())
+            repository_root=repository_root,boundaries=boundaries,blocked_roots=help_roots|plan.lengths.keys(),
+            authority_specs={**specs,**supplied_specs},authority_owners={**specs.owners,**{key:"operator-supplied-help" for key in supplied_specs}})
         help_specs.update(found);help_provenance.update(provenance);help_roots.update(key[0] for key in found)
     def help_status(key):
         kind=help_provenance[key]["kind"]
         return {"repository-help-reference":"repository-help-prefix",
-                "repository-completion-reference":"repository-completion-prefix"}.get(kind,"supplied-help-prefix")
+                "repository-completion-reference":"repository-completion-prefix",
+                "repository-cross-reference":"repository-cross-reference-prefix"}.get(kind,"supplied-help-prefix")
     def help_prefix(words):
         if not words or words[0] not in help_roots:return None
         return next((tuple(words[:n]) for n in range(min(len(words),16),0,-1)
@@ -517,6 +519,18 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         if interpret:
             from docflags_command_interpretation import CommandInterpreter
             interpreter=CommandInterpreter(specs,plan,exports,resolver)
+            if reference_report:
+                from docflags_help_discovery import compare_reference_scope
+                comparisons=[]
+                for key,reference in found.items():
+                    if key[0] in resolver.selected or key[0] not in resolver.by_root:continue
+                    family,source_rows=resolver.by_root[key[0]]
+                    if key in source_rows and family in interpreter.sources:
+                        source_specs,_=interpreter.sources[family]
+                        if key in source_specs:
+                            comparisons.append(compare_reference_scope(key,reference,provenance[key],
+                                source_specs[key],"static-project-source:"+family))
+                reference_report["local_source_comparisons"]=comparisons
             from docflags_project_tasks import ProjectTasks
             project_tasks=ProjectTasks(root,safe_name)
             from docflags_node_parseargs import node_bin_targets
@@ -744,7 +758,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         interpreter.consume_local_script(script_invocation,local_contract,script_words,line,{"file":relative,"line":line})
                     elif status=="project-local-file" and local_definition is not None:
                         interpreter.consume_local_file(script_invocation,local_definition)
-                    elif status in {"supplied-help-prefix","repository-help-prefix","repository-completion-prefix"}:
+                    elif status in {"supplied-help-prefix","repository-help-prefix","repository-completion-prefix","repository-cross-reference-prefix"}:
                         target=tuple(name.split())
                         interpreter.consume_supplied_help(target,help_specs,help_provenance,words,{"file":relative,"line":line},opaque)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
@@ -925,7 +939,7 @@ def main(argv, *, detect=False):
                     print(f"  {row['occurrences']:>5}  {row['name']}  [{row['status']}]")
                 for finding in scoped.get("interpretation",{}).get("findings",[]):
                     print(f"  {finding['file']}:{finding['line']} {finding['command']} {finding['flag']} [{finding['kind']}]")
-                for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
+                for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations","repository_cross_reference_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
                     print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
                 if scoped["partial"]:print("  Partial inventory.")
             print(f"Scanned projects: {len(report['projects'])}; records: {report['summary'].get('records',0)}")
@@ -985,7 +999,7 @@ def main(argv, *, detect=False):
         details=report['interpretation']
         if args.format!='json':
             print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
-            for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations") for x in details.get(field,[])]:
+            for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations","repository_cross_reference_observations") for x in details.get(field,[])]:
                 print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
             for f in details['findings']:
                 print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")

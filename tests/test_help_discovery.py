@@ -94,8 +94,10 @@ class HelpDiscoveryTests(unittest.TestCase):
         self.docs("novel --target value")
         result = discover(self.root, interpret=True)
         self.assertEqual(result["repository_help_discovery"]["ambiguous_scopes"],1)
-        self.assertEqual(result["repository_help_discovery"]["recognized_scopes"],0)
-        self.assertNotIn("repository-help-prefix",result["status_counts"])
+        self.assertEqual(result["repository_help_discovery"]["recognized_scopes"],1)
+        self.assertEqual(result["status_counts"],{"repository-cross-reference-prefix":1})
+        self.assertEqual(result["interpretation"]["repository_cross_reference_observations"][0]["status"],"single-reference-spelling")
+        self.assertEqual(result["interpretation"]["findings"],[])
 
     def test_exclude_symlink_fixture_and_bound(self):
         file = self.put("actual/reference.txt",self.native_help("tool"))

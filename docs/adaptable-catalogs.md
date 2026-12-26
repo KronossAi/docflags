@@ -297,9 +297,10 @@ from the repository-relative file and its SHA-256. The corresponding
 not observed in that reference. A repository reference is not proof of
 an installed version, completeness, validity, or parser behavior. It never
 causes a failure for an unlisted option, and no raw argument values are
-returned. Identical duplicates may be coalesced; differing references for
-the same scope abstain rather than merge versions. Explicit supplied help
-and selected built-in catalogs take precedence, as do locally resolved
+returned. Identical duplicates are coalesced; differing references for
+the same scope are reconciled as separate, attributed observations (see
+below), never as merged versioned parser contracts. Explicit supplied help
+and selected built-in catalogs retain authority, as do locally resolved
 source commands.
 
 The scan skips hidden directories, common dependencies, build output,
@@ -335,8 +336,9 @@ suggestions are distinct from help and parser contracts:
 `repository-completion-prefix` and `repository_completion_observations`
 report suggested or unobserved spellings, not accepted or invalid options.
 Parser arity is never inferred; observations stop after the first literal
-option. Help/man evidence wins over completion evidence for the same scope;
-conflicting sources at equal priority abstain. No completion generator,
+option. Help/man and completion evidence retain their separate meanings;
+cross-reference observations expose disagreements without attempting
+parser validation. No completion generator,
 script, importer, program, dependency, or network lookup runs during a scan.
 
 The formats follow the [Fish completion builtin](https://fishshell.com/docs/current/cmds/complete.html),
@@ -384,3 +386,48 @@ Independent real-file controls: the pinned upstream
 `_sqv` Zsh completion (1 scope, 16 spellings), and the installed dynamic
 `_gh` Zsh reference which correctly abstains. The latter is not executed
 to obtain its suggestions.
+
+
+### Cross-reference independent files without inventing validation
+
+When more than one distinct reference describes the same exact literal
+command scope, the detector now retains the union of *observations*, not
+a union of parser contracts. It emits `repository-cross-reference-prefix`
+and `repository_cross_reference_observations`. Each option has its source
+indices into the definition's provenance list, distinct-content reference
+count, number of references where it was not observed, explicit alias
+targets, documented arity hints, and completion value hints. Three states
+distinguish a spelling reported by multiple references, a spelling
+reported by only one, and incompatible observations. A copied file with
+the same SHA-256 does not count twice. Multiple different files are not
+necessarily independent or version-matched sources.
+
+A missing spelling in one reference is not proof of an invalid option;
+unlisted spellings remain `spelling-not-observed`. Explicit alias targets
+that disagree, incompatible documented arity hints, and completion value
+hints that differ from help are reported without a failure. The reported
+arity of every merged observation is unknown, and the detector stops
+after the first literal option instead of inferring argument boundaries.
+The scope has no attested version or complete parser contract. An
+unresolved result still exits 2, unless an independently proved error
+causes exit 1.
+
+Version-selected built-in catalogs, explicitly supplied help, and
+verified static source contracts continue to resolve their own scopes.
+For exact shared scopes the detector additionally reports differences in
+spellings as `authority_comparisons` or `local_source_comparisons`.
+These comparisons do not change the authoritative check, infer a runtime
+version mismatch, or automatically generate a finding. Reports include
+counts and bounded samples of spelling differences and the reference
+digests. Different projects remain isolated.
+
+The existing 8,192-option input limit now counts observations before
+deduplication of spellings across distinct references. A scope may retain
+up to eight distinct snapshots, with 512 scope/reference rows per project.
+If these budgets prevent a complete enumeration, all automatic reference
+bindings are discarded, rather than silently promoting an incomplete set.
+
+A real local control used the installed `sqv` help output and its packaged
+Fish and Zsh completion files: all 16 option spellings were observed in
+three distinct snapshots, no incompatible observations were reported,
+and an invented spelling remained unobserved (not asserted invalid).

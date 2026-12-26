@@ -142,4 +142,4 @@ class GeneratedCompletionTests(unittest.TestCase):
         self.put("tool-help.txt","usage: tool [-h]\n\noptions:\n  --help  Help\n")
         self.docs("tool --help","tool run --port 42")
         r=discover(self.root,interpret=True)
-        self.assertEqual(r["status_counts"],{"repository-completion-prefix":1,"repository-help-prefix":1})
+        self.assertEqual(r["status_counts"],{"repository-completion-prefix":1,"repository-cross-reference-prefix":1})

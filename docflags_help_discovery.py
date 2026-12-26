@@ -14,6 +14,8 @@ MAX_FILE_BYTES = 256 * 1024
 MAX_BYTES = 4 * 1024 * 1024
 MAX_OPTIONS = 8192
 MAX_SCOPES = 128
+MAX_SCOPE_REFERENCES = 8
+MAX_REFERENCE_ROWS = 512
 REFERENCE_DIRS = {"help", "cli-help", "helps", "man", "man1"}
 SKIP = {"fixtures", "tests", "test", "testdata", "examples", "vendor", "target", "obj", "bin"}
 HELP_NAME = re.compile(r"(.+?)(?:[._-]help)\.txt\Z", re.I)
@@ -143,15 +145,74 @@ def man_help(text, slug):
     return (key, FlagSpecs(flags), "roff-man1") if flags else None
 
 
-def discover_help(root, *, exclusions=(), repository_root=None, boundaries=frozenset(), blocked_roots=frozenset()):
+def reconcile_references(rows):
+    """Combine observations, never option contracts from unverified versions."""
+    if len(rows)==1:
+        flags,provenance,rank=rows[0]
+        return flags,provenance,rank,False
+    rows=sorted(rows,key=lambda row:(row[1]["source"]["file"],row[1]["source"]["sha256"]))
+    by_flag={}
+    for index,(flags,provenance,rank) in enumerate(rows):
+        for flag,(canonical,takes) in flags.items():
+            by_flag.setdefault(flag,[]).append((index,canonical,takes,rank))
+    combined=FlagSpecs()
+    details={}
+    for flag,observed in sorted(by_flag.items()):
+        alias_targets=sorted({canonical for _,canonical,_,_ in observed if canonical!=flag})
+        help_arities=sorted({takes for _,_,takes,rank in observed if rank==2 and type(takes) is bool})
+        completion_hint=any(takes is True for _,_,takes,rank in observed if rank==1)
+        conflicts=[]
+        if len(alias_targets)>1:conflicts.append("alias-target-disagreement")
+        if len(help_arities)>1:conflicts.append("documented-arity-disagreement")
+        # A completion value hint is weaker than help; do not identify
+        # their meanings or treat absence from a completion list as rejection.
+        if completion_hint and help_arities==[False]:conflicts.append("completion-value-hint-differs-from-help")
+        # Canonical spelling is just an observed alias hint, not a proof.
+        consensus=alias_targets[0] if len(alias_targets)==1 else flag
+        combined[flag]=(consensus,None)
+        details[flag]={"status":"conflicting-observations" if conflicts else "corroborated-spelling" if len(observed)>1 else "single-reference-spelling",
+                       "references":[i for i,_,_,_ in observed],
+                       "reference_count":len(observed),
+                       "not_observed_in":len(rows)-len(observed),
+                       "alias_targets":alias_targets,
+                       "documented_arities":["documented-value" if x else "no-documented-required-separate-value" for x in help_arities],
+                       "completion_value_hint":completion_hint,
+                       "conflicts":conflicts}
+    combined.reference_details=details
+    kinds=[{"file":p["source"]["file"],"sha256":p["source"]["sha256"],
+            "kind":p["kind"],"format":p["formats"][0]} for _,p,_ in rows]
+    provenance={"kind":"repository-cross-reference","references":kinds,
+                "reference_count":len(rows),"snapshot_sha256":[p["sha256"] for p in kinds],
+                "formats":sorted({p["format"] for p in kinds}),"declared_version":None,
+                "version_verified":False,"completeness_verified":False}
+    # Inventory disagreement (including absence) is descriptive, not an
+    # assertion of a runtime contradiction.
+    disagreement=(any(len({frozenset(f) for f,_,r in rows if r==rank})>1 for rank in (1,2))
+                  or any(detail["conflicts"] for detail in details.values()))
+    return combined,provenance,max(row[2] for row in rows),disagreement
+
+
+def compare_reference_scope(key,flags,provenance,authority,authority_kind):
+    """Non-binding comparison to a stronger, independently selected source."""
+    from docflags_discovery import OPAQUE_NAME
+    left=set(flags);right=set(authority)
+    safe=lambda rows:sorted(f for f in rows if FLAG.fullmatch(f) and not OPAQUE_NAME.fullmatch(f.lstrip("-")))[:16]
+    return {"command":" ".join(key),"authority":authority_kind,
+            "reference_version_verified":False,"scope":"spelling-comparison-only",
+            "shared_spellings":len(left&right),
+            "reference_only_count":len(left-right),"authority_only_count":len(right-left),
+            "reference_only_sample":safe(left-right),"authority_only_sample":safe(right-left),
+            "reference_sha256":provenance["snapshot_sha256"]}
+
+
+def discover_help(root, *, exclusions=(), repository_root=None, boundaries=frozenset(), blocked_roots=frozenset(), authority_specs=None, authority_owners=None):
     from docflags import parse_help
     from docflags_discovery import excluded, OPAQUE_NAME
     from docflags_onboarding import IGNORED
     counts = Counter()
     sources = {}
-    ambiguous = {}
     stack = [root]
-    total_bytes = options = 0
+    total_bytes = options = reference_rows = 0
     partial = False
     while stack and not partial:
         folder = stack.pop()
@@ -207,29 +268,21 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
                     digest = hashlib.sha256(payload).hexdigest()
                     rank=1 if completion else 2
                     for key,flags,family in entries:
-                        if key[0] in blocked_roots:
-                            counts["shadowed"] += 1;continue
+                        if key[0] in blocked_roots:counts["shadowed"] += 1
                         if (not flags and not completion) or any(not FLAG.fullmatch(s) or OPAQUE_NAME.fullmatch(s.lstrip("-")) for pair in flags.items() for s in (pair[0],pair[1][0])):
                             counts["unrecognized"] += 1;continue
-                        if key in ambiguous:
-                            if ambiguous[key]>=rank:continue
-                            ambiguous.pop(key)
-                        if key in sources:
-                            old_flags,old_provenance,old_rank=sources[key]
-                            if old_rank>rank:continue
-                            if old_rank==rank:
-                                if old_provenance["snapshot_sha256"] != [digest]:
-                                    options -= len(old_flags)
-                                    sources.pop(key);ambiguous[key]=rank
-                                continue
-                            options-=len(old_flags);sources.pop(key)
-                        if len(sources)>=MAX_SCOPES or options+len(flags)>MAX_OPTIONS:
+                        existing=sources.get(key,[])
+                        if any(row[1]["snapshot_sha256"]==[digest] for row in existing):
+                            counts["identical_reference_copies"]+=1;continue
+                        if ((key not in sources and len(sources)>=MAX_SCOPES)
+                            or len(existing)>=MAX_SCOPE_REFERENCES or reference_rows>=MAX_REFERENCE_ROWS
+                            or options+len(flags)>MAX_OPTIONS):
                             partial=True;break
-                        options+=len(flags)
-                        sources[key] = (flags, {"kind":"repository-completion-reference" if completion else "repository-help-reference",
+                        options+=len(flags);reference_rows+=1
+                        sources.setdefault(key,[]).append((flags, {"kind":"repository-completion-reference" if completion else "repository-help-reference",
                                                  "source":{"file":relative,"sha256":digest},
                                                  "snapshot_sha256":[digest],"formats":[family],
-                                                 "declared_version":None,"version_verified":False,"completeness_verified":False},rank)
+                                                 "declared_version":None,"version_verified":False,"completeness_verified":False},rank))
                     if partial:break
                 except (OSError,ValueError,RuntimeError):
                     counts["unreadable_or_unsupported"]+=1
@@ -239,9 +292,27 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
     # copy was absent. Abstain from all automatic reference bindings.
     if partial:
         sources.clear()
+    reconciled={};comparisons=[];disagreements=0;cross=0;corroborated=0;conflicting=0;single_reference=0
+    for key,rows in sorted(sources.items()):
+        flags,provenance,rank,disagreement=reconcile_references(rows)
+        if key[0] in blocked_roots:
+            if key in (authority_specs or {}):
+                comparisons.append(compare_reference_scope(key,flags,provenance,authority_specs[key],(authority_owners or {}).get(key,"selected-authority")))
+            continue
+        reconciled[key]=(flags,provenance,rank)
+        disagreements+=int(disagreement)
+        if len(rows)>1:
+            cross+=1
+            for detail in flags.reference_details.values():
+                if detail["status"]=="conflicting-observations":conflicting+=1
+                elif detail["status"]=="corroborated-spelling":corroborated+=1
+                else:single_reference+=1
     report={"summary":dict(sorted(counts.items())), "partial":partial,
-            "ambiguous_scopes":len(ambiguous),"recognized_scopes":len(sources),
-            "option_spellings":sum(len(item[0]) for item in sources.values()),
-            "completion_scopes":sum(row[2]==1 for row in sources.values()),
+            "ambiguous_scopes":disagreements,"recognized_scopes":len(reconciled),
+            "option_spellings":sum(len(item[0]) for item in reconciled.values()),
+            "completion_scopes":sum(row[2]==1 for row in reconciled.values()),
+            "cross_reference_scopes":cross,"corroborated_spellings":corroborated,
+            "conflicting_observations":conflicting,"single_reference_spellings":single_reference,
+            "authority_comparisons":comparisons,
             "validation":"positive-evidence-only"}
-    return {key:row[0] for key,row in sources.items()}, {key:row[1] for key,row in sources.items()}, report
+    return {key:row[0] for key,row in reconciled.items()}, {key:row[1] for key,row in reconciled.items()}, report

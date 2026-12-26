@@ -115,11 +115,12 @@ class CompletionReferenceTests(unittest.TestCase):
         self.docs("novel --verbose")
         r=discover(self.root,interpret=True)
         self.assertEqual(r["repository_help_discovery"]["ambiguous_scopes"],1)
-        self.assertNotIn("repository-completion-prefix",r["status_counts"])
+        self.assertEqual(r["status_counts"],{"repository-cross-reference-prefix":1})
         self.put("novel-help.txt","usage: novel [-h] [--verbose]\n\noptions:\n  --verbose  Verbose\n")
         r=discover(self.root,interpret=True)
-        self.assertEqual(r["status_counts"],{"repository-help-prefix":1})
-        self.assertEqual(r["repository_help_discovery"]["ambiguous_scopes"],0)
+        self.assertEqual(r["status_counts"],{"repository-cross-reference-prefix":1})
+        self.assertEqual(r["repository_help_discovery"]["ambiguous_scopes"],1)
+        self.assertEqual(r["interpretation"]["repository_cross_reference_observations"][0]["status"],"corroborated-spelling")
 
     def test_scoped_discovery_limits_and_no_auto(self):
         self.put("app/package.json","{}");self.put("lib/package.json","{}")
