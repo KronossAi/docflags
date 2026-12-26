@@ -220,3 +220,23 @@ digests are recorded. An unsupported or non-strict call, spread/computed
 options, ambiguous executable name, custom argv, or additional imports
 remains unresolved. The scanner never evaluates the JavaScript, and does
 not attest the installed Node version or what the program does after parsing.
+
+### Native Go argument parsing
+
+The development detector also accepts explicit `go run ./file.go` and
+`go run ./package` invocations when the latter identifies exactly one local,
+unconditional main-package source file. It extracts literal registrations
+using the standard library `flag` package (including an import alias,
+package-level variables, and typed local `*Var` targets) before a closed
+`flag.Parse()` call. Both one- and two-hyphen option spellings, exact aliases
+declared as separate flags, boolean attached values, integer and floating
+point values, durations, automatic help, missing values and the first
+positional boundary are modeled. Architecture-dependent integer bounds and
+near-overflow duration inputs can remain unresolved.
+
+Multiple compilation units, compiler directives, foreign imports, custom
+flag sets, dynamic registrations or arbitrary statements before parsing
+abstain. No Go compiler is invoked on repository code. Native comparison
+tests compile only an inert authored fixture; the verified local control
+used the official Go 1.27.5 linux/amd64 toolchain (checksum recorded in
+`fixtures/presets/release-metadata-observation-2026-12-26.json`).

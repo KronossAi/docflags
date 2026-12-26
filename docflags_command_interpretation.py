@@ -180,6 +180,11 @@ class CommandInterpreter:
                     option={'spelling':flag,'canonical':contract.get('canonical',{}).get(flag,flag),'arity':'one-value' if takes else 'no-required-separate-value'}
                     if framework=='node-util-parseargs':
                         option['accepted_forms']=['separate-value','attached-value'] if takes else ['switch']
+                    if framework=='go-stdlib-flag':
+                        typ=contract['types'].get(flag.lstrip('-'))
+                        if typ is not None:option['value_type']=typ
+                        option['accepted_forms']=['separate-value','attached-value'] if takes else ['switch','attached-value']
+                        if flag in contract['early_options']:option['terminates_parser']=True
                     if framework=='shell-case-argv':
                         option['accepted_forms']=contract['modes'][flag]
                         if flag in contract['early_options']:option['terminates_parser']=True
@@ -194,7 +199,12 @@ class CommandInterpreter:
                     definition['positional_semantics']='allowed' if contract['allow_positionals'] else 'rejected'
                     if 'manifest' in contract:definition['provenance']['manifest']=contract['manifest']
                     if 'module_manifest' in contract:definition['provenance']['module_manifest']=contract['module_manifest']
-        if framework=='node-util-parseargs':
+                elif framework=='go-stdlib-flag':
+                    self.definitions[identity]['positional_semantics']='first-positional-ends-flag-parsing'
+        if framework=='go-stdlib-flag':
+            from docflags_go_flag import check_go_flag
+            state,flag=check_go_flag(words,contract)
+        elif framework=='node-util-parseargs':
             from docflags_node_parseargs import check_node_parseargs
             state,flag=check_node_parseargs(words,contract)
         elif framework=='shell-case-argv':state,flag=check_case_parser(words,contract)
