@@ -14,7 +14,7 @@ On Linux or macOS with Python 3.10+ and a shell, use a fresh temporary directory
 cd "$(mktemp -d)"
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --only-binary=:all: docflags==1.3.0
+python -m pip install --only-binary=:all: docflags==1.4.0
 printf '%s\n' '# Install' '' '```bash' 'helm install --name sample ./chart' '```' > README.md
 docflags --preset helm-3.17.3 --require-match --format json README.md
 ~~~~
@@ -37,7 +37,7 @@ $demo = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString(
 New-Item -ItemType Directory -Path $demo | Out-Null
 Set-Location $demo
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --only-binary=:all: docflags==1.3.0
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: docflags==1.4.0
 @'
 # Install
 
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
-      - uses: KronossAi/docflags@6299fca98100a2f9b9b0e91e74e3b1c59b3552df # v1.3.0
+      - uses: KronossAi/docflags@3a9836c8a25ff95b904fbbdac2238264f77293eb # v1.4.0
         with:
           preset: helm-3.17.3
           files: README.md
@@ -110,4 +110,4 @@ The conservative mode checks supported simple shell fences. Structured mode hand
 
 Do you own or maintain a public open-source repository with CLI examples? We are looking for five independent pilot maintainers. Try the workflow on a branch, or [open a pilot request](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml) with your repository link, target CLI/version and one documentation path (public information only). We can help prepare a minimal configuration, review coverage and investigate false positives. A link to a successful workflow run is welcome, but not required to ask for help. No stars, paid plans or adoption claims are expected.
 
-[Interactive demo](https://kronossai.github.io/docflags/) · [PyPI](https://pypi.org/project/docflags/1.3.0/) · [GitHub Marketplace](https://github.com/marketplace/actions/docflags)
+[Interactive demo](https://kronossai.github.io/docflags/) · [PyPI](https://pypi.org/project/docflags/1.4.0/) · [GitHub Marketplace](https://github.com/marketplace/actions/docflags)

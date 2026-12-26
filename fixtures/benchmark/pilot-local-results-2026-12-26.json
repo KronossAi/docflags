@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "stable_action_commit": "3a9836c8a25ff95b904fbbdac2238264f77293eb",
+  "tested_candidate_engine_commit": "fbbfd74df5da87099e5909a54f8f7e48d6c2579d",
+  "offline_wheel_pilots": [
+    {
+      "track": "stable",
+      "installed_version": "1.4.0",
+      "wheel_sha256": "8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65",
+      "cases": [
+        {
+          "fixture": "stable-good.md",
+          "exit": 0,
+          "checked": 1,
+          "findings": [],
+          "gate_failure": false
+        },
+        {
+          "fixture": "stable-bad.md",
+          "exit": 1,
+          "checked": 1,
+          "findings": [
+            "--name"
+          ],
+          "gate_failure": false
+        },
+        {
+          "fixture": "stable-bad.md with reviewed simulated baseline",
+          "exit": 0,
+          "checked": 1,
+          "existing_findings": 1,
+          "new_findings": 0,
+          "sarif_results": 0
+        },
+        {
+          "fixture": "unknown.md",
+          "exit": 2,
+          "checked": 0,
+          "findings": [],
+          "gate_failure": true
+        }
+      ],
+      "elapsed_seconds": 3.671,
+      "limitations": "Local isolated pilot controls only, no external project adoption, hosted CI or production publication."
+    },
+    {
+      "track": "candidate",
+      "installed_version": "1.5.0",
+      "wheel_sha256": "e91c8aa9f829db3bea73598b09b789af1d4fa3abdd5da3653132c4a4359da9cd",
+      "cases": [
+        {
+          "fixture": "targets-good.md",
+          "exit": 0,
+          "checked": 3,
+          "findings": [],
+          "gate_failure": false
+        },
+        {
+          "fixture": "targets-bad.md",
+          "exit": 1,
+          "checked": 2,
+          "findings": [
+            "--reviewers",
+            "--long"
+          ],
+          "gate_failure": false
+        },
+        {
+          "fixture": "targets-bad.md with reviewed simulated baseline",
+          "exit": 0,
+          "checked": 2,
+          "existing_findings": 2,
+          "new_findings": 0,
+          "sarif_results": 0
+        },
+        {
+          "fixture": "targets-unresolved.md",
+          "exit": 2,
+          "checked": 0,
+          "findings": [],
+          "gate_failure": true
+        },
+        {
+          "fixture": "targets-conflict.md",
+          "exit": 2,
+          "checked": 0,
+          "findings": [],
+          "gate_failure": true
+        }
+      ],
+      "elapsed_seconds": 4.258,
+      "limitations": "Local isolated pilot controls only, no external project adoption, hosted CI or production publication."
+    }
+  ],
+  "local_composite_action": [
+    {
+      "track": "stable",
+      "fixture": "stable-good.md",
+      "exit": 0,
+      "checked": 1,
+      "findings": 0,
+      "gates": []
+    },
+    {
+      "track": "stable",
+      "fixture": "stable-bad.md",
+      "exit": 1,
+      "checked": 1,
+      "findings": 1,
+      "gates": []
+    },
+    {
+      "track": "stable",
+      "fixture": "unknown.md",
+      "exit": 2,
+      "checked": 0,
+      "findings": 0,
+      "gates": [
+        "No supported shell records matched the catalog."
+      ]
+    },
+    {
+      "track": "candidate",
+      "fixture": "targets-good.md",
+      "exit": 0,
+      "checked": 3,
+      "findings": 0,
+      "gates": []
+    },
+    {
+      "track": "candidate",
+      "fixture": "targets-bad.md",
+      "exit": 1,
+      "checked": 2,
+      "findings": 2,
+      "gates": []
+    },
+    {
+      "track": "candidate",
+      "fixture": "targets-unresolved.md",
+      "exit": 2,
+      "checked": 0,
+      "findings": 0,
+      "gates": [
+        "No records matched an explicit supported version target.",
+        "Some recognized records could not be checked against an explicit supported target."
+      ]
+    },
+    {
+      "track": "candidate",
+      "fixture": "targets-conflict.md",
+      "exit": 2,
+      "checked": 0,
+      "findings": 0,
+      "gates": [
+        "No records matched an explicit supported version target.",
+        "A malformed, conflicting or unavailable explicit target requires review.",
+        "Some recognized records could not be checked against an explicit supported target."
+      ]
+    }
+  ],
+  "local_gitlab_adapter": [
+    {
+      "fixture": "targets-good.md",
+      "exit": 0,
+      "checked": 3,
+      "code_quality_findings": 0,
+      "gate_failure": false
+    },
+    {
+      "fixture": "targets-bad.md",
+      "exit": 1,
+      "checked": 2,
+      "code_quality_findings": 2,
+      "gate_failure": false
+    },
+    {
+      "fixture": "targets-unresolved.md",
+      "exit": 2,
+      "checked": 0,
+      "code_quality_findings": 0,
+      "gate_failure": true
+    },
+    {
+      "fixture": "targets-conflict.md",
+      "exit": 2,
+      "checked": 0,
+      "code_quality_findings": 0,
+      "gate_failure": true
+    }
+  ],
+  "independent_ci_adoption_confirmed": 0,
+  "independent_ci_adoption_target": 5,
+  "limitations": "Local pilot evidence. No external repository publication, hosted consumer pipeline, endorsement or adoption is claimed."
+}

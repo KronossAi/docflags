@@ -21,7 +21,7 @@ The release name is positional in Helm 3; [upstream source](https://github.com/h
 Python 3.10+; use an activated virtual environment. From a repository with Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.5.0
+python -m pip install --only-binary=:all: docflags==1.4.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
@@ -29,13 +29,13 @@ Choose the preset for the documentation you actually maintain (`python -m docfla
 
 [Full local demo (Linux, macOS, Windows) and GitHub Actions walkthrough](docs/tutorials/check-cli-flags-in-github-actions.md) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags)
 
-**Maintaining a public repository?** [Ask for setup help or share a pilot result](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml). The browser also generates a copyable local command and version-pinned CI workflow for simple Markdown checks.
+**Maintaining a public repository?** [Run the verified local pilot](docs/pilot.md) or [ask for setup help or share a pilot result](https://github.com/KronossAi/docflags/issues/new?template=pilot.yml). The browser also generates a copyable local command and version-pinned CI workflow for simple Markdown checks.
 
 To test local changes, install a reviewed checkout with `python -m pip install .`. Pin a reviewed release for CI. DocFlags reports physical flag locations where available, unknown options and cautious hints. A zero-match result never implies that all commands are valid. The browser also supports DocFlags 1.4.0’s opt-in bracketed usage declarations, separately from invocation checks.
 
 ## What can DocFlags check?
 
-The development candidate 1.5.0 includes the expanded catalogs below. The public release and browser remain 1.4.0 until the candidate is reviewed and published.
+**This development checkout** contains the unpublished 1.5.0 candidate, including the expanded catalogs below. Public PyPI, GitHub release, MCP registry and browser installation instructions remain on 1.4.0. Candidate-only capabilities require an independently reviewed local 1.5.0 wheel or checkout; draft registry/plugin/release metadata is not evidence of publication.
 
 | Family | Explicit versions | Command-prefix entries |
 | --- | --- | ---: |
@@ -193,7 +193,7 @@ docflags check --format markdown
 Use the GitHub Action after checking out the repository. Pin a reviewed release tag or exact commit SHA:
 
 ```yaml
-- uses: KronossAi/docflags@v1.5.0
+- uses: KronossAi/docflags@3a9836c8a25ff95b904fbbdac2238264f77293eb # v1.4.0
   with:
     config: .docflags.json
     report-format: sarif

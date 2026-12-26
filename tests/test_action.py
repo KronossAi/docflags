@@ -42,7 +42,9 @@ class ActionTests(unittest.TestCase):
         self.assertIn("0 example(s) checked", result.stdout)
 
     def test_recursive_action_excludes_discovered_files(self):
-        result = self.run_action(preset="gh-2.46.0", files="fixtures", exclude="known-bugs.md")
+        # The opt-in pilot contains intentionally invalid, version-specific
+        # examples; this test is for the known-clean recursive fixture scope.
+        result = self.run_action(preset="gh-2.46.0", files="fixtures", exclude="known-bugs.md\npilot")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("0 finding(s)", result.stdout)
 

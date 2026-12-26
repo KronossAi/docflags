@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "DocFlags",
         "shortDescription": "Check documented CLI flags",
-        "longDescription": "Review Markdown, MDX, reStructuredText and AsciiDoc shell examples for stale or unsupported CLI options against selected versioned catalogs. Intended for developers and documentation maintainers with local terminal access and a separately installed DocFlags 1.5.0 CLI. This instructions-only plugin neither installs the CLI nor runs documented commands; unsupported syntax and unverified versions remain outside its coverage. It is not a general shell validator or a guarantee that examples run.",
+        "longDescription": "Review Markdown, MDX, reStructuredText and AsciiDoc shell examples for stale or unsupported CLI options against selected versioned catalogs. Intended for developers and documentation maintainers with local terminal access and a separately installed DocFlags 1.4.0 CLI or reviewed local 1.5.0 candidate wheel. This instructions-only plugin neither installs the CLI nor runs documented commands; unsupported syntax and unverified versions remain outside its coverage. It is not a general shell validator or a guarantee that examples run.",
         "developerName": "KronossAi",
         "category": "Developer Tools",
         "websiteURL": "https://github.com/KronossAi/docflags",

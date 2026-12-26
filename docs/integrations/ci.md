@@ -1,6 +1,6 @@
 # CI integrations
 
-Use the released DocFlags 1.3.0 wheel and choose the CLI catalog matching the version documented in your own project. These examples inspect documentation, not the commands themselves. Exit status 0 means no findings **in the matched examples**; 1 means findings; 2 means invalid scope/configuration or a coverage gate failure, including no matches.
+The legacy Reviewdog and GitLab component examples below were independently tested with the released DocFlags 1.3.0 wheel and retain that exact compatibility pin. The current public engine is 1.4.0; see the [stable pilot](../pilot.md) for a verified current install and GitHub Action. Choose the CLI catalog matching the version documented in your own project. These examples inspect documentation, not the commands themselves. Exit status 0 means no findings **in the matched examples**; 1 means findings; 2 means invalid scope/configuration or a coverage gate failure, including no matches.
 
 ## Reviewdog
 

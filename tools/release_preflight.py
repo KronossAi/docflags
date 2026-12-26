@@ -39,10 +39,10 @@ def expected_sdist_paths(root):
         if (root/rel).is_file())
     formats={
         'fixtures':{'.md','.mdx','.rst','.adoc','.asciidoc','.txt','.json'},
-        'docs':{'.md','.mdx','.rst','.adoc','.html','.mjs','.css','.txt','.xml'},
+        'docs':{'.md','.mdx','.rst','.adoc','.html','.mjs','.css','.txt','.xml','.sh','.yml','.yaml'},
         'integrations':{'.js','.json','.md','.yml','.yaml'},
         'tests':{'.py','.mjs','.cjs','.js','.md','.mdx','.rst','.adoc','.json','.sh','.txt'},
-        'tools':{'.py','.sh'},'.github/workflows':{'.yml','.yaml'},'.github/releases':{'.md'},
+        'tools':{'.py','.sh'},'.github/workflows':{'.yml','.yaml'},'.github/ISSUE_TEMPLATE':{'.yml','.yaml'},'.github/releases':{'.md'},
         'skills':{'.md'},'mega-linter-plugin-docflags':{'.md','.yml','.yaml','.py','.sh'},
         'examples/linter-comparison':{'.md','.json','.py'},
     }
@@ -69,7 +69,7 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
     require(any(x.get('value')=='--mcp' for x in pkg.get('packageArguments',[])),'MCP launch argument missing')
     if development:
         require('## Unreleased' in changelog and 'This development checkout' in readme,'development release notice missing')
-        require(re.fullmatch(r'\d+\.\d+\.\d+',rv),'public registry should retain the stable version during development')
+        require(re.fullmatch(r'\d+\.\d+\.\d+',rv),'draft registry metadata must use an exact intended release version')
     else:
         require(rv==version,'MCP registry release version mismatch')
         require(f'## {version}' in changelog,'release changelog heading missing')
@@ -82,7 +82,7 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
         marketplace['plugins'][0]['version']==rv,'Claude marketplace version mismatch')
     skill=(root/'skills/docflags/SKILL.md').read_text(encoding='utf-8')
     require(re.search(r'^  version: "'+re.escape(rv)+r'"$',skill,re.M) is not None,'agent skill version mismatch')
-    results={'version':version,'registry_version':rv,'development':development,'metadata':'verified'}
+    results={'version':version,'registry_version':rv,'development':development,'registry_metadata_is_draft':development,'metadata':'verified'}
     require(not complete or all([wheel,sdist,playground,mcpb,vsix]),'complete preflight requires all five artifacts')
     wheel_hash=None;modules={}
     if wheel:

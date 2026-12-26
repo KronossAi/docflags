@@ -10,10 +10,10 @@ python -m pip install '.[mcp]'
 
 Set your MCP client's local command to the **absolute path** of the installed `docflags-mcp` executable (e.g. `.venv/bin/docflags-mcp` or `.venv\Scripts\docflags-mcp.exe`). No arguments or environment secrets. Alternatively, use the venv's Python executable and args `["-m", "docflags_mcp"]`. The process waits for MCP protocol messages on stdin; launch with an MCP client instead of pasting Markdown into the terminal.
 
-After the matching release is published on PyPI, the equivalent portable launch command is:
+For the currently published stable engine, the portable launch command is (candidate-only tools below require the separately reviewed local candidate wheel):
 
 ```bash
-uvx --from 'docflags[mcp]==1.5.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.4.0' docflags --mcp
 ```
 
 ## Tool: lint_markdown
