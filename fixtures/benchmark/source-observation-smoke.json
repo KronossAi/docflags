@@ -1,0 +1,65 @@
+{
+  "definition": "Pinned real repositories, static evidence correlation only; no example or project code executed, no negative findings inferred.",
+  "repositories": [
+    {
+      "authoritative_python_prefixes": 0,
+      "checkout": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "distinct_observations": 13,
+      "documentation_partial": false,
+      "documents_read": 33,
+      "indexed_source_scopes": 1,
+      "observations_sha256": "d8e22ad62b66a8b8a6973d3682f26c9c2b76fae30d80b036425cadfb31fe8dc1",
+      "repository": "psf/black",
+      "stop_reasons": {
+        "positional-boundary": 13
+      },
+      "summary": {
+        "matched_source_prefix_records": 26,
+        "observed_option_occurrences": 31,
+        "records_with_observation": 17
+      }
+    },
+    {
+      "authoritative_python_prefixes": 0,
+      "checkout": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "distinct_observations": 1,
+      "documentation_partial": false,
+      "documents_read": 81,
+      "indexed_source_scopes": 3,
+      "observations_sha256": "adca47996e092e21e484638f3fe8891afcbfcdf0b533040e911fd2f7eba4d6eb",
+      "repository": "fastapi/typer",
+      "stop_reasons": {
+        "positional-boundary": 23,
+        "uncertain-value-arity": 3
+      },
+      "summary": {
+        "matched_source_prefix_records": 26,
+        "observed_option_occurrences": 3,
+        "records_with_observation": 3
+      }
+    },
+    {
+      "authoritative_python_prefixes": 0,
+      "checkout": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "distinct_observations": 11,
+      "documentation_partial": false,
+      "documents_read": 3,
+      "indexed_source_scopes": 1,
+      "observations_sha256": "c7a42395a1d0e85948a1a1db780927bf6aa36214dacf9ad1d44ce26833556309",
+      "repository": "pypa/pip-audit",
+      "stop_reasons": {
+        "positional-boundary": 2,
+        "uncertain-value-arity": 2,
+        "unmatched-leading-token": 1
+      },
+      "summary": {
+        "matched_source_prefix_records": 20,
+        "observed_option_occurrences": 16,
+        "records_with_observation": 12
+      }
+    }
+  ]
+}

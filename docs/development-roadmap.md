@@ -54,4 +54,10 @@ python tools/run_cobra_oracles.py --go /path/to/go --module-cache /path/to/modul
 
 The helper builds only the three locally authored fixtures, using exact dependency checksums and read-only dependency metadata. It executes no inspected real project.
 
-Next: investigate closed real-project scopes, including Clap/Commander, and correlate static positive evidence with documented option occurrences without treating missing evidence as invalidity. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.
+### Iteration 3: source-to-documentation observations
+
+`discover --source-options` now links leading option tokens to explicit Python (Argparse/Click/Typer) and Commander source scopes, including exact direct aliases. A collision between scopes is excluded. It deliberately stops at positional or unknown boundaries, unsupported argument forms and unknown arity; only observed safe source spellings, file/line and bounded documentation locations are returned. The result is not a lint finding, cannot establish runtime validity, and never emits unmatched incoming tokens, values or credentials.
+
+The exact pinned project replay was run on 117 documentation files across Black (33), Typer (81), and pip-audit (3). It associated 50 option occurrences with 25 distinct source registrations across 32 documented command records. The projects still have zero fully authoritative exported prefixes. This is a new actionable source-evidence view on real complex repositories, not an increase in authoritative checking or the public coverage benchmark. Reproduce using `python tools/replay_source_observations.py --corpus /path/to/checkouts`; the stored fixture pins three revisions and output SHA-256 digests.
+
+Next: broaden this positive-evidence view across the other parser families with explicit scope identity, followed by version evidence resolution. Investigate closed real-project scopes, including Clap/Commander, without relaxing proof requirements. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.

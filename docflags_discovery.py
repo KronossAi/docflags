@@ -218,6 +218,122 @@ def documents(root, exclusions, counts):
             counts["skipped_unreadable"]+=1
 
 
+class SourceObservations:
+    """Correlate explicit source registrations with leading documentation tokens.
+
+    This is deliberately separate from lint: a partial registration cannot prove
+    a flag is accepted at runtime, and missing evidence never proves invalidity.
+    Only safe names already observed in a parser source report are emitted.
+    """
+    DEFINITION=("Literal leading option spellings observed in a matching static source scope. "
+                "Not validation, completeness, installed version or proof of runtime acceptance. "
+                "Unknown, dynamic, positional and uncertain-arity boundaries stop observation; "
+                "unmatched incoming token text and values are never retained.")
+
+    def __init__(self,reports):
+        self.scopes={};self.ambiguous=set();self.rows={};self.counts=Counter();self.stops=Counter()
+        for family,report in reports:
+            exportable=set(report.get("exportable_prefixes",()))
+            for entry in report.get("entrypoints",[]):
+                name=entry.get("entrypoint") if family=="python" else entry.get("command")
+                if not safe_name(name):continue
+                if family=="python" and entry.get("status") not in {"partial-evidence","exportable-static-subset"}:continue
+                framework=entry.get("framework") if family=="python" else family
+                if framework not in {"argparse","click","typer","commander"}:continue
+                for scope in entry.get("scopes",[]):
+                    raw=scope.get("command") if family=="python" else scope.get("prefix")
+                    prefix=tuple(raw.split()) if isinstance(raw,str) else tuple(raw or ())
+                    if not prefix or prefix[0]!=name or len(prefix)>32 or not all(safe_name(x) for x in prefix):continue
+                    options={};ambiguous_options=set()
+                    for opt in scope.get("options",[]):
+                        flag=opt.get("flag")
+                        # The reported observation is an explicit declaration,
+                        # not an inferred default/implicit option.
+                        if not isinstance(flag,str) or not re.fullmatch(r"--[A-Za-z0-9][A-Za-z0-9_-]{0,63}|-[A-Za-z0-9]",flag) or OPAQUE_NAME.fullmatch(flag.lstrip("-")):continue
+                        if "default-help" in opt.get("kind","") or opt.get("implicit") is True:continue
+                        source=(opt.get("source") or scope.get("source") or entry.get("source") or {})
+                        file=opt.get("file") or source.get("file")
+                        line=opt.get("line")
+                        if not isinstance(file,str) or not file or type(line) is not int or line<1:continue
+                        # File and line were already bounded and verified by the
+                        # source extractor. Do not copy descriptions or values.
+                        if flag in options:ambiguous_options.add(flag);continue
+                        options[flag]={"file":file,"line":line,"takes_value":opt.get("takes_value"),"optional_value":opt.get("optional_value") is True}
+                    for flag in ambiguous_options:options.pop(flag,None)
+                    aliases=scope.get("aliases",[])
+                    variants=[prefix]
+                    if len(prefix)>1 and isinstance(aliases,list):
+                        variants.extend((*prefix[:-1],alias) for alias in aliases if safe_name(alias))
+                    for key in variants:
+                        if key in self.scopes:
+                            self.ambiguous.add(key);continue
+                        self.scopes[key]=(prefix,framework,options,"exportable-static-subset" if " ".join(prefix) in exportable else "partial-evidence")
+        # A conflicting root also makes uniquely named descendants ambiguous:
+        # the invocation cannot establish which entrypoint actually owns them.
+        for key in list(self.scopes):
+            if any(key[:n] in self.ambiguous for n in range(1,len(key)+1)):self.scopes.pop(key)
+        self.lengths={}
+        for key in self.scopes:
+            self.lengths.setdefault(key[0],set()).add(len(key))
+        self.lengths={name:sorted(lengths,reverse=True) for name,lengths in self.lengths.items()}
+        self.ambiguous_lengths={}
+        for key in self.ambiguous:self.ambiguous_lengths.setdefault(key[0],set()).add(len(key))
+
+    def consume(self,words,location,selected_roots):
+        from docflags_shell import OPAQUE
+        if not words:return
+        exe=str(words[0]);lengths=self.lengths.get(exe,())
+        if not lengths:return
+        # A preset may have routed/reordered these tokens. This evidence pass
+        # never relies on that transformed stream for a local project.
+        if exe in selected_roots:
+            self.stops["selected-catalog-routing"]+=1;return
+        key=next((tuple(words[:n]) for n in lengths if n<=len(words) and tuple(words[:n]) in self.scopes),None)
+        if key is None:return
+        prefix,family,options,state=self.scopes[key]
+        # An ambiguous longer scope cannot safely fall back to a parent.
+        if any(n>len(key) and n<=len(words) and tuple(words[:n]) in self.ambiguous for n in self.ambiguous_lengths.get(exe,())):
+            self.stops["ambiguous-source-scope"]+=1;return
+        self.counts["matched_source_prefix_records"]+=1
+        i=len(key);seen=False
+        while i<len(words):
+            token=str(words[i])
+            if token=="--":self.stops["end-of-options"]+=1;break
+            if OPAQUE in token:self.stops["dynamic-token"]+=1;break
+            if not token.startswith("-") or token=="-":self.stops["positional-boundary"]+=1;break
+            flag,separator,_=token.partition("=") if token.startswith("--") else (token,"","")
+            opt=options.get(flag)
+            if not opt:self.stops["unmatched-leading-token"]+=1;break
+            seen=True;self.counts["observed_option_occurrences"]+=1
+            row_key=(prefix,family,flag,opt["file"],opt["line"])
+            if row_key not in self.rows:
+                if len(self.rows)<MAX_ROWS:
+                    self.rows[row_key]={"command":" ".join(prefix),"framework":family,"flag":flag,"source_scope_status":state,
+                        "source":{"file":opt["file"],"line":opt["line"]},"occurrences":0,"locations":[]}
+                else:self.counts["unlisted_observations"]+=1
+            if row_key in self.rows:
+                row=self.rows[row_key];row["occurrences"]+=1
+                if len(row["locations"])<MAX_SAMPLES and location not in row["locations"]:row["locations"].append(location)
+            if type(opt["takes_value"]) is not bool or opt["optional_value"]:
+                self.stops["uncertain-value-arity"]+=1;break
+            if separator:
+                if not opt["takes_value"]:self.stops["uncertain-attached-value"]+=1;break
+                i+=1;continue
+            if opt["takes_value"]:
+                if i+1>=len(words) or str(words[i+1]).startswith("-") or OPAQUE in str(words[i+1]):
+                    self.stops["uncertain-value-boundary"]+=1;break
+                i+=2
+            else:i+=1
+        if seen:self.counts["records_with_observation"]+=1
+
+    def report(self):
+        return {"schema":"docflags-source-observations/v1","definition":self.DEFINITION,"completeness":"evidence-only",
+                "indexed_source_scopes":len(self.scopes),"ambiguous_source_scopes":len(self.ambiguous),
+                "truncated":bool(self.counts.get("unlisted_observations")),
+                "summary":dict(sorted(self.counts.items())),"stop_reasons":dict(sorted(self.stops.items())),
+                "observations":sorted(self.rows.values(),key=lambda x:(-x["occurrences"],x["command"],x["framework"],x["flag"],x["source"]["file"],x["source"]["line"]))}
+
+
 def discover(root, *, presets=(), exclusions=(), include_source=False):
     from docflags import command_records, compile_scan
     root=Path(root)
@@ -242,6 +358,16 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
     rows={}
     status_counts=Counter()
     ignored=Counter()
+    source_reports={};observer=None
+    if include_source:
+        from docflags_source_catalog import analyze
+        source_reports["source_discovery"]=analyze(root)[0]
+        entry_reports=[("python",source_reports["source_discovery"])]
+        if (root/"package.json").exists() or (root/"package.json").is_symlink():
+            from docflags_commander import analyze as analyze_js
+            source_reports["javascript_source_discovery"]=analyze_js(root)[0]
+            entry_reports.append(("commander",source_reports["javascript_source_discovery"]))
+        observer=SourceObservations(entry_reports)
     for path in documents(root,exclusions,counts):
         if counts["documents_read"]>=MAX_FILES:
             counts["file_limit"]=1
@@ -276,6 +402,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
                     ignored[reason or "nonliteral-executable"]+=1
                     continue
                 exe=str(words[0])
+                if observer:observer.consume(words,{"file":relative,"line":line},plan.lengths)
                 if not safe_name(exe):
                     if exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
                         if exe not in local_files:local_files[exe]=local_file(root,exe)
@@ -339,14 +466,12 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
             "ignored_reasons":dict(sorted(ignored.items())),
             "commands":sorted(rows.values(),key=lambda x:(-x["occurrences"],x["name"],x["status"]))}
     if include_source:
-        from docflags_source_catalog import analyze
-        report["source_discovery"] = analyze(root)[0]
+        report.update(source_reports)
+        report["source_observations"]=observer.report()
         if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
             from docflags_cobra import analyze as analyze_go
             report["go_source_discovery"] = analyze_go(root)[0]
         if (root/"package.json").exists() or (root/"package.json").is_symlink():
-            from docflags_commander import analyze as analyze_js
-            report["javascript_source_discovery"] = analyze_js(root)[0]
             from docflags_yargs import has_yargs, analyze as analyze_yargs
             if has_yargs(root):report["yargs_source_discovery"] = analyze_yargs(root)[0]
         if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
@@ -386,6 +511,9 @@ def main(argv):
         for row in report["project_declarations"]:
             print(f"  {row['name']} [{row['kind']}, {row['file']}]")
         print(f"Documents read: {report['summary'].get('documents_read',0)}; records: {report['summary'].get('records',0)}")
+        if "source_observations" in report:
+            observed=report["source_observations"]["summary"]
+            print(f"Source evidence only: {observed.get('observed_option_occurrences',0)} leading option occurrences; {observed.get('records_with_observation',0)} records. Not runtime validation.")
         if "source_discovery" in report:
             ss=report["source_discovery"]["summary"]
             print(f"Static Python source: {ss['entrypoints']} entrypoints, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
