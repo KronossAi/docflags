@@ -94,6 +94,10 @@
       "sha256": "fc6f68cc6b4e5fa087d89694001c9e21d7bfd3cee65d8f4b4ab4466a52b6fa72"
     },
     {
+      "file": "kind-033-provenance.json",
+      "sha256": "163466aae062d2a44ddfd7120610a93484cfbec73b174a1f1dd5694027a8e95d"
+    },
+    {
       "file": "kubehelm-expanded-provenance.json",
       "sha256": "ed47fe52d556a4c07d33ad8f3bb1610394bcff2eadf83f7a73c60ba72a3b147c"
     },
@@ -322,6 +326,17 @@
       "source_references": 124,
       "unique_source_references": 6,
       "version": "3.17.3"
+    },
+    {
+      "catalog_digest": "sha256:0be7ff510cfde19442a5e05175eb01aa83434bb40e14d1176892de1927032b6d",
+      "command_prefixes": 17,
+      "family": "kind",
+      "option_spellings": 138,
+      "preset": "kind-0.33.0",
+      "source_digest": "sha256:9af5f15d487fea78a31a535d383c224265dd566c0a647c935af68a0bb4eab148",
+      "source_references": 52,
+      "unique_source_references": 20,
+      "version": "0.33.0"
     },
     {
       "catalog_digest": "sha256:02a5bfd1568edd97ca2466164d7a389bf8819f55924a990a54c4ea388ba41999",

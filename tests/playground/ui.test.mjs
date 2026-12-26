@@ -110,5 +110,6 @@ test('coverage reasons show partial inspection and clear on input or mode change
 test('new development catalog versions cannot generate old released-install snippets',()=>{
  assert.equal(starterSnippets('pip-26.3.1','1.4.0'),null);
  assert.equal(starterSnippets('ripgrep-16.0.0','1.4.0'),null);
+ assert.equal(starterSnippets('kind-0.33.0','1.4.0'),null);
  assert.equal(starterSnippets('buildx-0.39.1','1.4.0'),null);
 });

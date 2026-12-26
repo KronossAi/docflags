@@ -1,0 +1,1554 @@
+{
+  "binary_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+  "binary_url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+  "documentation_context": {
+    "commit": "a4c7cd678448e6e8e098151b1213638b8402ae7a",
+    "config_sha256": "35c245c45114f86191606dd1d6097ed3571c71214236635afbee369550890af6",
+    "shortcode_sha256": "e922a8d62bf6abdd6e4d5fab965b64c34e7069fcd156131e3f1e8ac33c06e70b",
+    "stable_version": "v0.33.0"
+  },
+  "excluded_scopes": [
+    "kind",
+    "kind build",
+    "kind completion",
+    "kind create",
+    "kind delete",
+    "kind export",
+    "kind get",
+    "kind load"
+  ],
+  "generated_help_source": {
+    "commit": "a0a6ae020bb3899ff0276067863e50523f897370",
+    "go_mod_sha256": "0c4aa7c970155d6420d2fc07ad007b85549d330672ac8f00bca598957f849027",
+    "sha256": "59a0d770bb4e2e52e24e8107551f2e2e4c39c7a9ee89e448dccd674bca8db684",
+    "target_flags_not_forwarded": true
+  },
+  "leaf_count": 17,
+  "leaves": {
+    "kind build node-image": {
+      "declarations": [
+        "--arch string",
+        "--base-image string",
+        "-h, --help",
+        "--image string",
+        "--type string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "876bf0796247b0284f4daedc97de18d2d9b7f5abcc15bdb16671cdd48a7b02b8",
+      "option_spellings": 10,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "build",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "build",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "build",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "build",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "build",
+            "--quiet",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "build",
+            "-q",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "build",
+            "--verbosity",
+            "2",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "build",
+            "-v",
+            "2",
+            "node-image",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--arch",
+        "--base-image",
+        "--image",
+        "--type"
+      ],
+      "source_sha256": "af35f6a013111e01d1671f4e1a9f148516f6e5d0e525dba25fb4f971eefe8bdf",
+      "unknown_rejected": true
+    },
+    "kind completion bash": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "b4925ebb11d90972a6a9f775030b7334f38a4967cd17f3fad7b7839a223c3b69",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "completion",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "completion",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "completion",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "completion",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--quiet",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-q",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--verbosity",
+            "2",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-v",
+            "2",
+            "bash",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "90df70191fce57fc935a0e29cc91f7e6f2cfecfacfbd1d00910e67a1604d67d6",
+      "unknown_rejected": true
+    },
+    "kind completion fish": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "60566598e88524f04a945ecf6e54b700a10d212af2327e77368971b7ba0e6e7e",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "completion",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "completion",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "completion",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "completion",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--quiet",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-q",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--verbosity",
+            "2",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-v",
+            "2",
+            "fish",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "ce909444d70a579eadd2bea5d3b9f6bb5147708bec7d6141c9b7646b69f8e0a7",
+      "unknown_rejected": true
+    },
+    "kind completion powershell": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "335159ba66c38921ad089f9566a19c08e77fc9434516961299d22859d2383740",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "completion",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "completion",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "completion",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "completion",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--quiet",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-q",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--verbosity",
+            "2",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-v",
+            "2",
+            "powershell",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "6e1c5208c8ae0af4f295f07728057321f11e745ca13038ac22944aa210c4fa10",
+      "unknown_rejected": true
+    },
+    "kind completion zsh": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "06df68640c2907b103fd8e1890c0a1063cbc87672b91c8b244e5d8f904115bef",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "completion",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "completion",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "completion",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "completion",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--quiet",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-q",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "--verbosity",
+            "2",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "completion",
+            "-v",
+            "2",
+            "zsh",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "b7bcf9d46557a011d59c8e276bb60296f889928232536403ed6bbf021703bb4c",
+      "unknown_rejected": true
+    },
+    "kind create cluster": {
+      "declarations": [
+        "--config string",
+        "-h, --help",
+        "--image string",
+        "--kubeconfig string",
+        "-n, --name string",
+        "--retain",
+        "--wait duration",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "125eea23ddc66675059f214fab323c6b2772c085cfef8fd5bf5005245cc78b4e",
+      "option_spellings": 13,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "create",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "create",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "create",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "create",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "create",
+            "--quiet",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "create",
+            "-q",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "create",
+            "--verbosity",
+            "2",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "create",
+            "-v",
+            "2",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--config",
+        "--image",
+        "--kubeconfig",
+        "--name",
+        "--retain",
+        "--wait",
+        "-n"
+      ],
+      "source_sha256": "7b57d00bc57ef3aa3a27fc9e0c571f6139c5ff1ab8ddd228825ad3b747ca5910",
+      "unknown_rejected": true
+    },
+    "kind delete cluster": {
+      "declarations": [
+        "-h, --help",
+        "--kubeconfig string",
+        "-n, --name string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "3076a55f487a6b7e174fae09320baf3fd6857e877a549d3fe5cfd560b4124d6b",
+      "option_spellings": 9,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "delete",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "delete",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "delete",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "delete",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "--quiet",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "-q",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "--verbosity",
+            "2",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "-v",
+            "2",
+            "cluster",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--kubeconfig",
+        "--name",
+        "-n"
+      ],
+      "source_sha256": "f4fc4a61f80cda72eecde7afca32ebc30fd50fa9788788fd74734b9c894e91d2",
+      "unknown_rejected": true
+    },
+    "kind delete clusters": {
+      "declarations": [
+        "-A, --all",
+        "-h, --help",
+        "--kubeconfig string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "a0d492cb5c59753e7f102b9f368004d140acf19abb8575a9e1c834d65ad193de",
+      "option_spellings": 9,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "delete",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "delete",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "delete",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "delete",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "--quiet",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "-q",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "--verbosity",
+            "2",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "delete",
+            "-v",
+            "2",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--all",
+        "--kubeconfig",
+        "-A"
+      ],
+      "source_sha256": "ce792aed8b7030c302572737badfdcd6114377a67aaae6a51e3f9a6b1d61940b",
+      "unknown_rejected": true
+    },
+    "kind export kubeconfig": {
+      "declarations": [
+        "-h, --help",
+        "--internal",
+        "--kubeconfig string",
+        "-n, --name string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "8cd0d2bb951a3ec7ae97ba34c6239c02fda4c2ca11dee0bdfefcabc39a718f83",
+      "option_spellings": 10,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "export",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "export",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "export",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "export",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "--quiet",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "-q",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "--verbosity",
+            "2",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "-v",
+            "2",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--internal",
+        "--kubeconfig",
+        "--name",
+        "-n"
+      ],
+      "source_sha256": "e745845aa7e0f9f03ad97ea55b170fcd0aeb7d203afaf1fc9e4ed1979828496f",
+      "unknown_rejected": true
+    },
+    "kind export logs": {
+      "declarations": [
+        "-h, --help",
+        "-n, --name string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "97be1ee826eba30977eb58639117bba634d2abdd9b3cbb2168323916f51ac714",
+      "option_spellings": 8,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "export",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "export",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "export",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "export",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "--quiet",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "-q",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "--verbosity",
+            "2",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "export",
+            "-v",
+            "2",
+            "logs",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--name",
+        "-n"
+      ],
+      "source_sha256": "bca3bbc5b24b4b841ccf015e3d88156fe49734bd10cb2d231345f3e0432dc4dc",
+      "unknown_rejected": true
+    },
+    "kind get clusters": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "8d6d4af153463277199f814fca5c344d668b79a4e1399b9f964c5b5d12141de4",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "get",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "get",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "get",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "get",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--quiet",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-q",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--verbosity",
+            "2",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-v",
+            "2",
+            "clusters",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "a27bc98b1425bf5a200fad4a082ebbee61801953a9e5ad1bc68a22c63c01e8c2",
+      "unknown_rejected": true
+    },
+    "kind get kubeconfig": {
+      "declarations": [
+        "-h, --help",
+        "--internal",
+        "-n, --name string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "9f6f3224f21b4f61920b0faf68917311208a0895632ffc8697eff338c604a613",
+      "option_spellings": 9,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "get",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "get",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "get",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "get",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--quiet",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-q",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--verbosity",
+            "2",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-v",
+            "2",
+            "kubeconfig",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--internal",
+        "--name",
+        "-n"
+      ],
+      "source_sha256": "a57567283dcab8d9dbc7479ded97b3510598dbcaeca52365a2426cf55592c2cc",
+      "unknown_rejected": true
+    },
+    "kind get nodes": {
+      "declarations": [
+        "-A, --all-clusters",
+        "-h, --help",
+        "-n, --name string",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "f4ee7651f83d3b5a554157b85cd679f271a8fb0cfe24f51fe35c2e03e26e6c0a",
+      "option_spellings": 10,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "get",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "get",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "get",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "get",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--quiet",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-q",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "--verbosity",
+            "2",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "get",
+            "-v",
+            "2",
+            "nodes",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--all-clusters",
+        "--name",
+        "-A",
+        "-n"
+      ],
+      "source_sha256": "2bea3e84cd026eefb41c5b343bd389ab5b3cb504a8866ecd15125796248177b1",
+      "unknown_rejected": true
+    },
+    "kind help": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "413f90e5058ac7e915255ac0684f08c57d0509b9768be71de49ffa1c8b172e54",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "help",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "help",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "help",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "help",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "4524591d2bf29ebc58fec173bfbd82b9293d3a7ca10c9ad43a125626b676554d",
+      "unknown_rejected": true
+    },
+    "kind load docker-image": {
+      "declarations": [
+        "-h, --help",
+        "-n, --name string",
+        "--nodes strings",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "32654c289785ef87c368f2e4103822a77ce4d217db6978c0d7b5193f0d299d52",
+      "option_spellings": 9,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "load",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "load",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "load",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "load",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "--quiet",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "-q",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "--verbosity",
+            "2",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "-v",
+            "2",
+            "docker-image",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--name",
+        "--nodes",
+        "-n"
+      ],
+      "source_sha256": "74defdededa737829388ab093a36cd5eb7bc332b3144574abfb4aeed785fc730",
+      "unknown_rejected": true
+    },
+    "kind load image-archive": {
+      "declarations": [
+        "-h, --help",
+        "-n, --name string",
+        "--nodes strings",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "dae2d9a32a44b66e634fa549bb523cc6b5bad7c077a622d0445002100bb5ac16",
+      "option_spellings": 9,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "load",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "load",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "load",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "load",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "--quiet",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "-q",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "--verbosity",
+            "2",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "load",
+            "-v",
+            "2",
+            "image-archive",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [
+        "--name",
+        "--nodes",
+        "-n"
+      ],
+      "source_sha256": "5fd9d1e10f53037524500b1b4b00592961c9ab2347c276696afa992869d9e333",
+      "unknown_rejected": true
+    },
+    "kind version": {
+      "declarations": [
+        "-h, --help",
+        "-q, --quiet",
+        "-v, --verbosity int32"
+      ],
+      "help_sha256": "7bbd168895e040b0db04af9b13a9a7bb6581150ad73c308584f072c574ca44c2",
+      "option_spellings": 6,
+      "route_controls": [
+        {
+          "argv": [
+            "--quiet",
+            "version",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-q",
+            "version",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "--verbosity",
+            "2",
+            "version",
+            "--help"
+          ],
+          "exit": 0
+        },
+        {
+          "argv": [
+            "-v",
+            "2",
+            "version",
+            "--help"
+          ],
+          "exit": 0
+        }
+      ],
+      "source_flag_spellings": [],
+      "source_sha256": "dd2eb739e55934b783f071f7c0f52274696eba12c45274f3d98ea264b545864d",
+      "unknown_rejected": true
+    }
+  },
+  "limitations": "Only exact advertised command leaves and inherited flag spellings/arity. Group/root/hidden dispatch not inferred. No documents executed, no cluster or container access.",
+  "option_spellings": 138,
+  "release_metadata_sha256": "3e39d2909cacc101538e00141aa24c701ab721adffdd747b30a71dd820c48ab3",
+  "root_source_sha256": "4524591d2bf29ebc58fec173bfbd82b9293d3a7ca10c9ad43a125626b676554d",
+  "source_commit": "407a9675e6d9af1200b5f57f9ca52ec6cdacce74",
+  "source_url": "https://github.com/kubernetes-sigs/kind/blob/407a9675e6d9af1200b5f57f9ca52ec6cdacce74/pkg/cmd/kind/",
+  "version": "0.33.0"
+}

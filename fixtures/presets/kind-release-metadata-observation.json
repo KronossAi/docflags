@@ -1,0 +1,77 @@
+{
+  "definition": "Published metadata observations only; no artifact download, verification, installation or catalog change.",
+  "schema": "docflags-catalog-update-plan/v1",
+  "sources": [
+    {
+      "bundled_versions": [
+        "0.33.0"
+      ],
+      "captured_at": "2026-12-26T05:01:32+00:00",
+      "catalog_change_authorized": false,
+      "family": "kind",
+      "metadata_sha256": "16409198e8d262268f3940193822e6008fcd18cf79c86d2e4c3474ae3a5d5a23",
+      "metadata_url": "https://api.github.com/repos/kubernetes-sigs/kind/releases/latest",
+      "observations": [
+        {
+          "artifact": {
+            "algorithm": "sha256",
+            "digest": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+            "filename": "kind-linux-amd64",
+            "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+            "verification": "published-not-downloaded"
+          },
+          "comparison_version": "0.33.0",
+          "status": "already-bundled",
+          "version": "0.33.0"
+        }
+      ],
+      "source": "kind",
+      "transport": "offline-digest-matched"
+    }
+  ],
+  "unobserved_families": [
+    "ansible-core",
+    "awscli",
+    "azure-cli",
+    "buildx",
+    "cargo",
+    "compose",
+    "docker",
+    "gcloud",
+    "gh",
+    "git",
+    "go",
+    "helm",
+    "kubectl",
+    "npm",
+    "pip",
+    "pnpm",
+    "ripgrep",
+    "terraform",
+    "uv",
+    "yarn"
+  ],
+  "unobserved_sources": [
+    "ansible-core",
+    "awscli-v1",
+    "awscli-v2",
+    "azure-cli",
+    "buildx",
+    "cargo",
+    "compose",
+    "docker",
+    "gcloud",
+    "gh",
+    "git",
+    "go",
+    "helm",
+    "kubectl",
+    "npm",
+    "pip",
+    "pnpm",
+    "ripgrep",
+    "terraform",
+    "uv",
+    "yarn"
+  ]
+}

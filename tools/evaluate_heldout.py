@@ -110,7 +110,7 @@ def evaluate_native(plan,labels):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--native-plan',type=Path,required=True);p.add_argument('--native-labels',type=Path,required=True);p.add_argument('--engine-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--development-buildx-preset',help='Explicit post-holdout catalog sensitivity; not independent evidence');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--corpus',type=Path,required=True);p.add_argument('--native-plan',type=Path,required=True);p.add_argument('--native-labels',type=Path,required=True);p.add_argument('--engine-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--development-buildx-preset',help='Explicit post-holdout catalog sensitivity; not independent evidence');p.add_argument('--development-preset',action='append',default=[],help='Explicit post-holdout family addition or version replacement; never independent evidence');a=p.parse_args()
     if a.output.exists():raise ValueError('output already exists')
     manifest=json.loads(a.manifest.read_text());plan_bytes=a.native_plan.read_bytes();labels=json.loads(a.native_labels.read_text());plan=json.loads(plan_bytes)
     if labels['plan_sha256']!=hashlib.sha256(plan_bytes).hexdigest():raise ValueError('native labels do not target the exact plan')
@@ -124,8 +124,19 @@ def main():
             if not a.development_buildx_preset.startswith('buildx-') or a.development_buildx_preset not in PRESETS:raise ValueError('invalid Buildx sensitivity preset')
             expanded=[a.development_buildx_preset if x=='buildx-0.20.1' else x for x in expanded]
             result['development_replay']='Catalog changed after held-out results; not a new independent score.'
+        seen=set()
+        if a.development_buildx_preset:seen.add('buildx')
+        for selected in a.development_preset:
+            if selected not in PRESETS:raise ValueError('unknown sensitivity preset')
+            family=selected.rsplit('-',1)[0]
+            if family in seen:raise ValueError('duplicate sensitivity family')
+            seen.add(family);matching=[x for x in expanded if x.rsplit('-',1)[0]==family]
+            if len(matching)>1:raise ValueError('ambiguous sensitivity family')
+            expanded=[selected if x in matching else x for x in expanded] if matching else expanded+[selected]
+            result['development_replay']='Catalog changed after held-out results; not a new independent score.'
         if not set(expanded)<=set(PRESETS):raise ValueError('candidate catalog inventory changed; choose explicit versions')
         result['real_coverage_expanded']=real_coverage(manifest,a.corpus.resolve(strict=True),expanded)
+    elif a.development_buildx_preset or a.development_preset:raise ValueError('development replay requires candidate engine')
     result['native_controls']=evaluate_native(plan,labels)
     a.output.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
 if __name__=='__main__':main()

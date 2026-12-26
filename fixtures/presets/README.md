@@ -333,3 +333,8 @@ python tools/capture_pip_catalog.py --version 26.3.1 --wheel /path/to/verified-w
 ### ripgrep 16.0.0 (candidate)
 
 The independently verified upstream release has 108 literal registered flags, 194 spellings and 150 visible help spellings. Five additions (`--glob-not`, `-G`, `--in`, `--in0`, `--max-bytes`), no removed/shared-shape changes; the earlier 15.2.0 catalog is untouched. Exact tag commit `669cb4c755db20b26c3af3d923c042ae224c7496`; official archive checksum `54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0`. `tools/capture_rg16_catalog.py` verifies source, binary and help digests and 146 benign help-only controls, never searches or executes examples. `--max-bytes 10K` is natively rejected as nonnumeric; `1000` is accepted. Static spelling/arity does not certify value types. Two identical captures; see `rg16-provenance.json`.
+
+
+### Kubernetes kind 0.33.0 (candidate)
+
+The official `kind-linux-amd64` artifact SHA-256 `aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d` was matched to release metadata and tagged source `407a9675e6d9af1200b5f57f9ca52ec6cdacce74`. Seventeen advertised leaves and 138 per-prefix spellings (including Cobra-generated `help`) were independently checked against native help and literal Go registrations. Root and non-leaf dispatchers are deliberately excluded; global `--quiet`/`--verbosity` positions are verified through help only. The generated help parser does not accept a leaf's flag merely because the leaf name follows `help`. No image, cluster, kubeconfig or container engine is accessed. Two byte-identical captures from `tools/capture_kind_catalog.py`; [proof](kind-033-provenance.json), [official metadata observation](kind-release-metadata-observation.json).

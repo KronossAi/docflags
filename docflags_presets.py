@@ -1285,6 +1285,8 @@ from docflags_rg_presets import RG_PRESETS
 PRESETS.update(RG_PRESETS)
 from docflags_rg16_presets import RG16_PRESETS
 PRESETS.update(RG16_PRESETS)
+from docflags_kind_presets import KIND_PRESETS, KIND_ROUTES
+PRESETS.update(KIND_PRESETS)
 
 from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
 
@@ -1470,6 +1472,8 @@ def _routing(name, result):
         elif name in BUILDX_PRESETS or name in BUILDX_0391_PRESETS:
             versions = BUILDX_0391_ROUTES if name=="buildx-0.39.1" else BUILDX_ROUTES
             positions = versions.get(" ".join(key), {})
+        elif name in KIND_PRESETS:
+            positions = KIND_ROUTES.get(" ".join(key), {})
         elif name == "compose-2.39.4":
             positions = {i: {"--dry-run"} for i in range(2 if key[0] == "docker" else 1, len(key))}
         elif name == "docker-27.5.1" and key[:2] == ("docker", "stack"):
