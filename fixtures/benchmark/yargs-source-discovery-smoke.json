@@ -1,0 +1,371 @@
+{
+  "commit": "ee30deb381b48a6a0fdc98dadd6dba79bf85ed4c",
+  "report": {
+    "binaries": [
+      "semantic-release"
+    ],
+    "definition": "Literal Yargs registrations; only a closed strict parser with a verified npm lockfile is exportable. No JavaScript or npm scripts are executed.",
+    "exportable_prefixes": [],
+    "files": [
+      {
+        "literal_bin_imports": [
+          {
+            "command": "semantic-release",
+            "source": {
+              "bytes": 1303,
+              "file": "bin/semantic-release.js",
+              "sha256": "f882b5a678c978918991b59ef2f4c67ae1643c559081883de89ce9f6b56afc76"
+            }
+          }
+        ],
+        "scopes": [
+          {
+            "aliases": [],
+            "children": [],
+            "file": "cli.js",
+            "issues": [
+              "dynamic-default-or-positional-command",
+              "unsupported-yargs-method"
+            ],
+            "line": 16,
+            "name": "semantic-release",
+            "options": [
+              {
+                "canonical": "--branches",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "b",
+                  "branches"
+                ],
+                "line": 23,
+                "literal_flags": [
+                  "--b",
+                  "--branches",
+                  "-b"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--repository-url",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "optional-value-arity"
+                ],
+                "keys": [
+                  "r",
+                  "repository-url"
+                ],
+                "line": 24,
+                "literal_flags": [
+                  "--r",
+                  "--repository-url",
+                  "-r"
+                ],
+                "takes_value": true
+              },
+              {
+                "canonical": "--tag-format",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "optional-value-arity"
+                ],
+                "keys": [
+                  "t",
+                  "tag-format"
+                ],
+                "line": 25,
+                "literal_flags": [
+                  "--t",
+                  "--tag-format",
+                  "-t"
+                ],
+                "takes_value": true
+              },
+              {
+                "canonical": "--plugins",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "p",
+                  "plugins"
+                ],
+                "line": 26,
+                "literal_flags": [
+                  "--p",
+                  "--plugins",
+                  "-p"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--extends",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "e",
+                  "extends"
+                ],
+                "line": 27,
+                "literal_flags": [
+                  "--e",
+                  "--extends",
+                  "-e"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--ci",
+                "file": "cli.js",
+                "global": true,
+                "issues": [],
+                "keys": [
+                  "ci"
+                ],
+                "line": 28,
+                "literal_flags": [
+                  "--ci"
+                ],
+                "takes_value": false
+              },
+              {
+                "canonical": "--verify-conditions",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "verify-conditions"
+                ],
+                "line": 29,
+                "literal_flags": [
+                  "--verify-conditions"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--analyze-commits",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "optional-value-arity"
+                ],
+                "keys": [
+                  "analyze-commits"
+                ],
+                "line": 30,
+                "literal_flags": [
+                  "--analyze-commits"
+                ],
+                "takes_value": true
+              },
+              {
+                "canonical": "--verify-release",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "verify-release"
+                ],
+                "line": 31,
+                "literal_flags": [
+                  "--verify-release"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--generate-notes",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "generate-notes"
+                ],
+                "line": 32,
+                "literal_flags": [
+                  "--generate-notes"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--prepare",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "prepare"
+                ],
+                "line": 33,
+                "literal_flags": [
+                  "--prepare"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--publish",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "publish"
+                ],
+                "line": 34,
+                "literal_flags": [
+                  "--publish"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--success",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "success"
+                ],
+                "line": 35,
+                "literal_flags": [
+                  "--success"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--fail",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "spread-or-unsupported-object",
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "fail"
+                ],
+                "line": 36,
+                "literal_flags": [
+                  "--fail"
+                ],
+                "takes_value": null
+              },
+              {
+                "canonical": "--debug",
+                "file": "cli.js",
+                "global": true,
+                "issues": [],
+                "keys": [
+                  "debug"
+                ],
+                "line": 37,
+                "literal_flags": [
+                  "--debug"
+                ],
+                "takes_value": false
+              },
+              {
+                "canonical": "--dry-run",
+                "file": "cli.js",
+                "global": true,
+                "issues": [],
+                "keys": [
+                  "d",
+                  "dry-run"
+                ],
+                "line": 38,
+                "literal_flags": [
+                  "--d",
+                  "--dry-run",
+                  "-d"
+                ],
+                "takes_value": false
+              },
+              {
+                "canonical": "--help",
+                "file": "cli.js",
+                "global": true,
+                "issues": [
+                  "unverified-option-arity"
+                ],
+                "keys": [
+                  "h",
+                  "help"
+                ],
+                "line": 39,
+                "literal_flags": [
+                  "--h",
+                  "--help",
+                  "-h"
+                ],
+                "takes_value": null
+              }
+            ]
+          }
+        ],
+        "source": {
+          "bytes": 2690,
+          "file": "cli.js",
+          "sha256": "dddf28d0318ad858f835aacfaed5a27128c19d7cc0b6640507c26c749f39bf55"
+        }
+      }
+    ],
+    "issues": [
+      "unverified-yargs-lock"
+    ],
+    "schema": "docflags-yargs-source-discovery/v1",
+    "sources": [
+      {
+        "bytes": 4152,
+        "file": "package.json",
+        "sha256": "836f8efe9eb1f9fb0f1c238abaad0f080aa4dba4104349056e23e706ea5eb011"
+      },
+      {
+        "bytes": 2690,
+        "file": "cli.js",
+        "sha256": "dddf28d0318ad858f835aacfaed5a27128c19d7cc0b6640507c26c749f39bf55"
+      },
+      {
+        "bytes": 1303,
+        "file": "bin/semantic-release.js",
+        "sha256": "f882b5a678c978918991b59ef2f4c67ae1643c559081883de89ce9f6b56afc76"
+      }
+    ],
+    "summary": {
+      "exportable_prefixes": 0,
+      "files": 1,
+      "option_spellings": 31,
+      "scopes": 1
+    },
+    "yargs_parser_version": null,
+    "yargs_version": null
+  },
+  "repository": "https://github.com/semantic-release/semantic-release"
+}

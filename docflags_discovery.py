@@ -347,6 +347,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
         if (root/"package.json").exists() or (root/"package.json").is_symlink():
             from docflags_commander import analyze as analyze_js
             report["javascript_source_discovery"] = analyze_js(root)[0]
+            from docflags_yargs import has_yargs, analyze as analyze_yargs
+            if has_yargs(root):report["yargs_source_discovery"] = analyze_yargs(root)[0]
         if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
             from docflags_clap import analyze as analyze_rust
             report["rust_source_discovery"] = analyze_rust(root)[0]
@@ -402,6 +404,9 @@ def main(argv):
         if "java_source_discovery" in report:
             ss=report["java_source_discovery"]["summary"]
             print(f"Static Java source: {ss['declarations']} declarations, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
+        if "yargs_source_discovery" in report:
+            ss=report["yargs_source_discovery"]["summary"]
+            print(f"Static Yargs source: {ss['scopes']} scopes, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
     return 0

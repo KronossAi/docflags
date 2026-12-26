@@ -131,6 +131,16 @@ docflags audit --root . --catalog source-catalog.json --shell-mode structured --
 
 Picocli discovery recognizes literal Command and Option annotations (including qualified and named imports), aliases, nested subcommand declarations, simple option arity, negatable boolean switches, regular help/version options and inherited option scope. Maven exact dependency versions and local version properties can establish a verified Picocli 4.7.7 dependency; Gradle literal dependencies and local version declarations are evidence only because the build script is executable. A closed single-file Java CLI with a simple inert Runnable entrypoint and local mixins can export a source-fingerprinted catalog. Arbitrary initializers, inherited Java classes, dynamic converter/arity settings, unresolved subcommands and other unsupported declarations cannot reject unknown flags. [Pinned JReleaser plugin evidence](fixtures/benchmark/picocli-source-discovery-smoke.json) captures 187 literal option spellings across 33 files; its parent Gradle version declaration is separately fingerprinted and does not claim a closed catalog. Java-only manifests auto-select Java; use `--language java` in mixed repositories.
 
+JavaScript projects using Yargs can use the same commands, with `--language yargs` to select this parser explicitly (Yargs-only packages auto-select it under JavaScript):
+
+```bash
+docflags source-catalog --root . --language yargs --format json
+docflags source-catalog --root . --language yargs --format catalog > source-catalog.json
+docflags audit --root . --catalog source-catalog.json --shell-mode structured --format json
+```
+
+Discovery recognizes literal Yargs option maps, aliases, command objects and simple builder functions, including direct literal bin-to-module import evidence. An export requires a closed strict parser, an exact npm lockfile for Yargs 17.7.2 or 18.2.1 and its independently verified yargs-parser dependency, known value arity, and source fingerprints. The native parser checks verify camel-case aliases, short/long aliases, boolean-negation spellings (including negation of value options), implicit help/version and custom disabling. Unlike Clap/Cobra, a Yargs parent option declared global:false is rejected even before a child command. Dynamic defaults, spread objects, optional/variadic values, custom parser settings and external builders are evidence only. [Pinned semantic-release evidence](fixtures/benchmark/yargs-source-discovery-smoke.json) captures 31 literal option spellings in the bin-linked CLI module without executing it or promoting its non-strict parser into an audit catalog.
+
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 
