@@ -41,7 +41,7 @@ PAYLOAD_BOUNDARIES = {
     ("docker","commit"), ("docker","container","commit"),
     ("docker","top"), ("docker","container","top"),
     ("docker","tag"), ("docker","image","tag"), ("docker","service","create"),
-    ("uv", "run"), ("uv", "tool", "run"), ("uvx",),
+    ("uv", "run"), ("uv", "tool", "run"), ("uv", "tool", "uvx"), ("uvx",),
     ("docker","compose","run"), ("docker","compose","exec"),
     ("docker-compose","run"), ("docker-compose","exec"),
     ("pnpm","run"), ("pnpm","run-script"), ("pnpm","exec"),
@@ -554,7 +554,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
 
 def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None, on_check_record=None):
     if shell_mode == "structured":
-        from docflags_shell import short_cluster
+        from docflags_shell import short_cluster, conditional_short_cluster
     from docflags_shell import OPAQUE
     from docflags_guidance import lookup as get_guidance
     plan = _scan_plan(specs,shell_mode,scan_plan)
@@ -625,8 +625,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
-            if name in getattr(flags,"conditional_options",{}):
-                # Presence is source-attested only in a conditional parser context.
+            if name in getattr(flags,"conditional_options",{}) or (shell_mode == "structured" and conditional_short_cluster(token, flags)):
+                # Source-attested parsing does not prove availability or runtime semantics.
                 # Do not infer the documentation environment or claim a clean parse.
                 status = "conditional-option-unverified"
                 break

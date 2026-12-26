@@ -1,0 +1,2151 @@
+{
+  "development_replay": "Catalog changed after held-out results; not a new independent score.",
+  "engine_version": "1.5.0",
+  "excluded_sources": 15,
+  "manifest_sha256": "0d185f626a55dd565717f3cb0be1d99526d8fd91f9a6fb2cc3ce598dd3dca56f",
+  "native_controls": {
+    "by_label": {
+      "ambiguous": {
+        "diagnostic_records": 5,
+        "matched": 9,
+        "total": 17
+      },
+      "invalid": {
+        "diagnostic_records": 26,
+        "matched": 26,
+        "total": 26
+      },
+      "valid": {
+        "diagnostic_records": 0,
+        "matched": 27,
+        "total": 27
+      }
+    },
+    "cases": [
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "markdown",
+        "id": "gh-01-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "markdown",
+        "id": "gh-01-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "rst",
+        "id": "gh-02-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "rst",
+        "id": "gh-02-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "asciidoc",
+        "id": "gh-03-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "asciidoc",
+        "id": "gh-03-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "fish",
+        "id": "gh-04-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "fish",
+        "id": "gh-04-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "cmd",
+        "id": "gh-05-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "cmd",
+        "id": "gh-05-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [],
+        "format": "dockerfile",
+        "id": "gh-06-base",
+        "label": "valid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "gh",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "dockerfile",
+        "id": "gh-06-mutant",
+        "label": "invalid",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "github-workflow",
+        "id": "git-01-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "github-workflow",
+        "id": "git-01-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "markdown",
+        "id": "git-02-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "markdown",
+        "id": "git-02-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "rst",
+        "id": "git-03-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "rst",
+        "id": "git-03-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "asciidoc",
+        "id": "git-04-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "asciidoc",
+        "id": "git-04-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "fish",
+        "id": "git-05-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "fish",
+        "id": "git-05-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "cmd",
+        "id": "git-06-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "cmd",
+        "id": "git-06-mutant",
+        "label": "invalid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [],
+        "format": "dockerfile",
+        "id": "git-07-base",
+        "label": "valid",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "git",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "dockerfile",
+        "id": "git-07-mutant",
+        "label": "ambiguous",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "github-workflow",
+        "id": "rg-01-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "github-workflow",
+        "id": "rg-01-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "markdown",
+        "id": "rg-02-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "markdown",
+        "id": "rg-02-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "rst",
+        "id": "rg-03-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "rst",
+        "id": "rg-03-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "asciidoc",
+        "id": "rg-04-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "asciidoc",
+        "id": "rg-04-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "fish",
+        "id": "rg-05-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "fish",
+        "id": "rg-05-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [],
+        "format": "cmd",
+        "id": "rg-06-base",
+        "label": "valid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "rg",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "cmd",
+        "id": "rg-06-mutant",
+        "label": "invalid",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [],
+        "format": "dockerfile",
+        "id": "go-01-base",
+        "label": "valid",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "dockerfile",
+        "id": "go-01-mutant",
+        "label": "invalid",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [],
+        "format": "github-workflow",
+        "id": "go-02-base",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "github-workflow",
+        "id": "go-02-mutant",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [],
+        "format": "markdown",
+        "id": "go-03-base",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "markdown",
+        "id": "go-03-mutant",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "go",
+        "flags": [],
+        "format": "rst",
+        "id": "go-04-base",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "go",
+        "flags": [],
+        "format": "rst",
+        "id": "go-04-mutant",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [],
+        "format": "asciidoc",
+        "id": "go-05-base",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "asciidoc",
+        "id": "go-05-mutant",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [],
+        "format": "fish",
+        "id": "go-06-base",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "go",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "fish",
+        "id": "go-06-mutant",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "cmd",
+        "id": "pip-01-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "cmd",
+        "id": "pip-01-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "dockerfile",
+        "id": "pip-02-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "dockerfile",
+        "id": "pip-02-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "github-workflow",
+        "id": "pip-03-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "github-workflow",
+        "id": "pip-03-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "markdown",
+        "id": "pip-04-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "markdown",
+        "id": "pip-04-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "rst",
+        "id": "pip-05-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "rst",
+        "id": "pip-05-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "asciidoc",
+        "id": "pip-06-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "asciidoc",
+        "id": "pip-06-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [],
+        "format": "fish",
+        "id": "pip-07-base",
+        "label": "valid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 1,
+        "family": "pip",
+        "flags": [
+          "--docflags-heldout-absent"
+        ],
+        "format": "fish",
+        "id": "pip-07-mutant",
+        "label": "invalid",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-substitution-gh",
+        "label": "ambiguous",
+        "preset": "gh-2.108.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-dynamic-git",
+        "label": "ambiguous",
+        "preset": "git-2.56.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-dynamic-rg",
+        "label": "ambiguous",
+        "preset": "ripgrep-15.2.0"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-dynamic-go",
+        "label": "ambiguous",
+        "preset": "go-1.27.5"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-script-pip",
+        "label": "ambiguous",
+        "preset": "pip-26.3.1"
+      },
+      {
+        "availability": "checked-or-abstained",
+        "checked": 0,
+        "family": "ambiguous-control",
+        "flags": [],
+        "format": "markdown",
+        "id": "a-output-gh",
+        "label": "ambiguous",
+        "preset": "gh-2.108.0"
+      }
+    ],
+    "description": "Native spelling controls only: explicit independent acceptance and exact sentinel rejection. Ambiguous controls excluded from precision/recall; unavailable catalogs/formats count as unvalidated/missed. Precision counts unexpected flags as false positives. No runtime validity or population claim.",
+    "elapsed_ms": 87.44,
+    "metrics": {
+      "all_control_coverage_percent": 88.57,
+      "ambiguous_diagnostic_records": 5,
+      "confirmed_coverage_percent": 100.0,
+      "false_positive_findings": 0,
+      "matched": 62,
+      "missed_invalid_controls": 0,
+      "precision_percent": 100.0,
+      "recall_percent": 100.0,
+      "total": 70,
+      "true_positive_controls": 26,
+      "valid_clean_checked": 27
+    }
+  },
+  "native_labels_sha256": "fcd294462abd03c61756b336ee4fde7498061f0a0b00db06d873b4955aeb6763",
+  "native_plan_sha256": "514cff7e9fbb63c43362e1ddaf00c1b4c3ba8b8b702e1f478d8aeb060229acd3",
+  "real_coverage_common": {
+    "coverage_diagnostics": {
+      "catalog_definition": "Counts are attributed only to an exact matched command prefix's selected catalog, not inferred from unmatched or ignored records. Null preset denotes a custom catalog. Matched prefixes are distinct catalog entries observed; command prefixes are the selected catalog scope. Findings include all detected findings, including baselined findings in repository audits. Parser outcomes describe inspection limits, not runtime validity. A selected catalog with zero matches has not been validated. Per-file catalog rows omit catalogs with zero matches; the overall rows include them.",
+      "catalogs": [
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 76,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "compose-2.39.4",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "positional-payload-boundary": 1
+          },
+          "checked": 1,
+          "command_prefixes": 193,
+          "findings": 0,
+          "matched_prefixes": 1,
+          "preset": "docker-27.5.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 205,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "gh-2.108.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 48,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "helm-3.17.3",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 96,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "kubectl-1.35",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 6
+          },
+          "checked": 6,
+          "command_prefixes": 85,
+          "findings": 0,
+          "matched_prefixes": 2,
+          "preset": "pip-26.3",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 1,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "ripgrep-15.2.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 24,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "terraform-1.11.4",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 43,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "uv-0.13.15",
+          "records_with_findings": 0
+        }
+      ],
+      "check_outcomes": {
+        "positional-payload-boundary": 1,
+        "scanned-to-parser-end": 6
+      },
+      "definition": "Record reasons partition uncatalogued and ignored records; check outcomes partition checked records. A scan reaching its parser end does not prove validity. Scope events count selected excluded physical lines or extraction events separately, not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc blocks and prose are not comprehensively inventoried. Ambiguous AWS RST candidates are counted separately. Logical limit events may also yield an ignored record. Up to three source locations per reason are retained without command text.",
+      "record_reasons": {
+        "uncatalogued-executable": 53,
+        "unmatched-command-prefix": 84,
+        "unresolved-expansion": 8,
+        "unsupported-glob-or-tilde-marker": 22,
+        "unsupported-shell-operator": 10
+      },
+      "sample_locations": {
+        "positional-payload-boundary": [
+          {
+            "file": "docker/buildx/README.md",
+            "line": 254
+          }
+        ],
+        "scanned-to-parser-end": [
+          {
+            "file": "Azure/azure-cli/README.md",
+            "line": 179
+          },
+          {
+            "file": "Azure/azure-cli/README.md",
+            "line": 186
+          },
+          {
+            "file": "openai/openai-python/README.md",
+            "line": 20
+          }
+        ],
+        "uncatalogued-executable": [
+          {
+            "file": "helm/helm/CONTRIBUTING.md",
+            "line": 80
+          },
+          {
+            "file": "helm/helm/CONTRIBUTING.md",
+            "line": 86
+          },
+          {
+            "file": "kubernetes-sigs/kind/README.md",
+            "line": 79
+          }
+        ],
+        "unmatched-command-prefix": [
+          {
+            "file": "docker/buildx/README.md",
+            "line": 111
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 116
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 141
+          }
+        ],
+        "unresolved-expansion": [
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1003
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1107
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1110
+          }
+        ],
+        "unsupported-glob-or-tilde-marker": [
+          {
+            "file": "docker/buildx/README.md",
+            "line": 92
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 112
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 113
+          }
+        ],
+        "unsupported-shell-operator": [
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 150
+          },
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 151
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 301
+          }
+        ]
+      },
+      "scope_events": {
+        "console-output-lines": 126,
+        "unsupported-fence-lines": 2066
+      }
+    },
+    "elapsed_ms": 91.19,
+    "files": [
+      {
+        "checked": 0,
+        "file": "helm/helm/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "helm/helm/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 2
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kind/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 5,
+        "uncatalogued": 5
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 6,
+        "uncatalogued": 4
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kind/site/content/docs/user/configuration.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 2
+      },
+      {
+        "checked": 1,
+        "file": "docker/buildx/README.md",
+        "findings": 0,
+        "ignored": 5,
+        "read": 15,
+        "uncatalogued": 9
+      },
+      {
+        "checked": 0,
+        "file": "docker/buildx/docs/reference/buildx_build.md",
+        "findings": 0,
+        "ignored": 12,
+        "read": 69,
+        "uncatalogued": 57
+      },
+      {
+        "checked": 0,
+        "file": "docker/buildx/docs/reference/buildx_bake.md",
+        "findings": 0,
+        "ignored": 8,
+        "read": 32,
+        "uncatalogued": 24
+      },
+      {
+        "checked": 0,
+        "file": "docker/compose/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "docker/compose/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/docs/advanced-usage.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/docs/contributors.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/docs/advanced-usage.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/docs/contributors.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "rust-lang/cargo/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "google-github-actions/setup-gcloud/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 2,
+        "file": "Azure/azure-cli/README.md",
+        "findings": 0,
+        "ignored": 5,
+        "read": 23,
+        "uncatalogued": 16
+      },
+      {
+        "checked": 0,
+        "file": "hashicorp/setup-terraform/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "goreleaser/goreleaser/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "goreleaser/goreleaser/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 8
+      },
+      {
+        "checked": 2,
+        "file": "openai/openai-python/README.md",
+        "findings": 0,
+        "ignored": 1,
+        "read": 4,
+        "uncatalogued": 1
+      },
+      {
+        "checked": 2,
+        "file": "openai/openai-python/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 11,
+        "uncatalogued": 7
+      },
+      {
+        "checked": 0,
+        "file": "pallets/click/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "nektos/act/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "ansible/ansible/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kustomize/README.md",
+        "findings": 0,
+        "ignored": 3,
+        "read": 5,
+        "uncatalogued": 2
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kustomize/examples/helloWorld/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "jqlang/jq/README.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "jqlang/jq/docs/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    ],
+    "findings_unadjudicated": [],
+    "presets": [
+      "kubectl-1.35",
+      "gh-2.108.0",
+      "helm-3.17.3",
+      "docker-27.5.1",
+      "compose-2.39.4",
+      "pip-26.3",
+      "uv-0.13.15",
+      "ripgrep-15.2.0",
+      "terraform-1.11.4"
+    ],
+    "repositories": {
+      "Azure/azure-cli": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 5,
+        "read": 23,
+        "uncatalogued": 16
+      },
+      "actions/setup-node": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "actions/setup-python": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "ansible/ansible": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "docker/buildx": {
+        "checked": 1,
+        "findings": 0,
+        "ignored": 25,
+        "read": 116,
+        "uncatalogued": 90
+      },
+      "docker/compose": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "google-github-actions/setup-gcloud": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "goreleaser/goreleaser": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 8
+      },
+      "hashicorp/setup-terraform": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "helm/helm": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 2
+      },
+      "jqlang/jq": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "kubernetes-sigs/kind": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 13,
+        "uncatalogued": 11
+      },
+      "kubernetes-sigs/kustomize": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 3,
+        "read": 5,
+        "uncatalogued": 2
+      },
+      "nektos/act": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "openai/openai-python": {
+        "checked": 4,
+        "findings": 0,
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 8
+      },
+      "pallets/click": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "rust-lang/cargo": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    "summary": {
+      "baseline_findings": 0,
+      "checked": 7,
+      "coverage_percent": 3.8,
+      "files": 31,
+      "findings": 0,
+      "ignored": 40,
+      "new_findings": 0,
+      "read": 184,
+      "uncatalogued": 137
+    }
+  },
+  "real_coverage_expanded": {
+    "coverage_diagnostics": {
+      "catalog_definition": "Counts are attributed only to an exact matched command prefix's selected catalog, not inferred from unmatched or ignored records. Null preset denotes a custom catalog. Matched prefixes are distinct catalog entries observed; command prefixes are the selected catalog scope. Findings include all detected findings, including baselined findings in repository audits. Parser outcomes describe inspection limits, not runtime validity. A selected catalog with zero matches has not been validated. Per-file catalog rows omit catalogs with zero matches; the overall rows include them.",
+      "catalogs": [
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 34,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "ansible-core-2.21.7",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 3756,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "awscli-2.44.8",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 3
+          },
+          "checked": 3,
+          "command_prefixes": 2689,
+          "findings": 0,
+          "matched_prefixes": 3,
+          "preset": "azure-cli-2.94.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 82
+          },
+          "checked": 82,
+          "command_prefixes": 28,
+          "findings": 0,
+          "matched_prefixes": 3,
+          "preset": "buildx-0.39.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 39,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "cargo-1.101.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 76,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "compose-2.39.4",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "positional-payload-boundary": 1
+          },
+          "checked": 1,
+          "command_prefixes": 193,
+          "findings": 0,
+          "matched_prefixes": 1,
+          "preset": "docker-27.5.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 1503,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "gcloud-596.0.2",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 205,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "gh-2.108.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "positional-payload-boundary": 2,
+            "scanned-to-parser-end": 2
+          },
+          "checked": 4,
+          "command_prefixes": 200,
+          "findings": 0,
+          "matched_prefixes": 2,
+          "preset": "git-2.56.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "positional-payload-boundary": 1,
+            "scanned-to-parser-end": 1
+          },
+          "checked": 2,
+          "command_prefixes": 26,
+          "findings": 0,
+          "matched_prefixes": 2,
+          "preset": "go-1.27.5",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 48,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "helm-3.17.3",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 4
+          },
+          "checked": 4,
+          "command_prefixes": 17,
+          "findings": 0,
+          "matched_prefixes": 2,
+          "preset": "kind-0.33.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 96,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "kubectl-1.35",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 125,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "npm-12.2.3",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 6
+          },
+          "checked": 6,
+          "command_prefixes": 85,
+          "findings": 0,
+          "matched_prefixes": 2,
+          "preset": "pip-26.3.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 105,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "pnpm-12.30.1",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 1,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "ripgrep-16.0.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {
+            "scanned-to-parser-end": 4
+          },
+          "checked": 4,
+          "command_prefixes": 1,
+          "findings": 0,
+          "matched_prefixes": 1,
+          "preset": "task-3.55.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 24,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "terraform-1.11.4",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 65,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "uv-0.14.0",
+          "records_with_findings": 0
+        },
+        {
+          "check_outcomes": {},
+          "checked": 0,
+          "command_prefixes": 59,
+          "findings": 0,
+          "matched_prefixes": 0,
+          "preset": "yarn-4.19.0",
+          "records_with_findings": 0
+        }
+      ],
+      "check_outcomes": {
+        "positional-payload-boundary": 4,
+        "scanned-to-parser-end": 102
+      },
+      "definition": "Record reasons partition uncatalogued and ignored records; check outcomes partition checked records. A scan reaching its parser end does not prove validity. Scope events count selected excluded physical lines or extraction events separately, not commands or a complete inventory of all document text. Non-shell RST/AsciiDoc blocks and prose are not comprehensively inventoried. Ambiguous AWS RST candidates are counted separately. Logical limit events may also yield an ignored record. Up to three source locations per reason are retained without command text.",
+      "record_reasons": {
+        "uncatalogued-executable": 35,
+        "unmatched-command-prefix": 3,
+        "unresolved-expansion": 8,
+        "unsupported-glob-or-tilde-marker": 22,
+        "unsupported-shell-operator": 10
+      },
+      "sample_locations": {
+        "positional-payload-boundary": [
+          {
+            "file": "helm/helm/CONTRIBUTING.md",
+            "line": 80
+          },
+          {
+            "file": "helm/helm/CONTRIBUTING.md",
+            "line": 86
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 254
+          }
+        ],
+        "scanned-to-parser-end": [
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 149
+          },
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 249
+          },
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 253
+          }
+        ],
+        "uncatalogued-executable": [
+          {
+            "file": "kubernetes-sigs/kind/README.md",
+            "line": 79
+          },
+          {
+            "file": "kubernetes-sigs/kind/README.md",
+            "line": 80
+          },
+          {
+            "file": "kubernetes-sigs/kind/README.md",
+            "line": 82
+          }
+        ],
+        "unmatched-command-prefix": [
+          {
+            "file": "docker/buildx/README.md",
+            "line": 116
+          },
+          {
+            "file": "Azure/azure-cli/README.md",
+            "line": 36
+          },
+          {
+            "file": "Azure/azure-cli/README.md",
+            "line": 177
+          }
+        ],
+        "unresolved-expansion": [
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1003
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1107
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 1110
+          }
+        ],
+        "unsupported-glob-or-tilde-marker": [
+          {
+            "file": "docker/buildx/README.md",
+            "line": 92
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 112
+          },
+          {
+            "file": "docker/buildx/README.md",
+            "line": 113
+          }
+        ],
+        "unsupported-shell-operator": [
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 150
+          },
+          {
+            "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+            "line": 151
+          },
+          {
+            "file": "docker/buildx/docs/reference/buildx_build.md",
+            "line": 301
+          }
+        ]
+      },
+      "scope_events": {
+        "console-output-lines": 126,
+        "unsupported-fence-lines": 2066
+      }
+    },
+    "elapsed_ms": 1233.33,
+    "files": [
+      {
+        "checked": 0,
+        "file": "helm/helm/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 2,
+        "file": "helm/helm/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kind/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 5,
+        "uncatalogued": 5
+      },
+      {
+        "checked": 4,
+        "file": "kubernetes-sigs/kind/site/content/docs/user/quick-start.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 6,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kind/site/content/docs/user/configuration.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 2
+      },
+      {
+        "checked": 7,
+        "file": "docker/buildx/README.md",
+        "findings": 0,
+        "ignored": 5,
+        "read": 15,
+        "uncatalogued": 3
+      },
+      {
+        "checked": 54,
+        "file": "docker/buildx/docs/reference/buildx_build.md",
+        "findings": 0,
+        "ignored": 12,
+        "read": 69,
+        "uncatalogued": 3
+      },
+      {
+        "checked": 23,
+        "file": "docker/buildx/docs/reference/buildx_bake.md",
+        "findings": 0,
+        "ignored": 8,
+        "read": 32,
+        "uncatalogued": 1
+      },
+      {
+        "checked": 0,
+        "file": "docker/compose/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "docker/compose/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/docs/advanced-usage.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-python/docs/contributors.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/docs/advanced-usage.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "actions/setup-node/docs/contributors.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "rust-lang/cargo/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "google-github-actions/setup-gcloud/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 5,
+        "file": "Azure/azure-cli/README.md",
+        "findings": 0,
+        "ignored": 5,
+        "read": 23,
+        "uncatalogued": 13
+      },
+      {
+        "checked": 0,
+        "file": "hashicorp/setup-terraform/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "goreleaser/goreleaser/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 7,
+        "file": "goreleaser/goreleaser/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 1
+      },
+      {
+        "checked": 2,
+        "file": "openai/openai-python/README.md",
+        "findings": 0,
+        "ignored": 1,
+        "read": 4,
+        "uncatalogued": 1
+      },
+      {
+        "checked": 2,
+        "file": "openai/openai-python/CONTRIBUTING.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 11,
+        "uncatalogued": 7
+      },
+      {
+        "checked": 0,
+        "file": "pallets/click/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "nektos/act/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "ansible/ansible/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kustomize/README.md",
+        "findings": 0,
+        "ignored": 3,
+        "read": 5,
+        "uncatalogued": 2
+      },
+      {
+        "checked": 0,
+        "file": "kubernetes-sigs/kustomize/examples/helloWorld/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "jqlang/jq/README.md",
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      {
+        "checked": 0,
+        "file": "jqlang/jq/docs/README.md",
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    ],
+    "findings_unadjudicated": [],
+    "presets": [
+      "kubectl-1.35",
+      "gh-2.108.0",
+      "helm-3.17.3",
+      "docker-27.5.1",
+      "compose-2.39.4",
+      "pip-26.3.1",
+      "uv-0.14.0",
+      "ripgrep-16.0.0",
+      "terraform-1.11.4",
+      "git-2.56.1",
+      "awscli-2.44.8",
+      "ansible-core-2.21.7",
+      "pnpm-12.30.1",
+      "go-1.27.5",
+      "cargo-1.101.0",
+      "yarn-4.19.0",
+      "npm-12.2.3",
+      "gcloud-596.0.2",
+      "azure-cli-2.94.1",
+      "buildx-0.39.1",
+      "kind-0.33.0",
+      "task-3.55.0"
+    ],
+    "repositories": {
+      "Azure/azure-cli": {
+        "checked": 5,
+        "findings": 0,
+        "ignored": 5,
+        "read": 23,
+        "uncatalogued": 13
+      },
+      "actions/setup-node": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "actions/setup-python": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "ansible/ansible": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "docker/buildx": {
+        "checked": 84,
+        "findings": 0,
+        "ignored": 25,
+        "read": 116,
+        "uncatalogued": 7
+      },
+      "docker/compose": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "google-github-actions/setup-gcloud": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "goreleaser/goreleaser": {
+        "checked": 7,
+        "findings": 0,
+        "ignored": 0,
+        "read": 8,
+        "uncatalogued": 1
+      },
+      "hashicorp/setup-terraform": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "helm/helm": {
+        "checked": 2,
+        "findings": 0,
+        "ignored": 0,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "jqlang/jq": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 2,
+        "read": 2,
+        "uncatalogued": 0
+      },
+      "kubernetes-sigs/kind": {
+        "checked": 4,
+        "findings": 0,
+        "ignored": 2,
+        "read": 13,
+        "uncatalogued": 7
+      },
+      "kubernetes-sigs/kustomize": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 3,
+        "read": 5,
+        "uncatalogued": 2
+      },
+      "nektos/act": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "openai/openai-python": {
+        "checked": 4,
+        "findings": 0,
+        "ignored": 3,
+        "read": 15,
+        "uncatalogued": 8
+      },
+      "pallets/click": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      },
+      "rust-lang/cargo": {
+        "checked": 0,
+        "findings": 0,
+        "ignored": 0,
+        "read": 0,
+        "uncatalogued": 0
+      }
+    },
+    "summary": {
+      "baseline_findings": 0,
+      "checked": 106,
+      "coverage_percent": 57.61,
+      "files": 31,
+      "findings": 0,
+      "ignored": 40,
+      "new_findings": 0,
+      "read": 184,
+      "uncatalogued": 38
+    }
+  },
+  "real_documents": 31,
+  "real_repositories": 17,
+  "schema_version": 1
+}

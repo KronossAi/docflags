@@ -93,14 +93,14 @@ def used_options(tokens, key, flags, structured=False):
     stops when source syntax is unknown, and never treats container arguments
     or tokens after `--` as host options.
     """
-    from docflags_shell import OPAQUE
+    from docflags_shell import OPAQUE, conditional_short_cluster
     i = len(key)
     while i < len(tokens):
         token = tokens[i]; i += 1
         if token == '--':
             return
         name, sep, _ = token.partition('=')
-        if OPAQUE in name or name in getattr(flags,"conditional_options",{}):
+        if OPAQUE in name or name in getattr(flags,"conditional_options",{}) or (structured and conditional_short_cluster(token, flags)):
             return
         if name in flags:
             yield name, token

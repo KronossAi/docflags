@@ -1279,6 +1279,8 @@ for alias,target in UV_COMMAND_ALIASES.items():
 for command in _uv['sources']:
     _uv['sources'][command]+= ('https://github.com/astral-sh/uv/blob/0.13.15/crates/uv-cli/src/lib.rs',)
 PRESETS.update(UV_PRESETS)
+from docflags_uv014_presets import UV014_PRESETS, UV014_ROUTES
+PRESETS.update(UV014_PRESETS)
 
 from docflags_rg_presets import RG_PRESETS
 
@@ -1482,6 +1484,8 @@ def _routing(name, result):
             positions = {2: {"--orchestrator"}}
         elif name in PIP_GLOBALS:
             positions = {len(key)-1: _names(PIP_GLOBALS[name])}
+        elif name in UV014_PRESETS:
+            positions = UV014_ROUTES.get(" ".join(key), {})
         elif name == "uv-0.13.15" and key[0] == "uv":
             candidates = _names(UV_GLOBALS)|set(UV_SOURCE_GLOBALS)
             positions = {i: candidates for i in range(1, len(key))}

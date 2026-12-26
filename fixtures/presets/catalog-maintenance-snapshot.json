@@ -142,6 +142,10 @@
       "sha256": "082bf6bf0471a29a93aa4e84895440bd464f712e928cc0139c141bdac3306121"
     },
     {
+      "file": "uv-014-provenance.json",
+      "sha256": "b42a949d4d74eed7fe0445eae4be5b6b5fa9d1e7acf60e7f8dbdd204768aa1c7"
+    },
+    {
       "file": "uv-provenance.json",
       "sha256": "2c89a605beeb8eb6b4dfae8c4c655816b538089e00384b94bbe876e5344359d6"
     },
@@ -495,6 +499,17 @@
       "source_references": 129,
       "unique_source_references": 3,
       "version": "0.13.15"
+    },
+    {
+      "catalog_digest": "sha256:08bfca2c3a1412d20fd386ea308d7324192d57c221132dc588ce8652724b95c0",
+      "command_prefixes": 65,
+      "family": "uv",
+      "option_spellings": 4350,
+      "preset": "uv-0.14.0",
+      "source_digest": "sha256:11f1a159f40a8ab48f920cf3cc9c6cec0f5190b33efe35dbaa6ed02185474a85",
+      "source_references": 325,
+      "unique_source_references": 5,
+      "version": "0.14.0"
     },
     {
       "catalog_digest": "sha256:c38df5dc0cde6af424e34b20479e809fa56e2319f688e27498fb8b232d5e3e1e",

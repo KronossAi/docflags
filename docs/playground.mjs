@@ -174,6 +174,7 @@ const SAMPLES={
  'helm-3.17.2':['helm install name ./chart --name name','helm install name ./chart'],
  'docker-27.5.1':['docker ps --filters status=running','docker ps --filter status=running'],
  'uv-0.13.15':['uv pip install --no-dependency requests','uv pip install --no-deps requests'],
+ 'uv-0.14.0':['uv pip install --no-dependency requests','uv pip install --no-deps requests'],
  'ripgrep-15.2.0':['rg --print0 needle .','rg --null needle .'],
  'ripgrep-16.0.0':['rg --print0 needle .','rg --null needle .'],
  'kind-0.33.0':['kind create cluster --cluster demo','kind create cluster --name demo'],
@@ -208,6 +209,7 @@ const USAGE_SAMPLES={
  'helm-3.17.2':['helm install [--name release] [name] [chart]','helm install [--namespace namespace] [name] [chart]'],
  'docker-27.5.1':['docker ps [--filters status]','docker ps [--filter status]'],
  'uv-0.13.15':['uv pip install [--no-dependency] [package]','uv pip install [--no-deps] [package]'],
+ 'uv-0.14.0':['uv pip install [--no-dependency] [package]','uv pip install [--no-deps] [package]'],
  'ripgrep-15.2.0':['rg [--print0] [pattern]','rg [--null] [pattern]'],
  'ripgrep-16.0.0':['rg [--print0] [pattern]','rg [--null] [pattern]'],
  'kind-0.33.0':['kind create cluster [--cluster NAME]','kind create cluster [--name NAME]'],
@@ -232,7 +234,7 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
-const CANDIDATE_PRESETS=new Set(["task-3.55.0", "kind-0.33.0", "ripgrep-16.0.0", "pip-26.3.1", "buildx-0.20.1", "buildx-0.39.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
+const CANDIDATE_PRESETS=new Set(["uv-0.14.0", "task-3.55.0", "kind-0.33.0", "ripgrep-16.0.0", "pip-26.3.1", "buildx-0.20.1", "buildx-0.39.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
  '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb'

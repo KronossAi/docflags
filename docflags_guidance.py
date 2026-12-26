@@ -28,6 +28,11 @@ def lookup(owner, command, flag):
     if owner=='docker-27.5.1' and command in {('docker','start'),('docker','container','start')} and flag=='--restart':
         return {'guidance':'For an existing container, review and set the restart policy with docker update --restart POLICY CONTAINER, then start the container separately if needed. docker start does not accept a restart policy option.',
                 'reference':'https://github.com/docker/cli/blob/v27.5.1/cli/command/container/update.go'}
+    if owner == "uv-0.14.0" and flag in {"--native-tls", "--no-native-tls"}:
+        return {
+            "guidance": "uv 0.14.0 uses --tls-ca-store system or --tls-ca-store bundled to select the trust store. Review the intended trust roots and platform defaults; do not mechanically change or broaden TLS trust.",
+            "reference": "https://github.com/astral-sh/uv/blob/5fa93ac02c84eea0a6dd6eb672562b94d79a75a6/crates/uv-cli/src/lib.rs#L210-L243",
+        }
     if owner=='uv-0.13.15':
         if command in {('uv','venv'),('uv','v'),('uv','virtualenv')} and flag=='--python-version':
             return {'guidance':'Use uv venv --python VERSION to select the environment interpreter. Check the intended Python version.',

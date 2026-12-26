@@ -278,6 +278,20 @@ def continues(line):
         i+=1
     return False
 
+def conditional_short_cluster(token, flags):
+    """Stop at a conditional short before a possible attached value."""
+    conditional = getattr(flags, "conditional_options", {})
+    if not conditional or not token.startswith("-") or token.startswith("--") or len(token) < 3:
+        return False
+    for char in token[1:]:
+        name = "-" + char
+        if name in conditional:
+            return True
+        if name not in flags or flags[name][1]:
+            return False
+    return False
+
+
 def short_cluster(token, flags, optional_attached=()):
     """Return whether a known short cluster consumes the next word, or None.
 
