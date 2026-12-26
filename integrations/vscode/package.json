@@ -92,6 +92,12 @@
           "default": false,
           "scope": "resource",
           "description": "Treat simple double-quoted variables as opaque values (structured only)."
+        },
+        "docflags.documentTargets": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Opt into exact per-document, fence and supported literal package version targets (CLI 1.5.0+). Never falls back to global presets or the custom catalog."
         }
       }
     }

@@ -114,6 +114,24 @@ async function run() {
     const run=rows.find(row=>row.phase==='start' && row.argv.at(-1)===usage.fsPath);
     assert.equal(run.argv[run.argv.indexOf('--shell-mode')+1],'usage');
   }
+  if(process.env.DOCFLAGS_TEST_TARGETS==='1'){
+    const sample=vscode.Uri.joinPath(root,'targets.md');
+    await fs.writeFile(sample.fsPath,'<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --reviewers\n```\n<!-- docflags:target gh=2.46.0 -->\n```sh\ngh pr list --docflags-absent\n```\n```sh\nkubectl get pods\n```\n');
+    const config=vscode.workspace.getConfiguration('docflags',sample);
+    await config.update('shellMode','structured',vscode.ConfigurationTarget.Workspace);
+    await config.update('documentTargets',true,vscode.ConfigurationTarget.Workspace);
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(sample));
+    await vscode.commands.executeCommand('docflags.check');
+    const found=await until(()=>{const rows=vscode.languages.getDiagnostics(sample).filter(x=>x.source==='DocFlags');return rows.length===2&&rows;},'no two explicit-target diagnostics');
+    assert.match(found[0].message,/^\[gh-2.108.0\]/);assert.match(found[1].message,/^\[gh-2.46.0\]/);
+    assert.equal(found[0].range.start.line,2);assert.equal(found[1].range.start.line,6);
+    const details=await vscode.commands.executeCommand('docflags.showCoverage');
+    assert.match(details,/checked 2\/3 emitted records/);assert.match(details,/1 recognized but unchecked/);assert.match(details,/Review required:/);
+    const rows=(await fs.readFile(logfile,'utf8')).trim().split('\n').map(JSON.parse);
+    assert.deepEqual(rows.find(row=>row.phase==='start'&&row.argv.at(-1)===sample.fsPath).argv,['audit-targets','--root',root.fsPath,'--format','json','--require-targets','--',sample.fsPath]);
+    assert.equal(rows.find(row=>row.phase==='finish'&&row.argv.at(-1)===sample.fsPath).exit,2);
+    await config.update('documentTargets',false,vscode.ConfigurationTarget.Workspace);
+  }
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===uri.fsPath).exit,1);
   assert.equal(lines.find(row=>row.phase==='finish' && row.argv.at(-1)===clean.fsPath).exit,0);
   await assert.rejects(fs.access(path.join(root.fsPath,'MARKDOWN_INJECTION_SENTINEL')), {code:'ENOENT'});

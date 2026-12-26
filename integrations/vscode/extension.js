@@ -20,6 +20,72 @@ function readReport(err, stdout, stderr) {
   return {matched, coverage: readCoverage(parsed, matched),
     findings: parsed.findings.filter(f => f && Number.isSafeInteger(f.line) && f.line > 0 && typeof f.flag === 'string')};
 }
+// Target mode is a separate, version-bound report. Never fall back to a
+// global catalog if the engine does not understand per-document targets.
+function targetFile(root,docPath) {
+  const relative=path.relative(root,docPath);
+  if(!relative||relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative))throw Error('The active document must be inside the workspace folder.');
+  return relative.split(path.sep).join('/');
+}
+function readTargetReport(err,stdout,stderr,root,docPath) {
+  if(err && ![1,2].includes(err.code))throw Error('Document-target audit failed.');
+  let r;
+  try {r=JSON.parse(stdout);}catch{throw Error('Document-target mode requires DocFlags CLI 1.5.0 or later with audit-targets support. No global preset fallback was used.');}
+  const fail=()=>{throw Error('Invalid DocFlags version-target report.');};
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const count=x=>Number.isSafeInteger(x)&&x>=0;
+  const positive=x=>count(x)&&x>0;
+  const validKey=x=>typeof x==='string'&&/^[a-z][a-z-]{0,79}$/.test(x);
+  const safeText=x=>typeof x==='string'&&x.length<=400&&!/[\x00-\x1f\x7f]/.test(x);
+  const presetName=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9.-]{0,79}$/.test(x);
+  const digest=x=>typeof x==='string'&&/^sha256:[0-9a-f]{64}$/.test(x);
+  const sum=x=>x.reduce((a,b)=>a+b,0);
+  const file=targetFile(root,docPath);
+  if(!obj(r)||r.schema!=='docflags-target-audit/v1'||r.fingerprint_scope!=='docflags-target-fingerprint/v1'||r.shell_mode!=='structured'||typeof r.partial!=='boolean')fail();
+  const c=r.summary;
+  const fields=['documents_read','read','checked','uncatalogued','ignored','recognized_records','recognized_unchecked','findings','new_findings','existing_findings','directive_count','malformed_directives'];
+  if(!obj(c)||!fields.every(k=>count(c[k]))||c.documents_read>1||c.checked+c.uncatalogued+c.ignored!==c.read||c.recognized_records>c.read||c.recognized_unchecked>c.recognized_records||c.checked+c.recognized_unchecked!==c.recognized_records||c.new_findings+c.existing_findings!==c.findings||c.existing_findings!==0)fail();
+  if(!obj(r.checks)||r.checks.require_targets!==true||!Array.isArray(r.checks.failures)||r.checks.failures.length>8||!r.checks.failures.every(safeText))fail();
+  if((err?.code||0)!==(r.checks.failures.length?2:c.new_findings?1:0))fail();
+  if(r.partial)throw Error('Document-target audit is partial; no diagnostics were applied. Check the file size and engine limits.');
+  const validCounts=x=>obj(x)&&Object.keys(x).length<=128&&Object.entries(x).every(([k,n])=>validKey(k)&&positive(n));
+  if(!validCounts(r.record_reasons)||!validCounts(r.check_outcomes)||sum(Object.values(r.record_reasons))!==c.ignored+c.uncatalogued||sum(Object.values(r.check_outcomes))!==c.checked)fail();
+  if(!Array.isArray(r.files)||r.files.length!==c.documents_read||r.files.some(row=>!obj(row)||row.file!==file||row.partial!==false||row.read!==c.read||row.checked!==c.checked||row.findings!==c.findings))fail();
+  if(!Array.isArray(r.catalogs)||r.catalogs.length>40||!Array.isArray(r.findings)||r.findings.length!==c.findings)fail();
+  const byPreset=new Map();
+  for(const row of r.catalogs){
+    if(!obj(row)||!presetName(row.preset)||!digest(row.digest)||byPreset.has(row.preset)||!positive(row.checked)||!count(row.findings))fail();
+    byPreset.set(row.preset,row);
+  }
+  if(sum(r.catalogs.map(row=>row.checked))!==c.checked||sum(r.catalogs.map(row=>row.findings))!==c.findings)fail();
+  const foundByPreset=new Map();
+  for(const f of r.findings){
+    const row=byPreset.get(f?.preset);
+    if(!obj(f)||f.file!==file||!row||f.catalog_digest!==row.digest||f.baseline_state!=='new'||!positive(f.line)||!safeText(f.flag)||!positive(f.target_declaration_line)||!validKey(f.target_source_kind)||typeof f.target_version!=='string'||!/^\d+(?:\.\d+){1,2}$/.test(f.target_version))fail();
+    foundByPreset.set(f.preset,(foundByPreset.get(f.preset)||0)+1);
+  }
+  if(r.catalogs.some(row=>(foundByPreset.get(row.preset)||0)!==row.findings))fail();
+  const samples=Object.create(null);
+  if(!obj(r.sample_locations)||Object.keys(r.sample_locations).length>128)fail();
+  for(const [k,rows] of Object.entries(r.sample_locations)){
+    if(!Object.hasOwn(r.record_reasons,k)||!Array.isArray(rows)||rows.length>3||!rows.every(x=>obj(x)&&x.file===file&&positive(x.line)))fail();
+    samples[k]=rows.map(x=>x.line);
+  }
+  return {target:true,matched:c.checked,findings:r.findings,coverage:{...c,catalogs:r.catalogs,record_reasons:r.record_reasons,check_outcomes:r.check_outcomes,sample_lines:samples},gates:r.checks.failures};
+}
+function targetCoverageText(report,lineCount) {
+  const c=report.coverage;
+  const lines=[`Explicit version targets: checked ${c.checked}/${c.read} emitted records; ${c.recognized_unchecked} recognized but unchecked; ${c.ignored} ignored.`,
+    'Only explicit supported document/fence/package targets were checked. No global preset or project metadata fallback. Checked does not imply runtime validity.'];
+  for(const row of c.catalogs)lines.push(`${row.preset}: ${row.checked} checked; ${row.findings} finding(s).`);
+  for(const [k,n] of Object.entries(c.record_reasons)){
+    const samples=(c.sample_lines[k]||[]).filter(n=>n<=lineCount);
+    lines.push(`${k.replaceAll('-',' ')}: ${n}`+(samples.length?' (line'+(samples.length===1?' ':'s ')+samples.join(', ')+')':''));
+  }
+  for(const [k,n] of Object.entries(c.check_outcomes))lines.push(`${k.replaceAll('-',' ')}: ${n}`);
+  for(const gate of report.gates)lines.push('Review required: '+gate);
+  return {short:`DocFlags targets: ${c.checked}/${c.read} checked`+(report.gates.length?' (review required)':''),details:lines.join('\n')};
+}
 // Only render validated aggregate counts, bounded reason codes and line numbers.
 function readCoverage(parsed, matched) {
   const c=parsed.coverage, d=parsed.coverage_diagnostics;
@@ -78,6 +144,7 @@ function readCoverage(parsed, matched) {
     scope_events:d.scope_events, sample_lines:lines, ...(catalogs===undefined?{}:{catalogs})};
 }
 function coverageText(report, lineCount) {
+  if(report.target)return targetCoverageText(report,lineCount);
   const c=report.coverage;
   if(!c) return {short:'DocFlags: '+(report.matched===null?'coverage unavailable':report.matched+' matched'),
     details:'Detailed coverage requires DocFlags CLI 1.5.0 or later. Legacy CLI matched examples: '+(report.matched??'unknown')+'. A clean result is not proof every command was checked.'};
@@ -111,6 +178,16 @@ function unsupportedCoverage(err,stderr) {
 function readFindings(err, stdout, stderr) {return readReport(err,stdout,stderr).findings;}
 
 function cliArguments(root, docPath, settings) {
+  if(settings.documentTargets===true){
+    targetFile(root,docPath);
+    if((settings.shellMode||'structured')!=='structured'||settings.quotedVariables)throw Error('Document-target mode requires structured mode and does not support quoted variables.');
+    const args=['audit-targets','--root',root,'--format','json','--require-targets'];
+    if(settings.strictOptions)args.push('--strict-options');
+    if(settings.promptedFences)args.push('--prompted-fences');
+    if(/\.(?:rst|rest)$/i.test(docPath))args.push('--include-format','rst');
+    else if(/\.(?:adoc|asciidoc)$/i.test(docPath))args.push('--include-format','asciidoc');
+    args.push('--',docPath);return args;
+  }
   const presets=settings.presets || [];
   if (!Array.isArray(presets) || presets.length > 40 || presets.some(x=>typeof x!=='string' || !/^[a-z0-9][a-z0-9.-]*$/.test(x))) throw Error('Use explicit versioned preset names.');
   const args=['--workspace-root',root,'--format','json'];
@@ -156,7 +233,7 @@ function findingMessage(f) {
     f.kind==='unknown-short-option'?'Short option absent from captured help: '+f.flag:'Unknown CLI option '+f.flag;
   if(typeof f.suggestion==='string') message+='; possible fix: '+f.suggestion;
   if(typeof f.guidance==='string') message+='; '+f.guidance+(typeof f.reference==='string'?' Reference: '+f.reference:'');
-  return message;
+  return (f.preset?'['+f.preset+'] ':'')+message;
 }
 
 function activate(context) {
@@ -195,8 +272,9 @@ function activate(context) {
     let args;
     try {
       const config=vscode.workspace.getConfiguration('docflags',doc.uri);
-      args=cliArguments(folder.uri.fsPath,doc.uri.fsPath,Object.fromEntries(['catalog','presets','shellMode','strictOptions','promptedFences','quotedVariables'].map(k=>[k,config.get(k)])));
+      args=cliArguments(folder.uri.fsPath,doc.uri.fsPath,Object.fromEntries(['catalog','presets','shellMode','strictOptions','promptedFences','quotedVariables','documentTargets'].map(k=>[k,config.get(k)])));
     } catch (e) { report(e.message); return; }
+    const targetMode=args[0]==='audit-targets';
     const uri = doc.uri, key = uri.toString(), version = doc.version;
     function launch(detailed) {
     const request=detailed?['--coverage-diagnostics',...args]:args;
@@ -208,7 +286,7 @@ function activate(context) {
         if (doc.version !== version || doc.isDirty || !vscode.workspace.isTrusted) return;
         if(detailed && unsupportedCoverage(err,stderr)) {launch(false);return;}
         try {
-          const parsed=readReport(err,stdout,stderr);
+          const parsed=targetMode?readTargetReport(err,stdout,stderr,folder.uri.fsPath,doc.uri.fsPath):readReport(err,stdout,stderr);
           const values=[];
           for (const f of parsed.findings) {
             const index=safeLine(f,doc.lineCount);
@@ -221,12 +299,13 @@ function activate(context) {
           }
           diagnostics.set(uri,values);
           reports.set(key,coverageText(parsed,doc.lineCount));refreshStatus();
-          if(manual && values.length===0) vscode.window.setStatusBarMessage(parsed.matched===0?'DocFlags: no examples matched the selected catalog':'DocFlags: no findings in covered examples',4000);
+          if(manual&&parsed.target&&parsed.gates.length)report('Version targets require review; see active file coverage.');
+          else if(manual && values.length===0) vscode.window.setStatusBarMessage(parsed.matched===0?'DocFlags: no examples matched the selected catalog':'DocFlags: no findings in covered examples',4000);
         } catch(e) {report(err&&err.code==='ENOENT'?'Install the current DocFlags CLI and ensure it is on the extension host PATH.':e.message);}
       });
     jobs.set(key,child);
     }
-    launch(true);
+    launch(!targetMode);
   }
   context.subscriptions.push(...require('./suggestions').registerSuggestions(vscode,output,execFile));
   context.subscriptions.push(diagnostics,output,status,{dispose:()=>{for(const child of jobs.values())child.kill();jobs.clear();}},
@@ -247,4 +326,4 @@ function activate(context) {
     vscode.workspace.onDidChangeTextDocument(event=>stop(event.document.uri)),
     vscode.workspace.onDidCloseTextDocument(doc=>stop(doc.uri)));
 }
-module.exports={activate,catalogPath,readFindings,readReport,cliArguments,codePointRange,safeLine,supportedDocument,findingMessage,coverageText,unsupportedCoverage};
+module.exports={activate,catalogPath,readFindings,readReport,cliArguments,codePointRange,safeLine,supportedDocument,findingMessage,coverageText,unsupportedCoverage,readTargetReport,targetFile};

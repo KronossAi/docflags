@@ -2,7 +2,7 @@ name: VS Code installed VSIX smoke test
 on:
   workflow_dispatch:
   push:
-    branches: [main, "release/**"]
+    branches: [main, "release/**", "feature/excellence-vscode-targets"]
     paths:
       - ".github/workflows/vscode-host-smoke.yml"
       - "tests/vscode-host/**"
@@ -37,6 +37,7 @@ jobs:
           DOCFLAGS_TEST_USAGE: "1"
           DOCFLAGS_TEST_COVERAGE: "1"
           DOCFLAGS_TEST_SUGGESTIONS: "1"
+          DOCFLAGS_TEST_TARGETS: "1"
         run: bash tests/vscode-host/run-ci.sh "$RUNNER_TEMP/docflags-candidate.vsix" "$GITHUB_WORKSPACE/docflags.py"
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:

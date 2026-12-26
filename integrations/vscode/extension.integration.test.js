@@ -30,6 +30,19 @@ test('activation, actual CLI subprocess and exact diagnostics in trusted mock wo
     changed({document:doc});assert.equal(status.visible,false);assert.equal(showCoverage(),null);
     run();for(let i=0;i<100&&!status.visible;i++)await delay(30);
     assert.equal(status.visible,true);configurationChanged({affectsConfiguration:()=>true});assert.equal(status.visible,false);
+    settings.documentTargets=true;configurationChanged({affectsConfiguration:()=>true});
+    const targetContent='<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --reviewers\n```\n<!-- docflags:target gh=2.46.0 -->\n```sh\ngh pr list --docflags-absent\n```\n```sh\nkubectl get pods\n```\n';
+    fs.writeFileSync(file,targetContent);lines.splice(0,lines.length,...targetContent.split('\n'));doc.lineCount=lines.length;doc.version++;
+    messages.length=0;run();
+    if(process.env.DOCFLAGS_TEST_LEGACY_ENGINE){
+      for(let i=0;i<100&&!messages.some(x=>x.includes('audit-targets support'));i++)await delay(30);
+      assert(messages.some(x=>x.includes('audit-targets support')));assert.equal(diagnostics.has(file),false);assert.equal(status.visible,false);
+    }else{
+      for(let i=0;i<100&&!status.visible;i++)await delay(30);
+      assert.equal(status.text,'DocFlags targets: 2/3 checked (review required)');assert.equal(diagnostics.get(file).length,2);
+      assert.match(diagnostics.get(file)[0].message,/^\[gh-2.108.0\]/);assert.match(diagnostics.get(file)[1].message,/^\[gh-2.46.0\]/);
+      assert.match(showCoverage(),/1 recognized but unchecked/);assert.match(showCoverage(),/no document target: 1 \(line 10\)/);
+    }
     // Restricted workspace must not invoke the subprocess, even manually.
     diagnostics.clear();vscode.workspace.isTrusted=false;run();await delay(100);assert.equal(diagnostics.size,0);assert(messages.some(x=>x.includes('trusted local workspace')));
     context.subscriptions.forEach(s=>s.dispose?.());

@@ -88,3 +88,29 @@ test('catalog coverage validates totals and preserves no-match and partial outco
  row.check_outcomes={'unexpected-outcome':1};assert.throws(read,/catalog totals/);
  row.check_outcomes={'unknown-option':1};row.preset='bad\nname';assert.throws(read,/catalog row/);
 });
+
+test('document target mode uses only explicit saved file, strict structured flags and no global fallback',()=>{
+  const root=path.resolve('workspace');const file=path.join(root,'demo.rst');
+  const args=cliArguments(root,file,{documentTargets:true,presets:['gh-2.46.0'],catalog:'../outside',strictOptions:true,promptedFences:true});
+  assert.deepEqual(args,['audit-targets','--root',root,'--format','json','--require-targets','--strict-options','--prompted-fences','--include-format','rst','--',file]);
+  assert.throws(()=>cliArguments(root,path.join(root,'..','outside.md'),{documentTargets:true}));
+  assert.throws(()=>cliArguments(root,file,{documentTargets:true,shellMode:'usage'}));
+  assert.throws(()=>cliArguments(root,file,{documentTargets:true,quotedVariables:true}));
+  const {readTargetReport}=require('./extension');assert.throws(()=>readTargetReport({code:2},'','old error',root,file),/no global preset fallback/i);
+  assert.throws(()=>readTargetReport(null,'{"findings":[],"matched_examples":0}','',root,file),/Invalid DocFlags version-target report/);
+});
+
+test('validate exact version-bound target report and reject forged counts, files, catalog and gates',()=>{
+  const {readTargetReport,coverageText}=require('./extension');const root=path.resolve('workspace');const file=path.join(root,'example.md');
+  const digest='sha256:'+'a'.repeat(64),preset='gh-2.108.0';
+  const r={schema:'docflags-target-audit/v1',fingerprint_scope:'docflags-target-fingerprint/v1',shell_mode:'structured',partial:false,
+    summary:{documents_read:1,read:2,checked:1,uncatalogued:1,ignored:0,recognized_records:2,recognized_unchecked:1,findings:1,new_findings:1,existing_findings:0,directive_count:1,malformed_directives:0},
+    checks:{require_targets:true,failures:['Some recognized records could not be checked against an explicit supported target.']},record_reasons:{'no-document-target':1},check_outcomes:{'unknown-option':1},sample_locations:{'no-document-target':[{file:'example.md',line:9}]},
+    files:[{file:'example.md',partial:false,read:2,checked:1,findings:1}],catalogs:[{preset,digest,checked:1,findings:1}],findings:[{file:'example.md',preset,catalog_digest:digest,baseline_state:'new',line:3,flag:'--docflags-absent',target_version:'2.108.0',target_declaration_line:1,target_source_kind:'document-directive'}]};
+  const good=readTargetReport({code:2},JSON.stringify(r),'',root,file);
+  assert.match(coverageText(good,20).details,/no document target: 1 \(line 9\)/);assert.equal(good.findings.length,1);
+  for(const mutate of [x=>x.summary.checked=2,x=>x.catalogs[0].digest='sha256:'+'b'.repeat(64),x=>x.findings[0].file='../outside.md',x=>x.files[0].file='other.md',x=>x.checks.require_targets=false,x=>x.findings[0].baseline_state='existing',x=>x.partial=true]){
+    const broken=JSON.parse(JSON.stringify(r));mutate(broken);assert.throws(()=>readTargetReport({code:2},JSON.stringify(broken),'',root,file));
+  }
+  assert.throws(()=>readTargetReport({code:1},JSON.stringify(r),'',root,file));
+});
