@@ -1,0 +1,82 @@
+{
+  "samples_per_mode": 3,
+  "results": [
+    {
+      "mode": "ordinary",
+      "corpus": "exact duplicates",
+      "documents": 60,
+      "read": 6000,
+      "checked": 3600,
+      "findings": 1200,
+      "cache_statistics": {
+        "hits": 59,
+        "misses": 1,
+        "skipped": 0,
+        "stored": 1,
+        "evicted": 0
+      },
+      "median_disabled_seconds": 0.2734,
+      "median_enabled_seconds": 0.0277,
+      "speed_ratio_disabled_over_enabled": 9.867,
+      "report_parity": true
+    },
+    {
+      "mode": "targets",
+      "corpus": "exact duplicates",
+      "documents": 60,
+      "read": 6000,
+      "checked": 3600,
+      "findings": 1200,
+      "cache_statistics": {
+        "hits": 59,
+        "misses": 1,
+        "skipped": 0,
+        "stored": 1,
+        "evicted": 0
+      },
+      "median_disabled_seconds": 0.3362,
+      "median_enabled_seconds": 0.0567,
+      "speed_ratio_disabled_over_enabled": 5.926,
+      "report_parity": true
+    },
+    {
+      "mode": "ordinary",
+      "corpus": "unique",
+      "documents": 60,
+      "read": 6000,
+      "checked": 3600,
+      "findings": 1200,
+      "cache_statistics": {
+        "hits": 0,
+        "misses": 60,
+        "skipped": 0,
+        "stored": 60,
+        "evicted": 0
+      },
+      "median_disabled_seconds": 0.2546,
+      "median_enabled_seconds": 0.2473,
+      "speed_ratio_disabled_over_enabled": 1.029,
+      "report_parity": true
+    },
+    {
+      "mode": "targets",
+      "corpus": "unique",
+      "documents": 60,
+      "read": 6000,
+      "checked": 3600,
+      "findings": 1200,
+      "cache_statistics": {
+        "hits": 0,
+        "misses": 60,
+        "skipped": 0,
+        "stored": 60,
+        "evicted": 0
+      },
+      "median_disabled_seconds": 0.3857,
+      "median_enabled_seconds": 0.3478,
+      "speed_ratio_disabled_over_enabled": 1.109,
+      "report_parity": true
+    }
+  ],
+  "limitations": "Synthetic files with literal benign commands, local runtime. Not a real-world performance estimate; file reads and path-specific checks still occur. No persistent or cross-invocation cache."
+}

@@ -18,7 +18,7 @@ from docflags_documents import format_for_path, FORMAT_EXTENSIONS
 from docflags_io import read_text, workspace_path, MAX_BASELINE_BYTES, reject_duplicate_keys
 from docflags_onboarding import merge_presets, IGNORED, MARKDOWN
 from docflags_presets import load_preset
-from docflags_report import catalog_scope, comment_or_blank, percentage, cell, fingerprint, logical_context, sarif as ordinary_sarif
+from docflags_report import _ExactDocumentCache, catalog_scope, comment_or_blank, percentage, cell, fingerprint, logical_context, sarif as ordinary_sarif
 from docflags_routes import RoutedCatalog
 from docflags_version_targets import Targets, resolve_record_target, MAX_DOCUMENTS, MAX_RECORDS, MAX_DIRECTIVES
 
@@ -69,7 +69,7 @@ def read_target_baseline(root,path,strict_options,prompted_fences,include_format
 class _TargetAuditState:
     """Shared, filesystem-free target record analysis and report assembly."""
 
-    def __init__(self, *, strict_options, prompted_fences, prior):
+    def __init__(self, *, strict_options, prompted_fences, prior, cache=False, cache_stats=None):
         from docflags import compile_scan
         prefixes,lengths,roots=catalog_index()
         empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
@@ -86,8 +86,57 @@ class _TargetAuditState:
         self.reasons,self.outcomes,self.samples=reasons,outcomes,samples
         self.files,self.findings,self.catalog_counts=files,findings,catalog_counts
         self.plan_for=plan_for
+        # All version plans/digests are owned by this single scan state. The
+        # exact document bytes contain every version declaration; no project
+        # metadata or path participates in version selection.
+        self.memo=_ExactDocumentCache((SCHEMA,FINGERPRINT_SCOPE,strict_options,prompted_fences,id(prepared)),cache,cache_stats)
+
+    def _append_finding(self,relative,lines,item):
+        preset=item['preset'];digest=item['catalog_digest']
+        fp=target_fingerprint(relative,item,logical_context(lines,item['line']),preset,digest)
+        identity=(preset,digest,fp);existing=self.prior[identity]>0
+        if existing:self.prior[identity]-=1
+        self.counts['existing_findings' if existing else 'new_findings']+=1
+        self.findings.append({"file":relative,**item,"fingerprint":fp,"baseline_state":"existing" if existing else "new"})
 
     def scan(self,text,relative,document_format):
+        # Never reuse an analysis that is incomplete, nor let cache hits bypass
+        # the same whole-audit record budget or the file-specific baseline.
+        key,cached=self.memo.lookup(text,document_format)
+        if cached is not None and (self.counts['records']+cached['counts'].get('records',0)<=MAX_RECORDS
+                and all(self.digests.get(preset)==digest for preset,digest in cached['digests'].items())):
+            self.counts.update(cached['counts']);self.reasons.update(cached['reasons']);self.outcomes.update(cached['outcomes'])
+            for preset,delta in cached['catalogs'].items():self.catalog_counts.setdefault(preset,Counter()).update(delta)
+            for reason,locations in cached['samples'].items():
+                entries=self.samples.setdefault(reason,[])
+                entries.extend({"file":relative,"line":line} for line in locations[:3-len(entries)])
+            lines=text.splitlines()
+            for item in cached['findings']:self._append_finding(relative,lines,item)
+            self.files.append({"file":relative,**cached['file']})
+            return bool(self.counts['record_limit'])
+        if cached is not None:
+            self.memo.stats["hits"]-=1;self.memo.stats["misses"]+=1
+        if key is None:return self._scan_uncached(text,relative,document_format)
+        before=self.counts.copy();reasons=self.reasons.copy();outcomes=self.outcomes.copy()
+        sample_lengths={reason:len(rows) for reason,rows in self.samples.items()}
+        catalogs={preset:stats.copy() for preset,stats in self.catalog_counts.items()}
+        start=len(self.findings);file_start=len(self.files)
+        stopped=self._scan_uncached(text,relative,document_format)
+        if (stopped or len(self.files)!=file_start+1 or self.files[-1]['partial']
+                or self.counts['directive_limit'] or self.counts['record_limit']):return stopped
+        delta=self.counts-before
+        for name in ('new_findings','existing_findings'):delta.pop(name,None)
+        used={preset:stats-catalogs.get(preset,Counter()) for preset,stats in self.catalog_counts.items() if stats!=catalogs.get(preset,Counter())}
+        # Cache only context-free rows. Recompute file names/fingerprints and
+        # baseline consumption for each occurrence, including exact duplicates.
+        self.memo.remember(key,{'counts':delta,'reasons':self.reasons-reasons,'outcomes':self.outcomes-outcomes,
+            'catalogs':used,'digests':{preset:self.digests[preset] for preset in used},
+            'samples':{reason:[row['line'] for row in rows[sample_lengths.get(reason,0):]] for reason,rows in self.samples.items() if len(rows)>sample_lengths.get(reason,0)},
+            'findings':[{k:v for k,v in row.items() if k not in ('file','fingerprint','baseline_state')} for row in self.findings[start:]],
+            'file':{k:v for k,v in self.files[-1].items() if k!='file'}})
+        return stopped
+
+    def _scan_uncached(self,text,relative,document_format):
         from docflags import command_records, route_record, source_lint, ContractWords
         strict_options,prompted_fences,prior=self.strict_options,self.prompted_fences,self.prior
         prefixes,lengths,roots=self.prefixes,self.lengths,self.roots
@@ -98,7 +147,10 @@ class _TargetAuditState:
         plan_for=self.plan_for
         local=None;start=len(findings);targets=None
         try:
-            targets=Targets(relative);lines=text.splitlines();local=Counter();local_reasons=Counter()
+            from docflags_io import validate_document_shape
+            local=Counter();local_reasons=Counter()
+            validate_document_shape(text)
+            targets=Targets(relative);lines=text.splitlines()
             def skipped(reason,line,recognized=False,ignored=False):
                 field="ignored" if ignored else "uncatalogued"
                 counts[field]+=1;local[field]+=1;reasons[reason]+=1;local_reasons[reason]+=1
@@ -127,13 +179,9 @@ class _TargetAuditState:
                 counts["checked"]+=1;local["checked"]+=1
                 used=catalog_counts.setdefault(preset,Counter());used["checked"]+=1;used["findings"]+=len(checked)
                 for item in checked:
-                    digest=digests[preset];fp=target_fingerprint(relative,item,logical_context(lines,item['line']),preset,digest)
-                    identity=(preset,digest,fp);existing=prior[identity]>0
-                    if existing:prior[identity]-=1
-                    counts['existing_findings' if existing else 'new_findings']+=1
-                    findings.append({"file":relative,**item,"preset":preset,"target_version":target["versions"][0],
+                    self._append_finding(relative,lines,{**item,"preset":preset,"target_version":target["versions"][0],
                         "target_declaration_line":target["source"]["line"],"target_source_kind":target["source"]["kind"],
-                        "catalog_digest":digest,"fingerprint":fp,"baseline_state":"existing" if existing else "new"})
+                        "catalog_digest":digests[preset]})
             counts["directive_count"]+=targets.count;counts["malformed_directives"]+=targets.malformed
             if targets.count>MAX_DIRECTIVES:counts["directive_limit"]=1
             files.append({"file":relative,"document_format":document_format,"partial":False,"read":local["read"],"checked":local["checked"],
@@ -192,7 +240,7 @@ class _TargetAuditState:
 
 
 def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
-                  include_formats=(), require_targets=False, minimum=None, baseline=None, changed_since=None, worktree=False):
+                  include_formats=(), require_targets=False, minimum=None, baseline=None, changed_since=None, worktree=False, cache=True, cache_stats=None):
     root=Path(root)
     if root.is_symlink():raise ValueError("symbolic link audit root")
     root=root.resolve(strict=True)
@@ -214,7 +262,7 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         from docflags_git import changed_documents
         selected,scan_scope=changed_documents(root,changed_since,selected,exclusions,include_formats,worktree=worktree)
     empty_changed=scan_scope is not None and not selected
-    state=_TargetAuditState(strict_options=strict_options,prompted_fences=prompted_fences,prior=prior)
+    state=_TargetAuditState(strict_options=strict_options,prompted_fences=prompted_fences,prior=prior,cache=cache,cache_stats=cache_stats)
     counts=state.counts
     # For exact saved-file / changed-file selections, never traverse unrelated
     # workspace trees. Preserve the same hidden/exclusion boundaries as discovery.
@@ -326,6 +374,7 @@ def main(argv):
     p.add_argument("--strict-options",action="store_true")
     p.add_argument("--prompted-fences",action="store_true")
     p.add_argument("--require-targets",action="store_true",help="fail if any recognized CLI record lacks a matching explicit target")
+    p.add_argument("--no-cache",action="store_true",help="disable audit-local identical-document caching")
     p.add_argument("--min-coverage",type=percentage)
     p.add_argument("--baseline",type=Path,help="prior complete version-target JSON report")
     p.add_argument("--changed-since",help="existing Git ref or SHA; audit only changed documentation files")
@@ -334,7 +383,7 @@ def main(argv):
     args=p.parse_args(argv)
     try:
         report=audit_targets(args.root,paths=args.paths,exclusions=args.exclude,include_formats=args.include_format,
-            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage,baseline=args.baseline,changed_since=args.changed_since,worktree=args.worktree)
+            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage,baseline=args.baseline,changed_since=args.changed_since,worktree=args.worktree,cache=not args.no_cache)
     except (OSError,RuntimeError,ValueError,TypeError,RecursionError):
         print("docflags audit-targets: invalid input or workspace",file=sys.stderr);return 2
     if args.format=='github':github(report)

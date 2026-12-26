@@ -33,6 +33,22 @@ Markdown renders a summary and new finding details; SARIF 2.1.0 includes new
 diagnostics and summary properties. The line number is the start of the shell
 record, not necessarily the exact token column for a multiline command.
 
+## Incremental selection and identical-document caching
+
+Use `--changed-since REF` to restrict an audit to documentation changed since
+an existing local Git reference. `--worktree` additionally includes local
+changes. Both ordinary and document-target audits memoize complete identical
+UTF-8 documents within a single invocation, with a bounded 64-entry / 4 MiB
+serialized result store (128 KiB source and 256 KiB result per entry). The
+active scan configuration and format are fixed; target decisions include the
+exact declared versions and their catalog digests. Files are still opened and
+validated, exact content is hashed rather than trusting timestamps, and
+file-specific locations, fingerprints, baselines, coverage and resource gates
+are recomputed. There is no on-disk cache, no reusable cached clean status
+and no cross-invocation reuse; use `--no-cache` to disable the memo. Partial
+version-target results are never cached. The output schema and exit codes do
+not change when caching is enabled.
+
 ## Understand what was not checked
 
 The additive `coverage_diagnostics` object reconciles with the existing totals:

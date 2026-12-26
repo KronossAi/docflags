@@ -1,6 +1,6 @@
 """Repository audit reports; totals describe supported fenced shell records only."""
 import argparse
-from collections import Counter
+from collections import Counter, OrderedDict
 from decimal import Decimal
 import hashlib
 import html
@@ -85,6 +85,61 @@ class CatalogCoverage:
             for owner in sorted(self.scope, key=lambda value: value or "")
             if include_zero or owner in self.outcomes
         ]
+
+
+    def merge_document(self, rows, matched):
+        """Merge only per-document proven coverage, preserving distinct keys."""
+        for key in matched:
+            key=tuple(key);owner=self.owners.get(key)
+            self.prefixes.setdefault(owner,set()).add(key)
+        for row in rows:
+            owner=row["preset"]
+            if not row["checked"]:continue
+            self.outcomes.setdefault(owner,Counter()).update(row["check_outcomes"])
+            self.findings[owner]+=row["findings"]
+            self.with_findings[owner]+=row["records_with_findings"]
+
+
+class _ExactDocumentCache:
+    """Bounded, audit-local memo of complete, path-free analysis results.
+
+    No disk input/output, persistent state, raw source storage or timestamp
+    assumptions. The instance is bound to one immutable scan configuration;
+    each lookup hashes the exact UTF-8 bytes and includes the document format.
+    Returning newly decoded values avoids sharing mutable report rows.
+    """
+    MAX_BYTES=4*1024*1024
+    MAX_ENTRY=256*1024
+    MAX_SOURCE=128*1024
+    MAX_ENTRIES=64
+
+    def __init__(self,scope,enabled=True,stats=None):
+        self.scope=scope;self.enabled=enabled;self.entries=OrderedDict();self.size=0
+        self.stats=stats if stats is not None else Counter()
+        for key in ("hits","misses","skipped","stored","evicted"):
+            self.stats[key]=0
+
+    def lookup(self,text,document_format):
+        if not self.enabled or len(text)>self.MAX_SOURCE:
+            self.stats["skipped"]+=1;return None,None
+        data=text.encode('utf-8')
+        if len(data)>self.MAX_SOURCE:
+            self.stats["skipped"]+=1;return None,None
+        key=(self.scope,document_format,len(data),hashlib.sha256(data).digest())
+        if key not in self.entries:
+            self.stats["misses"]+=1;return key,None
+        self.stats["hits"]+=1;self.entries.move_to_end(key)
+        return key,json.loads(self.entries[key])
+
+    def remember(self,key,result):
+        if key is None:return
+        data=json.dumps(result,ensure_ascii=True,separators=(',',':')).encode('ascii')
+        if len(data)>self.MAX_ENTRY or len(data)>self.MAX_BYTES:
+            self.stats["skipped"]+=1;return
+        if key in self.entries:self.size-=len(self.entries.pop(key))
+        while self.entries and (self.size+len(data)>self.MAX_BYTES or len(self.entries)>=self.MAX_ENTRIES):
+            _,old=self.entries.popitem(last=False);self.size-=len(old);self.stats["evicted"]+=1
+        self.entries[key]=data;self.size+=len(data);self.stats["stored"]+=1
 
 
 def diagnostics_rows(counts):
@@ -298,7 +353,7 @@ def inspect_document(text, specs, *, shell_mode="conservative", document_format=
     }
 
 
-def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope, strict_options=False, prompted_fences=False, quoted_variables=False):
+def audit_files(paths, root, specs, source_lint, command_records, baseline, shell_mode, scope, strict_options=False, prompted_fences=False, quoted_variables=False, *, cache=True, cache_stats=None):
     files, findings, summary = [], [], Counter()
     all_prefixes = {}
     all_reasons, all_outcomes, all_events = Counter(), Counter(), Counter()
@@ -306,6 +361,11 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
     from docflags import compile_scan
     scan_plan = compile_scan(specs,shell_mode)
     all_catalogs = CatalogCoverage(specs)
+    from docflags import source_lint as native_lint, command_records as native_records
+    # Custom callbacks may have side effects or mutable behavior. Only memoize
+    # the built-in deterministic scanner using this invocation's fixed plan.
+    memo=_ExactDocumentCache((SCHEMA_VERSION,scope["digest"],shell_mode,strict_options,prompted_fences,quoted_variables,id(scan_plan)),
+                            cache and source_lint is native_lint and command_records is native_records,cache_stats)
     for path in paths:
         real = path.resolve(strict=True)
         if not real.is_relative_to(root):
@@ -315,22 +375,31 @@ def audit_files(paths, root, specs, source_lint, command_records, baseline, shel
         text = read_text(path)
         validate_document_shape(text)
         lines = text.splitlines()
-        prefixes = {}
-        def on_prefix(name, status):
-            for collection in (prefixes, all_prefixes):
-                collection.setdefault(name, Counter())[status] += 1
         from docflags_documents import format_for_path
         document_format = format_for_path(path)
-        # Inventory and lint share the same streaming parse.
-        try:
-            inspected = inspect_document(
-                text, specs, shell_mode=shell_mode, document_format=document_format,
-                strict_options=strict_options, prompted_fences=prompted_fences,
-                quoted_variables=quoted_variables, scan_plan=scan_plan,
-                source_lint_fn=source_lint, command_records_fn=command_records,
-                on_prefix=on_prefix, lines=lines, catalog_summary=all_catalogs)
-        except ValueError as exc:
-            raise ValueError(f"{file}: {exc}") from exc
+        key,cached=memo.lookup(text,document_format)
+        if cached is None:
+            prefixes={}
+            local_catalogs=CatalogCoverage(specs,all_catalogs.scope)
+            def on_prefix(name,status):
+                prefixes.setdefault(name,Counter())[status]+=1
+            # Inventory and lint share the same streaming parse.
+            try:
+                inspected=inspect_document(
+                    text,specs,shell_mode=shell_mode,document_format=document_format,
+                    strict_options=strict_options,prompted_fences=prompted_fences,
+                    quoted_variables=quoted_variables,scan_plan=scan_plan,
+                    source_lint_fn=source_lint,command_records_fn=command_records,
+                    on_prefix=on_prefix,lines=lines,catalog_summary=local_catalogs)
+            except ValueError as exc:
+                raise ValueError(f"{file}: {exc}") from exc
+            matched=sorted(key for keys in local_catalogs.prefixes.values() for key in keys)
+            memo.remember(key,{"inspected":inspected,"prefixes":prefixes,"matched":matched})
+        else:
+            inspected=cached["inspected"];prefixes={name:Counter(counts) for name,counts in cached["prefixes"].items()};matched=cached["matched"]
+        for name,counts in prefixes.items():
+            all_prefixes.setdefault(name,Counter()).update(counts)
+        all_catalogs.merge_document(inspected["coverage_diagnostics"]["catalogs"],matched)
         unknown = inspected["findings"]
         numbers = {key: inspected["summary"][key] for key in SHAPE}
         counts = Counter({key:numbers[key] for key in SHAPE if key != "read"})
@@ -590,6 +659,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     p.add_argument("--baseline", type=Path, help="prior audit JSON; suppress existing findings in Markdown and SARIF")
     p.add_argument("--min-coverage", type=percentage, metavar="PERCENT")
     p.add_argument("--require-match", action="store_true")
+    p.add_argument("--no-cache", action="store_true", help="disable audit-local identical-document caching")
     p.add_argument("paths", nargs="*", type=Path, help="files or directories; default: --root")
     args = p.parse_args(argv)
     try:
@@ -618,7 +688,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
         scope = catalog_scope(specs, args.shell_mode)
         baseline = read_baseline(args.baseline, scope, args.shell_mode, args.strict_options, args.prompted_fences, args.quoted_variables)
         report = audit_files(paths, root, specs, source_lint, command_records,
-                             baseline, args.shell_mode, scope, args.strict_options, args.prompted_fences, args.quoted_variables)
+                             baseline, args.shell_mode, scope, args.strict_options, args.prompted_fences, args.quoted_variables, cache=not args.no_cache)
         if changed_scope is not None:report["scan_scope"]=changed_scope
     except (OSError, RuntimeError, ValueError) as err:
         print(f"docflags audit: {err}", file=sys.stderr)

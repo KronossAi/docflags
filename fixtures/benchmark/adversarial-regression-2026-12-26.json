@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "generated_regression_only": true,
+  "target_cases": [
+    {
+      "seed": 20261226,
+      "statistics": {
+        "mixed_documents": 150,
+        "expected_checked": 970,
+        "expected_findings": 710,
+        "expected_abstentions": 600,
+        "noise": 250
+      },
+      "failures": [],
+      "elapsed_seconds": 7.351,
+      "limitations": "Generated state/position/abstention regressions, not an independent accuracy sample or runtime validation."
+    },
+    {
+      "seed": 20270101,
+      "statistics": {
+        "mixed_documents": 150,
+        "expected_checked": 954,
+        "expected_findings": 702,
+        "expected_abstentions": 600,
+        "noise": 250
+      },
+      "failures": [],
+      "elapsed_seconds": 6.501,
+      "limitations": "Generated state/position/abstention regressions, not an independent accuracy sample or runtime validation."
+    }
+  ],
+  "static_cases": [
+    {
+      "seed": 20261226,
+      "valid": 2500,
+      "mutated": 2500,
+      "ignored_data": 250,
+      "noise": 5000,
+      "failures": [],
+      "elapsed_seconds": 1.359
+    },
+    {
+      "seed": 20270101,
+      "valid": 2500,
+      "mutated": 2500,
+      "ignored_data": 250,
+      "noise": 5000,
+      "failures": [],
+      "elapsed_seconds": 1.169
+    }
+  ]
+}
