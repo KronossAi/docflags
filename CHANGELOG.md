@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
+
+- Introduce `detect-commands` and source-backed command interpretation: known command prefixes, accepted options, source-attested required values and choices, closed-parser rejection of missing subcommands, and an actionable resolution plan for unresolved evidence.
+- Discover literal parser registrations across Python Argparse/Click/Typer, Go flag/Cobra, JavaScript Node parseArgs/Commander/Yargs, Rust Clap, Java Picocli and .NET System.CommandLine. Export reviewed source-backed schemas only for supported closed graphs; dynamic declarations remain unresolved.
+- Add nearest-project-root isolation for multi-project repositories, local package scripts and Make/Just/Taskfile tasks, selected shell getopts and case dispatch, Dockerfile RUN and literal workflow commands.
+- Read saved help, man pages and supported Bash/Fish/Zsh/Fig completion definitions without running code; cross-check independent evidence and preserve conflict/positive-only boundaries.
+- Resolve exact version metadata and document/fence targets, npm/pnpm/Yarn/uv lockfile context and narrowly supported direct shims/managed wrappers. Route literal pinned npm/pnpm/Yarn, uv/pipx and Go main-package invocations to the intended exact catalog. Unknown packages, version ranges and conflicting targets are not guessed.
+- Expand to 43 exact catalogs spanning 32 CLI families, 11,633 command-prefix entries and 382,143 per-entry option spellings, including 30 Azure group help-only routes. Preserve old versions and historical benchmark results.
+- Refresh the repository presentation, package descriptions, editor 0.5.0 documentation, MCP/agent metadata and command-discovery guide. Distribution channels must be independently verified.
 
 - Review all 55 residual benchmark records without changing the historical denominator. Add source-digest declarations for complex local scripts, balanced Makefile conditional boundaries, a separate exact Docker/Buildx literal-prefix argument check and detector-only home-path pipeline separation.
 

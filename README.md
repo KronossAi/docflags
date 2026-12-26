@@ -2,17 +2,17 @@
 
 ![DocFlags: catch CLI documentation drift without executing examples](assets/docflags-hero.svg)
 
-**Catch stale command-line options in documentation before someone copies them into a terminal.**
+**Discover, understand and verify documented CLI commands before users copy them.**
 
 [![Tests](https://github.com/KronossAi/docflags/actions/workflows/test.yml/badge.svg)](https://github.com/KronossAi/docflags/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/KronossAi/docflags)](https://github.com/KronossAi/docflags/releases/latest) [![PyPI](https://img.shields.io/pypi/v/docflags)](https://pypi.org/project/docflags/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Try the browser demo](https://kronossai.github.io/docflags/?preset=helm-3.17.3) · [Quick start](#quick-start) · [GitHub Action](https://github.com/marketplace/actions/docflags) · [Documentation](#documentation) · [MCP](docs/mcp.md)
 
-A README can look perfect and still contain a flag removed from a CLI release. DocFlags is a static linter that compares documented commands with **explicitly selected versioned option catalogs**. It finds stale flags, shows what it could not check, and helps maintainers review corrections before publishing documentation.
+A README can look perfect and still contain an invented subcommand or removed option. DocFlags is a static documentation auditor: it discovers literal commands, resolves their documented versions or source-backed definitions, checks supported arguments, and explains what it cannot establish. No documented command runs.
 
 The Python core runs locally, with no runtime dependencies, credentials or example execution.
 
-> **Version 1.5.0:** this source tree documents the reviewed 1.5.0 release. Check the release and PyPI badges above for public availability; the browser, editor and registry may update separately.
+> **Version 1.6.0:** automatic command detection and source-backed interpretation, expanded cross-platform coverage, and version-aware temporary tools. Check the release and PyPI badges for availability; the browser, editor and registry update independently.
 
 ## See the problem in seconds
 
@@ -30,27 +30,34 @@ Helm 3 expects the release name as a positional argument ([upstream source](http
 Python 3.10+; use an activated virtual environment. From a repository containing Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.5.0
+python -m pip install --only-binary=:all: docflags==1.6.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
 Choose the exact CLI version your documentation targets using `python -m docflags --list-presets`. Built-in presets do not require the target CLI to be installed. Exit code 2 means no supported example matched or another input/configuration problem, not a pass.
 
-If 1.5.0 is not yet available on PyPI, use a reviewed source checkout and `python -m pip install .`, or use 1.4.0 with its documented capabilities.
+If 1.6.0 is not yet available on PyPI, use a reviewed source checkout or pinned 1.5.0 with its documented capabilities.
+
+## Discover commands across a repository
+
+```bash
+docflags detect-commands --root . --format json
+docflags detect-commands --root . --all-projects --format json
+```
+
+The detector finds documented command prefixes, resolves exact catalog versions or supported local source definitions, validates supported options and provides a resolution plan for unanswered cases. It can follow literal project scripts and inspect saved help, man pages and completion definitions. Exact temporary-tool invocations such as `go run sigs.k8s.io/kind@v0.33.0 create cluster` select the intended version without running the wrapper.
+
+A command with no evidence remains **unresolved**, not automatically invalid. Only a proven closed parser can establish an invented subcommand. Use the [command detector guide](docs/command-discovery.md) to interpret the results and limits.
 
 ## Coverage by version
 
-| Verified inventory | 1.4.0 | 1.5.0 |
-| --- | ---: | ---: |
-| Exact versioned catalogs | 14 | **33** |
-| Versioned command-prefix entries | 501 | **11,528** |
-| Per-entry option spellings | 19,838 | **379,990** |
+| Verified inventory | 1.4.0 | 1.5.0 | 1.6.0 |
+| --- | ---: | ---: | ---: |
+| Exact versioned catalogs | 14 | 33 | **43** |
+| Versioned command-prefix entries | 501 | 11,528 | **11,633** |
+| Per-entry option spellings | 19,838 | 379,990 | **382,143** |
 
-Counts include aliases and repeated options across commands/versions. They are not unique flags, unique executables, or a guarantee of all-command coverage.
-
-Version 1.5.0 spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm, Docker, Compose, Buildx, AWS CLI, Azure CLI, Google Cloud CLI, Ansible, Terraform, pip, uv/uvx, npm, pnpm, Yarn, Go, Cargo, ripgrep and Task. Exact versions and individual command scopes matter.
-
-**Unreleased development candidate:** 43 catalogs, 32 CLI families, 11,633 versioned command prefixes (including 30 Azure group help-only routes), and 382,143 per-entry option spellings, including Windows curl, PowerShell and Chocolatey, unreleased curl, GNU coreutils, CPython venv, procps sysctl, Bash builtins, dpkg and Kustomize. These additions and `docflags detect-commands` are not part of the published 1.5.0 package. The development detector also resolves standalone Python Argparse scripts, closed shell option-dispatch loops, Dockerfile RUN commands and literal GitHub Actions run steps without executing repository code.
+The 43 catalogs span **32 CLI families**, including Git, GitHub CLI, Kubernetes, Helm, Kustomize, Docker, cloud CLIs, package managers, Go, Cargo, ripgrep, Task, Unix utilities and Windows command-line tools. Counts include aliases, repeated options and 30 Azure group help-only routes. They do not measure universal command validity. Source-derived definitions and local evidence are separate from this bundled inventory.
 
 [Full version inventory and source evidence](docs/catalog-coverage.md) · [Capture proofs](fixtures/presets/README.md)
 
@@ -63,7 +70,8 @@ Version 1.5.0 spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm
 | Migration and deprecation review | Compare explicit versions and review source-backed guidance, without executing commands. |
 | Custom CLI catalogs | Capture trusted help snapshots and check your own project's documentation. |
 | CI and editor integration | Report line-level findings in pull requests, JSON, Markdown, SARIF and VS Code. |
-| Source discovery and document targets | Discover literal registrations in supported frameworks, suggest exact declared versions, and check examples that target several versions in one document. Ambiguous source graphs remain partial. |
+| Command detection and definitions | Resolve supported parser registrations, local tasks, help and completion evidence; report unresolved scopes and next evidence needed. |
+| Exact invocation targets | Check mixed versions from explicit document targets, locked local wrappers or literal pinned package invocations without executing them. |
 
 Markdown/MDX, reStructuredText and AsciiDoc shell blocks are supported. Bracketed usage declarations use a separate opt-in mode. Dockerfile RUN and GitHub Actions workflow checking are opt-in, with conservative parser boundaries. [Supported formats and limitations](docs/document-formats.md).
 
@@ -79,7 +87,7 @@ docflags check --format markdown
 After a repository checkout, select the reviewed GitHub Action release (resolve its immutable commit SHA before pinning in production):
 
 ```yaml
-- uses: KronossAi/docflags@v1.5.0
+- uses: KronossAi/docflags@v1.6.0
   with:
     config: .docflags.json
     report-format: sarif
@@ -103,9 +111,9 @@ The VS Code extension requires a separately installed matching CLI and a trusted
 
 ## Evidence, not hype
 
-Version 1.5.0 was tested through the Python distribution, browser WebAssembly, real MCP stdio, the installed VS Code extension and the GitHub Actions test matrix. Captured upstream help and exact source/version records are inspectable.
+Review the test matrix, versioned upstream help captures, source hashes and release artifact checks. The detector separates command detection, argument checking and incomplete analysis; none means runtime verification.
 
-On a frozen independent set of 31 public documents (184 shell records), the post-holdout development replay checked **106/184 (57.6%)** versus **7/184 (3.8%)** using the 1.4.0 engine and its selected catalogs. This is coverage on that corpus, not universal accuracy. Of the 53 independently confirmed native control cases, 26 invalid and 27 valid controls were correctly classified; 17 additional ambiguous cases are reported separately.
+In the historical 1.5.0-era replay, on a frozen independent set of 31 public documents (184 shell records), the post-holdout development replay checked **106/184 (57.6%)** versus **7/184 (3.8%)** using the 1.4.0 engine and its selected catalogs. This is coverage on that corpus, not universal accuracy. Of the 53 independently confirmed native control cases, 26 invalid and 27 valid controls were correctly classified; 17 additional ambiguous cases are reported separately.
 
 [Benchmark methodology](BENCHMARK.md) · [Frozen replay](fixtures/benchmark/heldout-uv014-development-replay.json) · [Development and acceptance evidence](docs/development-roadmap.md) · [Reproducible releases](docs/reproducible-release.md)
 
@@ -114,6 +122,7 @@ External integrations and corrections demonstrate value, not verified independen
 ## Documentation
 
 - [Audits, coverage and baselines](docs/audit.md)
+- [Command detection and interpretation](docs/command-discovery.md)
 - [Custom catalogs and source discovery](docs/adaptable-catalogs.md)
 - [Project configuration and exact document-version targets](docs/project-config.md)
 - [Version migration](docs/version-migration.md)

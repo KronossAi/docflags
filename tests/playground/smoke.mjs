@@ -15,7 +15,7 @@ if(['1.3.0','1.4.0','1.5.0'].includes(metadata.version)) {await el('copy-workflo
 el('document').value='my own docs';el('document').oninput();assert.equal(el('matched').textContent,'—');
 el('run').onclick();assert.match(el('quick-status').textContent,/not a clean check/);
 console.log('first-visit WASM workflow: broken -> corrected -> unmatched passed');
-if(['1.4.0','1.5.0'].includes(metadata.version)){
+if(['1.4.0','1.5.0','1.6.0'].includes(metadata.version)){
  const opts={mode:'usage',format:'markdown',source:'gh-2.108.0',document:'~~~bash\n'+('gh pr list [--zz] [--yy]\n'.repeat(1100))+'~~~'};
  const checked=runCheck(py,opts);
  assert.equal(checked.finding_count,2200);assert.equal(checked.findings.length,100);
@@ -36,7 +36,7 @@ if(metadata.multiPresets){
  const fixed=runCheck(py,{...base,document:'~~~bash\nhelm install sample ./chart\ngh pr list --state open\ndocker ps --filter status=running\ndocker --context demo compose up -d\n~~~'});
  assert.equal(fixed.matched,4);assert.equal(fixed.finding_count,0);
  assert.equal(mixed.scope,metadata.presets.filter(p=>names.includes(p.name)).reduce((n,p)=>n+p.commands.length,0));
- if(metadata.version==='1.5.0'){
+ if(['1.5.0','1.6.0'].includes(metadata.version)){
   const byName=Object.fromEntries(mixed.coverage_diagnostics.catalogs.map(row=>[row.preset,row]));
   assert.equal(byName['helm-3.17.3'].findings,1);
   assert.equal(byName['gh-2.108.0'].findings,1);
@@ -97,7 +97,7 @@ if(metadata.presetSuggestions){
 }else assert.equal(el('metadata-panel').hidden,true);
 
 
-if(['1.4.0','1.5.0'].includes(metadata.version)){
+if(['1.4.0','1.5.0','1.6.0'].includes(metadata.version)){
  el('mode').value='usage';el('mode').onchange();
  // Each preset's real usage sample must match and identify one obsolete flag,
  // and its corrected sample must retain coverage with zero findings.
@@ -108,13 +108,15 @@ if(['1.4.0','1.5.0'].includes(metadata.version)){
   el('good').onclick();assert.equal(el('matched').textContent,supported,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
  }
  el('source').value='helm-3.17.3';el('source').onchange();el('good').onclick();
- await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,metadata.version==='1.4.0'?/3a9836c8a25ff95b904fbbdac2238264f77293eb/:/6a340f8cd486b1f810f6c02c68a92c811189150f/);
+ if(metadata.version!=='1.6.0'){await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,metadata.version==='1.4.0'?/3a9836c8a25ff95b904fbbdac2238264f77293eb/:/6a340f8cd486b1f810f6c02c68a92c811189150f/);}
+ // A candidate has no immutable public release commit yet.
+ else assert.equal(el('starter-panel').hidden,true);
  const mixed=runCheck(py,{mode:'usage',format:'markdown',source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});
  assert.equal(mixed.matched,0);
  console.log('usage sample pairs checked; '+metadata.presets.filter(p=>p.name.includes('-windows-')).length+' Windows catalogs explicitly abstain');
 }
 
-if(metadata.version==='1.5.0'){
+if(['1.5.0','1.6.0'].includes(metadata.version)){
  el('mode').value='lint';el('mode').onchange();
  for(const preset of metadata.presets){
   el('source').value=preset.name;el('source').onchange();el('bad').onclick();
@@ -227,7 +229,7 @@ if(oversizedProxy.destroy)oversizedProxy.destroy();
 await assert.rejects(initializeEngine(py,{...config,sha256:'f'.repeat(64)},new Uint8Array(bytes)),/checksum/);assert.throws(()=>validateConfig({...config,wheel:'https://example.net/x.whl'}));console.log('all WASM smoke paths pass');
 
 // The development engine also handles Microsoft Learn labels and initial scalar bindings.
-if(metadata.version==='1.5.0'&&metadata.presets.some(p=>p.name==='azure-cli-2.94.1')) {
+if(['1.5.0','1.6.0'].includes(metadata.version)&&metadata.presets.some(p=>p.name==='azure-cli-2.94.1')) {
  const result=runCheck(py,{mode:'lint',format:'markdown',source:'azure-cli-2.94.1',document:'```azurecli-interactive\nRG=demo\naz group create -n $RG --location francecentral --unknown\n```'});
  assert.equal(result.matched,1);assert.equal(result.finding_count,1);assert.equal(result.findings[0].flag,'--unknown');
 }

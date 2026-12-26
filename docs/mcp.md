@@ -10,10 +10,10 @@ python -m pip install '.[mcp]'
 
 Set your MCP client's local command to the **absolute path** of the installed `docflags-mcp` executable (e.g. `.venv/bin/docflags-mcp` or `.venv\Scripts\docflags-mcp.exe`). No arguments or environment secrets. Alternatively, use the venv's Python executable and args `["-m", "docflags_mcp"]`. The process waits for MCP protocol messages on stdin; launch with an MCP client instead of pasting Markdown into the terminal.
 
-For 1.5.0, once the package is available on PyPI, the portable launch command is:
+For 1.6.0, once the package is available on PyPI, the portable launch command is:
 
 ```bash
-uvx --from 'docflags[mcp]==1.5.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.6.0' docflags --mcp
 ```
 
 ## Tool: lint_markdown
@@ -121,6 +121,6 @@ npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb validate mcpb-stage/manifest.j
 npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb pack mcpb-stage DocFlags-VERSION.mcpb
 ```
 
-Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and the exact declared read-only tool inventory (eight in candidate 1.5.0), with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
+Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and the exact declared read-only tool inventory (eight in 1.6.0), with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
 
 On newer engines, `coverage_diagnostics.catalogs` includes the same exact-owner catalog breakdown as the CLI: matched records, distinct matched prefixes, records with findings, total findings and parser outcomes (before the response's 100-finding display limit). Selected catalogs with zero matches are included; custom catalogs use a null preset. Unmatched and ignored records remain unattributed.

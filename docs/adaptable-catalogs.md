@@ -55,7 +55,7 @@ Cobra/pflag count options and optional attached-value declarations do not consum
 
 GNU help support includes common unsectioned prose headers, indented GNU tar headings, optional short attached values (`-i[SUFFIX]`), optional bare/attached forms (`--time` and `--time=WORD`) and grouped fixed-value aliases. The parser extracted every visibly declared long/short spelling in ten actual local GNU help outputs in a regression check; see [help evidence](../fixtures/benchmark/gnu-help-evidence.json). This does not establish hidden flags, every arity, or GNU find's separate expression grammar.
 
-## Automatic command definitions (unreleased candidate)
+## Automatic command definitions (1.6.0)
 
 `docflags detect-commands --root . --format json` runs bounded static source discovery for supported Python, Go, JavaScript, Rust, Java and .NET parser frameworks and uses exact configured/declared built-in versions. It reports resolved command prefixes, unknown candidates, proof-backed rejected subcommands, expected children and source locations. Literal leading prefixes can still be recognized when arguments contain unsupported expansions; such arguments abstain. A bare external command, ambiguous plugin or source graph is not declared invented without proof.
 
@@ -83,7 +83,7 @@ unknown versions, shell substitutions and unproven argument forwarding remain
 declaration-only and result in an incomplete check. No command, even
 `--help`, is executed by the detector.
 
-The unreleased GNU coreutils 9.7 catalog recognizes documented options on
+The GNU coreutils 9.7 catalog recognizes documented options on
 13 native utilities. Simple unquoted `~/literal/path` arguments in these
 explicit catalog scopes are represented as opaque one-word values, not expanded.
 An opaque positional stops further option inspection. The structured lexer also

@@ -25,14 +25,14 @@ Prepared copy for a coordinated update; this document does not announce a releas
 
 ## Platform-specific listing copy
 
-All copy is in English, with explicit version boundaries. DocFlags 1.5.0 is released on GitHub and PyPI (33 catalogs, 11,528 versioned command-prefix entries). Version 1.4.0 remains installable. Do not copy the 1.5.0 figures into a listing that only distributes an older binary.
+All copy is in English, with explicit version boundaries. DocFlags 1.6.0 is prepared for release with 43 catalogs and 11,633 versioned command-prefix entries. Version 1.5.0 remains installable. Do not claim 1.6.0 is available until the channel is verified.
 
 | Channel | Presentation and next step |
 | --- | --- |
 | [GitHub](https://github.com/KronossAi/docflags) | Canonical README and hero, exact inventory, clear install path, About and social preview drafts. |
 | [PyPI](https://pypi.org/project/docflags/) | The generated `README.pypi.md` uses absolute links and image URLs. Regenerate when the canonical README changes; publish only with the separately approved package release. |
 | [GitHub Action Marketplace](https://github.com/marketplace/actions/docflags) | Revised `action.yml` synopsis and README workflow. Marketplace release is separate from changing main. |
-| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags) | Revised extension description, branded icon, setup and compatibility notes. Package 0.4.0 remains a candidate pending publishing approval. |
+| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags) | Revised extension description, branded icon, setup and compatibility notes. Package 0.5.0 is the release candidate. |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags) | Revised `server.json` synopsis. Publish only after the referenced exact package exists and is verified. |
 | [Glama](https://glama.ai/mcp/servers/KronossAi/docflags) | Refresh from reviewed source/release and use local MCP description below. Do not claim certification or users. |
 | [FreeStack](https://thefreestack.com/offer/docflags-mcp-server) | Accepted existing MIT listing; propose updated description only after the release, through its actual maintenance process. |
@@ -57,7 +57,7 @@ All copy is in English, with explicit version boundaries. DocFlags 1.5.0 is rele
 
 > DocFlags checks documented command-line options against explicitly selected CLI versions or supplied help snapshots. It reports findings, source locations and coverage gaps without executing commands or making server-side network or filesystem requests. Compare supported versions and review deprecations using structured output. MIT licensed; local stdio installation. Use the supported tools in the installed release and review unsupported or ambiguous examples separately.
 
-**Version 1.5.0**: eight local MCP tools, exact version suggestions from supplied metadata and audits of explicitly versioned document examples. The release includes 33 catalogs across 22 CLI families, 11,528 versioned prefixes and 379,990 per-entry option spellings with explicit limitations.
+**Version 1.6.0**: eight local MCP tools, exact version suggestions from supplied metadata and audits of explicitly versioned document examples. The release includes 43 catalogs across 32 CLI families, 11,633 versioned prefixes and 382,143 per-entry option spellings with explicit limitations.
 
 ### Agent skill marketplace (Agensi / compatible directories)
 
@@ -71,7 +71,7 @@ All copy is in English, with explicit version boundaries. DocFlags 1.5.0 is rele
 
 ### DEV / release announcement draft (not posted)
 
-> Documentation drift breaks copy-and-paste commands even when the prose and formatting look fine. DocFlags checks documented CLI options against exact versioned catalogs without executing the examples. The new 1.5.0 release contains 33 catalogs across 22 CLI families, expands coverage and introduces exact per-document version targets, source-registration discovery and conservative parser boundaries. The core stays local and dependency-free. Available on [PyPI](https://pypi.org/project/docflags/1.5.0/) and [GitHub](https://github.com/KronossAi/docflags/releases/tag/v1.5.0). Try the live demo and share a reproducible example: https://kronossai.github.io/docflags/
+> Documentation drift breaks copy-and-paste commands even when the prose and formatting look fine. DocFlags checks documented CLI options against exact versioned catalogs without executing the examples. The 1.6.0 release introduces automatic command detection and source-backed interpretation across supported parser frameworks, explains unresolved command evidence, and expands coverage to 43 catalogs across 32 CLI families. The core stays local and dependency-free. Available on [PyPI](https://pypi.org/project/docflags/1.6.0/) and [GitHub](https://github.com/KronossAi/docflags/releases/tag/v1.6.0). Try the live demo and share a reproducible example: https://kronossai.github.io/docflags/
 
 When using this draft, verify the released version and link its changelog; do not promise universal coverage, independent users or registry certification.
 
@@ -84,7 +84,7 @@ When using this draft, verify the released version and link its changelog; do no
 5. Seek separate approvals for each real publishing step. Preserve existing stable artifacts and tags; don't overwrite a released version.
 6. Verify each public page and exact version after publication. If a listing remains stale, note the platform delay instead of claiming the update is live.
 
-## Preproduction checks
+## Historical 1.5.0 preproduction checks
 
 - Read and verified the current public PyPI and Glama pages: both still display older presentation text. VS Code Marketplace and FreeStack were not accessible through the public search tool; their owner-facing updates remain pending approval.
 - Compared stable bundled 1.4.0 inventory (14 presets, 501 entries, 19,838 per-entry spellings) with the current 1.5.0 snapshot. All README relative links, generated package links and exact statistics were checked.

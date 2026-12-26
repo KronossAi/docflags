@@ -18,14 +18,14 @@
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
     <text x="128" y="67" font-size="17" font-weight="700" fill="#9fe7c8" letter-spacing="2">OPEN SOURCE / DEVELOPER TOOLS</text>
     <text x="48" y="159" font-size="66" font-weight="800" fill="#f1faf6" letter-spacing="-2">DocFlags</text>
-    <text x="49" y="209" font-size="26" font-weight="600" fill="#c6dbe2">Catch CLI documentation drift.</text>
-    <text x="49" y="246" font-size="20" fill="#a2bac5">Version-aware checks. Zero example execution.</text>
+    <text x="49" y="209" font-size="26" font-weight="600" fill="#c6dbe2">Discover. Interpret. Verify.</text>
+    <text x="49" y="246" font-size="20" fill="#a2bac5">Versioned command evidence. Zero execution.</text>
     <rect x="49" y="275" width="117" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
     <text x="107.5" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">OFFLINE CORE</text>
     <rect x="176" y="275" width="87" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
     <text x="219.5" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">MIT</text>
     <rect x="273" y="275" width="164" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
-    <text x="355" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">EXPLICIT VERSIONS</text>
+    <text x="355" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">43 CATALOGS</text>
   </g>
   <g transform="translate(604 42)">
     <rect width="551" height="276" rx="17" fill="#0b141e" stroke="#3b5565" stroke-width="1.5"/>
