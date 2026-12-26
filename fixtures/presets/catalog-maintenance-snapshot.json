@@ -1,0 +1,437 @@
+{
+  "definition": "Local inventory of exact bundled versions, effective parser semantics, source references and checked-in evidence bytes; no claim that URLs or newer releases have been verified.",
+  "evidence_files": [
+    {
+      "file": "ansible-provenance.json",
+      "sha256": "cff189e77faa9ebc08bfec73167792ca2b58d16f51cbfaf5fbbfad81ebe77641"
+    },
+    {
+      "file": "aws-provenance.json",
+      "sha256": "982d3785e4c1d7d302da26c7c98138ec464688ccaadf9753ae639b3af8752e8a"
+    },
+    {
+      "file": "aws-v2-provenance.json",
+      "sha256": "8b69b4b3b2875b254e663c35e6b3dca24a0248363807c895c177c4059c7b1e4a"
+    },
+    {
+      "file": "azure-provenance.json",
+      "sha256": "290ad6102e561bceb00a2c88a9d14e6427605d42b2790add16a0aa7ac0607891"
+    },
+    {
+      "file": "buildx-provenance.json",
+      "sha256": "308ae1bb6d085657aaadeb8801364a2b2fc9b3f38547c91e661ce78dfe47c91f"
+    },
+    {
+      "file": "cargo-provenance.json",
+      "sha256": "1cf463648030f413fa2456ad90efc5078f5a992b8c78fd3cd8866156ee39701f"
+    },
+    {
+      "file": "compose-provenance.json",
+      "sha256": "c74867675700eb4243aaee55bcbe7f29b3516f0a44e43a4a9199ecb187728e66"
+    },
+    {
+      "file": "docker-expanded-provenance.json",
+      "sha256": "eb9e60462717dcccc2c4ddb7a732b3f5da96525725502a971d45872e7f2544df"
+    },
+    {
+      "file": "docker-source-provenance.json",
+      "sha256": "885fd9afedbf468d57d500261f9c2e3571847a84e0c96a0aa233a46b14e45ed1"
+    },
+    {
+      "file": "gcloud-provenance.json",
+      "sha256": "a08998f1cff9cd44345d10d765d4e07b4459d98f4b8c1630b342a32da915f1e1"
+    },
+    {
+      "file": "gh-enum-contracts.json",
+      "sha256": "4e7396639acf082056ef3e63dd2b3725db40a0789d3991941f79ed6c24730d99"
+    },
+    {
+      "file": "gh-expanded-provenance.json",
+      "sha256": "e71f9cec676f966b3be2c15efe3d6a961e399bfe7b60b22df712f3ed32fd34de"
+    },
+    {
+      "file": "gh-hidden-provenance.json",
+      "sha256": "60e5629a4a03816a36060b43771b15801057132264f76b71c4e9951a8a2c7ef6"
+    },
+    {
+      "file": "git-advanced-provenance.json",
+      "sha256": "d1695c9a121aac05a6e579225bd6ba23ea470c7ff103a6d2732f3c2ccf541307"
+    },
+    {
+      "file": "git-config-submodule-provenance.json",
+      "sha256": "05f66fafd7d7760f31dff7a99817904304dba690338c16f9cf5a0fbe47be72e4"
+    },
+    {
+      "file": "git-expanded-provenance.json",
+      "sha256": "353788a40398a34e02ffc93df17b67470ed1a76c31719c18b447b6763f3026ed"
+    },
+    {
+      "file": "git-forward-provenance.json",
+      "sha256": "bda0e9aa6f9e7e45d5f6b6bdd5b3fb608a684e6eafc91c0af3cccab6e94cf475"
+    },
+    {
+      "file": "git-inventory-provenance.json",
+      "sha256": "a388fdff7192081dfb6cb07a3aa61590e128d7967d94993e4ae9f8e427796dc0"
+    },
+    {
+      "file": "git-provenance.json",
+      "sha256": "843e5b1cbed5fb148874298876b8def9d206f381c025cd2c57d8560b4e028028"
+    },
+    {
+      "file": "git-revision-provenance.json",
+      "sha256": "eff250bfa85e638b617dd55da66268e82eacb7026ebe2fc4ead08b5ddb03c838"
+    },
+    {
+      "file": "go-provenance.json",
+      "sha256": "97913d000be7dc5cbbed2e45c46d7b6be3693e35d0386976853285eb5d961cf0"
+    },
+    {
+      "file": "guidance-provenance.json",
+      "sha256": "fc6f68cc6b4e5fa087d89694001c9e21d7bfd3cee65d8f4b4ab4466a52b6fa72"
+    },
+    {
+      "file": "kubehelm-expanded-provenance.json",
+      "sha256": "ed47fe52d556a4c07d33ad8f3bb1610394bcff2eadf83f7a73c60ba72a3b147c"
+    },
+    {
+      "file": "legacy-kubectl-provenance.json",
+      "sha256": "699cb8af6eef00bcb1b92713aeb65cd0c806d9fd5372d169ba8a935e342b2c83"
+    },
+    {
+      "file": "npm-provenance.json",
+      "sha256": "9f7c362b0409e0022da4ee13f9acf5a4510477018693d831a851bc09b7d7870b"
+    },
+    {
+      "file": "pip-provenance.json",
+      "sha256": "779f280133a4ac198230b52aeb0f1b668bcc21648def9f0519ed859ca055c700"
+    },
+    {
+      "file": "pnpm-provenance.json",
+      "sha256": "f044a24797a30d32a0f8ce76eebe1a066a123fcccde6afe0aa956a183f440992"
+    },
+    {
+      "file": "pnpm12-provenance.json",
+      "sha256": "c552516f703703ce5368e8bd06daed134d02e47e49a21b054eddbb5e10cd8245"
+    },
+    {
+      "file": "rg-provenance.json",
+      "sha256": "95dde9cc7f2a8473d40f4c5d20380827020f6c43215adf3245bc06e72e351a8d"
+    },
+    {
+      "file": "terraform-provenance.json",
+      "sha256": "082bf6bf0471a29a93aa4e84895440bd464f712e928cc0139c141bdac3306121"
+    },
+    {
+      "file": "uv-provenance.json",
+      "sha256": "2c89a605beeb8eb6b4dfae8c4c655816b538089e00384b94bbe876e5344359d6"
+    },
+    {
+      "file": "uv-source-provenance.json",
+      "sha256": "46f3d0df79ab5448030eeeb2212ac7a1853fead5fc9c8c5649e274522e285790"
+    },
+    {
+      "file": "yarn-provenance.json",
+      "sha256": "eb39ada0c6d8a842da47688d7e4dcafdcc419251990fb7f4fa60a0c6db797c6f"
+    }
+  ],
+  "presets": [
+    {
+      "catalog_digest": "sha256:acca621fbd58c623d5a29ba19856cf67aa1006e1b816715f690414bca1f52d55",
+      "command_prefixes": 34,
+      "family": "ansible-core",
+      "option_spellings": 730,
+      "preset": "ansible-core-2.21.7",
+      "source_digest": "sha256:a1f7eb8c2c4f350e26e97a6ef47de752b259806ee3f462bafa19a9b045961361",
+      "source_references": 68,
+      "unique_source_references": 10,
+      "version": "2.21.7"
+    },
+    {
+      "catalog_digest": "sha256:dec3b37c40ec0e4b52faa2436988f7802897cc29e970e4d547a806dbefbf70e5",
+      "command_prefixes": 1807,
+      "family": "awscli",
+      "option_spellings": 40697,
+      "preset": "awscli-1.46.3",
+      "source_digest": "sha256:e4016308ac557c24edeed2b5b2d2be9f026bd0b0817b6e9063a310170bd64705",
+      "source_references": 3614,
+      "unique_source_references": 1808,
+      "version": "1.46.3"
+    },
+    {
+      "catalog_digest": "sha256:9218eb53d957a55941438a4ef9c1c858ff82df09a983906b2405f57111dc058d",
+      "command_prefixes": 3756,
+      "family": "awscli",
+      "option_spellings": 105703,
+      "preset": "awscli-2.44.8",
+      "source_digest": "sha256:3a2135cf7bb2b395e5be0b419d66af39fb0b2c530bc310e3653e6b1ccfcd8fb1",
+      "source_references": 7512,
+      "unique_source_references": 3757,
+      "version": "2.44.8"
+    },
+    {
+      "catalog_digest": "sha256:ca956b34a4b3fc78c44645f8104113f1b66c8e0bf362332678baf516d51d97ab",
+      "command_prefixes": 2689,
+      "family": "azure-cli",
+      "option_spellings": 62106,
+      "preset": "azure-cli-2.94.1",
+      "source_digest": "sha256:ea89a6f99393cbb8ba13a160427ecd73e399f543b40856ae4ddc7c7284a51112",
+      "source_references": 5378,
+      "unique_source_references": 2,
+      "version": "2.94.1"
+    },
+    {
+      "catalog_digest": "sha256:97cf6640600d9677a087fffb4905f808c87f88956ada6e561951a8171f19e005",
+      "command_prefixes": 26,
+      "family": "buildx",
+      "option_spellings": 494,
+      "preset": "buildx-0.20.1",
+      "source_digest": "sha256:f07d51f631aaec8a776b62d70dfe88b213c40afbe47922afa6b0432ed7c694b7",
+      "source_references": 56,
+      "unique_source_references": 3,
+      "version": "0.20.1"
+    },
+    {
+      "catalog_digest": "sha256:ff1a1375166b5feb597da666dc20d204b290f71b95f30661853e8c55d93a6f5e",
+      "command_prefixes": 39,
+      "family": "cargo",
+      "option_spellings": 1160,
+      "preset": "cargo-1.101.0",
+      "source_digest": "sha256:0ef04814fb32b9ae7b682b71c703d063960edb1daa38ce10f9dce6af7a497597",
+      "source_references": 117,
+      "unique_source_references": 35,
+      "version": "1.101.0"
+    },
+    {
+      "catalog_digest": "sha256:ccab3d3acea4f6d4c5c0483a9a89f947dfd56757d6bd6739b2c8f9ccf0f1c94c",
+      "command_prefixes": 76,
+      "family": "compose",
+      "option_spellings": 768,
+      "preset": "compose-2.39.4",
+      "source_digest": "sha256:47fd0921aa9e46542839d2ba26c3125cdea46127e29c630e19219f3dd9c356b3",
+      "source_references": 216,
+      "unique_source_references": 33,
+      "version": "2.39.4"
+    },
+    {
+      "catalog_digest": "sha256:c9dc1e7a0e589bd96b19b9c2b039930399711025a28e5de30a1aef57f52f0641",
+      "command_prefixes": 193,
+      "family": "docker",
+      "option_spellings": 1790,
+      "preset": "docker-27.5.1",
+      "source_digest": "sha256:52795c881debcf6dd3bce80953011db1cc8117b68ab0b35bdee8af4fd80cd1a0",
+      "source_references": 278,
+      "unique_source_references": 151,
+      "version": "27.5.1"
+    },
+    {
+      "catalog_digest": "sha256:7a5eff97f1be6924a6b7bece3d5186768e148ea3ac117fff5287448951f4f5ed",
+      "command_prefixes": 1503,
+      "family": "gcloud",
+      "option_spellings": 51328,
+      "preset": "gcloud-596.0.2",
+      "source_digest": "sha256:41e8abfc2295436f2606b9de0d97774b8af8dda29496d10a78dda6379d08b46c",
+      "source_references": 1503,
+      "unique_source_references": 1,
+      "version": "596.0.2"
+    },
+    {
+      "catalog_digest": "sha256:503b65721baa9a75c705da50615639b48f5eab936b61fca42b7de0fbaf05b6c0",
+      "command_prefixes": 205,
+      "family": "gh",
+      "option_spellings": 2016,
+      "preset": "gh-2.108.0",
+      "source_digest": "sha256:8f5fdc925f384687f25abe7a068b3089535eba0c774cf70c22b74667814de529",
+      "source_references": 410,
+      "unique_source_references": 2,
+      "version": "2.108.0"
+    },
+    {
+      "catalog_digest": "sha256:ca313fb9c451c4033412866432f0bd5debdc6b68765e07294aa357d5c9a03874",
+      "command_prefixes": 2,
+      "family": "gh",
+      "option_spellings": 38,
+      "preset": "gh-2.46.0",
+      "source_digest": "sha256:0336dac6406f04c36cb17007dbeaa98d3458836d5265a42e517dca734b475a81",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "2.46.0"
+    },
+    {
+      "catalog_digest": "sha256:8e9a37dba5405d5213b21fab45221f313d632050686376b850c991218b5b393e",
+      "command_prefixes": 200,
+      "family": "git",
+      "option_spellings": 5944,
+      "preset": "git-2.56.1",
+      "source_digest": "sha256:c452be6a086c5622c43f9cdc8c3f3270674b88c15bfdef204a16f5c61ba7eb18",
+      "source_references": 549,
+      "unique_source_references": 166,
+      "version": "2.56.1"
+    },
+    {
+      "catalog_digest": "sha256:1c057aa25d2d629d29080a7690658de9e04b063c35be0b3a68097d16243f1a4f",
+      "command_prefixes": 26,
+      "family": "go",
+      "option_spellings": 886,
+      "preset": "go-1.27.5",
+      "source_digest": "sha256:e4ac1b7fb0516bca729d555ab1612c198f1f3bcbb61be82c1dc24f2a1ae2531e",
+      "source_references": 78,
+      "unique_source_references": 3,
+      "version": "1.27.5"
+    },
+    {
+      "catalog_digest": "sha256:b35b610d155cd1983c5316cc219c279b10b41dc3ace22e5c00b79c78c5d735ba",
+      "command_prefixes": 1,
+      "family": "helm",
+      "option_spellings": 67,
+      "preset": "helm-3.17.2",
+      "source_digest": "sha256:2e87b7cad21df53c91f9237b132d22754765e5d7ffec10415998210567b6eff5",
+      "source_references": 2,
+      "unique_source_references": 2,
+      "version": "3.17.2"
+    },
+    {
+      "catalog_digest": "sha256:ba89c7573afebaf30bffacc7ea5f208ff17ecc6be848b751d3704451de46096e",
+      "command_prefixes": 48,
+      "family": "helm",
+      "option_spellings": 1332,
+      "preset": "helm-3.17.3",
+      "source_digest": "sha256:70fd0fa8207586f8829dcb3d9cf43e8e089cb127499ff6c05624da69dfbdaa44",
+      "source_references": 124,
+      "unique_source_references": 6,
+      "version": "3.17.3"
+    },
+    {
+      "catalog_digest": "sha256:02a5bfd1568edd97ca2466164d7a389bf8819f55924a990a54c4ea388ba41999",
+      "command_prefixes": 30,
+      "family": "kubectl",
+      "option_spellings": 1536,
+      "preset": "kubectl-1.17.17",
+      "source_digest": "sha256:e8c3bf5d79d502a62458623de857fe2243191778f5c8a444a92ea7fcd357d456",
+      "source_references": 60,
+      "unique_source_references": 2,
+      "version": "1.17.17"
+    },
+    {
+      "catalog_digest": "sha256:7e9755b14ee76097116d352c08ce7c662e57e85d98fc87244521fc1ddf78aac8",
+      "command_prefixes": 30,
+      "family": "kubectl",
+      "option_spellings": 1384,
+      "preset": "kubectl-1.29.0",
+      "source_digest": "sha256:f83a764a45b2bad3e22a543d2434dd83acb9c8630cd9be8a112faf135219643c",
+      "source_references": 60,
+      "unique_source_references": 2,
+      "version": "1.29.0"
+    },
+    {
+      "catalog_digest": "sha256:d79eb4ef161dbc6d0da32932640e956ae34f3575c2a63eab75fde2590aae4bd5",
+      "command_prefixes": 96,
+      "family": "kubectl",
+      "option_spellings": 4397,
+      "preset": "kubectl-1.35",
+      "source_digest": "sha256:1507757f7509637345f6a6e0ad60c433f68cace0ee64a97edd01cac5ad027175",
+      "source_references": 453,
+      "unique_source_references": 35,
+      "version": "1.35.0"
+    },
+    {
+      "catalog_digest": "sha256:c8dd17d2ea6c8ca20079a0c32135bf6083b4e48e7851f898a3a1687f70a09ef5",
+      "command_prefixes": 125,
+      "family": "npm",
+      "option_spellings": 56298,
+      "preset": "npm-12.2.3",
+      "source_digest": "sha256:8ab0938c36a7d8b94f703c9177c8e77d5b707be727060b5f72eda626fd102ba7",
+      "source_references": 375,
+      "unique_source_references": 3,
+      "version": "12.2.3"
+    },
+    {
+      "catalog_digest": "sha256:2570f02f3555cf68ff580f63b91bd3fd0d8d3bf687f67549ece5374d337a2baa",
+      "command_prefixes": 85,
+      "family": "pip",
+      "option_spellings": 4135,
+      "preset": "pip-25.3",
+      "source_digest": "sha256:e7f5d4e44a323535f0c66a975886a7bd5df062f73e74093bb9f16b626b6f8c3b",
+      "source_references": 170,
+      "unique_source_references": 2,
+      "version": "25.3"
+    },
+    {
+      "catalog_digest": "sha256:8fd9be3351415667b71ca8ab1d76582cd7270cc5127660692ff26f04bb86bf8d",
+      "command_prefixes": 85,
+      "family": "pip",
+      "option_spellings": 4270,
+      "preset": "pip-26.3",
+      "source_digest": "sha256:b3dc76a377d43f516728a617fba9fb1edf01b5913f485b9f913941381d48ca19",
+      "source_references": 170,
+      "unique_source_references": 2,
+      "version": "26.3"
+    },
+    {
+      "catalog_digest": "sha256:70693793ed4bfcdaac7f7a8f2dad7419405fdb0d423a5fe855381514afa507bd",
+      "command_prefixes": 43,
+      "family": "pnpm",
+      "option_spellings": 5098,
+      "preset": "pnpm-11.25.0",
+      "source_digest": "sha256:684e9e7a9381103b25aaeaaa5a1aad11186e0b0dd9cdca2c738598041b56ff31",
+      "source_references": 86,
+      "unique_source_references": 2,
+      "version": "11.25.0"
+    },
+    {
+      "catalog_digest": "sha256:4633a9b3a9bc303713b835ca84f069353ab528207465bd672c87ef58479d2b5d",
+      "command_prefixes": 105,
+      "family": "pnpm",
+      "option_spellings": 14031,
+      "preset": "pnpm-12.30.1",
+      "source_digest": "sha256:d4d3455b2d2978630f9fb46d4646346b69b697f9ba925ebb88b3fec18a618033",
+      "source_references": 420,
+      "unique_source_references": 4,
+      "version": "12.30.1"
+    },
+    {
+      "catalog_digest": "sha256:4dceaffe86f57347f90ebf73bb563c169c938b5386021004f7d74e7f06d09afe",
+      "command_prefixes": 1,
+      "family": "ripgrep",
+      "option_spellings": 189,
+      "preset": "ripgrep-15.2.0",
+      "source_digest": "sha256:90301a7e70e4017743e3b9efe85c0954ecba694ddc8f171c6d37c9111b748e4f",
+      "source_references": 3,
+      "unique_source_references": 3,
+      "version": "15.2.0"
+    },
+    {
+      "catalog_digest": "sha256:4f7879a9fb23f4756313839e0c156277e1fc88847060d5a8da9b54b4d54afa50",
+      "command_prefixes": 24,
+      "family": "terraform",
+      "option_spellings": 441,
+      "preset": "terraform-1.11.4",
+      "source_digest": "sha256:407de42da21c4c89af63c99ae6b2dad2ad45190fffa06d597be621811d3d5df6",
+      "source_references": 70,
+      "unique_source_references": 35,
+      "version": "1.11.4"
+    },
+    {
+      "catalog_digest": "sha256:d863a9524f7ebc7ccc0c5b6e0571e7521fccec9c7057472be0560d730ec7a9ac",
+      "command_prefixes": 43,
+      "family": "uv",
+      "option_spellings": 3338,
+      "preset": "uv-0.13.15",
+      "source_digest": "sha256:f8bca7bc18d9319df7661ca52eac03de69871771038f0d54c58040b214cddbff",
+      "source_references": 129,
+      "unique_source_references": 3,
+      "version": "0.13.15"
+    },
+    {
+      "catalog_digest": "sha256:c38df5dc0cde6af424e34b20479e809fa56e2319f688e27498fb8b232d5e3e1e",
+      "command_prefixes": 59,
+      "family": "yarn",
+      "option_spellings": 379,
+      "preset": "yarn-4.19.0",
+      "source_digest": "sha256:8831404e5edc2cdf58678ab90014fdc1aeb3756058db75664c9525ae551dae6b",
+      "source_references": 118,
+      "unique_source_references": 60,
+      "version": "4.19.0"
+    }
+  ],
+  "schema": "docflags-catalog-maintenance/v1"
+}

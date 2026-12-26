@@ -313,3 +313,8 @@ The [advanced parser capture](git-advanced-provenance.json) adds five prefixes a
 ### Advertised Git command inventory
 
 The [complete top-level inventory](git-inventory-provenance.json) distinguishes 154 command names from 19 documentation guide names in exact binary help. Before this wave, 85 command names had at least one explicit checked scope; now 102 do, with a precise list of the remaining 52 names. This is coverage of top-level families, not proof that all leaf subcommands, values or syntax combinations are checked. The 22 new prefixes (469 option spellings) use registered native parse-options help, including experimental history commands, repo and hook subcommands, range-diff, pack-objects and other plumbing. Range-diff excludes the previously identified crashing negation; for-each-repo stops at the child command. Credential helpers are queried for help only with an empty HOME; no credentials, hooks, examples, remote requests or history rewrites are executed.
+
+
+### Reviewed maintenance inventory
+
+`python tools/catalog_snapshot.py --check fixtures/presets/catalog-maintenance-snapshot.json` checks the exact bundled-version inventory, effective structured-catalog digest (including routes and verified contracts), source-reference coverage and digests, and hashes of checked-in provenance JSON. A changed existing preset, new/removed version or changed evidence file is reported separately. Use the no-argument command to generate a proposed inventory for review; do not silently replace the reviewed reference. This gate verifies checked-in data only, not current upstream URLs or release identity.
