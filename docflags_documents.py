@@ -22,7 +22,7 @@ def format_for_path(path):
 
 
 def selected_document(path,include_formats):
-    if path.suffix.casefold() in {'.md','.markdown','.mdown','.mdx'}:return True
+    if path.suffix.casefold() in {'.md','.markdown','.mdown','.mkd','.mdx'}:return True
     return format_for_path(path) in include_formats
 
 

@@ -6,7 +6,7 @@ inputs:
     required: false
     default: ''
   document-targets:
-    description: Use document/fence exact version targets or verified literal invocation targets (true or false); no catalog, preset, config or changed-since.
+    description: Use document/fence exact version targets or verified literal invocation targets (true or false); no catalog, preset or config.
     required: false
     default: 'false'
   require-targets:

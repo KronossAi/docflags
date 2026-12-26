@@ -6,6 +6,7 @@ Project metadata is not consulted to select catalogs.
 """
 import argparse
 from collections import Counter
+from fnmatch import fnmatchcase
 from pathlib import Path
 import json
 import hashlib
@@ -13,9 +14,9 @@ import re
 import sys
 
 from docflags_discovery import catalog_index, documents, MAX_FILE_BYTES, MAX_TOTAL_BYTES
-from docflags_documents import format_for_path
+from docflags_documents import format_for_path, FORMAT_EXTENSIONS
 from docflags_io import read_text, workspace_path, MAX_BASELINE_BYTES, reject_duplicate_keys
-from docflags_onboarding import merge_presets
+from docflags_onboarding import merge_presets, IGNORED, MARKDOWN
 from docflags_presets import load_preset
 from docflags_report import catalog_scope, comment_or_blank, percentage, cell, fingerprint, logical_context, sarif as ordinary_sarif
 from docflags_routes import RoutedCatalog
@@ -66,7 +67,7 @@ def read_target_baseline(root,path,strict_options,prompted_fences,include_format
 
 
 def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
-                  include_formats=(), require_targets=False, minimum=None, baseline=None):
+                  include_formats=(), require_targets=False, minimum=None, baseline=None, changed_since=None, worktree=False):
     from docflags import command_records, compile_scan, route_record, source_lint, ContractWords
     root=Path(root)
     if root.is_symlink():raise ValueError("symbolic link audit root")
@@ -83,6 +84,12 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         if any(part.is_symlink() for part in (p.absolute(),*p.absolute().parents) if part!=root and part.is_relative_to(root)):
             raise ValueError("symlink in explicit audit selection")
         selected.append(real)
+    if worktree and not changed_since:raise ValueError('worktree requires changed-since')
+    scan_scope=None
+    if changed_since:
+        from docflags_git import changed_documents
+        selected,scan_scope=changed_documents(root,changed_since,selected,exclusions,include_formats,worktree=worktree)
+    empty_changed=scan_scope is not None and not selected
     prefixes,lengths,roots=catalog_index()
     empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
     prepared={};digests={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
@@ -91,7 +98,18 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
             specs=merge_presets([preset],load_preset)
             prepared[preset]=(specs,compile_scan(specs,"structured"));digests[preset]=catalog_scope(specs,"structured")["digest"]
         return prepared[preset]
-    for path in documents(root,exclusions,counts):
+    # For exact saved-file / changed-file selections, never traverse unrelated
+    # workspace trees. Preserve the same hidden/exclusion boundaries as discovery.
+    if scan_scope is not None or (selected and all(p.is_file() for p in selected)):
+        candidates=[]
+        for path in sorted(set(selected)):
+            relative=path.relative_to(root).as_posix()
+            if path.suffix.casefold() not in MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc') if k in include_formats)):continue
+            if any(part.startswith('.') or part in IGNORED for part in path.relative_to(root).parts):continue
+            if any(fnmatchcase(relative,pattern) or ('/' not in pattern and fnmatchcase(path.name,pattern)) for pattern in exclusions):continue
+            candidates.append(path)
+    else:candidates=documents(root,exclusions,counts)
+    for path in candidates:
         if selected and not any(path==p or p.is_dir() and path.is_relative_to(p) for p in selected):continue
         document_format=format_for_path(path)
         if document_format!="markdown" and document_format not in include_formats:continue
@@ -172,11 +190,11 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
         catalogs.append({"preset":preset,"digest":digests[preset],"checked":stats["checked"],"findings":stats["findings"]})
     failures=[]
     if partial:failures.append("The audit encountered a resource limit or unreadable input.")
-    if not checked:failures.append("No records matched an explicit supported version target.")
+    if not checked and not empty_changed:failures.append("No records matched an explicit supported version target.")
     if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"] or reasons["conflicting-invocation-target"] or reasons["unverified-package-binary"]:
         failures.append("A malformed, conflicting or unavailable explicit target requires review.")
     if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
-    if minimum is not None and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
+    if minimum is not None and not empty_changed and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
     return {"schema":SCHEMA,"definition":DEFINITION,"shell_mode":"structured","strict_options":strict_options,
             "fingerprint_scope":FINGERPRINT_SCOPE,"include_formats":sorted(set(include_formats)),
             "prompted_fences":prompted_fences,"partial":partial,
@@ -188,7 +206,9 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
             "limits":dict(sorted((k,v) for k,v in counts.items() if k.endswith("_limit") or k.startswith("skipped_"))),
             "record_reasons":dict(sorted(reasons.items())),"check_outcomes":dict(sorted(outcomes.items())),"sample_locations":dict(sorted(samples.items())),
             "catalogs":catalogs,"files":files,"findings":findings,
-            "checks":{"require_targets":require_targets,"minimum_coverage_percent":str(minimum) if minimum is not None else None,"failures":failures}}
+            "checks":{"require_targets":require_targets,"minimum_coverage_percent":str(minimum) if minimum is not None else None,"failures":failures,
+                      **({"skipped_empty_changed_scope":True} if empty_changed else {})},
+            **({"scan_scope":scan_scope} if scan_scope is not None else {})}
 
 
 def markdown(report):
@@ -196,6 +216,7 @@ def markdown(report):
     s=report["summary"]
     lines=["# DocFlags document-target audit","",f"Checked **{s['checked']} / {s['read']}** records; {s['findings']} findings. "
            f"New findings: {s['new_findings']}; existing: {s['existing_findings']}. Recognized but unchecked: {s['recognized_unchecked']}.","",report["definition"],""]
+    if report["checks"].get("skipped_empty_changed_scope"):lines.extend(["No selected changed documentation files; no examples validated.",""])
     if report["checks"]["failures"]:
         lines.extend(["## Audit gates",*["- "+cell(x) for x in report["checks"]["failures"]],""])
     if report["catalogs"]:
@@ -235,7 +256,9 @@ def github(report):
         if item.get('column') is not None:pos+=f",col={item['column']}"
         print(f"::error file={_escape(item['file'],True)},{pos}::{_escape('['+item['preset']+'] '+finding_message(item))}")
     for failure in report['checks']['failures']:print('::error::'+_escape(failure))
-    s=report['summary'];print(f"DocFlags: {s['checked']} version-target examples checked; {s['new_findings']} new findings; {s['recognized_unchecked']} recognized but unchecked.")
+    if report['checks'].get('skipped_empty_changed_scope'):print('DocFlags: no selected changed documentation files; no examples validated.')
+    else:
+        s=report['summary'];print(f"DocFlags: {s['checked']} version-target examples checked; {s['new_findings']} new findings; {s['recognized_unchecked']} recognized but unchecked.")
 
 
 def main(argv):
@@ -249,11 +272,13 @@ def main(argv):
     p.add_argument("--require-targets",action="store_true",help="fail if any recognized CLI record lacks a matching explicit target")
     p.add_argument("--min-coverage",type=percentage)
     p.add_argument("--baseline",type=Path,help="prior complete version-target JSON report")
+    p.add_argument("--changed-since",help="existing Git ref or SHA; audit only changed documentation files")
+    p.add_argument("--worktree",action="store_true",help="include staged, modified and untracked files with --changed-since")
     p.add_argument("paths",type=Path,nargs="*")
     args=p.parse_args(argv)
     try:
         report=audit_targets(args.root,paths=args.paths,exclusions=args.exclude,include_formats=args.include_format,
-            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage,baseline=args.baseline)
+            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage,baseline=args.baseline,changed_since=args.changed_since,worktree=args.worktree)
     except (OSError,RuntimeError,ValueError,TypeError,RecursionError):
         print("docflags audit-targets: invalid input or workspace",file=sys.stderr);return 2
     if args.format=='github':github(report)

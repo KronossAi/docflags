@@ -192,6 +192,28 @@ pnpm update --long
             self.assertEqual(p.returncode,2,(mutation,p.stderr));self.assertNotIn('Traceback',p.stderr)
         self.assertEqual(self.run_cli('--baseline','../outside.json').returncode,2)
 
+    def test_exact_file_never_traverses_unrelated_workspace(self):
+        data='<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list\n```\n'
+        self.put('good.mkd',data);self.put('not-doc.txt',data)
+        with patch('docflags_target_audit.documents',side_effect=AssertionError('unrelated traversal forbidden')):
+            self.assertEqual(audit_targets(self.root,paths=[Path('good.mkd')])['summary']['checked'],1)
+            self.assertEqual(audit_targets(self.root,paths=[Path('not-doc.txt')])['summary']['checked'],0)
+
+    def test_changed_since_only_selected_documents_and_empty_gate(self):
+        import shutil
+        if not shutil.which('git'):self.skipTest('git unavailable')
+        def git(*args):return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.STDOUT,text=True)
+        git('init');git('config','user.email','fixture@example.invalid');git('config','user.name','DocFlags fixture')
+        old='<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --docflags-absent\n```\n'
+        self.put('old.md',old);git('add','old.md');git('commit','-m','base');base=git('rev-parse','HEAD').strip()
+        self.put('new.md',old.replace('2.108.0','2.46.0'));git('add','new.md');git('commit','-m','change')
+        r=audit_targets(self.root,changed_since=base);self.assertEqual(r['summary']['checked'],1);self.assertEqual([x['file'] for x in r['findings']],['new.md']);self.assertEqual(r['scan_scope']['selected_documents'],1)
+        empty=audit_targets(self.root,changed_since='HEAD',require_targets=True,minimum=Decimal(100));self.assertEqual(empty['summary']['checked'],0);self.assertTrue(empty['checks']['skipped_empty_changed_scope']);self.assertEqual(empty['checks']['failures'],[])
+        self.put('worktree.md',old);r=audit_targets(self.root,changed_since='HEAD',worktree=True);self.assertEqual([x['file'] for x in r['findings']],['worktree.md'])
+        self.assertEqual(self.run_cli('--changed-since','HEAD').returncode,0)
+        self.assertEqual(self.run_cli('--changed-since','--bad-ref').returncode,2)
+        self.assertEqual(self.run_cli('--worktree').returncode,2)
+
     def test_fence_containment_and_traversal_resource_gate(self):
         self.put("README.md",'''```text
 <!-- docflags:target gh=2.108.0 -->

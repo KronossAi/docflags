@@ -31,8 +31,8 @@ while IFS= read -r line; do
   [[ -n "${line//[[:space:]]/}" ]] && presets+=(--preset="$line")
 done <<< "$preset"
 if [[ "$target_mode" == true ]]; then
-  if [[ -n "$config" || -n "$catalog" || "${#presets[@]}" -gt 0 || "${#changed[@]}" -gt 0 ]]; then
-    echo "docflags: document-targets cannot be combined with config, catalog, preset or changed-since" >&2; exit 2
+  if [[ -n "$config" || -n "$catalog" || "${#presets[@]}" -gt 0  ]]; then
+    echo "docflags: document-targets cannot be combined with config, catalog or preset" >&2; exit 2
   fi
   selection=()
 elif [[ -n "$config" ]]; then
@@ -116,7 +116,7 @@ if [[ -z "$report_format" ]]; then
     exit 2
   fi
   if [[ "$target_mode" == true ]]; then
-    python "$DOCFLAGS_ACTION/docflags.py" audit-targets --root "$PWD" "${strict[@]}" "${prompted[@]}" "${formats[@]}" "${exclusions[@]}" "${target_gates[@]}" --format github -- "${files[@]}"
+    python "$DOCFLAGS_ACTION/docflags.py" audit-targets --root "$PWD" "${changed[@]}" "${strict[@]}" "${prompted[@]}" "${formats[@]}" "${exclusions[@]}" "${target_gates[@]}" --format github -- "${files[@]}"
     exit
   fi
   if [[ -n "$config" ]]; then
@@ -155,7 +155,7 @@ temporary=$(mktemp "$(dirname "$report_target")/.docflags-audit.XXXXXX")
 trap 'rm -f -- "$temporary"' EXIT
 status=0
 if [[ "$target_mode" == true ]]; then
-  python "$DOCFLAGS_ACTION/docflags.py" audit-targets --root "$PWD" "${strict[@]}" "${prompted[@]}" "${formats[@]}" "${exclusions[@]}" "${target_gates[@]}" "${gates[@]}" --format "$report_format" -- "${files[@]}" > "$temporary" || status=$?
+  python "$DOCFLAGS_ACTION/docflags.py" audit-targets --root "$PWD" "${changed[@]}" "${strict[@]}" "${prompted[@]}" "${formats[@]}" "${exclusions[@]}" "${target_gates[@]}" "${gates[@]}" --format "$report_format" -- "${files[@]}" > "$temporary" || status=$?
 elif [[ -n "$config" ]]; then
   python "$DOCFLAGS_ACTION/docflags.py" check --config "$config" --workspace-root "$PWD" "${changed[@]}" --format "$report_format" > "$temporary" || status=$?
 else

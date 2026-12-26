@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(shutil.which("bash") and shutil.which("python"),
                      "composite Action requires Bash and Python")
 class ActionTests(unittest.TestCase):
-    def run_action(self, *, files="fixtures/valid.md", preset="", catalog="", require="true", exclude="", shell_mode="conservative", report_format="", report_path="", baseline="", min_coverage="", cwd=ROOT, document_targets="false", require_targets="false", include_formats=""):
+    def run_action(self, *, files="fixtures/valid.md", preset="", catalog="", require="true", exclude="", shell_mode="conservative", report_format="", report_path="", baseline="", min_coverage="", cwd=ROOT, document_targets="false", require_targets="false", include_formats="", changed_since=""):
         env = dict(os.environ, DOCFLAGS_ACTION=str(ROOT), DOCFLAGS_FILES=files,
                    DOCFLAGS_PRESET=preset, DOCFLAGS_CATALOG=catalog,
                    DOCFLAGS_REQUIRE_MATCH=require, DOCFLAGS_EXCLUDE=exclude, DOCFLAGS_SHELL_MODE=shell_mode,
                    DOCFLAGS_REPORT_FORMAT=report_format, DOCFLAGS_REPORT_PATH=report_path,
                    DOCFLAGS_BASELINE=baseline, DOCFLAGS_MIN_COVERAGE=min_coverage,
-                   DOCFLAGS_DOCUMENT_TARGETS=document_targets, DOCFLAGS_REQUIRE_TARGETS=require_targets, DOCFLAGS_INCLUDE_FORMATS=include_formats)
+                   DOCFLAGS_DOCUMENT_TARGETS=document_targets, DOCFLAGS_REQUIRE_TARGETS=require_targets, DOCFLAGS_INCLUDE_FORMATS=include_formats, DOCFLAGS_CHANGED_SINCE=changed_since)
         env.pop("GITHUB_OUTPUT", None)
         return subprocess.run(["bash", str(ROOT / "action.sh")], cwd=cwd, env=env,
                               capture_output=True, text=True, timeout=15)
@@ -115,6 +115,20 @@ class ActionTests(unittest.TestCase):
             self.assertEqual(self.run_action(files='doc.md',document_targets='true',preset='gh-2.46.0',cwd=root).returncode,2)
             self.assertEqual(self.run_action(files='doc.md',document_targets='true',include_formats='dockerfile',cwd=root).returncode,2)
             self.assertEqual(self.run_action(files='doc.md',preset='gh-2.46.0',require_targets='true',cwd=root).returncode,2)
+
+    def test_document_target_mode_changed_files_only(self):
+        if not shutil.which('git'):self.skipTest('git unavailable')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def git(*args):return subprocess.check_output(['git',*args],cwd=root,stderr=subprocess.STDOUT,text=True)
+            git('init');git('config','user.email','fixture@example.invalid');git('config','user.name','DocFlags fixture')
+            doc='<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --docflags-absent\n```\n'
+            (root/'old.md').write_text(doc);git('add','old.md');git('commit','-m','base');base=git('rev-parse','HEAD').strip()
+            (root/'new.mkd').write_text(doc);git('add','new.mkd');git('commit','-m','change')
+            r=self.run_action(files='',document_targets='true',require_targets='true',changed_since=base,report_format='json',report_path='report.json',cwd=root)
+            self.assertEqual(r.returncode,1,r.stderr);data=json.loads((root/'report.json').read_text());self.assertEqual([x['file'] for x in data['findings']],['new.mkd'])
+            r=self.run_action(files='',document_targets='true',require_targets='true',changed_since='HEAD',cwd=root)
+            self.assertEqual(r.returncode,0,r.stderr);self.assertIn('no examples validated',r.stdout)
 
     def test_composite_action_dockerfile_literal_run(self):
         with tempfile.TemporaryDirectory() as d:
