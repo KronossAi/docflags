@@ -49,5 +49,7 @@ Version choices are explicit. Verify the supported inventory of your installed r
 | --- | ---: | ---: |
 | `curl-8.14.1` | 1 | 596 |
 | `coreutils-9.7` | 13 | 243 |
+| `python-3.13.5` | 2 | 22 |
+| `procps-4.0.4` | 1 | 31 |
 
-Candidate: 35 catalogs, 24 families, 11,542 prefixes, 380,829 spellings. The stable inventory remains unchanged.
+Candidate: 37 catalogs, 26 families, 11,545 prefixes, 380,882 spellings. The stable inventory remains unchanged.

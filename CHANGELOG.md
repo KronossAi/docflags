@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recover quoted scalar variables only in proven required Docker/Buildx option-value slots; preserve opaque values and reject unquoted or compound expressions. Detect the initial option parser in a closed literal local shell getopts loop without executing it. Add exact CPython venv 3.13.5 and procps sysctl 4.0.4 help-derived catalogs.
+
 - Add exact GNU coreutils 9.7 help-derived schemas for 13 utilities (243 spellings); recognize one literal stdin redirection and opaque home-path values in selected coreutils scopes without expanding or executing them. Keep unquoted globs, command substitutions and unknown option boundaries unresolved.
 
 - Inventory declared project scripts, literal Make targets, simple Just recipes and optional Taskfile v3 tasks with source digests. Resolve literal npm wrappers to exact known command definitions and validate explicitly forwarded arguments; undeclared or dynamic task names remain unresolved.

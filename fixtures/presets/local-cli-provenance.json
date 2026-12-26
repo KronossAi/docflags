@@ -1,0 +1,27 @@
+{
+  "captures": [
+    {
+      "binary_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+      "help_sha256": "2dfe1a483c4d9d321ff644998a7c1a43e685aabefea42903b2bad4b5c79aa1cc",
+      "prefixes": [
+        "python3 -m venv",
+        "python3.13 -m venv"
+      ],
+      "preset": "python-3.13.5",
+      "spellings": 11,
+      "version": "Python 3.13.5"
+    },
+    {
+      "binary_sha256": "9b22424d8cfeee75372890163ba9a770817cf23d97e582a94749f940c10c62aa",
+      "help_sha256": "c57236f14942a3153b6fcf8203a7832d6569baf98fea5572bc651f9adddcd283",
+      "prefixes": [
+        "sysctl"
+      ],
+      "preset": "procps-4.0.4",
+      "spellings": 31,
+      "version": "sysctl from procps-ng 4.0.4"
+    }
+  ],
+  "definition": "Trusted fixed local --version and --help invocations only; no venv creation, kernel reads/writes or documentation examples.",
+  "schema": 1
+}

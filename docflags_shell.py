@@ -260,6 +260,63 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
     return output
 
 
+
+def verified_quoted_values(line, specs, plan, *, origins=None):
+    """Recover a simple Docker/Buildx argv only when scalar slots are proven.
+
+    The opt-in general quoted-variable mode is unchanged. This narrower default
+    admits no opaque command names, subcommands, option names or payload words.
+    It does not evaluate variables, prove their values, or assume an installed
+    version. Only the exact native catalog's required scalar arities are used.
+    """
+    if not specs or not line.lstrip().startswith("docker") or '"' not in line or "$" not in line:
+        return None
+    segmented = command_segments(line, quoted_variables=True, positions=True, origins=origins)
+    if len(segmented) != 1 or not segmented[0]:
+        return None
+    words = segmented[0]
+    key = plan.lookup(words)
+    owner = plan.owners.get(key)
+    if owner not in {"docker-27.5.1", "buildx-0.20.1", "buildx-0.39.1"} or not key or words[0] != "docker":
+        return None
+    prefix = r"[ \t]+".join(re.escape(part) for part in key)
+    if not re.match(r"^[ \t]*" + prefix + r"(?:[ \t]|$)", line):
+        return None
+    opaque = [i for i, word in enumerate(words) if OPAQUE in word]
+    if not opaque or opaque[0] < len(key):
+        return None
+    flags = specs[key]
+    conditional = getattr(flags, "conditional_options", {})
+    last = opaque[-1]
+    i = len(key)
+    while i <= last:
+        token = words[i]
+        name, sep, _ = token.partition("=")
+        if OPAQUE in name or name in conditional or token == "--" or not token.startswith("-"):
+            return None
+        if name in flags:
+            takes = flags[name][1]
+            if sep:
+                if takes is not True:
+                    return None
+                i += 1
+                continue
+        else:
+            if sep or conditional_short_cluster(token, flags):
+                return None
+            takes = short_cluster(token, flags)
+            if takes is None or OPAQUE in token:
+                return None
+        if takes is True:
+            i += 1
+            if i >= len(words):
+                return None
+        elif takes is not False:
+            return None
+        i += 1
+    return words
+
+
 def _unwrap(words, positions=False,source=None,locate_roots=()):
     """Strip only prefixes with no ambiguity about the executable boundary."""
     i = 0
@@ -448,7 +505,8 @@ def usage_words(line, origins=None):
     """
     if len(line) > _MAX_LINE:
         return [], []
-    prefix = _USAGE_PREFIX.match(line.lstrip(" \t"))
+    stripped=line.lstrip(" \t")
+    prefix = re.match(r"python3(?:\.13)?[ \t]+-m[ \t]+venv(?=[ \t]|$)",stripped) or _USAGE_PREFIX.match(stripped)
     if prefix is None:
         return [], []
     offset = len(line) - len(line.lstrip(" \t"))

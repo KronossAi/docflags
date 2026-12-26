@@ -91,3 +91,28 @@ accepts one literal standard-input redirect such as `cat < file.txt --number`;
 it removes the redirect operand from argv. Numbered descriptors, multiple
 redirects, compounds with input redirection, unquoted globs and arbitrary
 expansions remain unsupported. The linter never reads the redirected file.
+
+### Verified quoted argument slots and local shell sources
+
+For explicitly selected Docker/Buildx catalogs, the structured parser can
+recover double-quoted simple variable references only when all opaque tokens
+fall within proven required option-value slots. Literal command prefixes and
+option names must be known, and unquoted expansion, command substitution,
+arrays, dynamic names, arbitrary payloads, and shell compounds still abstain.
+The variable contents are never evaluated or retained.
+
+The detector also recognizes a closed initial POSIX `getopts` loop in an
+explicit root-relative local script. It requires a literal option string
+starting with a colon, an exhaustive set of simple assignment-only case arms,
+and an explicit nonzero exit on unknown or missing options. A SHA-256 source
+digest and exact short-option arities are reported. Unknown options, clusters
+and missing values are checked only before the initial parser's positional
+boundary. Arbitrary code, sourced helpers or dynamically registered parsers
+remain unresolved; even a successful parser check is not a runtime guarantee.
+The script is never imported or executed.
+
+The additional exact local catalogs cover `python3 -m venv` and the verified
+`python3.13` alias for CPython 3.13.5, and `sysctl` for procps 4.0.4.
+Configuration-loading sysctl options abstain at their separate operand
+boundary. These are help-derived parser schemas, not permission to execute
+the documented operations.

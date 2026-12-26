@@ -321,3 +321,26 @@ accuracy benchmark. No public-document example was executed.
 Reproduce with the previous development selections and
 `--development-preset coreutils-9.7`, or
 `python tools/replay_interpretation.py --corpus /tmp/new-heldout-corpus --output /tmp/coreutils-interpretation.json --additional-preset coreutils-9.7`.
+
+### Verified scalar arguments and local CLI development replay
+
+Against the same 31 pinned documents and the same 184-record denominator,
+the [development replay](fixtures/benchmark/heldout-local-cli-development-replay.json)
+with `python-3.13.5` and `procps-4.0.4` added to the previous selections,
+and proof-limited quoted Docker/Buildx option values, checks **123/184
+(66.85%)**, up from 118/184 (64.13%), with zero findings, 32 uncatalogued
+records and 29 ignored. Five additional matches are two quoted Buildx bake
+examples, one quoted Docker run example, one CPython venv invocation and one
+sysctl invocation. The [interpretation replay](fixtures/benchmark/command-interpretation-local-cli-replay.json)
+records 111 parser-end scans, five opaque-argument stops and seven payload
+stops, compared with 108 parser-end scans, five opaque-argument stops and
+five payload stops before. The 53 independently labelled controls remain
+26/26 invalid detected and 27/27 valid without findings; no denominator is changed.
+
+The local CLI versions are exact observed help captures selected explicitly for
+this development sensitivity, not inferred target versions. No public-doc
+examples were executed. The new closed initial shell getopts recognizer is
+tested separately on authored scripts; source files are absent from this
+document-only benchmark, so those local-script tests do not inflate its score.
+Reproduce by adding `--development-preset python-3.13.5 --development-preset procps-4.0.4`
+to the preceding replay's selections.

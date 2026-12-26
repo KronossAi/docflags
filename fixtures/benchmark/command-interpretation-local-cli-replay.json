@@ -1,0 +1,271 @@
+{
+  "definition": "Frozen document bytes with prompted fences; source trees absent. Definitions and check attempts are not runtime validity, and unknown candidates remain unresolved. Original flag benchmark unchanged.",
+  "ignored_reasons": {
+    "empty-or-unparsed-record": 9,
+    "uncatalogued-executable": 1
+  },
+  "interpretation": {
+    "argument-check-attempted": 123,
+    "arguments-opaque": 29,
+    "definition-unresolved": 32,
+    "parser:opaque-argument": 5,
+    "parser:positional-payload-boundary": 7,
+    "parser:scanned-to-parser-end": 111,
+    "records": 184
+  },
+  "manifest_sha256": "0d185f626a55dd565717f3cb0be1d99526d8fd91f9a6fb2cc3ce598dd3dca56f",
+  "records": 194,
+  "repositories": [
+    {
+      "definitions": 7,
+      "ignored_reasons": {
+        "empty-or-unparsed-record": 3,
+        "uncatalogued-executable": 1
+      },
+      "interpretation": {
+        "argument-check-attempted": 7,
+        "arguments-opaque": 5,
+        "definition-unresolved": 10,
+        "parser:scanned-to-parser-end": 7,
+        "records": 22
+      },
+      "repository": "Azure/azure-cli",
+      "status_counts": {
+        "opaque-arguments-known-prefix": 3,
+        "opaque-arguments-unresolved": 2,
+        "selected-catalog-prefix": 7,
+        "shell-builtin-candidate": 1,
+        "uncovered-executable": 8,
+        "uncovered-in-selected-catalog": 1
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "actions/setup-node",
+      "status_counts": {}
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "actions/setup-python",
+      "status_counts": {}
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "ansible/ansible",
+      "status_counts": {}
+    },
+    {
+      "definitions": 9,
+      "ignored_reasons": {},
+      "interpretation": {
+        "argument-check-attempted": 96,
+        "arguments-opaque": 16,
+        "definition-unresolved": 4,
+        "parser:opaque-argument": 5,
+        "parser:positional-payload-boundary": 1,
+        "parser:scanned-to-parser-end": 90,
+        "records": 116
+      },
+      "repository": "docker/buildx",
+      "status_counts": {
+        "known-prefix-other-catalog": 1,
+        "opaque-arguments-known-prefix": 14,
+        "opaque-arguments-unresolved": 2,
+        "selected-catalog-prefix": 96,
+        "uncovered-executable": 3
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "docker/compose",
+      "status_counts": {}
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "google-github-actions/setup-gcloud",
+      "status_counts": {}
+    },
+    {
+      "definitions": 4,
+      "ignored_reasons": {},
+      "interpretation": {
+        "argument-check-attempted": 7,
+        "definition-unresolved": 1,
+        "parser:positional-payload-boundary": 1,
+        "parser:scanned-to-parser-end": 6,
+        "records": 8
+      },
+      "repository": "goreleaser/goreleaser",
+      "status_counts": {
+        "project-relative-command-unresolved": 1,
+        "selected-catalog-prefix": 7
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "hashicorp/setup-terraform",
+      "status_counts": {}
+    },
+    {
+      "definitions": 1,
+      "ignored_reasons": {},
+      "interpretation": {
+        "argument-check-attempted": 2,
+        "parser:positional-payload-boundary": 2,
+        "records": 2
+      },
+      "repository": "helm/helm",
+      "status_counts": {
+        "selected-catalog-prefix": 2
+      }
+    },
+    {
+      "definitions": 1,
+      "ignored_reasons": {},
+      "interpretation": {
+        "argument-check-attempted": 2,
+        "parser:positional-payload-boundary": 2,
+        "records": 2
+      },
+      "repository": "jqlang/jq",
+      "status_counts": {
+        "selected-catalog-prefix": 2
+      }
+    },
+    {
+      "definitions": 3,
+      "ignored_reasons": {
+        "empty-or-unparsed-record": 3
+      },
+      "interpretation": {
+        "argument-check-attempted": 5,
+        "arguments-opaque": 2,
+        "definition-unresolved": 6,
+        "parser:positional-payload-boundary": 1,
+        "parser:scanned-to-parser-end": 4,
+        "records": 13
+      },
+      "repository": "kubernetes-sigs/kind",
+      "status_counts": {
+        "opaque-arguments-unresolved": 2,
+        "selected-catalog-prefix": 5,
+        "uncovered-executable": 6
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {
+        "arguments-opaque": 3,
+        "definition-unresolved": 2,
+        "records": 5
+      },
+      "repository": "kubernetes-sigs/kustomize",
+      "status_counts": {
+        "ambiguous-prompt-candidate": 1,
+        "opaque-arguments-unresolved": 2,
+        "uncovered-executable": 2
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "nektos/act",
+      "status_counts": {}
+    },
+    {
+      "definitions": 2,
+      "ignored_reasons": {
+        "empty-or-unparsed-record": 3
+      },
+      "interpretation": {
+        "argument-check-attempted": 4,
+        "arguments-opaque": 3,
+        "definition-unresolved": 8,
+        "parser:scanned-to-parser-end": 4,
+        "records": 15
+      },
+      "repository": "openai/openai-python",
+      "status_counts": {
+        "opaque-arguments-known-prefix": 2,
+        "project-relative-command-unresolved": 7,
+        "selected-catalog-prefix": 4,
+        "template-executable-unresolved": 1,
+        "uncovered-executable": 1
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {
+        "definition-unresolved": 1,
+        "records": 1
+      },
+      "repository": "pallets/click",
+      "status_counts": {
+        "uncovered-in-selected-catalog": 1
+      }
+    },
+    {
+      "definitions": 0,
+      "ignored_reasons": {},
+      "interpretation": {},
+      "repository": "rust-lang/cargo",
+      "status_counts": {}
+    }
+  ],
+  "schema": "docflags-command-interpretation-replay/v1",
+  "selected_presets": [
+    "kubectl-1.35",
+    "gh-2.108.0",
+    "helm-3.17.3",
+    "docker-27.5.1",
+    "compose-2.39.4",
+    "pip-26.3.1",
+    "uv-0.14.0",
+    "ripgrep-16.0.0",
+    "terraform-1.11.4",
+    "git-2.56.1",
+    "awscli-2.44.8",
+    "ansible-core-2.21.7",
+    "pnpm-12.30.1",
+    "go-1.27.5",
+    "cargo-1.101.0",
+    "yarn-4.19.0",
+    "npm-12.2.3",
+    "gcloud-596.0.2",
+    "azure-cli-2.94.1",
+    "buildx-0.39.1",
+    "kind-0.33.0",
+    "task-3.55.0",
+    "curl-8.14.1",
+    "coreutils-9.7",
+    "python-3.13.5",
+    "procps-4.0.4"
+  ],
+  "statuses": {
+    "ambiguous-prompt-candidate": 1,
+    "known-prefix-other-catalog": 1,
+    "opaque-arguments-known-prefix": 19,
+    "opaque-arguments-unresolved": 8,
+    "project-relative-command-unresolved": 8,
+    "selected-catalog-prefix": 123,
+    "shell-builtin-candidate": 1,
+    "template-executable-unresolved": 1,
+    "uncovered-executable": 20,
+    "uncovered-in-selected-catalog": 2
+  }
+}

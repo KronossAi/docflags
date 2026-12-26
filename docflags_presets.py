@@ -1295,6 +1295,8 @@ from docflags_curl_presets import CURL_PRESETS
 PRESETS.update(CURL_PRESETS)
 from docflags_coreutils_presets import COREUTILS_PRESETS
 PRESETS.update(COREUTILS_PRESETS)
+from docflags_local_cli_presets import LOCAL_CLI_PRESETS
+PRESETS.update(LOCAL_CLI_PRESETS)
 
 from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
 

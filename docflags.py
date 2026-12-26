@@ -547,6 +547,12 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
             segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots,home_path_roots=home_path_roots) if structured else [tokenize(line, reasons=reasons)]
+        if structured and not quoted_variables and not segments and record[-1] in SHELL:
+            from docflags_shell import verified_quoted_values
+            recovered=verified_quoted_values(line,specs,plan,origins=record[2])
+            if recovered is not None:
+                segments=[recovered]
+                if reasons is not None:reasons[:]=[None]
         if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
@@ -608,6 +614,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         go_flags = owners.get(key, "").startswith("go-")
         curl_flags = owners.get(key) == "curl-8.14.1"
         coreutils_flags = owners.get(key) == "coreutils-9.7"
+        python_venv = owners.get(key) == "python-3.13.5"
+        procps = owners.get(key) == "procps-4.0.4"
         if coreutils_flags:
             from docflags_coreutils_presets import COREUTILS_PRESETS
             coreutils_optional = COREUTILS_PRESETS["coreutils-9.7"]["optional_attached"][" ".join(key)]
@@ -629,6 +637,12 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 if on_check_status is not None:on_check_status(lineno,outcome)
                 if on_check_record is not None:on_check_record(key,outcome,len(findings)-before_findings)
                 continue
+        python_possible_help=False
+        if python_venv and shell_mode!="usage":
+            for value in tokens[len(key):]:
+                if value=="--":break
+                if value=="--help" or re.fullmatch(r"-h+",value):
+                    python_possible_help=True;break
         status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
         bisect_run_first = True
@@ -642,6 +656,8 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if shell_mode != "usage" and not sep and ((python_venv and name in {"-h","--help"}) or (procps and name in {"-h","--help","-d","-V","--version"})):
+                status="early-exit-option";break
             if coreutils_flags and shell_mode != "usage":
                 if sep and name.startswith("--") and name in flags and not flags[name][1] and name not in coreutils_optional:
                     if strict_options:strict_finding(name,"invalid-option-syntax",token)
@@ -744,7 +760,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and (getattr(flags,"allows_abbrev",False) or owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-", "coreutils-"))) and LONG.fullmatch(name) and any(
+            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and (getattr(flags,"allows_abbrev",False) or owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-", "coreutils-", "python-", "procps-"))) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -753,6 +769,11 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 if shell_mode == "usage":
                     continue
                 break
+            elif python_venv and python_possible_help and token.startswith("-") and token!="-":
+                # argparse may execute its help action before it reports
+                # previously collected unknown options. Don't diagnose a
+                # spelling that this exact invocation may never reject.
+                status="early-parser-ambiguity";break
             elif LONG.fullmatch(name) or (curl_flags and re.fullmatch(r"--[A-Za-z0-9][A-Za-z0-9.-]*",name)) or (key in single_long and SINGLE_LONG.fullmatch(name)
                     and (go_flags or not (name[:2] in flags and (shell_mode != "structured" or short_cluster(token, flags, optional_shorts) is not None)))):
                 positive = name.removeprefix("--no-")
@@ -813,7 +834,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif getattr(flags,"source_parent",False) or git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif getattr(flags,"source_parent",False) or git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or procps or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"

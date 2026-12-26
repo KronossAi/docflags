@@ -52,7 +52,7 @@ Counts include aliases and repeated options across commands/versions. They are n
 
 Version 1.5.0 spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm, Docker, Compose, Buildx, AWS CLI, Azure CLI, Google Cloud CLI, Ansible, Terraform, pip, uv/uvx, npm, pnpm, Yarn, Go, Cargo, ripgrep and Task. Exact versions and individual command scopes matter.
 
-**Unreleased development candidate:** 35 catalogs, 24 CLI families, 11,542 versioned command prefixes, and 380,829 per-entry option spellings, including `curl-8.14.1` and `coreutils-9.7`. These additions and `docflags detect-commands` are not part of the published 1.5.0 package.
+**Unreleased development candidate:** 37 catalogs, 26 CLI families, 11,545 versioned command prefixes, and 380,882 per-entry option spellings, including unreleased curl, GNU coreutils, CPython venv and procps sysctl. These additions and `docflags detect-commands` are not part of the published 1.5.0 package.
 
 [Full version inventory and source evidence](https://github.com/KronossAi/docflags/blob/main/docs/catalog-coverage.md) · [Capture proofs](https://github.com/KronossAi/docflags/blob/main/fixtures/presets/README.md)
 

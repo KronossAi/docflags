@@ -385,6 +385,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     prefixes,lengths,roots=catalog_index()
     selected_set=set(selected)
     local_files={}
+    local_contracts={}
     declarations,sources=project_declarations(root)
     local={x["name"] for x in declarations if x["kind"]=="project-cli"}
     scripts={x["name"] for x in declarations if x["kind"]=="package-script"}
@@ -468,6 +469,12 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
                         ignored[reason or "nonliteral-executable"]+=1;continue
+                local_contract=None
+                if interpreter is not None and not opaque and local_files.get(exe,False):
+                    if exe not in local_contracts and len(local_contracts)<MAX_DECLARATIONS:
+                        from docflags_local_scripts import local_getopts
+                        local_contracts[exe]=local_getopts(root,exe)
+                    local_contract=local_contracts.get(exe)
                 task=project_tasks.resolve(words) if project_tasks is not None and not opaque else None
                 missing_task=project_tasks.missing(words) if project_tasks is not None and not opaque and task is None else None
                 # Only expose a script argument if it exactly matches a
@@ -502,6 +509,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 elif exe in local:
                     name=exe;status="project-cli"
                     available=[]
+                elif local_contract is not None:
+                    name=exe;status="project-local-script-resolved";available=[]
                 elif local_files.get(exe,False):
                     name=exe;status="project-local-file"
                     available=[]
@@ -528,6 +537,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 if interpreter is not None:
                     if status=="project-task-declared":
                         interpreter.consume_project_task(task,words,line,{"file":relative,"line":line},project_tasks)
+                    elif status=="project-local-script-resolved":
+                        interpreter.consume_local_script(exe,local_contract,words,line,{"file":relative,"line":line})
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))
@@ -641,6 +652,6 @@ def main(argv, *, detect=False):
         safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
         if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
         if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
-        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared'}
+        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved'}
         if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
     return 0

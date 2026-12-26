@@ -149,6 +149,34 @@ class CommandInterpreter:
         self.counts['project-task-delegated-check']+=1
         self._check_scope(scope,combined,line,location,task_name=name)
 
+    def consume_local_script(self,name,contract,words,line,location):
+        from docflags_local_scripts import check_getopts
+        self.counts['records']+=1
+        self.counts['local-script-contract']+=1
+        identity=(name,'shell-getopts')
+        if identity not in self.definitions:
+            options=[]
+            if len(self.definitions)>=MAX_DEFINITIONS:
+                self.truncated=True
+            else:
+                for flag,takes in sorted(contract['options'].items()):
+                    if self.option_count>=MAX_OPTIONS:
+                        self.truncated=True;break
+                    options.append({'spelling':flag,'canonical':flag,'arity':'one-value' if takes else 'no-required-separate-value'})
+                    self.option_count+=1
+                self.definitions[identity]={'command':name,'provenance':{'kind':'static-project-source','framework':'shell-getopts','source':contract['source']},
+                    'known_option_spellings':len(contract['options']),'options':options,'options_truncated':len(options)<len(contract['options']),
+                    'scope_kind':'initial-getopts-parser','known_subcommands':[],'subcommands_complete':False,
+                    'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
+        state,flag=check_getopts(words,contract['options'])
+        self.counts['argument-check-attempted']+=1
+        self.counts['parser:'+state]+=1
+        if flag is not None:
+            self.counts['records-with-findings']+=1
+            self.counts['findings']+=1
+            if len(self.findings)>=MAX_FINDINGS:self.truncated=True
+            else:self.findings.append({'file':location['file'],'line':line,'command':name,'flag':flag,'kind':state})
+
     def consume(self,name,status,words,key,line,location,opaque):
         self.counts['records']+=1
         scope=self._scope(name,status,key)

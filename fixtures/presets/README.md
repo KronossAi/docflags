@@ -351,3 +351,5 @@ Official Linux archive SHA-256 `5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee
 Unreleased `curl-8.14.1`: exact source table and SHA-verified Debian curl native help, 596 spellings including negations and conditional expansions. See `curl-8141-provenance.json` and `tools/capture_curl_catalog.py`. Linux parser evidence does not establish a Windows curl.exe alias or build-specific TLS behavior.
 
 Unreleased `coreutils-9.7`: 13 exact local GNU coreutils help captures, 243 spellings, including the complex touch timestamp metavar. See [capture script](../../tools/capture_coreutils_catalog.py) and [provenance](coreutils-97-provenance.json). Abbreviated names and potentially symbolic chmod short modes abstain.
+
+Unreleased `python-3.13.5` and `procps-4.0.4`: exact observed local help for two verified Python executable aliases and sysctl. 53 per-entry spellings. See [capture script](../../tools/capture_local_cli_catalogs.py) and [provenance](local-cli-provenance.json). Configuration loading is outside the checked sysctl parser boundary.

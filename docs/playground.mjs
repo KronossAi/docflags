@@ -181,6 +181,8 @@ const SAMPLES={
  'task-3.55.0':['task --dry-run build','task --dry build'],
  'curl-8.14.1':['curl --locatioon https://example.invalid','curl --location https://example.invalid'],
  'coreutils-9.7':['cat --numbeer sample.txt','cat --number sample.txt'],
+ 'python-3.13.5':['python3 -m venv --without-pipp env','python3 -m venv --without-pip env'],
+ 'procps-4.0.4':['sysctl --namess kernel.hostname','sysctl --names kernel.hostname'],
  'pip-25.3':['python -m pip install --only-deps package','python -m pip install --no-deps package'],
  'pip-26.3':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
  'pip-26.3.1':['python -m pip install --no-dependence package','python -m pip install --no-deps package'],
@@ -218,6 +220,8 @@ const USAGE_SAMPLES={
  'task-3.55.0':['task [--dry-run] [TASK]','task [--dry] [TASK]'],
  'curl-8.14.1':['curl [--locatioon] [URL]','curl [--location] [URL]'],
  'coreutils-9.7':['cat [--numbeer] [FILE]','cat [--number] [FILE]'],
+ 'python-3.13.5':['python3 -m venv [--without-pipp] [ENV_DIR]','python3 -m venv [--without-pip] [ENV_DIR]'],
+ 'procps-4.0.4':['sysctl [--namess] [VARIABLE]','sysctl [--names] [VARIABLE]'],
  'pip-25.3':['pip install [--only-deps] [package]','pip install [--no-deps] [package]'],
  'pip-26.3':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
  'pip-26.3.1':['pip install [--no-dependence] [package]','pip install [--no-deps] [package]'],
@@ -238,7 +242,7 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
-const UNRELEASED_PRESETS=new Set(["curl-8.14.1","coreutils-9.7"]);
+const UNRELEASED_PRESETS=new Set(["curl-8.14.1","coreutils-9.7","python-3.13.5","procps-4.0.4"]);
 const NEW_150_PRESETS=new Set(["uv-0.14.0", "task-3.55.0", "kind-0.33.0", "ripgrep-16.0.0", "pip-26.3.1", "buildx-0.20.1", "buildx-0.39.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',

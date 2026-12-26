@@ -114,6 +114,10 @@
       "sha256": "699cb8af6eef00bcb1b92713aeb65cd0c806d9fd5372d169ba8a935e342b2c83"
     },
     {
+      "file": "local-cli-provenance.json",
+      "sha256": "b3d06b526e01b0cfcbf048e2e6dceec128c09209b42dc7fa0bf77cc943bb0187"
+    },
+    {
       "file": "npm-provenance.json",
       "sha256": "9f7c362b0409e0022da4ee13f9acf5a4510477018693d831a851bc09b7d7870b"
     },
@@ -474,6 +478,28 @@
       "source_references": 420,
       "unique_source_references": 4,
       "version": "12.30.1"
+    },
+    {
+      "catalog_digest": "sha256:919ac877d9ff0ef4e12da96864a806d26003927c43999bfd67ca8f71baff5b55",
+      "command_prefixes": 1,
+      "family": "procps",
+      "option_spellings": 31,
+      "preset": "procps-4.0.4",
+      "source_digest": "sha256:7dfda4c3c05b01660982b5e16962ebcd9fefc7a2bccd29dafd4ca9e61d8348d4",
+      "source_references": 1,
+      "unique_source_references": 1,
+      "version": "4.0.4"
+    },
+    {
+      "catalog_digest": "sha256:05e2fb5e7bc31eb3b1793033b4d3ee0c0099af665b61542e2976a790d90d4279",
+      "command_prefixes": 2,
+      "family": "python",
+      "option_spellings": 22,
+      "preset": "python-3.13.5",
+      "source_digest": "sha256:61609fe5d95052a1ac9dbbe9e607f0ca9676cfda1f57c795eded1368b4345cc4",
+      "source_references": 2,
+      "unique_source_references": 1,
+      "version": "3.13.5"
     },
     {
       "catalog_digest": "sha256:4dceaffe86f57347f90ebf73bb563c169c938b5386021004f7d74e7f06d09afe",
