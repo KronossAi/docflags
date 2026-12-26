@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "selection": "Preselected literal benign commands across five exact installed CLI versions. Each receives one option-spelling mutation before its original first argument. Git and ripgrep execute only controlled read-only scratch inputs; GitHub CLI and pip invoke help only; Go invokes read-only env/version or help only. No public-doc examples are run. Label only observed native acceptance/rejection with exact sentinel and expected status; unresolved cases remain ambiguous. Rotate literal source formats without selecting on lint outcomes.",
+  "groups": [
+    {"family":"gh","preset":"gh-2.108.0","probe":"help","cases":[["pr","list","--state","open"],["issue","list","--state","closed"],["repo","list","--visibility","private"],["run","list","--limit","5"],["release","list","--limit","5"],["workflow","list","--all"]]},
+    {"family":"git","preset":"git-2.56.1","probe":"read-only","cases":[["status","--short"],["log","--oneline"],["diff","--stat"],["branch","--list"],["show","--stat"],["ls-files","--cached"],["rev-list","--max-count=1","HEAD"]]},
+    {"family":"rg","preset":"ripgrep-15.2.0","probe":"read-only","cases":[["--ignore-case","sample","data.txt"],["--count","sample","data.txt"],["--line-number","sample","data.txt"],["--glob","*.txt","sample","."],["--fixed-strings","sample","data.txt"],["--files","--hidden"]]},
+    {"family":"go","preset":"go-1.27.5","probe":"mixed-readonly-help","cases":[["env","-json","GOOS"],["version","-m"],["build","-race"],["test","-v"],["fmt","-n"],["list","-json"]]},
+    {"family":"pip","preset":"pip-26.3.1","probe":"help","cases":[["install","--no-deps"],["download","--dest","."],["list","--format","json"],["show","--files"],["wheel","--no-deps"],["inspect","--local"],["freeze","--all"]]}
+  ],
+  "formats": ["markdown","rst","asciidoc","fish","cmd","dockerfile","github-workflow"],
+  "ambiguous_controls": [
+    {"id":"a-substitution-gh","preset":"gh-2.108.0","document":"```sh\ngh pr list $(echo --docflags-heldout-absent)\n```"},
+    {"id":"a-dynamic-git","preset":"git-2.56.1","document":"```sh\ngit status $FLAGS\n```"},
+    {"id":"a-dynamic-rg","preset":"ripgrep-15.2.0","document":"```fish\nrg $flags sample\n```"},
+    {"id":"a-dynamic-go","preset":"go-1.27.5","document":"```cmd\ngo env %FLAGS%\n```"},
+    {"id":"a-script-pip","preset":"pip-26.3.1","document":"```sh\nfor flag in $FLAGS; do\n pip list $flag\ndone\n```"},
+    {"id":"a-output-gh","preset":"gh-2.108.0","document":"```console\ngh pr list --docflags-heldout-absent\n```"}
+  ]
+}

@@ -250,3 +250,35 @@ python tools/evaluate_source_discovery.py --corpus /path/to/checkouts --output /
 ```
 
 The evaluator verifies the pinned commit, clean tracked and untracked source state, reproduces the pinned summary, and runs its small controlled audit corpus offline. Complex real-project evidence is never promoted into an authoritative catalogue by the benchmark.
+
+## Independent held-out evaluation (2026-12-26)
+
+Before inspecting lint results, the [held-out selection](fixtures/benchmark/heldout-selection.json) fixed 46 documentation paths across 18 public repositories absent from the previous 76-document corpus. Exact HEAD revisions and SHA-256 bytes are pinned in the [manifest](fixtures/benchmark/heldout-public-docs-manifest.json). 31 documents from 17 repositories were retrieved; 15 missing paths are recorded as exclusions and were not replaced. The mix deliberately includes unrelated developer-tool docs, examples outside bundled catalogs, and newer upstream documentation with unknown intended CLI versions. No examples were executed.
+
+| Engine and explicit catalog selection | Emitted records | Checked | Coverage | Findings (not adjudicated) |
+| --- | ---: | ---: | ---: | ---: |
+| Released 1.4.0, nine common catalogs | 184 | 7 | 3.80% | 0 |
+| Candidate 1.5.0, same nine catalogs | 184 | 7 | 3.80% | 0 |
+| Candidate 1.5.0, 20 distinct tool families | 184 | 99 | 53.80% | 5 |
+
+The improvement here is expansion of supported catalog scope, not a proven parser improvement for the nine common catalogs. The expanded run still has 45 uncatalogued and 40 ignored records; 43 are uncatalogued executables, two unmatched command prefixes, 22 unsupported glob/tilde markers, ten unsupported shell operators and eight unresolved expansions. The five findings are in newer Buildx documentation checked with the explicitly selected older `buildx-0.20.1` catalog; these are **unadjudicated version-sensitive observations**, not five verified upstream bugs. Coverage is not correctness, and all 31 files are retained even when a file contains no emitted records. The prior 76-doc corpus is separate.
+
+### Independent native labels
+
+The [native plan](fixtures/benchmark/native-heldout-plan.json) was fixed before observing the checker. Native execution was confined to benign, generated read-only scratch Git/ripgrep probes and help/readonly-only exact GitHub CLI, pip and Go probes. GitHub CLI, Go and pip binaries/wheel were matched to verified artifacts; installed Git and ripgrep report exact observed versions and binary digests but are not independently release-checksummed. Native acceptance/rejection labels were reproduced twice separately from linting, including a requirement that a mutated option is explicitly named in the native rejection. No public-doc code was run. Unproven native outcomes remain ambiguous. The 70 controls include 27 accepted originals, 26 confirmed invalid mutations, and 17 ambiguous controls (11 unresolved native probes and six unexecuted dynamic/output examples). Literal examples are rendered across seven input forms: Markdown, RST, AsciiDoc, Fish, CMD, Dockerfile exec RUN, and workflow run steps.
+
+| Engine | Confirmed controls checked | Confirmed invalid detected | Observed precision | Observed recall | Confirmed coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Released 1.4.0 | 12 / 53 | 6 / 26 | 6 / 6 = 100% | 23.08% | 22.64% |
+| Candidate 1.5.0 | 53 / 53 | 26 / 26 | 26 / 26 = 100% | 100% | 100% |
+
+The candidate checked all 27 confirmed valid controls with zero unexpected findings. Unsupported preset/format controls count as unvalidated and missed invalids, not deleted from the denominator. The candidate matched nine of 17 ambiguous controls and diagnosed five mutations whose native probe was inconclusive; these are excluded from precision and recall and are **not counted as verified detections**. All six explicitly dynamic/output ambiguity controls abstained. Overall candidate control coverage was 62/70 = 88.57%. These small purposive controlled tests establish observed spelling behavior only; neither 100% precision nor recall is a representative real-world accuracy estimate. Real-doc coverage still falls far below 90%.
+
+Evidence: [stable results](fixtures/benchmark/heldout-stable-results.json), [candidate results](fixtures/benchmark/heldout-candidate-results.json), [native labels](fixtures/benchmark/native-heldout-labels.json). The pinned stable wheel SHA-256 is `8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65`; extraction and engine versions were verified. Single-pass elapsed times are descriptive only; cache, filesystem and runner differences prevent a speed claim from one run. The raw corpus tar snapshot SHA-256 is `4088ab1edf8eb48ea2b5edc34ff9c18d3cfbd189315464564df6a94a9c379cf1`; exact pinned files can also be retrieved by the explicit bounded downloader.
+
+```sh
+python tools/fetch_heldout.py --manifest fixtures/benchmark/heldout-public-docs-manifest.json --output-dir /tmp/new-heldout-corpus
+python tools/evaluate_heldout.py --manifest fixtures/benchmark/heldout-public-docs-manifest.json --corpus /tmp/new-heldout-corpus --native-plan fixtures/benchmark/native-heldout-plan.json --native-labels fixtures/benchmark/native-heldout-labels.json --engine-root . --output /tmp/heldout-candidate-new.json
+```
+
+To reproduce labels, run `tools/capture_native_holdout.py --help` with the exact verified Linux GH/Go binaries, pip wheel and trusted local Git/ripgrep versions. It rejects a modified plan and mismatched verified binary checksums. Re-evaluating the original fixed benchmark after fixing a discovered gap is an explicitly marked development replay, not an additional independent held-out score.

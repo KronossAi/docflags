@@ -1,0 +1,843 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "pr",
+        "list",
+        "--state",
+        "open"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "10d34557129eb5bf69050154843a2f0adba8f51a23665c1f4114a3509cd6efd1",
+      "family": "gh",
+      "format": "markdown",
+      "id": "gh-01",
+      "mutant_argv": [
+        "pr",
+        "list",
+        "--docflags-heldout-absent",
+        "--state",
+        "open"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "cfdeb86e4a5eae3259c4896625949a6a2ab07bfeeb5b0b3fe442dc2677162570",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "issue",
+        "list",
+        "--state",
+        "closed"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "5116ae78ab529f45e93270d3a212ad28a72670de750e916253865b2f416439ce",
+      "family": "gh",
+      "format": "rst",
+      "id": "gh-02",
+      "mutant_argv": [
+        "issue",
+        "list",
+        "--docflags-heldout-absent",
+        "--state",
+        "closed"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "d215c614d0f1950d720e7265a41e3ecba23e8b50c8e2d3be98525ad76f1f62d8",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "repo",
+        "list",
+        "--visibility",
+        "private"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "2127c24953dc033a6e3fc8045b7c3e0bba7821965516640c503ee34b918f51e8",
+      "family": "gh",
+      "format": "asciidoc",
+      "id": "gh-03",
+      "mutant_argv": [
+        "repo",
+        "list",
+        "--docflags-heldout-absent",
+        "--visibility",
+        "private"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "269485d08951640b8d66dba6c171523821cdc98af0437d3b7bcd8209bdb4c0e8",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "run",
+        "list",
+        "--limit",
+        "5"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "b2d351a23c657c12874c7c572b52adc8c74a554a0ff7c15ce91a0286d02c8852",
+      "family": "gh",
+      "format": "fish",
+      "id": "gh-04",
+      "mutant_argv": [
+        "run",
+        "list",
+        "--docflags-heldout-absent",
+        "--limit",
+        "5"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "17932f0ded2b092a73580f7a683b2f134e6101db6b89833c56c7bb13aa31e312",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "release",
+        "list",
+        "--limit",
+        "5"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "fb86ebb4800ff4002dd549bcb9df7960560d2d6501032b33417e0acc75c3c75f",
+      "family": "gh",
+      "format": "cmd",
+      "id": "gh-05",
+      "mutant_argv": [
+        "release",
+        "list",
+        "--docflags-heldout-absent",
+        "--limit",
+        "5"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "c761ac50862a41c15be944fa69a76300f992883ee82e529c4a0045f336071992",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "workflow",
+        "list",
+        "--all"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "3955bf09100333aeaa073d2128797589a73bf2c21ac890485ae29bc2684dd842",
+      "family": "gh",
+      "format": "dockerfile",
+      "id": "gh-06",
+      "mutant_argv": [
+        "workflow",
+        "list",
+        "--docflags-heldout-absent",
+        "--all"
+      ],
+      "mutant_diagnostic": "unknown flag: --docflags-heldout-absent",
+      "mutant_exit": 1,
+      "mutant_output_sha256": "145bdb0641c44b5e7ed04194a3917bbdd6d20367d1e3520c312131507fb8d340",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "gh-2.108.0"
+    },
+    {
+      "argv": [
+        "status",
+        "--short"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "d5f4605bd7644398ff52cdc47e12d8db3fc000e72126acbf3804f2ba5625b406",
+      "family": "git",
+      "format": "github-workflow",
+      "id": "git-01",
+      "mutant_argv": [
+        "status",
+        "--docflags-heldout-absent",
+        "--short"
+      ],
+      "mutant_diagnostic": "error: unknown option `docflags-heldout-absent'",
+      "mutant_exit": 129,
+      "mutant_output_sha256": "625f8118af22b85858657e13df08a1f7a26658f9880c832c1da57f22c90c21b8",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "log",
+        "--oneline"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "2d8850d62d8370fa1b25fab3c2552d8d9411ca057a0b6c0be92e3ed1e4dc86d0",
+      "family": "git",
+      "format": "markdown",
+      "id": "git-02",
+      "mutant_argv": [
+        "log",
+        "--docflags-heldout-absent",
+        "--oneline"
+      ],
+      "mutant_diagnostic": "fatal: unrecognized argument: --docflags-heldout-absent",
+      "mutant_exit": 128,
+      "mutant_output_sha256": "f908e46c8587adf51b954afe5dc2f1f0f95303a97af6db5aa98e82d5467cecf0",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "diff",
+        "--stat"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "family": "git",
+      "format": "rst",
+      "id": "git-03",
+      "mutant_argv": [
+        "diff",
+        "--docflags-heldout-absent",
+        "--stat"
+      ],
+      "mutant_diagnostic": "error: invalid option: --docflags-heldout-absent",
+      "mutant_exit": 129,
+      "mutant_output_sha256": "eca0e0639fb872832d93fc968651de997491530eaca44144537b044e02884c3e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "branch",
+        "--list"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "e6d96eaa6052a3c218872a6db90f7b44f1367e39c12290902c7851a4ab023043",
+      "family": "git",
+      "format": "asciidoc",
+      "id": "git-04",
+      "mutant_argv": [
+        "branch",
+        "--docflags-heldout-absent",
+        "--list"
+      ],
+      "mutant_diagnostic": "error: unknown option `docflags-heldout-absent'",
+      "mutant_exit": 129,
+      "mutant_output_sha256": "efe8feb375f6ea8c5a7a5f503f26ec0756225f8604c49cd893cfff9266c1de8f",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "show",
+        "--stat"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "aebdaf78ff4376d7cbf822812776885b6f0a2a7919bd39da9af1d7d3504046d8",
+      "family": "git",
+      "format": "fish",
+      "id": "git-05",
+      "mutant_argv": [
+        "show",
+        "--docflags-heldout-absent",
+        "--stat"
+      ],
+      "mutant_diagnostic": "fatal: unrecognized argument: --docflags-heldout-absent",
+      "mutant_exit": 128,
+      "mutant_output_sha256": "f908e46c8587adf51b954afe5dc2f1f0f95303a97af6db5aa98e82d5467cecf0",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--cached"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "cb6175a30d107e736c5f89a10f41992935ca9deb90f7a7e8f812d7ac436161f1",
+      "family": "git",
+      "format": "cmd",
+      "id": "git-06",
+      "mutant_argv": [
+        "ls-files",
+        "--docflags-heldout-absent",
+        "--cached"
+      ],
+      "mutant_diagnostic": "error: unknown option `docflags-heldout-absent'",
+      "mutant_exit": 129,
+      "mutant_output_sha256": "8714d0a809e95587d3005929abd8ceaed7755759629ee1958554b8f61ceffb08",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "rev-list",
+        "--max-count=1",
+        "HEAD"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "a8fb1d50e541b26995982c7e71b2dea56d83070edab875fb2c11096c7a147a2a",
+      "family": "git",
+      "format": "dockerfile",
+      "id": "git-07",
+      "mutant_argv": [
+        "rev-list",
+        "--docflags-heldout-absent",
+        "--max-count=1",
+        "HEAD"
+      ],
+      "mutant_exit": 129,
+      "mutant_output_sha256": "24ade3f32e031747510716b2457ceeed97229ee28eef7c39a8cad014e2574beb",
+      "mutant_rejected": false,
+      "native_probe_suffix": [],
+      "preset": "git-2.56.1"
+    },
+    {
+      "argv": [
+        "--ignore-case",
+        "sample",
+        "data.txt"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "3ead530ba09656af07aef6bbd77df6b8e40b14830767ffe5963081cbe1527d1a",
+      "family": "rg",
+      "format": "github-workflow",
+      "id": "rg-01",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--ignore-case",
+        "sample",
+        "data.txt"
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "--count",
+        "sample",
+        "data.txt"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "family": "rg",
+      "format": "markdown",
+      "id": "rg-02",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--count",
+        "sample",
+        "data.txt"
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "--line-number",
+        "sample",
+        "data.txt"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "5f15d7c84d9cb6076f9bc44d4304e2d0fee3bc9ed708e235a2ea0dd3b0cdabe2",
+      "family": "rg",
+      "format": "rst",
+      "id": "rg-03",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--line-number",
+        "sample",
+        "data.txt"
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "--glob",
+        "*.txt",
+        "sample",
+        "."
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "49bb959ed9fc04693084b1925d2fac35532daad6d77449fee6e0bc597aed36ef",
+      "family": "rg",
+      "format": "asciidoc",
+      "id": "rg-04",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--glob",
+        "*.txt",
+        "sample",
+        "."
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "--fixed-strings",
+        "sample",
+        "data.txt"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "aaf9ff488e0767da5ea1d56118e6f65a16c5633b0cefc1fa089bd3ab1810613d",
+      "family": "rg",
+      "format": "fish",
+      "id": "rg-05",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--fixed-strings",
+        "sample",
+        "data.txt"
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "--files",
+        "--hidden"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "5f6fcf66e7bdf8a605c9c8f50accdfce4d6122582833291348430b9f33aa62a2",
+      "family": "rg",
+      "format": "cmd",
+      "id": "rg-06",
+      "mutant_argv": [
+        "--docflags-heldout-absent",
+        "--files",
+        "--hidden"
+      ],
+      "mutant_diagnostic": "rg: unrecognized flag --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "84e48696e6a1e3d68ceb951d8c565dec7ec8c9e681af66bfe482b0dd4ff48d9e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "ripgrep-15.2.0"
+    },
+    {
+      "argv": [
+        "env",
+        "-json",
+        "GOOS"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "95dff39faf1befbe1f012b989bbed55586b576d84344ba7778272ca0429d18bc",
+      "family": "go",
+      "format": "dockerfile",
+      "id": "go-01",
+      "mutant_argv": [
+        "env",
+        "--docflags-heldout-absent",
+        "-json",
+        "GOOS"
+      ],
+      "mutant_diagnostic": "flag provided but not defined: -docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "aaf0e6019d0b9cfb9f1d2f4bdecf6d6597bd287ccf3b9dfdbd930c1d09f77012",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "version",
+        "-m"
+      ],
+      "base_accepted": false,
+      "base_exit": 2,
+      "base_output_sha256": "c9154fd878035e28274aff45b512c0ca9667cbaa7ce418c688738e8c2f0bf8b4",
+      "family": "go",
+      "format": "github-workflow",
+      "id": "go-02",
+      "mutant_argv": [
+        "version",
+        "--docflags-heldout-absent",
+        "-m"
+      ],
+      "mutant_diagnostic": "flag provided but not defined: -docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "10ecd531a4332ae1450a220c7df066a167c1a455b9df2aa3eb4e743c771b6c53",
+      "mutant_rejected": true,
+      "native_probe_suffix": [],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "build",
+        "-race"
+      ],
+      "base_accepted": false,
+      "base_exit": 2,
+      "base_output_sha256": "e848860a0e7813ccd90f7d3e97da37adf04927dd50f5dfeab72bf7d4c4542538",
+      "family": "go",
+      "format": "markdown",
+      "id": "go-03",
+      "mutant_argv": [
+        "build",
+        "--docflags-heldout-absent",
+        "-race"
+      ],
+      "mutant_diagnostic": "flag provided but not defined: -docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "7725923e159ed66c769af3401e353dfa51f03fc62705d6fb3576c2f0277d738f",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "-h"
+      ],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "test",
+        "-v"
+      ],
+      "base_accepted": false,
+      "base_exit": 2,
+      "base_output_sha256": "3b2b60e90736a23f886d1f62bc1710a613749d3569928e9b9b5a6d1c2310d5ce",
+      "family": "go",
+      "format": "rst",
+      "id": "go-04",
+      "mutant_argv": [
+        "test",
+        "--docflags-heldout-absent",
+        "-v"
+      ],
+      "mutant_exit": 2,
+      "mutant_output_sha256": "3b2b60e90736a23f886d1f62bc1710a613749d3569928e9b9b5a6d1c2310d5ce",
+      "mutant_rejected": false,
+      "native_probe_suffix": [
+        "-h"
+      ],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "fmt",
+        "-n"
+      ],
+      "base_accepted": false,
+      "base_exit": 2,
+      "base_output_sha256": "f7748d20433380e8944a85454efe3395d48b6a3bcc328732c61caf0e66ff291b",
+      "family": "go",
+      "format": "asciidoc",
+      "id": "go-05",
+      "mutant_argv": [
+        "fmt",
+        "--docflags-heldout-absent",
+        "-n"
+      ],
+      "mutant_diagnostic": "flag provided but not defined: -docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "5a8e3809db8389c12ee1bded94e027f052b6d4343424df8b97107af210f643a0",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "-h"
+      ],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "list",
+        "-json"
+      ],
+      "base_accepted": false,
+      "base_exit": 2,
+      "base_output_sha256": "b82d20ecdad55d113417b47e31840617d6ec8992bdd17b7ea7c928799b86a132",
+      "family": "go",
+      "format": "fish",
+      "id": "go-06",
+      "mutant_argv": [
+        "list",
+        "--docflags-heldout-absent",
+        "-json"
+      ],
+      "mutant_diagnostic": "flag provided but not defined: -docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "0a50d7c557d5c690474491ed6a39c125edd24befb679d8050ae075a7a32af905",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "-h"
+      ],
+      "preset": "go-1.27.5"
+    },
+    {
+      "argv": [
+        "install",
+        "--no-deps"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "342779369f68ceb1db82c83e30c0e5a69c76f33e353c175b01f5188263d2ecae",
+      "family": "pip",
+      "format": "cmd",
+      "id": "pip-01",
+      "mutant_argv": [
+        "install",
+        "--docflags-heldout-absent",
+        "--no-deps"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "03fee3c5a101b63c3d64a6c2be51d7ce59914b7ab3a764643d3e205ae93ec8a3",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "download",
+        "--dest",
+        "."
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "cdd620ad7d48a0c34a317fe05f48bb513fcf7a36add269d377968f1018acfbcf",
+      "family": "pip",
+      "format": "dockerfile",
+      "id": "pip-02",
+      "mutant_argv": [
+        "download",
+        "--docflags-heldout-absent",
+        "--dest",
+        "."
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "54ccffe26705e07152d0b07324c37e03e93e0609b719e8d37bf3c118ddca3a0a",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "list",
+        "--format",
+        "json"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "57e971a24f81b9965e77a88f15a588800c1da3e6148010865205d66cb37870fb",
+      "family": "pip",
+      "format": "github-workflow",
+      "id": "pip-03",
+      "mutant_argv": [
+        "list",
+        "--docflags-heldout-absent",
+        "--format",
+        "json"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "5413ea3a4c52fdd28fb9ed327502a4ad66979c496c3b7131edaf93e876ac42b6",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "show",
+        "--files"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "d928924fb57f16d4f7a0c8a22deb2696050619d04d559d4a98010c83d8fecde5",
+      "family": "pip",
+      "format": "markdown",
+      "id": "pip-04",
+      "mutant_argv": [
+        "show",
+        "--docflags-heldout-absent",
+        "--files"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "92b6f79347d7d192be0b45f4b36a497206574337e6f2ab7eb0139266e3b2ade1",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "wheel",
+        "--no-deps"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "01386328b6d2787ae93d85a4e4ef6f5044c8c9b7def600af90a93b1d06d64e61",
+      "family": "pip",
+      "format": "rst",
+      "id": "pip-05",
+      "mutant_argv": [
+        "wheel",
+        "--docflags-heldout-absent",
+        "--no-deps"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "fb5621eadd79ec2572e43e2671df09c543a758f6c96bc7d24f2a35b507da9092",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "inspect",
+        "--local"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "fbb65b2714af84f861ccf2fff147dcd38bfcf5e2ee8e7ce9e698c28b579150ec",
+      "family": "pip",
+      "format": "asciidoc",
+      "id": "pip-06",
+      "mutant_argv": [
+        "inspect",
+        "--docflags-heldout-absent",
+        "--local"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "37009582d57599e2683f1f7361c1d42d7066eaa2fce61aa95b1da15271122a74",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    },
+    {
+      "argv": [
+        "freeze",
+        "--all"
+      ],
+      "base_accepted": true,
+      "base_exit": 0,
+      "base_output_sha256": "d401df01c70bb266ca0f0f5e06af93181eda8411382a379730b55df1b63b2489",
+      "family": "pip",
+      "format": "fish",
+      "id": "pip-07",
+      "mutant_argv": [
+        "freeze",
+        "--docflags-heldout-absent",
+        "--all"
+      ],
+      "mutant_diagnostic": "no such option: --docflags-heldout-absent",
+      "mutant_exit": 2,
+      "mutant_output_sha256": "6f01b43f0cff894521ccd2df01a301a9b2c7beae0610061ba076ccdfc765d05e",
+      "mutant_rejected": true,
+      "native_probe_suffix": [
+        "--help"
+      ],
+      "preset": "pip-26.3.1"
+    }
+  ],
+  "native": {
+    "gh": {
+      "artifact_sha256": "2b97bfda7384af0f6015b4dbe90e5179e85d875e0f074d83b29a38c62ac11bba",
+      "observed_version": "gh version 2.108.0 (2026-12-16)",
+      "provenance": "verified public release artifact"
+    },
+    "git": {
+      "artifact_sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755",
+      "observed_version": "git version 2.56.1",
+      "provenance": "local installed executable; digest and version recorded, not independently release-checksummed"
+    },
+    "go": {
+      "artifact_sha256": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9",
+      "observed_version": "go version go1.27.5 linux/amd64",
+      "provenance": "verified public release artifact"
+    },
+    "pip": {
+      "artifact_sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "observed_version": "pip 26.3.1 (python 3.12)",
+      "provenance": "verified public release artifact"
+    },
+    "rg": {
+      "artifact_sha256": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+      "observed_version": "ripgrep 15.2.0 (rev e89fff89ac)",
+      "provenance": "local installed executable; digest and version recorded, not independently release-checksummed"
+    }
+  },
+  "plan_sha256": "514cff7e9fbb63c43362e1ddaf00c1b4c3ba8b8b702e1f478d8aeb060229acd3",
+  "schema_version": 1
+}

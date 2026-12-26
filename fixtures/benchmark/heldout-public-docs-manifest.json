@@ -1,0 +1,335 @@
+{
+  "excluded": [
+    {
+      "path": "docs/README.md",
+      "reason": "http-404",
+      "repo": "docker/compose",
+      "revision": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c"
+    },
+    {
+      "path": "README.md",
+      "reason": "http-404",
+      "repo": "pypa/pipx",
+      "revision": "0804e40807c333b5fac3a3432747054ae26eed91"
+    },
+    {
+      "path": "docs/installation.md",
+      "reason": "http-404",
+      "repo": "pypa/pipx",
+      "revision": "0804e40807c333b5fac3a3432747054ae26eed91"
+    },
+    {
+      "path": "docs/examples.md",
+      "reason": "http-404",
+      "repo": "pypa/pipx",
+      "revision": "0804e40807c333b5fac3a3432747054ae26eed91"
+    },
+    {
+      "path": "src/doc/man/cargo-build.md",
+      "reason": "http-404",
+      "repo": "rust-lang/cargo",
+      "revision": "02e765c49a633093da82bc47b357e958fe0e7137"
+    },
+    {
+      "path": "src/doc/man/cargo-install.md",
+      "reason": "http-404",
+      "repo": "rust-lang/cargo",
+      "revision": "02e765c49a633093da82bc47b357e958fe0e7137"
+    },
+    {
+      "path": "docs/README.md",
+      "reason": "http-404",
+      "repo": "google-github-actions/setup-gcloud",
+      "revision": "01af06c41d9aa0790d6fdc8f0b982b768ca4d102"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "reason": "http-404",
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "path": "doc/README.md",
+      "reason": "http-404",
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "reason": "http-404",
+      "repo": "hashicorp/setup-terraform",
+      "revision": "396194a55ce701327281436840322fd72358e09b"
+    },
+    {
+      "path": "www/docs/quick-start.md",
+      "reason": "http-404",
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "path": "docs/quickstart.rst",
+      "reason": "http-404",
+      "repo": "pallets/click",
+      "revision": "5e7fe86fc6bc30ede57c446953a49ed45e5140aa"
+    },
+    {
+      "path": "docs/commands-and-groups.rst",
+      "reason": "http-404",
+      "repo": "pallets/click",
+      "revision": "5e7fe86fc6bc30ede57c446953a49ed45e5140aa"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "reason": "http-404",
+      "repo": "nektos/act",
+      "revision": "9ae6f10002ba61c3af7112d2a2df1458e22d872a"
+    },
+    {
+      "path": "docs/docsite/rst/dev_guide/developing_modules_general.rst",
+      "reason": "http-404",
+      "repo": "ansible/ansible",
+      "revision": "c27ae0968dfa143a908519e396b89db35d1a12bd"
+    }
+  ],
+  "revisions": {
+    "Azure/azure-cli": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c",
+    "actions/setup-node": "ebcb37d84df9ac7f6d8499870d7b519060d3c7f1",
+    "actions/setup-python": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "ansible/ansible": "c27ae0968dfa143a908519e396b89db35d1a12bd",
+    "docker/buildx": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+    "docker/compose": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+    "google-github-actions/setup-gcloud": "01af06c41d9aa0790d6fdc8f0b982b768ca4d102",
+    "goreleaser/goreleaser": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d",
+    "hashicorp/setup-terraform": "396194a55ce701327281436840322fd72358e09b",
+    "helm/helm": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b",
+    "jqlang/jq": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8",
+    "kubernetes-sigs/kind": "a4c7cd678448e6e8e098151b1213638b8402ae7a",
+    "kubernetes-sigs/kustomize": "5fcaa5b4464acc074e681066098c42adbfb3ef99",
+    "nektos/act": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+    "openai/openai-python": "feea9da036222246eecef6fcdd8778c57734be6b",
+    "pallets/click": "5e7fe86fc6bc30ede57c446953a49ed45e5140aa",
+    "pypa/pipx": "0804e40807c333b5fac3a3432747054ae26eed91",
+    "rust-lang/cargo": "02e765c49a633093da82bc47b357e958fe0e7137"
+  },
+  "schema_version": 1,
+  "selection": "Preselected held-out public repository paths (none of these repositories is in public-docs-manifest.json). Mix infrastructure, packaging, language ecosystem, CI tooling and intentionally out-of-catalog developer tools. Resolve HEAD once, pin exact commit and bytes. Record missing/oversized/non-UTF8 paths without replacing them. Do not select or exclude using DocFlags outputs. Real-document coverage only, not a claim these examples target the bundled versions or are valid.",
+  "sources": [
+    {
+      "path": "README.md",
+      "repo": "helm/helm",
+      "revision": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b",
+      "sha256": "7714a59cbe51c84e2a04861b96497d3510a58d5cf1ba3abe3a3bae2482bff55d",
+      "size": 4293
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "repo": "helm/helm",
+      "revision": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b",
+      "sha256": "77094081abb8141306ad2e29f19fd3c682ab7d850858a0d7d69b98666e2dac09",
+      "size": 19822
+    },
+    {
+      "path": "README.md",
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a",
+      "sha256": "62c3850db8545794280bb0dbfdccf039936699490f31004175f7cbfa5d57e9d7",
+      "size": 7033
+    },
+    {
+      "path": "site/content/docs/user/quick-start.md",
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a",
+      "sha256": "ca1db83a969fce6afc1ad722bd97401ccc76d26b7129daef62dd42f6d05a025f",
+      "size": 20946
+    },
+    {
+      "path": "site/content/docs/user/configuration.md",
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a",
+      "sha256": "ca45a601a581a4bd2abb80dfc634c95467674c5faa0dfe4a17f476c1b9a9b01d",
+      "size": 16955
+    },
+    {
+      "path": "README.md",
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+      "sha256": "9593b1a6c30d8316f60475c295d863fdb56564a7a33ba0af22e1af90dffaf68d",
+      "size": 12976
+    },
+    {
+      "path": "docs/reference/buildx_build.md",
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+      "sha256": "106e9ccdf2c1f2aff3986d0f7eb8550117969686756a75dad3f40e1b92928c79",
+      "size": 52437
+    },
+    {
+      "path": "docs/reference/buildx_bake.md",
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09",
+      "sha256": "0dade6564f2578a2a8a60c8ac6386eb6b0ad7e79ea1bb9a80a5096c6f508a20b",
+      "size": 24084
+    },
+    {
+      "path": "README.md",
+      "repo": "docker/compose",
+      "revision": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+      "sha256": "02d853bbccd7d847c65eaea8c07bb14135b3f7904a48abf5898de90d5c75cb8e",
+      "size": 3532
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "repo": "docker/compose",
+      "revision": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+      "sha256": "9dfbe9648dbc5a31677bda175a0eb5e577b32d499d6dfaf2fbb09b4a5bd63d1a",
+      "size": 18017
+    },
+    {
+      "path": "README.md",
+      "repo": "actions/setup-python",
+      "revision": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+      "sha256": "3cb523645f3e88a40b05d57bd83f4cb5beab48f92932612a14a1aa8c2ac8d566",
+      "size": 7860
+    },
+    {
+      "path": "docs/advanced-usage.md",
+      "repo": "actions/setup-python",
+      "revision": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+      "sha256": "54b68f627af5b83f088cc90f01be6628bc8bb3f94cfedd5e0f170c5539c1a858",
+      "size": 34505
+    },
+    {
+      "path": "docs/contributors.md",
+      "repo": "actions/setup-python",
+      "revision": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+      "sha256": "daffa10f4dbcae10fecb3b149718c193921aab28769b32044615a8fb82cf2c87",
+      "size": 9076
+    },
+    {
+      "path": "README.md",
+      "repo": "actions/setup-node",
+      "revision": "ebcb37d84df9ac7f6d8499870d7b519060d3c7f1",
+      "sha256": "652fc507f7cd40ce729bc7687d5db8aa9b72dfda0360e4f603ad3994fc76793f",
+      "size": 15553
+    },
+    {
+      "path": "docs/advanced-usage.md",
+      "repo": "actions/setup-node",
+      "revision": "ebcb37d84df9ac7f6d8499870d7b519060d3c7f1",
+      "sha256": "9a39685a956eaa13ca0670960befeacbb60f1185e8794d365e3a259bb33f1d56",
+      "size": 23136
+    },
+    {
+      "path": "docs/contributors.md",
+      "repo": "actions/setup-node",
+      "revision": "ebcb37d84df9ac7f6d8499870d7b519060d3c7f1",
+      "sha256": "d90f61614cd58b6e7e4b71f1877c0a030d9a53ce295ceb65e877f6420ebfe0ff",
+      "size": 9272
+    },
+    {
+      "path": "README.md",
+      "repo": "rust-lang/cargo",
+      "revision": "02e765c49a633093da82bc47b357e958fe0e7137",
+      "sha256": "6f778118403c42a5aa305b7b638b2b55a1ada7cad678de8d7b5d22a75b657b3f",
+      "size": 4791
+    },
+    {
+      "path": "README.md",
+      "repo": "google-github-actions/setup-gcloud",
+      "revision": "01af06c41d9aa0790d6fdc8f0b982b768ca4d102",
+      "sha256": "7d51e170e76bec9cdf4ae97e317616447492c8c83842c02209dc55b09d19e68c",
+      "size": 9833
+    },
+    {
+      "path": "README.md",
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c",
+      "sha256": "7d862eaa7d6aa71d339a7193fe47f38f16615deb852bd6aa51aa57d347414381",
+      "size": 10105
+    },
+    {
+      "path": "README.md",
+      "repo": "hashicorp/setup-terraform",
+      "revision": "396194a55ce701327281436840322fd72358e09b",
+      "sha256": "4a87f87f52f3ad6be3713c509a3a3c56aed974ac7ccb9694cb06c1f6fc268ce0",
+      "size": 10805
+    },
+    {
+      "path": "README.md",
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d",
+      "sha256": "b140c8597094efbee7f606161112379c5423588ed337b0d4151234e1eca29c30",
+      "size": 7245
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d",
+      "sha256": "452d3aa070bae7ff262d42a8d0d4edf0196e01045e6214783f809b0272c0c463",
+      "size": 3603
+    },
+    {
+      "path": "README.md",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "d65c853253424ebb74b28f5ca816ea540c1cf2dd2f6441116c383003fcf63351",
+      "size": 49134
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b",
+      "sha256": "baede0357a142122afc81b29b48346e03f5a327b7ade58b3388f8b5e69747572",
+      "size": 12443
+    },
+    {
+      "path": "README.md",
+      "repo": "pallets/click",
+      "revision": "5e7fe86fc6bc30ede57c446953a49ed45e5140aa",
+      "sha256": "4c3de4aa0918deac2f712facacd1dc30a8cc4627d0118dd290292ab0af65ca0b",
+      "size": 1778
+    },
+    {
+      "path": "README.md",
+      "repo": "nektos/act",
+      "revision": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+      "sha256": "8fd461d3c9332c056c0466076282277e2cf9d5e56ec912af44b6b8d5f0d107fc",
+      "size": 3260
+    },
+    {
+      "path": "README.md",
+      "repo": "ansible/ansible",
+      "revision": "c27ae0968dfa143a908519e396b89db35d1a12bd",
+      "sha256": "a0d060dbbf5cc7d8881761018364e29f9b503a1b1229934d1150563f0773448c",
+      "size": 6154
+    },
+    {
+      "path": "README.md",
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99",
+      "sha256": "ca3b3c46994495cd4921dbf6d3895f4a2e1b62535889a6d18ee8031deb84487c",
+      "size": 12416
+    },
+    {
+      "path": "examples/helloWorld/README.md",
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99",
+      "sha256": "45224783caef184b2660ad0dcbd2a2d45364c12bf9e473bc0f44f972053cbdef",
+      "size": 6919
+    },
+    {
+      "path": "README.md",
+      "repo": "jqlang/jq",
+      "revision": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8",
+      "sha256": "2050b0eb357e6b0aa376ba2399acaae5e4938c9e78908a0e6853705e194be281",
+      "size": 2684
+    },
+    {
+      "path": "docs/README.md",
+      "repo": "jqlang/jq",
+      "revision": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8",
+      "sha256": "fb2c9137a2e746d352780eed18525c644493737be5205eb781991d6f704822d6",
+      "size": 1061
+    }
+  ]
+}

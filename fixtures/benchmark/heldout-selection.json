@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "selection": "Preselected held-out public repository paths (none of these repositories is in public-docs-manifest.json). Mix infrastructure, packaging, language ecosystem, CI tooling and intentionally out-of-catalog developer tools. Resolve HEAD once, pin exact commit and bytes. Record missing/oversized/non-UTF8 paths without replacing them. Do not select or exclude using DocFlags outputs. Real-document coverage only, not a claim these examples target the bundled versions or are valid.",
+  "sources": {
+    "helm/helm": ["README.md", "CONTRIBUTING.md"],
+    "kubernetes-sigs/kind": ["README.md", "site/content/docs/user/quick-start.md", "site/content/docs/user/configuration.md"],
+    "docker/buildx": ["README.md", "docs/reference/buildx_build.md", "docs/reference/buildx_bake.md"],
+    "docker/compose": ["README.md", "CONTRIBUTING.md", "docs/README.md"],
+    "pypa/pipx": ["README.md", "docs/installation.md", "docs/examples.md"],
+    "actions/setup-python": ["README.md", "docs/advanced-usage.md", "docs/contributors.md"],
+    "actions/setup-node": ["README.md", "docs/advanced-usage.md", "docs/contributors.md"],
+    "rust-lang/cargo": ["README.md", "src/doc/man/cargo-build.md", "src/doc/man/cargo-install.md"],
+    "google-github-actions/setup-gcloud": ["README.md", "docs/README.md"],
+    "Azure/azure-cli": ["README.md", "CONTRIBUTING.md", "doc/README.md"],
+    "hashicorp/setup-terraform": ["README.md", "CONTRIBUTING.md"],
+    "goreleaser/goreleaser": ["README.md", "CONTRIBUTING.md", "www/docs/quick-start.md"],
+    "openai/openai-python": ["README.md", "CONTRIBUTING.md"],
+    "pallets/click": ["README.md", "docs/quickstart.rst", "docs/commands-and-groups.rst"],
+    "nektos/act": ["README.md", "docs/CONTRIBUTING.md"],
+    "ansible/ansible": ["README.md", "docs/docsite/rst/dev_guide/developing_modules_general.rst"],
+    "kubernetes-sigs/kustomize": ["README.md", "examples/helloWorld/README.md"],
+    "jqlang/jq": ["README.md", "docs/README.md"]
+  }
+}
