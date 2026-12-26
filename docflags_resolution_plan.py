@@ -6,7 +6,7 @@ MAX_LOCATIONS = 3
 MAX_CATALOGS = 16
 SAFE_END = {"scanned-to-parser-end", "explicit-end-of-options", "early-exit-option", "early-parser-exit"}
 RESOLVED = {"source-command-resolved", "selected-catalog-prefix", "catalog-command-resolved",
-            "project-task-declared", "project-local-script-resolved"}
+            "project-task-declared", "project-local-script-resolved","document-version-resolved","literal-invocation-version-resolved"}
 REJECTED = {"source-subcommand-rejected","source-subcommand-missing","catalog-subcommand-rejected"}
 WATCH = {"findings","command-rejected","argument-routing-unresolved","definition-unresolved",
          "arguments-opaque","project-task-argument-unresolved",
@@ -84,6 +84,12 @@ SOURCE_STATUSES = {"source-command-unresolved","project-cli","project-local-file
 REASON_BY_STATUS = {
     "uncovered-executable":"unknown-executable",
     "uncovered-in-selected-catalog":"command-scope-missing",
+    "document-target-conflict":"version-conflict",
+    "document-target-unavailable":"version-catalog-missing",
+    "document-target-unresolved":"version-unverified",
+    "document-target-catalog-unmatched":"command-scope-missing",
+    "document-target-unsupported-context":"opaque-arguments",
+    "document-target-capacity-limit":"input-incomplete",
     "reference-scope-unresolved":"reference-command-scope",
     "catalog-subcommand-absent-built-in":"extension-unresolved",
     "source-command-ambiguous":"source-identity-ambiguous",
@@ -216,7 +222,7 @@ class ResolutionPlanner:
             proof,step=ACTIONS["input-incomplete"]
             blockers.append({"reason":"input-incomplete","required_evidence":proof,"next_step":step,
                              "scan_indicators":{k:v for k,v in report["summary"].items() if v and (
-                                 k.endswith("_limit") or k in {"skipped_unreadable","skipped_oversized","unlisted_records"})},
+                                 k.endswith("_limit") or k in {"skipped_unreadable","skipped_oversized","unlisted_records","target_malformed_directives"})},
                              "unreadable_manifest_count":sum(row.get("status")!="read" for row in
                                  report.get("manifest_sources",[])+report.get("version_suggestions",{}).get("sources",[])+report.get("project_task_sources",[])),
                              "reference_enumeration_partial":bool(report.get("repository_help_discovery",{}).get("partial"))})

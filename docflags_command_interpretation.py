@@ -100,6 +100,20 @@ class CommandInterpreter:
             'subcommands_complete':row is not None, 'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
             'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
 
+    def consume_document_target(self,resolved,line,location):
+        self.counts['records']+=1
+        self.counts[resolved['status']]+=1
+        scope=resolved['scope']
+        if scope is None:
+            self.counts['definition-unresolved']+=1
+            return
+        self._definition(scope)
+        start=len(self.findings)
+        self._check_scope(scope,resolved['words'],line,location)
+        for finding in self.findings[start:]:
+            finding['preset']=scope[3]
+            finding['version_target']=resolved['target']
+
     def consume_supplied_help(self,target,specs,provenance,words,location,opaque):
         """Recognize only literal spellings; an incomplete help list is not a parser."""
         name=' '.join(target);identity=(name,provenance[target]['kind']);flags=specs[target]

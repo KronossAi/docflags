@@ -474,3 +474,42 @@ the pinned [Cargo package declaration](https://github.com/BurntSushi/ripgrep/blo
 removed the resolution blocker for those 37 records without running
 ripgrep, leaving nine interpreted records and five ignored records still
 unresolved. This is a static scope result, not a claim of runtime success.
+
+### Automatically apply explicit documented version evidence
+
+The detector now consumes the same explicit version declarations already
+supported by `audit-targets`: top-level Markdown/MDX
+`<!-- docflags:target family=exact-version -->` comments, block-local
+`docflags-target=family@exact-version` attributes, and independently
+attested literal `npx` / `npm exec --` invocations of supported exact
+npm/pnpm package versions. No installation, wrapper, helper, project
+code or shell command is executed.
+
+A declaration routes the individual literal record through its own
+isolated catalog plan, even when two versions of the same CLI occur in
+a single document. The associated command rows retain their
+`version_target` source and version, and findings identify their exact
+preset and declaration. The normal root/tool metadata and source
+resolution remain available to records without a specific declaration.
+A conflicting explicit command-line `--preset` for the same family,
+malformed or unsupported target, unavailable version, ambiguous
+multi-family target, uncertain argument expansion or unmatched scope
+does not fall back silently to the root catalog. The resolution plan
+reports the blocker. Explicit Windows and Bash-only catalogs continue
+to obey the corresponding shell-language constraints. Unsupported
+wrapper grammars remain unresolved rather than guessing package versions.
+
+This is evidence of the intended documentation target, not an installed
+or running binary. Per scan, at most eight isolated target catalogs,
+16,000 command scopes and 500,000 option spellings are prepared;
+exceeding those limits is a partial result. The ordinary non-interpreting
+`discover` mode is unchanged. For baselines and SARIF bound to exact
+documentation versions, `audit-targets` retains its dedicated report.
+
+As a held-out control, copies of the original pinned ripgrep README and
+guide (see the preceding section) were given an explicit 16.0.0 target
+comment selected from that project's Cargo package declaration. Without
+passing a global preset, the detector resolved the same 37 ripgrep
+records against that exact catalog and kept nine other command records
+and five ignored records unresolved. The upstream documents were not
+modified; their version directive was added only to the local test copies.

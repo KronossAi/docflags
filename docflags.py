@@ -494,7 +494,20 @@ class ContractWords(list):
         self.original=original
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None, with_prefix_evidence=False):
+def route_for_language(tokens,plan,language,*,structured=True):
+    """Apply the same shell-specific catalog constraints for an isolated plan."""
+    if (structured and language in POWERSHELL_LANGUAGES and tokens and str(tokens[0]).casefold()=='move-item'
+            and plan.owners.get(('Move-Item',))=='powershell-windows-7.6.11'):
+        tokens=['Move-Item',*tokens[1:]]
+    tokens,key=route_record(tokens,plan,structured=structured)
+    if plan.owners.get(key)=='powershell-windows-7.6.11' and (not structured or language not in POWERSHELL_LANGUAGES):key=None
+    if plan.owners.get(key)=='curl-windows-8.21.0' and (not structured or language not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'}):key=None
+    if plan.owners.get(key)=='choco-windows-2.8.0' and (not structured or language not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'} or len(tokens)!=3 or not (tokens[2]=='--help' or re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}',tokens[2]))):key=None
+    if plan.owners.get(key)=="bash-5.2.37" and language not in BASH_CATALOG_LANGUAGES:key=None
+    return tokens,key
+
+
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None, with_prefix_evidence=False, with_route_context=False):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
     Audit callers may request a fourth field with a bounded reason code.
@@ -513,8 +526,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
     if usage and document_format in {"dockerfile","github-workflow"}:
         if scope_events is not None:scope_events["usage-excluded-file-formats"]+=1
         return
-    if with_prefix_evidence and not with_diagnostics:raise ValueError("prefix evidence requires diagnostics")
-    def describe(lineno, tokens, key, reason=None,evidence=()):
+    if (with_prefix_evidence or with_route_context) and not with_diagnostics:raise ValueError("prefix/route evidence requires diagnostics")
+    def describe(lineno, tokens, key, reason=None,evidence=(),route_context=None):
         if not with_diagnostics:
             return lineno, tokens, key
         if key is not None:
@@ -526,7 +539,8 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         else:
             reason = reason or "empty-or-unparsed-record"
         row=(lineno,tokens,key,reason)
-        return (*row,evidence) if with_prefix_evidence else row
+        if with_prefix_evidence:row=(*row,evidence)
+        return (*row,route_context or {}) if with_route_context else row
 
     home_path_roots={key[0] for key,owner in plan.owners.items() if owner in {"coreutils-9.7","kustomize-5.4.2"}} if structured else ()
     for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
@@ -562,15 +576,17 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
             segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots,home_path_roots=home_path_roots,allow_home_pipeline=with_prefix_evidence) if structured else [tokenize(line, reasons=reasons)]
+        recovered_for_plan=False
         if structured and not quoted_variables and not segments and record[-1] in SHELL:
             from docflags_shell import verified_quoted_values
             recovered=verified_quoted_values(line,specs,plan,origins=record[2])
             if recovered is not None:
-                segments=[recovered]
+                segments=[recovered];recovered_for_plan=True
                 if reasons is not None:reasons[:]=[None]
         if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
+        raw_segments=segments
         if plan.buildx_forwarding and record[-1] in SHELL and len(segments) == 1:
             # Exact Docker 27.5.1 + Buildx 0.39.1 native help-only evidence.
             # Do not infer the environment or rewrite an unqualified alias.
@@ -581,14 +597,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
                     segments = [['docker','buildx','build',*segments[0][len(prefix):]]]
         for index, tokens in enumerate(segments or [[]]):
             original=tokens
-            if (structured and record[-1] in POWERSHELL_LANGUAGES and tokens and str(tokens[0]).casefold()=='move-item'
-                    and plan.owners.get(('Move-Item',))=='powershell-windows-7.6.11'):
-                tokens=['Move-Item',*tokens[1:]]
-            tokens,key=route_record(tokens,plan,structured=structured)
-            if plan.owners.get(key)=='powershell-windows-7.6.11' and (not structured or record[-1] not in POWERSHELL_LANGUAGES):key=None
-            if plan.owners.get(key)=='curl-windows-8.21.0' and (not structured or record[-1] not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'}):key=None
-            if plan.owners.get(key)=='choco-windows-2.8.0' and (not structured or record[-1] not in POWERSHELL_LANGUAGES|{'cmd','batch','bat'} or len(tokens)!=3 or not (tokens[2]=='--help' or re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}',tokens[2]))):key=None
-            if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
+            tokens,key=route_for_language(tokens,plan,record[-1],structured=structured)
             if structured and record[-1] in SHELL and original and (not specs or
                     hasattr(specs.get((original[0],)),"argparse_contract") or hasattr(specs.get(key),"enum_contract")):
                 tokens=ContractWords(tokens,original)
@@ -597,7 +606,9 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             if with_prefix_evidence and not tokens and record[-1] in SHELL and reason in {"unresolved-expansion","unsupported-glob-or-tilde-marker","unsupported-shell-operator"}:
                 from docflags_shell import leading_command_evidence,literal_docker_prefix_before_opaque
                 evidence=literal_docker_prefix_before_opaque(line,origins=record[2]) or leading_command_evidence(line)
-            yield describe(lineno,tokens,key,reason,evidence)
+            context={"words":raw_segments[index] if index<len(raw_segments) else [],
+                     "language":record[-1],"recovered_for_plan":recovered_for_plan} if with_route_context else None
+            yield describe(lineno,tokens,key,reason,evidence,context)
 
 
 def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_options=False, document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, on_check_status=None, on_check_record=None):
