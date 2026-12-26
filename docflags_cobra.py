@@ -413,6 +413,12 @@ def load_verified(path,document):
         key=tuple(name.split())
         for i in range(1,len(key)):
             parent=expected["commands"].get(" ".join(key[:i]),{})
-            values={f:tuple(parent["options"][f]) for f in parent.get("persistent",[]) if f in row["options"] and row["options"][f]==parent["options"][f]}
+            # Cobra's default traversal rejects parent-local flags even
+            # before a child command. Route known parent flags to the matched
+            # child instead of silently abandoning the scope, preserving their
+            # declared argument arity. A child-local collision with different
+            # arity is ambiguous and remains outside this routing subset.
+            values={f:tuple(spec) for f,spec in parent.get("options",{}).items()
+                    if f not in row["options"] or row["options"][f][1]==spec[1]}
             if values:result.routes.setdefault(key,{})[i]=values
     return result

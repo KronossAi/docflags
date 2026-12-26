@@ -96,7 +96,7 @@ def mutation_controls(paths, root, specs, clean_files):
             "controls": controls}
 
 
-def evaluate(manifest, root, engine):
+def evaluate(manifest, root, engine, pnpm_preset=None, skip_mutation_controls=False):
     sys.path.insert(0, str(engine))
     from docflags import source_lint, command_records, __version__
     from docflags_report import audit_files, catalog_scope
@@ -104,11 +104,17 @@ def evaluate(manifest, root, engine):
     from docflags_onboarding import merge_presets
     paths = manifest_paths(manifest, root)
     names = EXPANDED if "awscli-2.44.8" in PRESETS else STABLE
+    if pnpm_preset is not None:
+        if "pnpm-11.25.0" not in names or pnpm_preset not in PRESETS or not pnpm_preset.startswith("pnpm-"):
+            raise ValueError("unavailable pnpm version sensitivity preset")
+        names=[pnpm_preset if name=="pnpm-11.25.0" else name for name in names]
     specs = merge_presets(names, load_preset)
     result = {"version": __version__, "presets": names, "modes": {}}
+    scopes={}
     for mode, prompted in MODES:
+        if mode not in scopes:scopes[mode]=catalog_scope(specs,mode)
         report = audit_files(paths, root, specs, source_lint, command_records, Counter(),
-                             mode, catalog_scope(specs, mode), prompted_fences=prompted)
+                             mode, scopes[mode], prompted_fences=prompted)
         name = mode + ("-prompted" if prompted else "")
         result["modes"][name] = {
             "summary": report["summary"],
@@ -117,7 +123,7 @@ def evaluate(manifest, root, engine):
             "findings": findings_public(report)}
         if "coverage_diagnostics" in report:
             result["modes"][name]["coverage_diagnostics"] = report["coverage_diagnostics"]
-        if name == "structured" and "coverage_diagnostics" in report:
+        if name == "structured" and "coverage_diagnostics" in report and not skip_mutation_controls:
             clean = {row["file"] for row in report["files"] if row["findings"] == 0}
             result["mutation_controls"] = mutation_controls(paths, root, specs, clean)
     return result
@@ -129,9 +135,11 @@ def main():
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--engine-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pnpm-preset", help="explicit alternative pnpm preset for version sensitivity only")
+    parser.add_argument("--skip-mutation-controls", action="store_true", help="audit-only timing without synthetic mutations")
     args = parser.parse_args()
     data = json.loads(args.manifest.read_text())
-    result = evaluate(data, args.corpus.resolve(strict=True), args.engine_root.resolve(strict=True))
+    result = evaluate(data, args.corpus.resolve(strict=True), args.engine_root.resolve(strict=True),args.pnpm_preset,args.skip_mutation_controls)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 

@@ -130,23 +130,58 @@ def fingerprint(file, item, context):
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def _scope_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _routing_scope_json(mapping, cache):
+    """Serialize canonical route rows, reusing identical option dictionaries.
+
+    Large catalogs repeat the same global option map at thousands of prefixes.
+    The memo lasts only for this digest computation, so mutable catalogs cannot
+    retain a stale fingerprint. The generated JSON is byte-for-byte identical
+    to serializing the old sorted scope_rows structure.
+    """
+    rows=[]
+    for key,positions in sorted(mapping.items()):
+        entries=[]
+        for position,options in sorted(positions.items()):
+            try:
+                # Only memoize the validated ordinary (str, bool) flag
+                # representation. Python considers True == 1, whereas JSON
+                # encodes them differently; preserve bytes for unusual inputs.
+                if not all(type(k) is str and type(v) is tuple and len(v)==2 and type(v[0]) is str and type(v[1]) is bool for k,v in options.items()):
+                    raise TypeError("nonstandard route representation")
+                signature=frozenset(options.items())
+                encoded=cache.get(signature)
+                if encoded is None:
+                    encoded=_scope_json(sorted(options.items()))
+                    cache[signature]=encoded
+            except TypeError:
+                encoded=_scope_json(sorted(options.items()))
+            entries.append("["+_scope_json(position)+","+encoded+"]")
+        rows.append("["+_scope_json(list(key))+",["+",".join(entries)+"]]")
+    return "["+",".join(rows)+"]"
+
+
 def catalog_scope(specs, shell_mode="conservative"):
     """Digest sorted effective option names, aliases, and value arities."""
-    ordered = [[list(prefix), sorted(flags.items())] for prefix, flags in sorted(specs.items())]
-    if shell_mode == "structured":
-        from docflags_routes import scope_rows,drop_scope_rows
-        routes = scope_rows(specs);drops=drop_scope_rows(specs)
-        prefix_only = [["terraform","-chdir="]] if any(x.startswith("terraform-") for x in getattr(specs,"owners",{}).values()) else []
+    ordered_specs=sorted(specs.items())
+    canonical=_scope_json([[list(prefix), sorted(flags.items())] for prefix,flags in ordered_specs])
+    if shell_mode=="structured":
+        routes=getattr(specs,"routes",{});drops=getattr(specs,"drop_routes",{})
+        prefix_only=[["terraform","-chdir="]] if any(x.startswith("terraform-") for x in getattr(specs,"owners",{}).values()) else []
         if routes or prefix_only or drops:
-            ordered = {"options": ordered, "routes": routes}
-            if prefix_only:ordered["prefix_only"] = prefix_only
-            if drops:ordered["drop_routes"]=drops
-    source_parser_semantics = [[list(prefix), flags.allows_abbrev, flags.source_parent] for prefix,flags in sorted(specs.items()) if hasattr(flags,"source_parent")]
+            cache={}
+            canonical='{"options":'+canonical+',"routes":'+_routing_scope_json(routes,cache)
+            if prefix_only:canonical+=',"prefix_only":'+_scope_json(prefix_only)
+            if drops:canonical+=',"drop_routes":'+_routing_scope_json(drops,cache)
+            canonical+="}"
+    source_parser_semantics=[[list(prefix),flags.allows_abbrev,flags.source_parent] for prefix,flags in ordered_specs if hasattr(flags,"source_parent")]
     if source_parser_semantics:
-        ordered = {"effective_catalog": ordered, "source_parser_semantics": source_parser_semantics}
-    canonical = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
-    return {"digest": "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
-            "prefixes": [" ".join(prefix) for prefix in sorted(specs)]}
+        canonical='{"effective_catalog":'+canonical+',"source_parser_semantics":'+_scope_json(source_parser_semantics)+"}"
+    return {"digest":"sha256:"+hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+            "prefixes":[" ".join(prefix) for prefix,_ in ordered_specs]}
 
 
 def read_baseline(path, scope, shell_mode, strict_options=False, prompted_fences=False, quoted_variables=False):

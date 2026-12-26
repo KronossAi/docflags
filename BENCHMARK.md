@@ -197,3 +197,56 @@ Retrieve each successful source from the exact revision and verify its SHA-256
 in a separate corpus directory at `{repo}/{path}`, then run
 `python tools/replay_preset_suggestions.py --evidence fixtures/benchmark/preset-suggestions-smoke.json --corpus /path/to/corpus`.
 No scripts, dependency installers or CLI executables run.
+
+## Source-discovery candidate validation (December 26)
+
+The [current replay results](fixtures/benchmark/source-discovery-benchmark-results.json) retain the original frozen public corpus and add a separate source-discovery benchmark. The released 1.4.0 wheel was downloaded and SHA-256 verified; the candidate inspected precisely the same 76 documents from 17 public repositories. All 76 source hashes matched. The earlier 33 excluded retrieval attempts remain excluded. Neither documented commands nor inspected repository code were executed.
+
+| Mode and catalog selection | Checked / emitted | Coverage | Findings |
+| --- | ---: | ---: | ---: |
+| 1.4.0, structured | 513 / 1084 | 47.32% | 0 |
+| Candidate, same expanded preset selection | 760 / 1135 | 66.96% | 3 |
+| 1.4.0, prompted structured | 551 / 1169 | 47.13% | 0 |
+| Candidate, prompted structured | 816 / 1220 | 66.89% | 3 |
+| Candidate, explicit pnpm 12.30.1 sensitivity | 761 / 1135 | 67.05% | 0 |
+
+The primary comparison checks 247 additional examples and gains 19.64 percentage points. The emitted denominator also changed because structured parser coverage improved. All 29 deterministic known-option replacements in the primary candidate were found at the precise source location. In the alternate pnpm 12 run, 31 of 32 replacements were found; the remaining mutation replaces `--recursive` **before** the subcommand in `pnpm --recursive update`. The unknown prefix flag prevents an authoritative scope match; the router deliberately abstains rather than inventing its arity. This limitation remains visible in the results.
+
+### Version-sensitive findings
+
+The three findings occur in the pnpm documentation examined with the 11.25.0 preset. The pinned documentation site's packageManager is pnpm 12.18.0, whereas the Vite repository declares 12.30.1. A documentation site's build-tool version does not prove which CLI version each page describes. Independently verified native parser-before-help probes (no install or package operation) show that 12.18.0 accepts `--save-types` but rejects `--minimum-release-age` and `--long`; 12.30.1 accepts all three, and both reject the synthetic absent flag. The 12.30.1 sensitivity run has no findings, but neither result establishes a documentation bug in the absence of an exact target-version declaration. No unsupported flags were silently added to a historical catalog.
+
+### Source discovery and controlled audits
+
+Eleven repositories were checked out at exact pinned commits and the recorded source evidence summary was reproduced:
+
+| Source family | Real repository | Literal option spellings (per source scope, not unique global flags) |
+| --- | --- | ---: |
+| Python Click | Black | 45 |
+| Python Typer | Typer | 11 |
+| Python Argparse factories | pip-audit | 36 |
+| Go Cobra | cobra-cli | 10 |
+| Go Cobra factories | Helm | 201 |
+| JavaScript Commander | tldr | 22 |
+| Rust Clap derive | fd | 85 |
+| Rust Clap Builder | bat | 84 |
+| Java Picocli | JReleaser plugin | 187 |
+| JavaScript Yargs | semantic-release | 31 |
+| C# System.CommandLine | dotnet-trace | 34 |
+| **Total** | **11** | **746** |
+
+All eleven real projects remain **partial source evidence**, with zero authoritative exported prefixes on this complex-repository sample. These registrations are not equivalent to verified runtime availability, nor to flags that can safely reject unknown options. In eleven separate controlled static fixtures covering the extractors, 33 command prefixes were exported; all 33 labeled valid examples were checked with zero unexpected findings, and all 33 injected absent flags were detected after a routing correction. These are deterministic regression examples, not population-level accuracy estimates. Native oracle tests separately exercise controlled fixtures using pinned framework dependencies.
+
+The correction concerns Cobra's default parent-local flags: native Cobra 1.9.1 rejected `--quiet` both before and after the child command. The source-derived catalog formerly failed to route through a known but non-inherited parent-local option; it now routes that flag to the resolved child for the expected rejection, without treating it as inherited or guessing an unknown flag's arity. A regression test covers both positions and retains the parent-only valid invocation.
+
+### Performance and fingerprint compatibility
+
+Profiling the expanded catalog found repeated serialization of identical route dictionaries. Canonical routing JSON now reuses the encodings of equal validated option maps within a fingerprint calculation, never caching across mutable catalog instances. The canonical SHA-256 scope digest is byte-for-byte identical for unchanged catalogs, checked against the previous algorithm including large bundled catalogs and source-derived parser properties. Reusing the same scope within the two structured benchmark modes also avoids duplicate hashing. On the measured machine the median same-catalog structured fingerprint fell from 680.93 ms to 435.17 ms; the three-mode audit-only evaluator fell from 2826.8 ms to 1570.8 ms. The candidate still takes longer than the small 1.4.0 selection, while validating more commands and recording richer diagnostics. Timing is machine-specific, not a universal speed claim.
+
+Reproduce the two public-document runs with the existing offline evaluator, optionally supplying `--pnpm-preset pnpm-12.30.1` for explicitly labeled sensitivity and `--skip-mutation-controls` for audit-only timing. For source discovery, use the exact commits listed in the individual pinned fixtures, checking out each repository into a folder named for its fixture stem (or supply a checkout override with `--repo FIXTURE=CHECKOUT`):
+
+```bash
+python tools/evaluate_source_discovery.py --corpus /path/to/checkouts --output /tmp/source-evidence-results.json
+```
+
+The evaluator verifies the pinned commit, clean tracked and untracked source state, reproduces the pinned summary, and runs its small controlled audit corpus offline. Complex real-project evidence is never promoted into an authoritative catalogue by the benchmark.

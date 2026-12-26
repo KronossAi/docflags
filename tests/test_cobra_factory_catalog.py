@@ -127,6 +127,14 @@ class CobraFactoryTests(unittest.TestCase):
         self.put("cmd/child/go.mod","module example.com/demo/cmd/child\n")
         self.assertEqual(analyze(self.root)[1]["commands"],{})
 
+    def test_parent_local_before_child_is_not_silently_ignored(self):
+        _,c=analyze(self.root)
+        path=self.put("catalog.json",json.dumps(c));specs=normalize_catalog(path)
+        doc="```bash\ndemo --config foo --quiet r -o out --force\ndemo --quiet run --output x\ndemo --quiet\ndemo --config foo r -o out --force\n```"
+        findings,n=source_lint(doc,specs,shell_mode="structured")
+        self.assertEqual(n,4)
+        self.assertEqual([(x["line"],x["command"],x["flag"]) for x in findings],[(2,"demo r","--quiet"),(3,"demo run","--quiet")])
+
     def test_native_help_oracle(self):
         binary=os.environ.get("DOCFLAGS_COBRA_FACTORY_TEST_BINARY")
         if not binary:self.skipTest("optional controlled factory CLI not built")
@@ -137,4 +145,6 @@ class CobraFactoryTests(unittest.TestCase):
         p=subprocess.run([binary,"--config","x","r","--output","y","--force"],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(p.stderr,"")
         p=subprocess.run([binary,"run","--quiet"],capture_output=True,text=True)
+        self.assertIn("unknown flag: --quiet",p.stderr)
+        p=subprocess.run([binary,"--quiet","run","--output","x"],capture_output=True,text=True)
         self.assertIn("unknown flag: --quiet",p.stderr)

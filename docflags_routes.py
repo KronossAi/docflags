@@ -86,8 +86,9 @@ def _route_uniform(words, exact, group):
 def route_words(words, index, exact):
     """Return normalized words + deepest uniquely supported prefix.
 
-    Move only proven inherited options, with their values, behind the
-    matched leaf while preserving relative order. Drop independently proven
+    Move only explicitly attested route options, with their values, behind the
+    matched leaf while preserving relative order (including a known parent-local
+    flag that the leaf parser rejects). Drop independently proven
     prefix-local options instead of misclassifying them as leaf flags. No
     command is executed and no option present only on a sibling is moved.
     """
