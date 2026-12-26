@@ -13,7 +13,7 @@ SCHEMA = "docflags-preset-suggestions/v1"
 MAX_BYTES = 256 * 1024
 MAX_EVIDENCE_PER_FILE = 128
 FILES = ("package.json", ".tool-versions", ".terraform-version", ".go-version",
-         "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json")
+         "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json", "mise.toml", ".mise.toml", "pyproject.toml", "Cargo.toml")
 FAMILIES = {name.rsplit("-", 1)[0] for name in PRESETS}
 TOOL_NAMES = {name:name for name in FAMILIES} | {
     "golang":"go", "github-cli":"gh", "docker-compose":"compose", "docker-buildx":"buildx",
@@ -29,8 +29,31 @@ EXACT_PRESETS = {name.rsplit("-",1)[0]: {} for name in PRESETS}
 for name in PRESETS:
     family, version = name.rsplit("-",1)
     EXACT_PRESETS[family]["1.35.0" if name=="kubectl-1.35" else version] = name
+# Only recognized tool identities, never arbitrary backend/plugin names.
+MISE_TOOLS = {
+    "python":"python", "go":"go", "golang":"go", "terraform":"terraform",
+    "kubectl":"kubectl", "helm":"helm", "gh":"gh", "github-cli":"gh",
+    "ripgrep":"ripgrep", "rg":"ripgrep", "uv":"uv", "pnpm":"pnpm",
+    "npm":"npm", "yarn":"yarn", "kustomize":"kustomize", "kind":"kind",
+    "task":"task",
+    "github:BurntSushi/ripgrep":"ripgrep",
+    "github:cli/cli":"gh",
+    "github:astral-sh/uv":"uv",
+    "aqua:BurntSushi/ripgrep":"ripgrep",
+    "aqua:cli/cli":"gh",
+    "aqua:astral-sh/uv":"uv",
+    "core:python":"python", "core:go":"go",
+}
+# A package's own version describes a release candidate, not an installed
+# CLI or the exact contents of the checkout. Require its declared upstream
+# identity and explicit executable (never infer it from the package name).
+CARGO_RELEASES = {
+    "ripgrep": ("ripgrep", "https://github.com/BurntSushi/ripgrep", "rg"),
+    "uv": ("uv", "https://github.com/astral-sh/uv", "uv"),
+}
 DEFINITION = ("Suggestions describe exact version declarations, not installed or runtime versions. "
               "Ranges, conflicting declarations and unavailable versions are not guessed. "
+              "Own package releases are contextual candidates only. "
               "No files are modified, no commands run, and no network requests are made.")
 
 
@@ -113,6 +136,87 @@ def package_evidence(text, file):
     return rows
 
 
+def toml_document(text):
+    # Keep the existing dependency-free Python 3.10 install usable. TOML
+    # discovery explicitly abstains there, rather than approximating TOML.
+    try:
+        import tomllib
+    except ImportError:
+        raise RuntimeError("TOML parser unavailable") from None
+    return tomllib.loads(text)
+
+
+def dependency_evidence(requirement, file, field="requirement", line=None):
+    if not isinstance(requirement, str):
+        return None
+    match=REQ.fullmatch(requirement.strip())
+    if not match:
+        return None
+    family,rest=match[1].lower(),match[2]
+    if rest and not rest.startswith(("==","~","<",">","!","[",";","@","=")):
+        return None
+    value=rest[2:].strip() if rest.startswith("==") and not rest.startswith("===") else None
+    return evidence(family,value,file,field,"dependency-pin",line)
+
+
+def toml_evidence(text, file):
+    doc=toml_document(text)
+    rows=[]
+    if file in {"mise.toml", ".mise.toml"}:
+        declared=doc.get("tools",{})
+        if not isinstance(declared,dict):
+            raise ValueError("invalid tools table")
+        # Custom aliases/plugins/settings can replace the usual tool identity
+        # or version. Do not select a catalog from such files automatically.
+        overrides=any(key in doc for key in ("plugins","alias","aliases","tool_alias","tool_aliases","settings"))
+        for tool,value in declared.items():
+            family=MISE_TOOLS.get(tool)
+            if not family:
+                continue
+            if len(rows)>=MAX_EVIDENCE_PER_FILE:
+                raise ValueError("too many version declarations")
+            if isinstance(value,dict) and set(value)=={"version"}:
+                value=value["version"]
+            elif not isinstance(value,str):
+                value=None
+            rows.append(evidence(family,None if overrides else value,file,"tools","tool-manager-pin"))
+    elif file=="pyproject.toml":
+        project=doc.get("project",{})
+        if not isinstance(project,dict):
+            raise ValueError("invalid project table")
+        deps=project.get("dependencies",[])
+        if not isinstance(deps,list) or not all(isinstance(x,str) for x in deps):
+            raise ValueError("invalid dependencies")
+        dynamic=project.get("dynamic",[])
+        if not isinstance(dynamic,list):
+            raise ValueError("invalid dynamic fields")
+        if "dependencies" not in dynamic:
+            # Only unconditional base dependencies; extras, markers, tags,
+            # ranges and direct URLs do not establish an exact CLI version.
+            for dep in deps:
+                row=dependency_evidence(dep,file,"project.dependencies")
+                if row:
+                    rows.append(row)
+                    if len(rows)>MAX_EVIDENCE_PER_FILE:
+                        raise ValueError("too many version declarations")
+    elif file=="Cargo.toml":
+        package=doc.get("package",{})
+        bins=doc.get("bin",[])
+        if not isinstance(package,dict) or not isinstance(bins,list):
+            raise ValueError("invalid Cargo package")
+        name=package.get("name")
+        identity=CARGO_RELEASES.get(name) if isinstance(name,str) else None
+        if identity:
+            family,upstream,executable=identity
+            repo=package.get("repository")
+            version=exact_version(package.get("version"),family)
+            if (isinstance(repo,str) and repo.rstrip("/").lower()==upstream.lower()
+                    and version is not None
+                    and any(isinstance(b,dict) and b.get("name")==executable for b in bins)):
+                rows.append(evidence(family,version,file,"package.version","project-release-candidate"))
+    return rows
+
+
 def line_evidence(text,file):
     rows=[]
     if file in (".terraform-version",".go-version"):
@@ -144,15 +248,9 @@ def line_evidence(text,file):
             line=raw.strip()
             if not line or line.startswith("#"):
                 continue
-            match=REQ.fullmatch(line.partition(" #")[0].rstrip())
-            if not match:
-                continue
-            family,rest=match[1].lower(),match[2]
-            # Do not mistake packages like pip-tools or uvicorn for CLI pins.
-            if rest and not rest.startswith(("==","~","<",">","!","[",";","@","=")):
-                continue
-            value=rest[2:].strip() if rest.startswith("==") and not rest.startswith("===") else None
-            rows.append(evidence(family,value,file,"requirement","dependency-pin",i))
+            row=dependency_evidence(line.partition(" #")[0],file,line=i)
+            if row:
+                rows.append(row)
         if len(rows)>MAX_EVIDENCE_PER_FILE:
             raise ValueError("too many version declarations")
     return rows
@@ -171,7 +269,8 @@ def extract_metadata(text, file):
         configured = sorted({x for x in values if isinstance(x, str) and x in PRESETS})
         extracted = []
     else:
-        extracted = package_evidence(text, file) if file == "package.json" else line_evidence(text, file)
+        extracted = (package_evidence(text, file) if file == "package.json" else
+                     toml_evidence(text,file) if file.endswith(".toml") else line_evidence(text, file))
     if len(extracted) > MAX_EVIDENCE_PER_FILE:
         raise ValueError("too many version declarations")
     return extracted, configured
@@ -244,16 +343,20 @@ def summarize(rows,sources,configured):
         groups[row["family"]].append(row)
     result=[];suggested=[]
     for family,values in sorted(groups.items()):
-        pins=[x for x in values if x["kind"] not in {"constraint","minimum"}]
+        pins=[x for x in values if x["kind"] not in {"constraint","minimum","project-release-candidate"}]
+        releases=sorted({x["version"] for x in values if x["kind"]=="project-release-candidate" and x["version"]})
         constraints=[x for x in values if x["kind"]=="constraint"]
         versions={x["version"] for x in pins if x["version"] is not None}
         exact_constraints={x["version"] for x in constraints if x["version"] is not None}
         row={"family":family,"declared_versions":sorted(versions),"evidence":values,
              "available_presets":sorted(EXACT_PRESETS[family].values()),"suggested_preset":None}
+        if releases:
+            row["project_release_versions"]=releases
+            row["project_release_presets"]=[EXACT_PRESETS[family][v] for v in releases if v in EXACT_PRESETS[family]]
         if len(versions)>1 or (versions and exact_constraints-versions):
             row["status"]="conflicting-versions"
         elif not pins:
-            row["status"]="constraint-only"
+            row["status"]="project-release-candidate" if releases else "constraint-only"
         elif any(x["version"] is None for x in pins):
             row["status"]="unresolved-version"
         elif len(versions)==1:
@@ -305,6 +408,8 @@ def main(argv):
         for row in report["tools"]:
             version=", ".join(row["declared_versions"]) or "no exact pin"
             print(f"{row['family']}: {version} — {row['status']}")
+            if row.get("project_release_versions"):
+                print("  contextual package release: " + ", ".join(row["project_release_versions"]))
             if row["suggested_preset"]:
                 print(f"  suggested: {row['suggested_preset']} ({row['command_count']} prefixes)")
             for item in row["evidence"]:

@@ -127,6 +127,10 @@ class Contexts:
                     suggestion=group["suggested_preset"] if group else None
                     if len(configured)>1 or configured and suggestion and configured!=[suggestion]:reason="conflicting-context"
                     elif suggestion:candidate=suggestion
+                    elif group and group["status"]=="project-release-candidate" and len(group.get("project_release_presets",[]))==1:
+                        release=group["project_release_presets"][0]
+                        if configured and configured!=[release]:reason="conflicting-context"
+                        else:candidate=release
                     elif not group and len(configured)==1:candidate=configured[0]
                 evidence=[]
                 for item in (group["evidence"] if group else [])[:MAX_LOCATIONS]:

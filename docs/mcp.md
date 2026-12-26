@@ -81,7 +81,10 @@ before passing them to a lint tool. No settings are changed automatically.
 
 Allowed filenames are `package.json`, `.tool-versions`,
 `.terraform-version`, `.go-version`, `go.mod`, `requirements.txt`,
-`requirements-dev.txt`, `requirements-ci.txt` and `.docflags.json`.
+`requirements-dev.txt`, `requirements-ci.txt`, `.docflags.json`,
+`mise.toml`, `.mise.toml`, `pyproject.toml` and `Cargo.toml`. TOML parsing uses
+the Python 3.11+ standard library; on earlier versions these inputs abstain.
+Own package releases remain contextual, not selected presets.
 Send only necessary metadata; omit unrelated confidential fields. Combined
 UTF-8 input is capped at 256 KiB and each file at 128 declarations.
 Unsupported names or oversized inputs are rejected; malformed documents

@@ -136,7 +136,9 @@ def suggest_presets_from_metadata(metadata: dict[str, str]) -> PresetSuggestions
 
     Map only these fixed root filenames to their TEXT CONTENTS: package.json,
     .tool-versions, .terraform-version, .go-version, go.mod, requirements.txt,
-    requirements-dev.txt, requirements-ci.txt, .docflags.json. Send only necessary
+    requirements-dev.txt, requirements-ci.txt, .docflags.json, mise.toml,
+    .mise.toml, pyproject.toml and Cargo.toml. Own package releases are contextual
+    candidates, not selected presets. Send only necessary
     version declarations, not secrets. Combined UTF-8 input limit: 262144 bytes;
     at most 128 recognized declarations per file. No paths, URLs, file access,
     network, execution or changes. Invalid documents are explicitly marked skipped.
