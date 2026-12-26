@@ -41,6 +41,15 @@ authorization.
    authorized version declarations, if that tool is exposed. Never send secrets
    or paths in place of contents; review suggestions before linting.
 
+   If a document explicitly declares multiple CLI versions, use
+   `docflags audit-targets --root . --require-targets --format json README.md`.
+   The candidate MCP `audit_document_targets` accepts literal authorized text
+   and reports each exact version independently without file access. Check
+   only explicit supported targets; never fall back to a build-tool version
+   or global preset. Review gate failures and unchecked record reasons even
+   when no findings are returned. File-based baseline comparison belongs to
+   the CLI; the text tool does not silently suppress findings.
+
    When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
    If missing or a different version is installed, stop and explain the
    prerequisite. The pinned release is `docflags==1.5.0`; offer the documented

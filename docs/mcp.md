@@ -88,6 +88,16 @@ Unsupported names or oversized inputs are rejected; malformed documents
 are reported as skipped. The server never opens these files, resolves paths,
 runs commands or makes network calls. Client logging is outside its control.
 
+## Tool: audit_document_targets (candidate 1.5.0)
+
+Supply literal Markdown containing explicit document or fence targets, or a supported literal exact npm package invocation. For example:
+
+```json
+{"document":"<!-- docflags:target gh=2.108.0 -->\n~~~sh\ngh pr list --reviewers\n~~~\n<!-- docflags:target gh=2.46.0 -->\n~~~sh\ngh pr list --docflags-absent\n~~~","document_format":"markdown","require_targets":true}
+```
+
+This selects two exact catalog versions independently, checks both records, and identifies the original physical locations and exact target identities. The text-only schema `docflags-target-text-audit/v1` reports total findings, up to 100 returned findings, catalog digests, checked and recognized-but-unchecked records, reasons and explicit gate failures. Optional `strict_options` and `prompted_fences` apply to structured checks; no global preset or project-metadata fallback is available. The tool accepts `markdown`, `rst` and `asciidoc` (only explicit supported evidence is used), reads no files, performs no network calls, runs no CLI examples and never changes configuration. The usual 64,000-character/2,000-character-per-line input bounds apply. File-based baselines are only supported by the CLI audit-targets interface; no findings are silently suppressed by this tool.
+
 ## Maintainers: registry listing is not automatic
 
 The repository's `server.json` is a draft until the referenced PyPI release exists and the launch command and manifest have been verified. See the [official MCP Registry package-type documentation](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx). The package's published README must carry the exact ownership marker `mcp-name: io.github.KronossAi/docflags`; authorize that namespace before publishing the registry entry. The listing makes the server discoverable to registry consumers; it does not install it or enable it in anyone else's assistant.
@@ -104,6 +114,6 @@ npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb validate mcpb-stage/manifest.j
 npx --yes --package @anthropic-ai/mcpb@2.1.2 mcpb pack mcpb-stage DocFlags-VERSION.mcpb
 ```
 
-Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and seven read-only tools, with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
+Replace `VERSION` with the actual distribution version. The staged source modules are byte-for-byte copies of the verified wheel; provenance records each module hash. The manifest declares a local UV-managed process and the exact declared read-only tool inventory (eight in candidate 1.5.0), with no secrets or user configuration. Dependencies are managed by the host rather than bundling a virtual environment. The bundle format and local stdio launch have been tested, but installation/operation in the actual Claude Desktop GUI is experimental and not claimed to be verified across platforms. See the [official MCPB UV runtime example](https://github.com/modelcontextprotocol/mcpb/tree/main/examples/hello-world-uv).
 
 On newer engines, `coverage_diagnostics.catalogs` includes the same exact-owner catalog breakdown as the CLI: matched records, distinct matched prefixes, records with findings, total findings and parser outcomes (before the response's 100-finding display limit). Selected catalogs with zero matches are included; custom catalogs use a null preset. Unmatched and ignored records remain unattributed.

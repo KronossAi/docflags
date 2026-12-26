@@ -1,6 +1,6 @@
 import json, tempfile, unittest, zipfile, hashlib
 from pathlib import Path
-from tools.build_mcpb import stage_bundle,TOOLS
+from tools.build_mcpb import stage_bundle,TOOLS,declared_tools
 
 class MCPBBuilderTests(unittest.TestCase):
     def wheel(self,root,name='docflags-1.3.0.dev0-py3-none-any.whl'):
@@ -8,7 +8,7 @@ class MCPBBuilderTests(unittest.TestCase):
         with zipfile.ZipFile(wheel,'w') as archive:
             archive.writestr(prefix+'METADATA','Name: docflags\nVersion: 1.3.0.dev0\n')
             archive.writestr(prefix+'licenses/LICENSE','MIT license')
-            for module in ('docflags.py','docflags_mcp.py','docflags_presets.py'):archive.writestr(module,'# test source\n')
+            for module in ('docflags.py','docflags_mcp.py','docflags_presets.py'):archive.writestr(module, ('def create_server():\n    for tool in ('+', '.join(TOOLS)+',):\n        server.add_tool(tool)\n') if module=='docflags_mcp.py' else '# test source\n')
             archive.writestr('../outside','never extract this')
         return wheel
     def test_exact_source_bundle_and_semver_mapping(self):
@@ -24,3 +24,8 @@ class MCPBBuilderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work);wheel=self.wheel(root,'unrelated.whl')
             with self.assertRaisesRegex(ValueError,'filename'):stage_bundle(wheel,root/'bundle')
+
+    def test_literal_inventory_is_derived_from_exact_module_not_assumed(self):
+        self.assertEqual(declared_tools(b'def create_server():\n    for tool in (lint_markdown, list_presets):\n        server.add_tool(tool)\n'),['lint_markdown','list_presets'])
+        for source in (b'def create_server():\n    for tool in dynamic(): pass\n', b'def create_server():\n    for tool in (unknown_tool,): pass\n', b'pass'):
+            with self.assertRaises(ValueError):declared_tools(source)

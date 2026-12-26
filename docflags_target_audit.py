@@ -66,66 +66,39 @@ def read_target_baseline(root,path,strict_options,prompted_fences,include_format
     return counts
 
 
-def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
-                  include_formats=(), require_targets=False, minimum=None, baseline=None, changed_since=None, worktree=False):
-    from docflags import command_records, compile_scan, route_record, source_lint, ContractWords
-    root=Path(root)
-    if root.is_symlink():raise ValueError("symbolic link audit root")
-    root=root.resolve(strict=True)
-    if not root.is_dir() or len(exclusions)>128 or len(paths)>128:raise ValueError("invalid audit root or selections")
-    prior=read_target_baseline(root,baseline,strict_options,prompted_fences,include_formats)
-    selected=[]
-    for value in paths:
-        p=Path(value)
-        if ".." in p.parts:raise ValueError("parent traversal in audit selection")
-        if not p.is_absolute():p=root/p
-        if p.is_symlink():raise ValueError("explicit audit selection is a symlink")
-        real=workspace_path(root,p)
-        if any(part.is_symlink() for part in (p.absolute(),*p.absolute().parents) if part!=root and part.is_relative_to(root)):
-            raise ValueError("symlink in explicit audit selection")
-        selected.append(real)
-    if worktree and not changed_since:raise ValueError('worktree requires changed-since')
-    scan_scope=None
-    if changed_since:
-        from docflags_git import changed_documents
-        selected,scan_scope=changed_documents(root,changed_since,selected,exclusions,include_formats,worktree=worktree)
-    empty_changed=scan_scope is not None and not selected
-    prefixes,lengths,roots=catalog_index()
-    empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
-    prepared={};digests={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
-    def plan_for(preset):
-        if preset not in prepared:
-            specs=merge_presets([preset],load_preset)
-            prepared[preset]=(specs,compile_scan(specs,"structured"));digests[preset]=catalog_scope(specs,"structured")["digest"]
-        return prepared[preset]
-    # For exact saved-file / changed-file selections, never traverse unrelated
-    # workspace trees. Preserve the same hidden/exclusion boundaries as discovery.
-    if scan_scope is not None or (selected and all(p.is_file() for p in selected)):
-        candidates=[]
-        for path in sorted(set(selected)):
-            relative=path.relative_to(root).as_posix()
-            if path.suffix.casefold() not in MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc') if k in include_formats)):continue
-            if any(part.startswith('.') or part in IGNORED for part in path.relative_to(root).parts):continue
-            if any(fnmatchcase(relative,pattern) or ('/' not in pattern and fnmatchcase(path.name,pattern)) for pattern in exclusions):continue
-            candidates.append(path)
-    else:candidates=documents(root,exclusions,counts)
-    for path in candidates:
-        if selected and not any(path==p or p.is_dir() and path.is_relative_to(p) for p in selected):continue
-        document_format=format_for_path(path)
-        if document_format!="markdown" and document_format not in include_formats:continue
-        if counts["documents_read"]>=MAX_DOCUMENTS:counts["document_limit"]=1;break
-        local=None;relative=None;start=len(findings);targets=None
+class _TargetAuditState:
+    """Shared, filesystem-free target record analysis and report assembly."""
+
+    def __init__(self, *, strict_options, prompted_fences, prior):
+        from docflags import compile_scan
+        prefixes,lengths,roots=catalog_index()
+        empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
+        prepared={};digests={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
+        def plan_for(preset):
+            if preset not in prepared:
+                specs=merge_presets([preset],load_preset)
+                prepared[preset]=(specs,compile_scan(specs,"structured"));digests[preset]=catalog_scope(specs,"structured")["digest"]
+            return prepared[preset]
+        self.strict_options=strict_options;self.prompted_fences=prompted_fences;self.prior=prior
+        self.prefixes,self.lengths,self.roots=prefixes,lengths,roots
+        self.empty,self.empty_plan=empty,empty_plan
+        self.prepared,self.digests,self.counts=prepared,digests,counts
+        self.reasons,self.outcomes,self.samples=reasons,outcomes,samples
+        self.files,self.findings,self.catalog_counts=files,findings,catalog_counts
+        self.plan_for=plan_for
+
+    def scan(self,text,relative,document_format):
+        from docflags import command_records, route_record, source_lint, ContractWords
+        strict_options,prompted_fences,prior=self.strict_options,self.prompted_fences,self.prior
+        prefixes,lengths,roots=self.prefixes,self.lengths,self.roots
+        empty,empty_plan=self.empty,self.empty_plan
+        counts,digests=self.counts,self.digests
+        reasons,outcomes,samples=self.reasons,self.outcomes,self.samples
+        files,findings,catalog_counts=self.files,self.findings,self.catalog_counts
+        plan_for=self.plan_for
+        local=None;start=len(findings);targets=None
         try:
-            real=workspace_path(root,path,file=True)
-            size=real.stat().st_size
-            if size>MAX_FILE_BYTES:counts["skipped_oversized"]+=1;continue
-            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
-            text=read_text(real,MAX_FILE_BYTES)
-            if path.is_symlink():counts["skipped_symlinks"]+=1;continue
-            size=len(text.encode("utf-8"))
-            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
-            counts["bytes_read"]+=size;counts["documents_read"]+=1
-            relative=real.relative_to(root).as_posix();targets=Targets(relative);lines=text.splitlines();local=Counter();local_reasons=Counter()
+            targets=Targets(relative);lines=text.splitlines();local=Counter();local_reasons=Counter()
             def skipped(reason,line,recognized=False,ignored=False):
                 field="ignored" if ignored else "uncatalogued"
                 counts[field]+=1;local[field]+=1;reasons[reason]+=1;local_reasons[reason]+=1
@@ -166,7 +139,7 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
             files.append({"file":relative,"document_format":document_format,"partial":False,"read":local["read"],"checked":local["checked"],
                 "uncatalogued":local["uncatalogued"],"ignored":local["ignored"],"recognized_unchecked":local["recognized_unchecked"],
                 "findings":len(findings)-start,"record_reasons":dict(sorted(local_reasons.items()))})
-            if counts["record_limit"]:break
+            return bool(counts["record_limit"])
         except (OSError,ValueError,RuntimeError,RecursionError):
             # Refuse to claim completeness even if earlier records in this
             # file were checked. Preserve any already proven findings.
@@ -181,34 +154,117 @@ def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompt
                 files.append({"file":relative,"document_format":document_format,"partial":True,"read":local["read"],"checked":local["checked"],
                               "uncatalogued":local["uncatalogued"],"ignored":local["ignored"],"recognized_unchecked":local["recognized_unchecked"],
                               "findings":len(findings)-start,"record_reasons":dict(sorted(local_reasons.items()))})
-    partial=any(counts[x] for x in ("traversal_limit","document_limit","record_limit","byte_limit","directive_limit","skipped_oversized","skipped_unreadable"))
-    read=counts["records"];checked=counts["checked"]
-    if not partial and (read!=checked+counts["uncatalogued"]+counts["ignored"] or sum(reasons.values())!=counts["uncatalogued"]+counts["ignored"] or sum(outcomes.values())!=checked):
-        raise ValueError("target audit coverage does not reconcile")
-    catalogs=[]
-    for preset,stats in sorted(catalog_counts.items()):
-        catalogs.append({"preset":preset,"digest":digests[preset],"checked":stats["checked"],"findings":stats["findings"]})
-    failures=[]
-    if partial:failures.append("The audit encountered a resource limit or unreadable input.")
-    if not checked and not empty_changed:failures.append("No records matched an explicit supported version target.")
-    if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"] or reasons["conflicting-invocation-target"] or reasons["unverified-package-binary"]:
-        failures.append("A malformed, conflicting or unavailable explicit target requires review.")
-    if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
-    if minimum is not None and not empty_changed and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
-    return {"schema":SCHEMA,"definition":DEFINITION,"shell_mode":"structured","strict_options":strict_options,
-            "fingerprint_scope":FINGERPRINT_SCOPE,"include_formats":sorted(set(include_formats)),
-            "prompted_fences":prompted_fences,"partial":partial,
-            "summary":{"documents_read":counts["documents_read"],"read":read,"checked":checked,"uncatalogued":counts["uncatalogued"],
-                "ignored":counts["ignored"],"recognized_records":counts["recognized_records"],"recognized_unchecked":counts["recognized_unchecked"],
-                "coverage_percent":round(100*checked/read,2) if read else None,"findings":len(findings),
-                "new_findings":counts["new_findings"],"existing_findings":counts["existing_findings"],
-                "directive_count":counts["directive_count"],"malformed_directives":counts["malformed_directives"]},
-            "limits":dict(sorted((k,v) for k,v in counts.items() if k.endswith("_limit") or k.startswith("skipped_"))),
-            "record_reasons":dict(sorted(reasons.items())),"check_outcomes":dict(sorted(outcomes.items())),"sample_locations":dict(sorted(samples.items())),
-            "catalogs":catalogs,"files":files,"findings":findings,
-            "checks":{"require_targets":require_targets,"minimum_coverage_percent":str(minimum) if minimum is not None else None,"failures":failures,
-                      **({"skipped_empty_changed_scope":True} if empty_changed else {})},
-            **({"scan_scope":scan_scope} if scan_scope is not None else {})}
+        return bool(counts["record_limit"])
+
+    def report(self, *, include_formats, require_targets, minimum, scan_scope=None, empty_changed=False):
+        counts,reasons,outcomes=self.counts,self.reasons,self.outcomes
+        samples,catalog_counts,digests=self.samples,self.catalog_counts,self.digests
+        files,findings=self.files,self.findings
+        strict_options,prompted_fences=self.strict_options,self.prompted_fences
+        partial=any(counts[x] for x in ("traversal_limit","document_limit","record_limit","byte_limit","directive_limit","skipped_oversized","skipped_unreadable"))
+        read=counts["records"];checked=counts["checked"]
+        if not partial and (read!=checked+counts["uncatalogued"]+counts["ignored"] or sum(reasons.values())!=counts["uncatalogued"]+counts["ignored"] or sum(outcomes.values())!=checked):
+            raise ValueError("target audit coverage does not reconcile")
+        catalogs=[]
+        for preset,stats in sorted(catalog_counts.items()):
+            catalogs.append({"preset":preset,"digest":digests[preset],"checked":stats["checked"],"findings":stats["findings"]})
+        failures=[]
+        if partial:failures.append("The audit encountered a resource limit or unreadable input.")
+        if not checked and not empty_changed:failures.append("No records matched an explicit supported version target.")
+        if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"] or reasons["conflicting-invocation-target"] or reasons["unverified-package-binary"]:
+            failures.append("A malformed, conflicting or unavailable explicit target requires review.")
+        if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
+        if minimum is not None and not empty_changed and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
+        return {"schema":SCHEMA,"definition":DEFINITION,"shell_mode":"structured","strict_options":strict_options,
+                "fingerprint_scope":FINGERPRINT_SCOPE,"include_formats":sorted(set(include_formats)),
+                "prompted_fences":prompted_fences,"partial":partial,
+                "summary":{"documents_read":counts["documents_read"],"read":read,"checked":checked,"uncatalogued":counts["uncatalogued"],
+                    "ignored":counts["ignored"],"recognized_records":counts["recognized_records"],"recognized_unchecked":counts["recognized_unchecked"],
+                    "coverage_percent":round(100*checked/read,2) if read else None,"findings":len(findings),
+                    "new_findings":counts["new_findings"],"existing_findings":counts["existing_findings"],
+                    "directive_count":counts["directive_count"],"malformed_directives":counts["malformed_directives"]},
+                "limits":dict(sorted((k,v) for k,v in counts.items() if k.endswith("_limit") or k.startswith("skipped_"))),
+                "record_reasons":dict(sorted(reasons.items())),"check_outcomes":dict(sorted(outcomes.items())),"sample_locations":dict(sorted(samples.items())),
+                "catalogs":catalogs,"files":files,"findings":findings,
+                "checks":{"require_targets":require_targets,"minimum_coverage_percent":str(minimum) if minimum is not None else None,"failures":failures,
+                          **({"skipped_empty_changed_scope":True} if empty_changed else {})},
+                **({"scan_scope":scan_scope} if scan_scope is not None else {})}
+
+
+def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
+                  include_formats=(), require_targets=False, minimum=None, baseline=None, changed_since=None, worktree=False):
+    root=Path(root)
+    if root.is_symlink():raise ValueError("symbolic link audit root")
+    root=root.resolve(strict=True)
+    if not root.is_dir() or len(exclusions)>128 or len(paths)>128:raise ValueError("invalid audit root or selections")
+    prior=read_target_baseline(root,baseline,strict_options,prompted_fences,include_formats)
+    selected=[]
+    for value in paths:
+        p=Path(value)
+        if ".." in p.parts:raise ValueError("parent traversal in audit selection")
+        if not p.is_absolute():p=root/p
+        if p.is_symlink():raise ValueError("explicit audit selection is a symlink")
+        real=workspace_path(root,p)
+        if any(part.is_symlink() for part in (p.absolute(),*p.absolute().parents) if part!=root and part.is_relative_to(root)):
+            raise ValueError("symlink in explicit audit selection")
+        selected.append(real)
+    if worktree and not changed_since:raise ValueError('worktree requires changed-since')
+    scan_scope=None
+    if changed_since:
+        from docflags_git import changed_documents
+        selected,scan_scope=changed_documents(root,changed_since,selected,exclusions,include_formats,worktree=worktree)
+    empty_changed=scan_scope is not None and not selected
+    state=_TargetAuditState(strict_options=strict_options,prompted_fences=prompted_fences,prior=prior)
+    counts=state.counts
+    # For exact saved-file / changed-file selections, never traverse unrelated
+    # workspace trees. Preserve the same hidden/exclusion boundaries as discovery.
+    if scan_scope is not None or (selected and all(p.is_file() for p in selected)):
+        candidates=[]
+        for path in sorted(set(selected)):
+            relative=path.relative_to(root).as_posix()
+            if path.suffix.casefold() not in MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc') if k in include_formats)):continue
+            if any(part.startswith('.') or part in IGNORED for part in path.relative_to(root).parts):continue
+            if any(fnmatchcase(relative,pattern) or ('/' not in pattern and fnmatchcase(path.name,pattern)) for pattern in exclusions):continue
+            candidates.append(path)
+    else:candidates=documents(root,exclusions,counts)
+    for path in candidates:
+        if selected and not any(path==p or p.is_dir() and path.is_relative_to(p) for p in selected):continue
+        document_format=format_for_path(path)
+        if document_format!="markdown" and document_format not in include_formats:continue
+        if counts["documents_read"]>=MAX_DOCUMENTS:counts["document_limit"]=1;break
+        try:
+            real=workspace_path(root,path,file=True)
+            size=real.stat().st_size
+            if size>MAX_FILE_BYTES:counts["skipped_oversized"]+=1;continue
+            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
+            text=read_text(real,MAX_FILE_BYTES)
+            if path.is_symlink():counts["skipped_symlinks"]+=1;continue
+            size=len(text.encode("utf-8"))
+            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
+            counts["bytes_read"]+=size;counts["documents_read"]+=1
+            relative=real.relative_to(root).as_posix()
+        except (OSError,ValueError,RuntimeError,RecursionError):
+            counts["skipped_unreadable"]+=1;continue
+        if state.scan(text,relative,document_format):break
+    return state.report(include_formats=include_formats,require_targets=require_targets,minimum=minimum,scan_scope=scan_scope,empty_changed=empty_changed)
+
+
+def audit_target_document(text, *, document_format="markdown", strict_options=False, prompted_fences=False, require_targets=True):
+    """Audit only supplied literal text; no workspace, path, baseline or I/O.
+
+    Use a fixed synthetic identity for parity with file-based findings. The
+    file-oriented CLI is the separate interface for version-bound baselines.
+    """
+    if not isinstance(text,str) or len(text.encode("utf-8"))>MAX_FILE_BYTES:
+        raise ValueError("invalid or oversized document text")
+    if document_format not in ("markdown","rst","asciidoc"):
+        raise ValueError("unsupported target document format")
+    virtual_name={"markdown":"document.md","rst":"document.rst","asciidoc":"document.adoc"}[document_format]
+    state=_TargetAuditState(strict_options=strict_options,prompted_fences=prompted_fences,prior=Counter())
+    state.counts["documents_read"]=1;state.counts["bytes_read"]=len(text.encode("utf-8"))
+    state.scan(text,virtual_name,document_format)
+    include=() if document_format=="markdown" else (document_format,)
+    return state.report(include_formats=include,require_targets=require_targets,minimum=None)
 
 
 def markdown(report):

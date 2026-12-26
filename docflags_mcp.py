@@ -200,6 +200,91 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
 
 
+@dataclass(kw_only=True)
+class TargetFinding(Finding):
+    preset: str
+    target_version: str
+    target_declaration_line: int
+    target_source_kind: str
+    catalog_digest: str
+
+
+@dataclass
+class TargetCatalog:
+    preset: str
+    digest: str
+    checked: int
+    findings: int
+
+
+@dataclass
+class TargetCoverage:
+    read: int
+    checked: int
+    uncatalogued: int
+    ignored: int
+    recognized_records: int
+    recognized_unchecked: int
+    coverage_percent: float | None
+    directive_count: int
+    malformed_directives: int
+
+
+@dataclass
+class TargetReport:
+    schema: str
+    definition: str
+    matched_examples: int
+    finding_count: int
+    findings: list[TargetFinding]
+    truncated: bool
+    partial: bool
+    coverage: TargetCoverage
+    catalogs: list[TargetCatalog]
+    record_reasons: dict[str, int]
+    check_outcomes: dict[str, int]
+    sample_lines: dict[str, list[int]]
+    limits: dict[str, int]
+    gate_failures: list[str]
+
+
+def audit_document_targets(document: str, document_format: Literal["markdown", "rst", "asciidoc"] = "markdown",
+                           strict_options: bool = False, prompted_fences: bool = False,
+                           require_targets: bool = True) -> TargetReport:
+    """Audit pasted literal documentation against its own explicit CLI version targets.
+
+    Markdown document directives (<!-- docflags:target gh=2.108.0 -->),
+    supported code-fence docflags-target attributes, and supported literal exact
+    npm package invocations select separate exact catalogs per record. Different
+    versions may coexist. No global preset or project metadata fallback. Unknown,
+    unsupported, or conflicting targets are not checked; gate_failures and
+    recognized_unchecked explain incomplete evidence. Zero matched is not validation.
+    Checked is not a guarantee of argument completeness or runtime validity.
+    Structured parsing only. No paths, workspace access, file reads, network or
+    execution. The text tool does not suppress findings using file-based baselines;
+    use the CLI audit-targets interface for read-only baseline comparison. Original
+    physical line/column and exact catalog identity are reported; raw values are not.
+    Input limit 64,000 characters, 2,000 characters per line; at most 100 findings
+    returned, with total finding_count and an explicit truncated flag.
+    """
+    _validate_markdown(document)
+    from docflags_target_audit import audit_target_document
+    result=audit_target_document(document,document_format=document_format,strict_options=strict_options,
+                                 prompted_fences=prompted_fences,require_targets=require_targets)
+    summary=result['summary']
+    coverage=TargetCoverage(**{key:summary[key] for key in TargetCoverage.__annotations__})
+    # File identity, raw command context fingerprints and baseline state are
+    # deliberately excluded from the text-only agent interface.
+    fields=set(Finding.__annotations__)|set(TargetFinding.__annotations__)
+    findings=[TargetFinding(**{key:str(value) if isinstance(value,str) else value for key,value in item.items() if key in fields})
+              for item in result['findings'][:MAX_RESULTS]]
+    return TargetReport("docflags-target-text-audit/v1",result['definition'],summary['checked'],summary['findings'],findings,
+                        summary['findings']>MAX_RESULTS,result['partial'],coverage,
+                        [TargetCatalog(**row) for row in result['catalogs']],result['record_reasons'],
+                        result['check_outcomes'],{reason:[row['line'] for row in rows] for reason,rows in result['sample_locations'].items()},
+                        result['limits'],result['checks']['failures'])
+
+
 def lint_markdown(markdown: str, help_snapshots: dict[str, str], shell_mode: LintMode = "conservative", strict_options: bool = False, prompted_fences: bool = False, quoted_variables: bool = False) -> Report:
     """Check fenced Markdown shell snippets against pasted supported CLI help formats.
 
@@ -371,7 +456,7 @@ def create_server():
     from mcp.types import ToolAnnotations
 
     server = FastMCP("DocFlags")
-    for tool in (lint_markdown, list_presets, lint_markdown_with_presets, compare_cli_versions, lint_document_with_presets, review_deprecated_options, suggest_presets_from_metadata):
+    for tool in (lint_markdown, list_presets, lint_markdown_with_presets, compare_cli_versions, lint_document_with_presets, review_deprecated_options, suggest_presets_from_metadata, audit_document_targets):
         server.add_tool(
             tool,
             annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

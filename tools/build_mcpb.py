@@ -1,5 +1,6 @@
 """Stage a local UV MCP bundle from the exact reviewed DocFlags wheel."""
 import argparse
+import ast
 from email.parser import BytesParser
 import hashlib
 import json
@@ -16,7 +17,21 @@ TOOLS={
     'lint_document_with_presets':'Check Markdown, reStructuredText or AsciiDoc with presets.',
     'suggest_presets_from_metadata':'Suggest exact versioned catalogs from supplied literal project metadata.',
     'review_deprecated_options':'Review attested deprecated options and static preview replacements.',
+    'audit_document_targets':'Audit pasted explicit CLI version targets without file access or fallback.',
 }
+
+
+def declared_tools(source):
+    """Recover the reviewed literal registration inventory, without executing wheel code."""
+    try: tree=ast.parse(source)
+    except (SyntaxError,UnicodeError,RecursionError) as err: raise ValueError('invalid MCP server module') from err
+    factories=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='create_server']
+    if len(factories)!=1:raise ValueError('MCP registration factory not uniquely identified')
+    loops=[node for node in factories[0].body if isinstance(node,ast.For) and isinstance(node.target,ast.Name) and node.target.id=='tool']
+    if len(loops)!=1 or not isinstance(loops[0].iter,ast.Tuple) or not all(isinstance(value,ast.Name) for value in loops[0].iter.elts):raise ValueError('nonliteral MCP tool registration inventory')
+    names=[value.id for value in loops[0].iter.elts]
+    if not names or len(set(names))!=len(names) or not set(names)<=set(TOOLS):raise ValueError('unexpected MCP tool inventory')
+    return names
 
 
 def stage_bundle(wheel,out):
@@ -36,6 +51,7 @@ def stage_bundle(wheel,out):
         if sum(z.getinfo(n).file_size for n in modules)>4*1024*1024:raise ValueError('wheel source exceeds bundle limit')
         licenses=[n for n in names if n.endswith('.dist-info/licenses/LICENSE')]
         if len(licenses)!=1 or z.getinfo(licenses[0]).file_size>128*1024:raise ValueError('wheel license missing or oversized')
+        registered=declared_tools(z.read('docflags_mcp.py'))
         src=out/'src';src.mkdir(parents=True,exist_ok=True)
         for name in modules:(src/name).write_bytes(z.read(name))
         (out/'LICENSE').write_bytes(z.read(licenses[0]))
@@ -47,7 +63,7 @@ def stage_bundle(wheel,out):
               'homepage':'https://github.com/KronossAi/docflags','license':'MIT',
               'server':{'type':'uv','entry_point':'src/docflags_mcp.py','mcp_config':{'command':'uv','args':['run','--directory','${__dirname}','src/docflags_mcp.py']}},
               'compatibility':{'platforms':['darwin','linux','win32'],'runtimes':{'python':'>=3.10'}},
-              'tools':[{'name':name,'description':desc} for name,desc in TOOLS.items()],
+              'tools':[{'name':name,'description':TOOLS[name]} for name in registered],
               'keywords':['developer-tools','documentation','cli','lint','migration']}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
     (out/'pyproject.toml').write_text(f'[project]\nname = "docflags-mcp-bundle"\nversion = "{version}"\ndescription = "Local read-only DocFlags MCP bundle"\nrequires-python = ">=3.10"\ndependencies = ["mcp==1.30.0"]\n',encoding='utf-8')

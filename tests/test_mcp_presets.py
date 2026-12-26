@@ -51,7 +51,7 @@ class PresetToolsTests(unittest.TestCase):
                 lint_markdown_with_presets("", SELECTION)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
-    def test_actual_mcp_stdio_all_seven_tools(self):
+    def test_actual_mcp_stdio_all_eight_tools(self):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
 
@@ -62,7 +62,7 @@ class PresetToolsTests(unittest.TestCase):
                     await session.initialize()
                     tools = {tool.name: tool for tool in (await session.list_tools()).tools}
                     self.assertEqual(set(tools), {"lint_markdown", "list_presets",
-                                                 "lint_markdown_with_presets", "compare_cli_versions", "lint_document_with_presets", "review_deprecated_options", "suggest_presets_from_metadata"})
+                                                 "lint_markdown_with_presets", "compare_cli_versions", "lint_document_with_presets", "review_deprecated_options", "suggest_presets_from_metadata", "audit_document_targets"})
                     for tool in tools.values():
                         self.assertTrue(tool.annotations.readOnlyHint)
                         self.assertFalse(tool.annotations.openWorldHint)
@@ -79,6 +79,17 @@ class PresetToolsTests(unittest.TestCase):
                     for bad in ({"../package.json": "secret"}, {"package.json": "é" * 131073}):
                         rejected = await session.call_tool("suggest_presets_from_metadata", {"metadata": bad})
                         self.assertTrue(rejected.isError)
+                    document = "<!-- docflags:target gh=2.108.0 -->\n```sh\ngh pr list --reviewers\n```\n<!-- docflags:target gh=2.46.0 -->\n```sh\ngh pr list --docflags-absent\n```\n```sh\nkubectl get pods\n```\n"
+                    target = await session.call_tool("audit_document_targets", {"document": document})
+                    self.assertFalse(target.isError, target.content)
+                    self.assertEqual(target.structuredContent["schema"], "docflags-target-text-audit/v1")
+                    self.assertEqual(target.structuredContent["matched_examples"], 2)
+                    self.assertEqual(target.structuredContent["coverage"]["recognized_unchecked"], 1)
+                    self.assertEqual([x["preset"] for x in target.structuredContent["findings"]], ["gh-2.108.0","gh-2.46.0"])
+                    self.assertTrue(target.structuredContent["gate_failures"])
+                    self.assertIsNotNone(tools["audit_document_targets"].outputSchema)
+                    self.assertNotIn("path",tools["audit_document_targets"].inputSchema["properties"])
+                    self.assertTrue((await session.call_tool("audit_document_targets", {"document":"x"*(MAX_MARKDOWN+1)})).isError)
                     listing = await session.call_tool("list_presets", {})
                     self.assertFalse(listing.isError)
                     names = {entry["name"]: entry["commands"] for entry in listing.structuredContent["presets"]}
