@@ -201,7 +201,7 @@ def main(argv, *, migration=False):
     p.add_argument('--format', choices=('json', 'markdown'), default='markdown')
     if migration:
         p.add_argument('--root', type=Path, default=Path('.'))
-        p.add_argument('--include-format', choices=('rst','asciidoc','dockerfile'), action='append', default=[])
+        p.add_argument('--include-format', choices=('rst','asciidoc','dockerfile','github-workflow'), action='append', default=[])
         p.add_argument('--exclude', action='append', default=[])
         p.add_argument('--shell-mode', choices=('structured','conservative'), default='structured')
         p.add_argument('--quoted-variables', action='store_true')

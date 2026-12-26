@@ -141,7 +141,7 @@ def build_args(config_path, workspace_root=None):
     for pattern in list_field(cfg,'exclude'):
         args.append('--exclude='+pattern)
     for kind in list_field(cfg,'include_formats'):
-        if kind not in ('rst','asciidoc','dockerfile'):raise ValueError('unsupported include format')
+        if kind not in ('rst','asciidoc','dockerfile','github-workflow'):raise ValueError('unsupported include format')
         args.extend(['--include-format',kind])
     mode=cfg.get('shell_mode','conservative')
     if mode not in ('conservative','structured','usage'):raise ValueError('invalid shell mode')
@@ -170,7 +170,7 @@ def select_files(config_path, scopes, names):
     """Intersect explicit staged filenames with the project configuration."""
     from docflags_io import workspace_path
     from docflags_onboarding import MARKDOWN, IGNORED
-    from docflags_documents import selected_document
+    from docflags_documents import selected_document,allowed_hidden_document
     root=config_path.resolve(strict=True).parent
     cfg=read_json(config_path.resolve(strict=True))
     formats=list_field(cfg,'include_formats')
@@ -187,7 +187,7 @@ def select_files(config_path, scopes, names):
             if not scope.is_dir() or not real.is_relative_to(scope):continue
             relative=real.relative_to(scope)
             if (not selected_document(real,formats) or
-                any(part in IGNORED or part.startswith('.') for part in relative.parts[:-1])):continue
+                any(part in IGNORED or (part.startswith('.') and not (part=='.github' and allowed_hidden_document(relative,formats))) for part in relative.parts[:-1])):continue
             if any(fnmatchcase(relative.as_posix(),p) or ('/' not in p and fnmatchcase(relative.name,p)) for p in exclusions):continue
             selected.append(str(real));break
     return list(dict.fromkeys(selected))

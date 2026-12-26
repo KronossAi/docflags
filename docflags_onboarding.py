@@ -55,7 +55,7 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
     """Expand directories only on opt-in, never following discovered symlinks."""
     if not recursive:
         return paths
-    from docflags_documents import selected_document
+    from docflags_documents import selected_document,allowed_hidden_document
     result, seen = [], set()
 
     def add(file):
@@ -86,13 +86,15 @@ def markdown_files(paths, recursive=False, exclusions=(), include_formats=()):
         real_root = path.resolve(strict=True)
         for directory, names, files in os.walk(path, topdown=True, followlinks=False, onerror=fail):
             folder = Path(directory)
+            hidden_workflow='.github' in folder.relative_to(path).parts
             names[:] = sorted(n for n in names
-                              if n not in IGNORED and not n.startswith(".")
+                              if n not in IGNORED and (not n.startswith(".") or (n=='.github' and 'github-workflow' in include_formats))
+                              and (not hidden_workflow or folder.name=='.github' and n=='workflows')
                               and not (folder / n).is_symlink()
                               and not excluded(folder / n, path))
             for name in sorted(files):
                 file = folder / name
-                if (not selected_document(file,include_formats) or excluded(file, path)
+                if (not selected_document(file,include_formats) or (hidden_workflow and not allowed_hidden_document(file,include_formats)) or excluded(file, path)
                         or file.is_symlink() or not file.is_file()):
                     continue
                 if not file.resolve(strict=True).is_relative_to(real_root):

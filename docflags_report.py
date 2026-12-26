@@ -26,7 +26,7 @@ EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missin
                "missing-required-option": ("docflags/missing-required-option", "Required CLI option missing"),
                "conflicting-options": ("docflags/conflicting-options", "Mutually exclusive CLI options"),
                "missing-required-option-group": ("docflags/missing-required-option-group", "Required exclusive CLI option group missing")}
-DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples and supported Dockerfile RUN instructions in structured mode); "
+DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples, supported Dockerfile RUN instructions and GitHub workflow run steps in structured mode); "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "
               "blocks, and console output are outside this denominator. Covered does not mean "
@@ -521,7 +521,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     group.add_argument("--preset", choices=sorted(PRESETS), action="append")
     p.add_argument("--workspace-root", type=Path, help="confine all audit inputs to this workspace")
     p.add_argument("--root", type=Path, default=Path("."), help="report path root (default: current directory)")
-    p.add_argument("--include-format", choices=("rst", "asciidoc", "dockerfile"), action="append", default=[])
+    p.add_argument("--include-format", choices=("rst", "asciidoc", "dockerfile", "github-workflow"), action="append", default=[])
     p.add_argument("--exclude", action="append", default=[], metavar="GLOB")
     p.add_argument("--format", choices=("markdown", "json", "sarif", "github"), default="markdown")
     p.add_argument("--changed-since", help="select documents changed since merge-base with this Git ref")

@@ -194,7 +194,7 @@ def lint_document_with_presets(document: str, document_format: str, presets: lis
     No file, network, or command execution access. Returns original line numbers.
     """
     _validate_markdown(document)
-    if document_format not in ("markdown", "rst", "asciidoc", "dockerfile"):
+    if document_format not in ("markdown", "rst", "asciidoc", "dockerfile", "github-workflow"):
         raise ValueError("unsupported document format")
     _validate_presets(presets)
     return _lint(document, merge_presets(presets, load_preset), shell_mode, strict_options, document_format, prompted_fences, quoted_variables)
@@ -357,7 +357,7 @@ def review_deprecated_options(document: str, document_format: str, presets: list
     """
     from docflags_review import review_document, LIMITATIONS
     _validate_markdown(document)
-    if document_format not in ('markdown','rst','asciidoc','dockerfile'):
+    if document_format not in ('markdown','rst','asciidoc','dockerfile','github-workflow'):
         raise ValueError('unsupported document format')
     _validate_presets(presets)
     result,_=review_document(document,merge_presets(presets,load_preset),document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables)

@@ -278,6 +278,8 @@ Explicit `fish`, `cmd`, `bat` and `batch` fences support a conservative literal 
 
 Dockerfile `RUN` checking is opt-in with `--include-format dockerfile --shell-mode structured`. Literal JSON exec arrays and a bounded shell form with an explicit `SHELL` or a stage-local `# docflags:shell=sh` declaration are checked. Unknown inherited image shells, dynamic frontend flags and heredoc bodies remain unchecked; no image is pulled, built or run.
 
+GitHub Actions workflow `run:` steps are available with the optional `docflags[workflows]` extra and `--include-format github-workflow --shell-mode structured`. Only `.github/workflows/*.yml`/`.yaml` files are discovered automatically. The parser resolves explicit step/job/workflow shell defaults and standard hosted runner defaults, and skips expressions, unknown shells, folded or unverified scalars and unsupported YAML constructs. Installation is fail-closed if the optional parser is missing.
+
 ## Contributing
 
 Report a minimal reproducible example, exact CLI version, source/help evidence and expected vs. actual result in the [issue tracker](https://github.com/KronossAi/docflags/issues). Redact tokens and private data. See [contribution guidance](CONTRIBUTING.md) and [security reporting](SECURITY.md).

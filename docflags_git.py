@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from docflags_documents import selected_document
+from docflags_documents import selected_document,allowed_hidden_document
 from docflags_onboarding import MARKDOWN, IGNORED
 from docflags_io import safe_path_text, workspace_path
 
@@ -91,7 +91,7 @@ def changed_documents(root, base, paths=(), exclusions=(), include_formats=(), *
         safe_path_text(name)
         lexical=Path(name)
         if lexical.is_absolute() or '..' in lexical.parts:raise ValueError('Git returned an unsafe path')
-        if not selected_document(lexical,include_formats) or any(part in IGNORED or part.startswith('.') for part in lexical.parts[:-1]):
+        if not selected_document(lexical,include_formats) or any(part in IGNORED or (part.startswith('.') and not (part=='.github' and allowed_hidden_document(lexical,include_formats))) for part in lexical.parts[:-1]):
             skipped+=1;continue
         file=root/lexical
         if file.is_symlink() or any(parent.is_symlink() for parent in file.parents if parent!=root and parent.is_relative_to(root)) or not file.is_file():

@@ -2,7 +2,7 @@
 import re
 
 SHELL_LANGUAGES = {'bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'terminal','powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurecli','azurecli-interactive','azurepowershell','azurepowershell-interactive','fish','cmd','batch','bat'}
-FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}, 'dockerfile': {'.dockerfile','.containerfile'}}
+FORMAT_EXTENSIONS = {'rst': {'.rst', '.rest'}, 'asciidoc': {'.adoc', '.asciidoc'}, 'dockerfile': {'.dockerfile','.containerfile'}, 'github-workflow': {'.yml','.yaml'}}
 RST_DIRECTIVE = re.compile(r'^(?P<indent> *)\.\. (?:code-block|sourcecode|code)::(?:[ \t]+(?P<language>[^ \t]+))?[ \t]*$')
 AWS_RST_INTRO = re.compile(r"The following ``([a-z0-9][a-z0-9-]*)`` (?:example|command) (.+?)\s*::$")
 AWS_RST_COMMAND = re.compile(r"aws[ \t]+[a-z0-9][a-z0-9-]*[ \t]+([a-z0-9][a-z0-9-]*)(?=[ \t]|$)")
@@ -15,6 +15,8 @@ ADOC_OTHER = re.compile(r'^(?:/{4,}|\.{4,}|\+{4,})$')
 
 def format_for_path(path):
     suffix = path.suffix.casefold()
+    if suffix in {'.yml','.yaml'}:
+        return 'github-workflow' if path.parent.name=='workflows' and path.parent.parent.name=='.github' else 'markdown'
     if path.name.casefold() in {'dockerfile','containerfile'} or (path.name.casefold().startswith(('dockerfile.','containerfile.')) and suffix not in {'.md','.markdown','.mdown','.mdx','.rst','.rest','.adoc','.asciidoc'}):return 'dockerfile'
     return next((kind for kind, extensions in FORMAT_EXTENSIONS.items() if suffix in extensions), 'markdown')
 
@@ -22,6 +24,11 @@ def format_for_path(path):
 def selected_document(path,include_formats):
     if path.suffix.casefold() in {'.md','.markdown','.mdown','.mdx'}:return True
     return format_for_path(path) in include_formats
+
+
+def allowed_hidden_document(path,include_formats):
+    """Only a specifically opted-in workflow may traverse .github."""
+    return 'github-workflow' in include_formats and format_for_path(path)=='github-workflow'
 
 
 def _indent(line):
@@ -168,9 +175,21 @@ def document_shell_lines(text, document_format, structured, markdown_shell_lines
         return
     if document_format not in FORMAT_EXTENSIONS:
         raise ValueError(f'unsupported document format {document_format!r}')
-    blocks=(rst_blocks(text,with_indent=True,aws_examples=aws_rst_examples,scope_events=scope_events)
-            if document_format=='rst' else asciidoc_blocks(text,with_indent=True))
+    if document_format=='github-workflow':
+        if not structured:
+            if scope_events is not None:scope_events['workflow-requires-structured']+=1
+            return
+        from docflags_workflows import blocks as workflow_blocks
+        blocks=workflow_blocks(text,scope_events)
+    else:
+        blocks=(rst_blocks(text,with_indent=True,aws_examples=aws_rst_examples,scope_events=scope_events)
+                if document_format=='rst' else asciidoc_blocks(text,with_indent=True))
     for start, language, lines, indent in blocks:
+        if language.startswith('workflow-'):
+            result=(start,'',[]) if with_origins else (start,'')
+            if with_literals:result=(*result,frozenset())
+            yield (*result,language) if with_language else result
+            continue
         # A synthetic fence longer than any tilde run cannot be closed by
         # source content. Only extracted explicit code participates.
         lengths={c:max((len(m.group()) for line in lines for m in re.finditer(re.escape(c)+r'+',line)),default=0) for c in ('~','`')}

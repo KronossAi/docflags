@@ -1,0 +1,381 @@
+{
+  "presets": [
+    "pip-26.3",
+    "uv-0.13.15",
+    "gh-2.108.0",
+    "npm-12.2.3",
+    "pnpm-12.30.1",
+    "git-2.56.1"
+  ],
+  "selection": "first five lexically sorted .yml paths per pinned repository, no cherry-picking; explicit evaluation presets, not inferred installed versions",
+  "files": [
+    {
+      "repo": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "file": ".github/workflows/changelog.yml",
+      "sha256": "6938df5d04c7e536a1633668663f0ecf5e363595db7393ab541fa3592c82ad45",
+      "summary": {
+        "read": 1,
+        "checked": 0,
+        "uncatalogued": 0,
+        "ignored": 1,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "workflow-unverified-run-scalar": 1
+      }
+    },
+    {
+      "repo": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "file": ".github/workflows/cut_release.yml",
+      "sha256": "7dc50926cc39f1d778f9f0c162892ee397a45d7bae8ac112c8a799c1b29c71df",
+      "summary": {
+        "read": 18,
+        "checked": 5,
+        "uncatalogued": 1,
+        "ignored": 12,
+        "coverage_percent": 27.78
+      },
+      "findings": 0,
+      "record_reasons": {
+        "unmatched-command-prefix": 1,
+        "unresolved-expansion": 6,
+        "unsupported-shell-operator": 1,
+        "workflow-unverified-run-scalar": 4,
+        "workflow-unverified-shell": 1
+      }
+    },
+    {
+      "repo": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "file": ".github/workflows/diff_shades.yml",
+      "sha256": "1c6ef6c64377f9d10cdacc3bb5897942acc4ba193c652bbc00f5f549afc08051",
+      "summary": {
+        "read": 18,
+        "checked": 8,
+        "uncatalogued": 1,
+        "ignored": 9,
+        "coverage_percent": 44.44
+      },
+      "findings": 0,
+      "record_reasons": {
+        "unmatched-command-prefix": 1,
+        "workflow-unverified-run-scalar": 9
+      }
+    },
+    {
+      "repo": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "file": ".github/workflows/diff_shades_comment.yml",
+      "sha256": "be70c7b3858d9aa8059224fc80a437af39e22a6e61ef4470d30ddf7800873a88",
+      "summary": {
+        "read": 13,
+        "checked": 1,
+        "uncatalogued": 2,
+        "ignored": 10,
+        "coverage_percent": 7.69
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 2,
+        "unresolved-expansion": 5,
+        "unsupported-glob-or-tilde-marker": 2,
+        "unsupported-shell-control-flow": 2,
+        "workflow-unverified-run-scalar": 1
+      }
+    },
+    {
+      "repo": "black",
+      "commit": "8123288f3a5e5e1e6808d5484bfedb560758cf33",
+      "file": ".github/workflows/docker.yml",
+      "sha256": "446b4272eccfbb25d02b2c20894148ce5cce22418b7779ba2f87602b64c95419",
+      "summary": {
+        "read": 16,
+        "checked": 0,
+        "uncatalogued": 1,
+        "ignored": 15,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 1,
+        "unresolved-expansion": 7,
+        "unsupported-glob-or-tilde-marker": 2,
+        "unsupported-shell-control-flow": 4,
+        "workflow-unverified-shell": 2
+      }
+    },
+    {
+      "repo": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "file": ".github/workflows/build-docs.yml",
+      "sha256": "e0a44ebd634248bdfc2f5dceb1b57b7dcb577266d75ba30dc8cd684c3d6aa9ed",
+      "summary": {
+        "read": 3,
+        "checked": 2,
+        "uncatalogued": 0,
+        "ignored": 1,
+        "coverage_percent": 66.67
+      },
+      "findings": 0,
+      "record_reasons": {
+        "unresolved-expansion": 1
+      }
+    },
+    {
+      "repo": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "file": ".github/workflows/bump-pre-commit-hooks.yml",
+      "sha256": "bc6894e8c351122fa4bab9dcfc6c5172c8eaa85164dae9f9a1ca51da21c47644",
+      "summary": {
+        "read": 16,
+        "checked": 6,
+        "uncatalogued": 3,
+        "ignored": 7,
+        "coverage_percent": 37.5
+      },
+      "findings": 0,
+      "record_reasons": {
+        "noncommand-assignment": 1,
+        "uncatalogued-executable": 3,
+        "unresolved-expansion": 3,
+        "unsupported-glob-or-tilde-marker": 1,
+        "unsupported-shell-control-flow": 2
+      }
+    },
+    {
+      "repo": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "file": ".github/workflows/conflict.yml",
+      "sha256": "c26e4af1059a8f95f51fdbeedbe2760b92a824850b416df13df28d7f9bdd88d7",
+      "summary": {
+        "read": 0,
+        "checked": 0,
+        "uncatalogued": 0,
+        "ignored": 0,
+        "coverage_percent": null
+      },
+      "findings": 0,
+      "record_reasons": {}
+    },
+    {
+      "repo": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "file": ".github/workflows/coverage-status.yml",
+      "sha256": "e0236a1cb595fb58fd4caa1c196f658f366b88f333c86694844763e2214c2466",
+      "summary": {
+        "read": 0,
+        "checked": 0,
+        "uncatalogued": 0,
+        "ignored": 0,
+        "coverage_percent": null
+      },
+      "findings": 0,
+      "record_reasons": {}
+    },
+    {
+      "repo": "typer",
+      "commit": "317e29c5faaa9e6d0607706f5a5c663f9262e473",
+      "file": ".github/workflows/create-draft-release.yml",
+      "sha256": "b8f78c358632c3868576811372fa9aa9b0e4f4eab1dd72fc1e9a8707a1a59a9a",
+      "summary": {
+        "read": 7,
+        "checked": 0,
+        "uncatalogued": 2,
+        "ignored": 5,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 2,
+        "unresolved-expansion": 4,
+        "unsupported-shell-operator": 1
+      }
+    },
+    {
+      "repo": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "file": ".github/workflows/ci.yml",
+      "sha256": "64469d1020cf0847206a9ac7a627775ba1646d81e8183bbcd57f5577a03f2fa8",
+      "summary": {
+        "read": 7,
+        "checked": 0,
+        "uncatalogued": 6,
+        "ignored": 1,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 6,
+        "unsupported-shell-operator": 1
+      }
+    },
+    {
+      "repo": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "file": ".github/workflows/docs.yml",
+      "sha256": "cc862061d22df64b14a9c55f30bb1de68306c781a4edb263cf23d7143dc7f885",
+      "summary": {
+        "read": 2,
+        "checked": 0,
+        "uncatalogued": 2,
+        "ignored": 0,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 2
+      }
+    },
+    {
+      "repo": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "file": ".github/workflows/lint.yml",
+      "sha256": "c4ba9d4f2f7c9e27e40b3ef081a8e3a5a3d9b8889b86305cd723dd52e3aec9ad",
+      "summary": {
+        "read": 3,
+        "checked": 0,
+        "uncatalogued": 3,
+        "ignored": 0,
+        "coverage_percent": 0.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 3
+      }
+    },
+    {
+      "repo": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "file": ".github/workflows/release.yml",
+      "sha256": "ce55a9378191c4e3edc9532a122d7c0e92fa01c41701dc344e49fc323237ef9b",
+      "summary": {
+        "read": 2,
+        "checked": 1,
+        "uncatalogued": 1,
+        "ignored": 0,
+        "coverage_percent": 50.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "unmatched-command-prefix": 1
+      }
+    },
+    {
+      "repo": "pip-audit",
+      "commit": "864264baeb9a9e30115a0f2838fe4769cf5a0840",
+      "file": ".github/workflows/scorecards.yml",
+      "sha256": "608eb334f7e6cf2115545e0eb856667a7936840c154e646271e88c9426f57932",
+      "summary": {
+        "read": 0,
+        "checked": 0,
+        "uncatalogued": 0,
+        "ignored": 0,
+        "coverage_percent": null
+      },
+      "findings": 0,
+      "record_reasons": {}
+    },
+    {
+      "repo": "semantic-release",
+      "commit": "ee30deb381b48a6a0fdc98dadd6dba79bf85ed4c",
+      "file": ".github/workflows/release.yml",
+      "sha256": "263ad965f540960a24223e75272e7e379b80fd1e3c6ba5dfc77a4bfdb3f6efd4",
+      "summary": {
+        "read": 4,
+        "checked": 2,
+        "uncatalogued": 2,
+        "ignored": 0,
+        "coverage_percent": 50.0
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 2
+      }
+    },
+    {
+      "repo": "semantic-release",
+      "commit": "ee30deb381b48a6a0fdc98dadd6dba79bf85ed4c",
+      "file": ".github/workflows/scorecard.yml",
+      "sha256": "0ee771d3a802217cdcbfb0cd58c1802bc78629d83eea90e1f9e1e93e7ef2c70d",
+      "summary": {
+        "read": 0,
+        "checked": 0,
+        "uncatalogued": 0,
+        "ignored": 0,
+        "coverage_percent": null
+      },
+      "findings": 0,
+      "record_reasons": {}
+    },
+    {
+      "repo": "semantic-release",
+      "commit": "ee30deb381b48a6a0fdc98dadd6dba79bf85ed4c",
+      "file": ".github/workflows/test.yml",
+      "sha256": "3a5d4d067fd1143ab8eb52eb9feb7d8d88e73fbf6b066e25e9a7976487e51fa4",
+      "summary": {
+        "read": 14,
+        "checked": 10,
+        "uncatalogued": 4,
+        "ignored": 0,
+        "coverage_percent": 71.43
+      },
+      "findings": 0,
+      "record_reasons": {
+        "uncatalogued-executable": 4
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "repo": "black",
+      "file": ".github/workflows/cut_release.yml",
+      "line": 40,
+      "column": 36,
+      "old_flag": "--group",
+      "detected": true
+    },
+    {
+      "repo": "black",
+      "file": ".github/workflows/diff_shades.yml",
+      "line": 52,
+      "column": 36,
+      "old_flag": "--group",
+      "detected": true
+    },
+    {
+      "repo": "black",
+      "file": ".github/workflows/diff_shades_comment.yml",
+      "line": 91,
+      "column": 36,
+      "old_flag": "--group",
+      "detected": true
+    },
+    {
+      "repo": "typer",
+      "file": ".github/workflows/build-docs.yml",
+      "line": 67,
+      "column": 22,
+      "old_flag": "--locked",
+      "detected": true
+    },
+    {
+      "repo": "semantic-release",
+      "file": ".github/workflows/release.yml",
+      "line": 28,
+      "column": 26,
+      "old_flag": "--global",
+      "detected": true
+    },
+    {
+      "repo": "semantic-release",
+      "file": ".github/workflows/test.yml",
+      "line": 36,
+      "column": 25,
+      "old_flag": "--global",
+      "detected": true
+    }
+  ]
+}
