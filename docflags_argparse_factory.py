@@ -315,11 +315,16 @@ def extract_factory(root,module,tree,source,function,command,load):
         if entry and not local_parsed:issues.add("no-entrypoint-parse")
         return ("parsed",None) if local_parsed and not entry else None
 
-    # Fast reject ordinary parsers and unrelated frameworks: require an
-    # actual resolved local call on a path through the entry function.
+    # Prove the same closed environment for ordinary direct parsers and
+    # local factory graphs. Callers may retain a separate positive-evidence
+    # result, but neither path can silently bypass this proof.
     top=unit_for(module,(tree,source))
+    # A source workspace may shadow the stdlib module on its import path.
+    # Do not assume a literal import refers to the stdlib in that case.
+    if any(p.exists() or p.is_symlink() for base in (root,root/"src")
+           for p in (base/"argparse.py",base/"argparse"/"__init__.py")):
+        issues.add("local-argparse-shadow")
     interpret(top,function,[],entry=True)
-    if not used_factory:return None
     for u in units.values():
         issues.update(u["issues"])
         if set(u["external"])-u["resolved"]:issues.add("unverified-factory-import")
@@ -330,4 +335,4 @@ def extract_factory(root,module,tree,source,function,command,load):
     scopes,other,eligible=extract_argparse(synthetic,synthetic.body[1],command)
     issues.update(other)
     if not scopes:return None
-    return scopes,issues,eligible and not issues,sorted(dependencies.values(),key=lambda x:x["file"])
+    return scopes,issues,eligible and not issues,sorted(dependencies.values(),key=lambda x:x["file"]),used_factory

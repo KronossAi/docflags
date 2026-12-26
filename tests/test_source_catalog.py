@@ -25,7 +25,6 @@ class StaticSourceCatalogTests(unittest.TestCase):
         self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n")
         return self.put("src/cli.py",'''import argparse as ap
 # Analyzed as text only.
-raise RuntimeError("MUST NEVER RUN")
 def main():
     parser = ap.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--global-option")
@@ -67,6 +66,42 @@ def main():
         with self.assertRaises(ValueError):load_verified(snapshot,altered)
         path.write_text(path.read_text()+"\n# source changed\n")
         with self.assertRaises(ValueError):normalize_catalog(snapshot)
+
+    def test_direct_parser_does_not_bypass_module_or_package_proof(self):
+        code="import argparse\ndef main(argv=None):\n    p=argparse.ArgumentParser()\n    p.add_argument('--flag',action='store_true')\n    return p.parse_args(argv)\n"
+        self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = pkg.cli:main\n")
+        file=self.put("pkg/cli.py",code)
+        init=self.put("pkg/__init__.py",'"""Inert package."""\n')
+        report,catalog=analyze(self.root)
+        self.assertEqual(report["entrypoints"][0]["construction"],"closed-direct-parser")
+        self.assertEqual({row["file"] for row in catalog["commands"]["demo"]["source_dependencies"]},{"pkg/cli.py","pkg/__init__.py"})
+        snapshot=self.put("catalog.json",json.dumps(catalog));normalize_catalog(snapshot)
+        init.write_text('"""Changed package."""\n')
+        with self.assertRaises(ValueError):normalize_catalog(snapshot)
+        # The source reader never executes this sentinel even though the
+        # registration itself remains visible as positive evidence.
+        init.write_text('raise RuntimeError("MUST NEVER RUN")')
+        report,catalog=analyze(self.root)
+        self.assertEqual(catalog["commands"],{})
+        self.assertEqual(report["entrypoints"][0]["status"],"partial-evidence")
+        self.assertIn("--flag",json.dumps(report))
+        init.write_text('')
+        shadow=self.put("argparse.py","raise RuntimeError('not stdlib')")
+        r,c=analyze(self.root);self.assertEqual(c["commands"],{})
+        self.assertIn("local-argparse-shadow",r["entrypoints"][0]["issues"])
+        shadow.unlink()
+        for variant in (
+            'raise RuntimeError("MUST NEVER RUN")\n'+code,
+            'import unknown_dependency\n'+code,
+            code.replace('return p.parse_args(argv)','argv=["fixed"]\n    return p.parse_args(argv)'),
+            code.replace('return p.parse_args(argv)','argv="fixed"\n    return p.parse_args(argv)'),
+            code.replace('return p.parse_args(argv)','return p.parse_args(p)'),
+            code.replace('def main(argv=None)','def main(argv=[])'),
+        ):
+            with self.subTest(variant=variant):
+                file.write_text(variant);r,c=analyze(self.root)
+                self.assertEqual(c["commands"],{})
+                self.assertEqual(r["entrypoints"][0]["status"],"partial-evidence")
 
     def test_dynamic_arity_and_parser_mutation_not_exported(self):
         self.put("setup.cfg","[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n")
@@ -203,6 +238,41 @@ def main(name,quiet):
             with self.subTest(variant=variant):
                 p.write_text(variant)
                 self.assertEqual(analyze(self.root)[1]["commands"],{})
+
+    def test_click_and_typer_package_initialization_and_shadowing(self):
+        fixtures=(
+            ("click",'''import click
+@click.command()
+@click.option("--name")
+def main(name):
+    pass
+''',"main"),
+            ("typer",'''import typer
+app=typer.Typer(add_completion=False)
+@app.command()
+def main(name: str=typer.Option("x")):
+    pass
+''',"app"),
+        )
+        for name,source,target in fixtures:
+            with self.subTest(framework=name):
+                self.put("setup.cfg",f"[options.entry_points]\nconsole_scripts =\n  demo = pkg.cli:{target}\n")
+                self.put("pkg/cli.py",source)
+                init=self.put("pkg/__init__.py",'"""Inert package."""\n')
+                r,c=analyze(self.root)
+                self.assertEqual(r["entrypoints"][0]["status"],"exportable-static-subset")
+                self.assertIn("pkg/__init__.py",{row["file"] for row in c["commands"]["demo"]["source_dependencies"]})
+                catalog=self.put("catalog.json",json.dumps(c));normalize_catalog(catalog)
+                init.write_text('"""Changed."""\n')
+                with self.assertRaises(ValueError):normalize_catalog(catalog)
+                init.write_text('raise RuntimeError("MUST NEVER RUN")')
+                r,c=analyze(self.root);self.assertEqual(c["commands"],{})
+                self.assertIn("active-package-initializer",r["entrypoints"][0]["issues"])
+                init.write_text('')
+                shadow=self.put(name+".py",'raise RuntimeError("SHADOW")')
+                r,c=analyze(self.root);self.assertEqual(c["commands"],{})
+                self.assertIn("local-framework-shadow",r["entrypoints"][0]["issues"])
+                shadow.unlink()
 
     def test_click_native_help_and_arity_oracle(self):
         # Only execute our controlled test fixture, never a scanned repository.

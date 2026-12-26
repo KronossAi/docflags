@@ -836,6 +836,36 @@ def display_scope(scope):
             "issues":sorted(scope["issues"])}|({"source":scope["source"]} if "source" in scope else {})
 
 
+def framework_environment(root,module,source,framework,load_module):
+    """Prove inert local import ancestors for non-Argparse Python exports."""
+    from docflags_argparse_factory import safe_literal, RESERVED_MODULE_NAMES
+    problems=set();dependencies={source["file"]:source}
+    frameworks={framework} if framework=="click" else {"click","typer"}
+    for name in frameworks:
+        if any(p.exists() or p.is_symlink() for base in (root,root/"src")
+               for p in (base/(name+".py"),base/name/"__init__.py")):
+            problems.add("local-framework-shadow")
+    parts=module.split(".")
+    expected=Path(*parts)
+    expected=(expected/"__init__.py") if Path(source["file"]).name=="__init__.py" else expected.with_suffix(".py")
+    if source["file"]==expected.as_posix():base=root
+    elif source["file"]==("src/"+expected.as_posix()):base=root/"src"
+    else:return {"unresolved-package-layout"},[]
+    for i in range(1,len(parts)):
+        parent=Path(*parts[:i]);expected_init=base/parent/"__init__.py"
+        candidates=[p for p in (root/parent/"__init__.py",root/"src"/parent/"__init__.py") if p.exists() or p.is_symlink()]
+        if not candidates:continue
+        if candidates!=[expected_init]:problems.add("ambiguous-package-initializer");continue
+        try:
+            tree,src=load_module(".".join(parts[:i]));dependencies[src["file"]]=src
+            if src["file"]!=expected_init.relative_to(root).as_posix() or any(not (
+                isinstance(stmt,ast.Pass) or isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Constant) and isinstance(stmt.value.value,str) or
+                isinstance(stmt,ast.Assign) and all(isinstance(t,ast.Name) and t.id not in RESERVED_MODULE_NAMES for t in stmt.targets) and safe_literal(stmt.value)
+            ) for stmt in tree.body):problems.add("active-package-initializer")
+        except (OSError,ValueError,RuntimeError,SyntaxError,RecursionError):problems.add("unresolved-package-initializer")
+    return problems,sorted(dependencies.values(),key=lambda x:x["file"])
+
+
 def analyze(root):
     root=Path(root)
     if root.is_symlink():raise ValueError("symlink root")
@@ -870,10 +900,27 @@ def analyze(root):
                 function=matches[0]
                 from docflags_argparse_factory import extract_factory
                 factory_result=extract_factory(root,module,tree,source,function,command,load_module)
-                if factory_result is not None:
-                    scopes,issues,eligible,dependencies=factory_result
+                if factory_result is not None and factory_result[-1]:
+                    scopes,issues,eligible,dependencies,_=factory_result
                     row["source_dependencies"]=dependencies;row["construction"]="local-factory-graph"
-                else:scopes,issues,eligible=extract_argparse(tree,function,command)
+                else:
+                    scopes,issues,eligible=extract_argparse(tree,function,command)
+                    # A directly declared parser used to bypass package
+                    # initialization and import closure checks. Accept a
+                    # straight-line proof (including a terminal return) or
+                    # retain only the original direct positive evidence.
+                    if factory_result is not None:
+                        proved,proof_issues,proof_eligible,dependencies,_=factory_result
+                        def signature(rows):
+                            return [(s["prefix"],s["aliases"],s["allow_abbrev"],
+                                {flag:(opt["canonical"],opt["takes_value"]) for flag,opt in s["options"].items()}) for s in rows]
+                        if proof_eligible and (not eligible or signature(scopes)==signature(proved)):
+                            scopes,issues,eligible=proved,proof_issues,True
+                            row["source_dependencies"]=dependencies;row["construction"]="closed-direct-parser"
+                        elif scopes:
+                            eligible=False;issues.update(proof_issues);issues.add("unverified-direct-parser-environment")
+                    elif eligible:
+                        eligible=False;issues.add("unverified-direct-parser-environment")
                 if scopes:
                     row["framework"]="argparse"
                 else:
@@ -884,6 +931,10 @@ def analyze(root):
                         scopes,click_issues=extract_click(tree,function,command)
                         if scopes:
                             row["framework"]="click";issues=click_issues;eligible=False
+            if eligible and row["framework"] in {"click","typer"}:
+                environment_issues,dependencies=framework_environment(root,module,source,row["framework"],load_module)
+                if environment_issues:eligible=False;issues.update(environment_issues)
+                else:row["source_dependencies"]=dependencies
             option_count=sum(len(s["options"]) for s in scopes)
             if total_options+option_count>MAX_TOTAL_OPTIONS or total_scopes+len(scopes)>MAX_TOTAL_SCOPES:
                 manifest_issues.append("source-discovery-limit")
