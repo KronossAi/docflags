@@ -12,8 +12,10 @@ from docflags_presets import PRESETS
 SCHEMA = "docflags-preset-suggestions/v1"
 MAX_BYTES = 256 * 1024
 MAX_EVIDENCE_PER_FILE = 128
+MAX_LOCK_BYTES = 2 * 1024 * 1024
+LOCK_FILES = ("package-lock.json", "npm-shrinkwrap.json", "uv.lock")
 FILES = ("package.json", ".tool-versions", ".terraform-version", ".go-version",
-         "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json", "mise.toml", ".mise.toml", "pyproject.toml", "Cargo.toml")
+         "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json", "mise.toml", ".mise.toml", "pyproject.toml", "Cargo.toml") + LOCK_FILES
 FAMILIES = {name.rsplit("-", 1)[0] for name in PRESETS}
 TOOL_NAMES = {name:name for name in FAMILIES} | {
     "golang":"go", "github-cli":"gh", "docker-compose":"compose", "docker-buildx":"buildx",
@@ -53,7 +55,7 @@ CARGO_RELEASES = {
 }
 DEFINITION = ("Suggestions describe exact version declarations, not installed or runtime versions. "
               "Ranges, conflicting declarations and unavailable versions are not guessed. "
-              "Own package releases are contextual candidates only. "
+              "Own package releases and locked dependency versions are contextual candidates only. "
               "No files are modified, no commands run, and no network requests are made.")
 
 
@@ -256,7 +258,7 @@ def line_evidence(text,file):
     return rows
 
 
-def extract_metadata(text, file):
+def extract_metadata(text, file, manifests=None):
     """Parse one supported literal document without touching the filesystem."""
     configured = []
     if file == ".docflags.json":
@@ -268,6 +270,15 @@ def extract_metadata(text, file):
             raise ValueError("invalid configured presets")
         configured = sorted({x for x in values if isinstance(x, str) and x in PRESETS})
         extracted = []
+    elif file in LOCK_FILES:
+        from docflags_lock_versions import npm_evidence, uv_evidence
+        manifests=manifests or {}
+        if file=="uv.lock":
+            extracted=uv_evidence(toml_document(text),toml_document(manifests["pyproject.toml"])
+                                  if "pyproject.toml" in manifests else None,file)
+        else:
+            extracted=npm_evidence(decode_json(text),decode_json(manifests["package.json"])
+                                   if "package.json" in manifests else None,file)
     else:
         extracted = (package_evidence(text, file) if file == "package.json" else
                      toml_evidence(text,file) if file.endswith(".toml") else line_evidence(text, file))
@@ -296,11 +307,13 @@ def suggest_from_metadata(metadata):
     rows = []
     sources = []
     configured = []
+    manifests = {}
     for file in FILES:
         if file not in metadata:
             continue
         try:
-            extracted, selected = extract_metadata(metadata[file], file)
+            extracted, selected = extract_metadata(metadata[file], file, manifests)
+            if file in ("package.json","pyproject.toml"):manifests[file]=metadata[file]
             rows.extend(extracted)
             configured.extend(selected)
             sources.append({"file": file, "status": "read", "declarations": len(extracted)})
@@ -313,7 +326,7 @@ def scan(root):
     root=Path(root).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("root must be a directory")
-    rows=[];sources=[];configured=[]
+    rows=[];sources=[];configured=[];manifests={}
     for file in FILES:
         path=root/file
         try:
@@ -323,10 +336,11 @@ def scan(root):
             if not path.exists():
                 continue
             resolved=workspace_path(root,path,file=True)
-            text=read_text(resolved,MAX_BYTES)
+            text=read_text(resolved,MAX_LOCK_BYTES if file in LOCK_FILES else MAX_BYTES)
             if path.is_symlink():
                 raise ValueError("symbolic link input")
-            extracted, selected = extract_metadata(text, file)
+            extracted, selected = extract_metadata(text, file, manifests)
+            if file in ("package.json","pyproject.toml"):manifests[file]=text
             rows.extend(extracted)
             configured.extend(selected)
             sources.append({"file":file,"status":"read","declarations":len(extracted)})
@@ -343,8 +357,9 @@ def summarize(rows,sources,configured):
         groups[row["family"]].append(row)
     result=[];suggested=[]
     for family,values in sorted(groups.items()):
-        pins=[x for x in values if x["kind"] not in {"constraint","minimum","project-release-candidate"}]
+        pins=[x for x in values if x["kind"] not in {"constraint","minimum","project-release-candidate","lockfile-candidate"}]
         releases=sorted({x["version"] for x in values if x["kind"]=="project-release-candidate" and x["version"]})
+        locked=sorted({x["version"] for x in values if x["kind"]=="lockfile-candidate" and x["version"]})
         constraints=[x for x in values if x["kind"]=="constraint"]
         versions={x["version"] for x in pins if x["version"] is not None}
         exact_constraints={x["version"] for x in constraints if x["version"] is not None}
@@ -353,12 +368,21 @@ def summarize(rows,sources,configured):
         if releases:
             row["project_release_versions"]=releases
             row["project_release_presets"]=[EXACT_PRESETS[family][v] for v in releases if v in EXACT_PRESETS[family]]
+        if locked:
+            row["locked_versions"]=locked
+            row["locked_presets"]=[EXACT_PRESETS[family][v] for v in locked if v in EXACT_PRESETS[family]]
+            if len(locked)>1 or versions and set(locked)!=versions:
+                row["lockfile_version_mismatch"]=True
         if len(versions)>1 or (versions and exact_constraints-versions):
             row["status"]="conflicting-versions"
         elif not pins:
-            row["status"]="project-release-candidate" if releases else "constraint-only"
+            row["status"]=("conflicting-lock-candidates" if len(locked)>1 else
+                           "lockfile-resolved-candidate" if locked else
+                           "project-release-candidate" if releases else "constraint-only")
         elif any(x["version"] is None for x in pins):
-            row["status"]="unresolved-version"
+            row["status"]=("lockfile-resolved-candidate" if len(locked)==1 and not versions
+                           and all(x["kind"]=="dependency-pin" and x["file"]=="pyproject.toml" for x in pins)
+                           else "unresolved-version")
         elif len(versions)==1:
             version=next(iter(versions));preset=EXACT_PRESETS[family].get(version)
             # A Go language minimum higher than the declared toolchain is
@@ -408,6 +432,9 @@ def main(argv):
         for row in report["tools"]:
             version=", ".join(row["declared_versions"]) or "no exact pin"
             print(f"{row['family']}: {version} — {row['status']}")
+            if row.get("locked_versions"):
+                print("  contextual locked version: " + ", ".join(row["locked_versions"]))
+                if row.get("lockfile_version_mismatch"):print("  locked versions differ from other declarations")
             if row.get("project_release_versions"):
                 print("  contextual package release: " + ", ".join(row["project_release_versions"]))
             if row["suggested_preset"]:

@@ -61,6 +61,17 @@ Additional TOML sources (Python 3.11+):
 - `pyproject.toml`: recognized CLI packages in literal base `project.dependencies`. Optional groups are not presumed installed; dynamic dependencies and conditional/ranged versions do not establish exact pins.
 - `Cargo.toml`: a matching known package name, upstream repository declaration and explicit binary target can identify the project's own published-release candidate (currently ripgrep and uv). This is only contextual evidence, never automatic catalog selection. The checkout can differ from its published release. Review its identity and use an explicit preset or document target when appropriate.
 
+Direct lockfile candidates are also recognized from npm lock schema 2/3
+(`package-lock.json` or `npm-shrinkwrap.json` with `package.json`) and uv lock
+schema 1 (`uv.lock` with `pyproject.toml`). Only recognized direct dependencies,
+matching root declarations, supported version constraints, and unambiguous canonical
+registry entries qualify. npm package aliases, links, peer/optional dependencies and
+workspace overrides, and uv extras, markers, alternative sources and split resolutions
+abstain. Locked versions are context only: a local npm dependency or a locked Python
+package does not establish what a bare executable on PATH resolves to. Conflicting
+locks and other version evidence are reported separately. Local lockfile reads are
+bounded to 2 MiB each; literal browser/MCP inputs retain the 256 KiB combined budget.
+
 These TOML files are parsed without execution. Python 3.10 reports them as skipped rather than guessing their structure.
 
 The `docflags-preset-suggestions/v1` JSON report contains source status, per-tool evidence (file and field or line), exact declared versions, available catalog names, and `suggested_presets`. A suggestion is made only for a matching exact pin or explicit preferred toolchain. Package engine constraints and the Go language minimum are not pins; conflicting exact declarations, unresolved version specifiers, and unavailable versions are not guessed. A known two-component pip release is accepted as exact; a minor-only kubectl declaration is not. `kubectl-1.35` is the recorded exact 1.35.0 snapshot. Corepack integrity suffixes are recognized as syntax but not verified; no package is downloaded. Only safe normalized versions and known field names are printed. The text format lists copyable `--preset` arguments for review. Exit 0 means the discovery report was produced, not that every version was resolved; an inaccessible root returns 2.

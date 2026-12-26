@@ -111,7 +111,7 @@ def _df_check(text,cfg):
 json.dumps(_df_check(_df_text,json.loads(_df_settings)))`));
   } finally {for(const key of ['_df_text','_df_settings','_df_cfg','_df_out','_df_rows','_df_check'])try{py.globals.delete(key);}catch{}}
 }
-export const SUGGESTION_FILES=['package.json','.tool-versions','.terraform-version','.go-version','go.mod','requirements.txt','requirements-dev.txt','requirements-ci.txt','.docflags.json','mise.toml','.mise.toml','pyproject.toml','Cargo.toml'];
+export const SUGGESTION_FILES=['package.json','.tool-versions','.terraform-version','.go-version','go.mod','requirements.txt','requirements-dev.txt','requirements-ci.txt','.docflags.json','mise.toml','.mise.toml','pyproject.toml','Cargo.toml','package-lock.json','npm-shrinkwrap.json','uv.lock'];
 export const MAX_METADATA_BYTES=256*1024;
 export function runPresetSuggestions(py,metadata){
  if(!metadata||typeof metadata!=='object'||Array.isArray(metadata))throw Error('Supply literal metadata.');
@@ -133,10 +133,11 @@ json.dumps(suggest_from_metadata(json.loads(_df_suggestion_input)))`));
 export function formatPresetSuggestions(report,presets){
  if(report?.schema!=='docflags-preset-suggestions/v1'||!Array.isArray(report.tools)||!Array.isArray(report.sources)||!Array.isArray(report.suggested_presets))throw Error('Unexpected suggestion report.');
  const names=new Set(presets.map(p=>p.name));
- const labels={'exact-declaration':'Exact declared version','catalog-unavailable':'No exact bundled catalog','conflicting-versions':'Conflicting declarations','constraint-only':'Only a compatibility constraint','unresolved-version':'Version could not be resolved','project-release-candidate':'Contextual own package release'};
+ const labels={'exact-declaration':'Exact declared version','catalog-unavailable':'No exact bundled catalog','conflicting-versions':'Conflicting declarations','constraint-only':'Only a compatibility constraint','unresolved-version':'Version could not be resolved','project-release-candidate':'Contextual own package release','lockfile-resolved-candidate':'Contextual locked dependency','conflicting-lock-candidates':'Conflicting locked versions'};
  const lines=[];
  for(const row of report.tools){
   lines.push(row.family+': '+(row.declared_versions.join(', ')||'no exact pin')+' — '+(labels[row.status]||'Unresolved'));
+  if(row.locked_versions?.length)lines.push('  Locked dependency context: '+row.locked_versions.join(', ')+(row.lockfile_version_mismatch?' (differs from other evidence)':''));
   if(row.project_release_versions?.length)lines.push('  Package release context: '+row.project_release_versions.join(', '));
   if(row.suggested_preset)lines.push('  Suggested: '+row.suggested_preset+(row.configured_version_mismatch?' (differs from configured preset)':''));
   for(const entry of row.evidence)lines.push('  '+entry.file+(entry.line?':'+entry.line:'')+' · '+entry.field+' · '+(entry.version??'no exact version'));

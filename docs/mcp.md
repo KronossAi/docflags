@@ -84,7 +84,10 @@ Allowed filenames are `package.json`, `.tool-versions`,
 `requirements-dev.txt`, `requirements-ci.txt`, `.docflags.json`,
 `mise.toml`, `.mise.toml`, `pyproject.toml` and `Cargo.toml`. TOML parsing uses
 the Python 3.11+ standard library; on earlier versions these inputs abstain.
-Own package releases remain contextual, not selected presets.
+Own package releases remain contextual, not selected presets. For lockfile context,
+include `package-lock.json` or `npm-shrinkwrap.json` with `package.json`, or
+`uv.lock` with `pyproject.toml`. A lockfile alone does not establish a direct
+dependency or an active executable.
 Send only necessary metadata; omit unrelated confidential fields. Combined
 UTF-8 input is capped at 256 KiB and each file at 128 declarations.
 Unsupported names or oversized inputs are rejected; malformed documents
