@@ -1,0 +1,162 @@
+{
+  "definition": "Official exact Azure CLI and core wheels; only fixed group help calls in empty configuration. No login, cloud resource operations, or document command execution. Extra tokens are not validated because native help bypasses unknown flags.",
+  "groups": {
+    "az account": {
+      "help_sha256": "c4095030849705b74ce1088091fa7f876d1f5a5eb7b7cd1b1baa51a0ceaa7d65",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az acr": {
+      "help_sha256": "5f2f092dce64853e3353e09fa32fed79489a17e4e307ab9da8df3f0aef111322",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az ad": {
+      "help_sha256": "fa2208833f047fda0d6eef6f7c0d7591427a12fd65aecfca879102dc5994437c",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az aks": {
+      "help_sha256": "cecc82a66d7b23ff0c82dd35404e676717bfd779b80d85292be23cef3ea3e12f",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az appconfig": {
+      "help_sha256": "0a57daa6e5b9474290e748c675c718afacdd8d5ff24b04e76300a5e3893ad3bb",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az appservice": {
+      "help_sha256": "83c35ed4cec4a6fea92f073b8acc89acb94704497458bcf3c70f2c25be446360",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az container": {
+      "help_sha256": "a9e7b83e68d47ef1bc35ae33ce0ab23ecab6a130d95d3ec883f5bd2996678329",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az cosmosdb": {
+      "help_sha256": "d288774a9651015d09c45c67f37957a2f5469bc0abe1dc30c3d628a898d8f90f",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az deployment": {
+      "help_sha256": "830a670044302f9e1ac7c344cad303709ff32da5ebe7c155f90e7841a31e960f",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az disk": {
+      "help_sha256": "47eae934fb6b25ec43d2b21b5e6c536314a6cf9d7a1c88460a9c24bab16d8207",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az eventgrid": {
+      "help_sha256": "323de153090fa6c0b391d4754bf4f2dcf465b5845ae0991f5aeb11023218ed2c",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az eventhubs": {
+      "help_sha256": "29cd31f47336d0aaa0577027e421a5b13fa925faafe726e33802c147a944c898",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az functionapp": {
+      "help_sha256": "7169bae0c6d932f8b62aaf5d8f3127537546530ab42688bd670b8c6a8cfe5e85",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az group": {
+      "help_sha256": "b64514cfb0c8cdb14a94de89851913153c6cd14ddcba7934c107078b6ac23551",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az identity": {
+      "help_sha256": "819cd7026fdd9ba86b7b5c8ccfdb99b877f2ce098fb3d1576c9382e941a70f5b",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az keyvault": {
+      "help_sha256": "d9f8add32f150f40035b9050212061379fa92b121d4b8b711729dcb201c3b407",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az lock": {
+      "help_sha256": "297499779c91a0452932ce2b5772cabd06859bdf6b260ce5acbf94e0ee12e2a1",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az monitor": {
+      "help_sha256": "25e5c7279923f993b33a3df6557bc0d7054bcab0bdb2a974e0bfa291cb2fe56b",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az network": {
+      "help_sha256": "cd1cc5d46f42624781b77e06dbeab0dd6e6571f4faf5619c90926b913e0be952",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az policy": {
+      "help_sha256": "0a077754392377e1e381746e15ba77048ceac9efcd5ec3f7e29f675c78f6ce10",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az redis": {
+      "help_sha256": "202577a9444d506fdb11effdf56308540b9bae726d2a0b7489e2c6aa7a013343",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az resource": {
+      "help_sha256": "8a96fb56bc192c147af9bdd1397fb71a652ce9cbebe1cb40bee4e2822edaff5c",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az role": {
+      "help_sha256": "5ac5a1b6a5aa0fb4901c43d9294a24692c544195a80c1edda2fe1f4183038862",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az servicebus": {
+      "help_sha256": "01b4289b9ea8f6e660de45027110ebbd95784ee3acaf44587c01b678231cefb2",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az sql": {
+      "help_sha256": "ea3dedb5cb33683c75bd5546278c4c31fb22b1c23df2b3c893b4b90eb45b7bfc",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az storage": {
+      "help_sha256": "028e1b7de016cc41ca517ad7918d24edee05e37b9b8bf067210ab5b02c12b2a8",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az tag": {
+      "help_sha256": "a3ffcef77720aff3b892ad5013eda741d5b3dc1c3701c16306f21155eaca5958",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az vm": {
+      "help_sha256": "84670f48a7098a3ea6404b98766fd04811b419c519d8ebd39fe24d26320352ac",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az vmss": {
+      "help_sha256": "870059cc813508977205e3b37039882cf874997d1d4ff20cccf26aed011b1f24",
+      "long_exit": 0,
+      "short_exit": 0
+    },
+    "az webapp": {
+      "help_sha256": "a6c6e76ffa51ce29f43a38bdd76ce8b2633c3a237459c3c2574c58192acf34ff",
+      "long_exit": 0,
+      "short_exit": 0
+    }
+  },
+  "unknown_flag_with_group_help_exit": 0,
+  "unknown_group_help_exit": 2,
+  "version": "2.94.1",
+  "wheel_sha256": {
+    "azure_cli": "51d79175ffeef3dbb4abe4aba16d0cd951dd128a892aa4a2331179119b679b98",
+    "azure_cli_core": "c8ac8b157754aa888151d528ab650a667422d9bb3d83e162e603d4db8344ed30"
+  }
+}

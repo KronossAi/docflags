@@ -1419,6 +1419,13 @@ PRESETS.update(GCLOUD_PRESETS)
 from docflags_azure_presets import AZURE_PRESETS
 
 PRESETS.update(AZURE_PRESETS)
+# Official 2.94.1 group help probes; these are not callable leaf parsers.
+AZURE_GROUP_HELP = frozenset(('az account', 'az acr', 'az ad', 'az aks', 'az appconfig', 'az appservice', 'az container', 'az cosmosdb', 'az deployment', 'az disk', 'az eventgrid', 'az eventhubs', 'az functionapp', 'az group', 'az identity', 'az keyvault', 'az lock', 'az monitor', 'az network', 'az policy', 'az redis', 'az resource', 'az role', 'az servicebus', 'az sql', 'az storage', 'az tag', 'az vm', 'az vmss', 'az webapp'))
+for _group in AZURE_GROUP_HELP:
+    _azure=PRESETS['azure-cli-2.94.1']
+    _azure['commands'][_group]='h:help'
+    _azure['sources'][_group]=('https://pypi.org/project/azure-cli/2.94.1/#files',
+                              'https://pypi.org/project/azure-cli-core/2.94.1/#files')
 
 # Inherited options are independently evidenced by the same version's parent
 # help. Do not infer this property from options shared by unrelated leaves.

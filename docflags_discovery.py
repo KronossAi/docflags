@@ -449,6 +449,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             counts["bytes_read"]+=actual
             counts["documents_read"]+=1
             relative=real.relative_to(root).as_posix()
+            from docflags_documents import terminal_output_candidates
+            output_candidates=(terminal_output_candidates(text) if include_source and format_for_path(real)=='markdown' else {})
             for record in command_records(text,specs,shell_mode="structured",
                     document_format=format_for_path(real),scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source):
                 line,words,key,reason=record[:4]
@@ -458,6 +460,14 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     counts["record_limit"]=1
                     break
                 counts["records"]+=1
+                if line in output_candidates and key is None:
+                    # Even a strong presentation shape must not hide an
+                    # executable known from any catalog or project source.
+                    executable=str(words[0]) if words else ''
+                    if not (executable in roots or executable in local or executable.startswith('./')
+                            or (resolver is not None and executable in resolver.known_roots)):
+                        ignored[output_candidates[line]]+=1
+                        continue
                 if not words:
                     ignored[reason or "nonliteral-executable"]+=1
                     continue

@@ -355,3 +355,14 @@ Unreleased `coreutils-9.7`: 13 exact local GNU coreutils help captures, 243 spel
 Unreleased `python-3.13.5` and `procps-4.0.4`: exact observed local help for two verified Python executable aliases and sysctl. 53 per-entry spellings. See [capture script](../../tools/capture_local_cli_catalogs.py) and [provenance](local-cli-provenance.json). Configuration loading is outside the checked sysctl parser boundary.
 
 Unreleased `bash-5.2.37`, `dpkg-1.22.22` and `kustomize-5.4.2`: 55 exact observed prefixes, 556 per-entry spellings. Kustomize archive checked against official SHA-256, with native help-only sentinel rejection for every included leaf. Bash builtin and dpkg suite help are version-attested local captures; no package operations or sourced scripts are executed. See [system capture](../../tools/capture_system_cli_catalogs.py), [system provenance](system-cli-provenance.json), [Kustomize capture](../../tools/capture_kustomize_catalog.py) and [Kustomize provenance](kustomize-542-provenance.json).
+
+
+### Post-1.5.0 explicit help and forwarding routes
+
+The [Azure group-help proof](azure-group-help-provenance.json) adds 30 exact
+root-group help-only entries to the development inventory; original leaf
+proofs are unchanged. Extra tokens are not validated because native group
+help bypasses unknown flags. The [Docker/Buildx forwarding proof](buildx-0-39-1-forwarding-provenance.json)
+checks the three build aliases only with Docker 27.5.1, Buildx 0.39.1 and an
+explicit literal `DOCKER_BUILDKIT=1` in an isolated configuration. No daemon,
+registry, build or public documentation example is executed.

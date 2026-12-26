@@ -432,3 +432,49 @@ python tools/replay_local_source_augmentation.py --corpus /tmp/source-enriched -
 
 The evaluator verifies every document and source digest, rejects extra files
 or links, and never executes any public script, task or document command.
+
+
+### Reviewed command scope and verified forwarding
+
+The [complete 184-record ledger](fixtures/benchmark/heldout-command-scope-ledger.json)
+freezes the hand-reviewed identities and scope labels for every record, including
+all 23 output/configuration and usage/completion examples. The original 70.11%
+metric remains available unchanged; the [new replay](fixtures/benchmark/heldout-reviewed-command-scope-replay.json)
+uses the same 31 documents and 184 raw records. It does not redefine the old
+benchmark or claim that a catalog match establishes runtime validity.
+
+| Metric | Prior | Candidate |
+| --- | ---: | ---: |
+| Historical raw record matching | 129/184 (70.11%) | 131/184 (71.20%) |
+| Reviewed command-example matching | 129/161 (80.12%) | 131/161 (81.37%) |
+| Supported parser end on command examples | 111/161 | 112/161 |
+| Top-level executable candidate recall | — | 162/162 (100%) |
+| Reviewed output/config lines presented as executable candidates | 11 | 0 |
+
+The 162 roots arise from 161 raw command examples, because the home-path
+pipeline contains two executable roots. This is a fixed-sample lexical recall
+measurement, not universal command recognition or proof of correctness. Usage
+and completion templates remain separate from literal validation; the 30 real
+unmatched examples still require work. Nested command substitutions and runtime
+argument values are not interpreted by this measurement.
+
+* Exact Docker CLI 27.5.1 and Buildx 0.39.1 binaries attest three forwarding
+  aliases when `DOCKER_BUILDKIT=1` is written explicitly. Separate help-only
+  valid, invalid, hidden-option, and optional-value probes were run with an
+  empty configuration and nonexistent daemon socket. Other environments remain
+  unresolved. See [native evidence](fixtures/presets/buildx-0-39-1-forwarding-provenance.json).
+* The exact Azure 2.94.1 CLI/core wheel sources and 30 native group help routes
+  accept `-h` and `--help`. Because Azure help can bypass unknown extra flags,
+  only exact three-token group help invocations are checked; they count as an
+  early-exit, not a complete leaf parser. See [evidence](fixtures/presets/azure-group-help-provenance.json).
+* The detector separates explicit completion candidates, table rows, version
+  output and introduced configuration output. Ordinary lint extraction stays
+  unchanged, and an exact catalog-resolved command is never hidden by the
+  presentation heuristic.
+
+Reproduce the fixed-corpus comparison without executing the examples:
+
+```sh
+python tools/replay_residual_review.py --corpus /tmp/new-heldout-corpus --allow-resolved
+python tools/replay_command_scope.py --corpus /tmp/new-heldout-corpus --output /tmp/command-scope.json
+```

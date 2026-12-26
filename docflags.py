@@ -436,6 +436,9 @@ class ScanPlan:
                           or (key not in self.owners and any(SINGLE_LONG.fullmatch(f) for f in flags))}
         self.terraform_prefix=shell_mode=='structured' and any(v.startswith('terraform-') for v in self.owners.values())
         self.aws_rst_examples=shell_mode=='structured' and any(v.startswith('awscli-') for v in self.owners.values())
+        self.buildx_forwarding = (shell_mode == 'structured'
+            and self.owners.get(('docker','buildx','build')) == 'buildx-0.39.1'
+            and any(v == 'docker-27.5.1' for v in self.owners.values()))
         if shell_mode=='structured':
             from docflags_routes import route_index
             self.routing=route_index(specs)
@@ -471,6 +474,12 @@ def route_record(tokens, plan, *, structured=False):
     key=plan.lookup(tokens)
     if structured and tokens and tokens[0] in plan.lengths:
         tokens, key = route_words(tokens, plan.routing, key)
+    if key and plan.owners.get(key) == 'azure-cli-2.94.1':
+        from docflags_presets import AZURE_GROUP_HELP
+        if ' '.join(key) in AZURE_GROUP_HELP and list(tokens[len(key):]) not in [['-h'],['--help']]:
+            # Native group help accepts unknown flags when -h is present;
+            # no complete parser contract is claimed beyond the exact call.
+            key = None
     if key == ("git", "bisect") and plan.owners.get(key) == "git-2.56.1" and len(tokens) > 2 and not tokens[2].startswith("-"):
         # State names may be configured dynamically; opaque commands
         # (including visualize/view) are not checked by the root.
@@ -532,6 +541,9 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             prefix, options = usage_words(line, record[2])
             key = tuple(prefix)
             if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
+            if key and plan.owners.get(key)=='azure-cli-2.94.1':
+                from docflags_presets import AZURE_GROUP_HELP
+                if ' '.join(key) in AZURE_GROUP_HELP:key=None
             yield describe(lineno, prefix + options, key if key in specs else None, "not-supported-usage-template")
             continue
         reasons = [] if with_diagnostics else None
@@ -558,6 +570,14 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
+        if plan.buildx_forwarding and record[-1] in SHELL and len(segments) == 1:
+            # Exact Docker 27.5.1 + Buildx 0.39.1 native help-only evidence.
+            # Do not infer the environment or rewrite an unqualified alias.
+            candidate = re.match(r"^[ \t]*DOCKER_BUILDKIT=1[ \t]+docker[ \t]+(build|image[ \t]+build|builder[ \t]+build)(?=[ \t]|$)", line)
+            if candidate:
+                prefix = ['docker', *candidate[1].split()]
+                if list(segments[0][:len(prefix)]) == prefix:
+                    segments = [['docker','buildx','build',*segments[0][len(prefix):]]]
         for index, tokens in enumerate(segments or [[]]):
             original=tokens
             tokens,key=route_record(tokens,plan,structured=structured)
@@ -588,6 +608,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
     for lineno, tokens, key in records:
         if key is None:
             continue
+        if owners.get(key)=='azure-cli-2.94.1' and len(key)==2:
+            from docflags_presets import AZURE_GROUP_HELP
+            if ' '.join(key) in AZURE_GROUP_HELP and (shell_mode=='usage' or list(tokens[len(key):]) not in [['-h'],['--help']]):
+                continue
         flags = specs[key]
         git_revision = owners.get(key) == "git-2.56.1" and key in {
             ("git","log"), ("git","show"), ("git","diff"), ("git","rev-list"),
@@ -664,6 +688,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 break
             name, sep, _ = token.partition("=")
             if shell_mode!="usage":
+                if owners.get(key)=='azure-cli-2.94.1' and key and len(key)==2 and token in {'-h','--help'}:
+                    from docflags_presets import AZURE_GROUP_HELP
+                    if ' '.join(key) in AZURE_GROUP_HELP:
+                        status='early-exit-option';break
                 if bash_builtin and token=="--help":
                     status="early-exit-option";break
                 if dpkg_flags:

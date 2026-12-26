@@ -213,3 +213,53 @@ def document_shell_lines(text, document_format, structured, markdown_shell_lines
             else:
                 result=(start+lineno-2,command)
                 yield (*result,*record[2:])
+
+
+def terminal_output_candidates(text):
+    """Evidence for likely output within narrowly shaped Markdown shell fences.
+
+    This is a detector presentation aid, not a lint exclusion. A mislabeled
+    fence can contain both executable examples and output; only explicit
+    completion/table/version or introduced configuration shapes are marked.
+    No unprompted line is suppressed merely because another line has a prompt.
+    """
+    lines=text.splitlines()
+    result={}
+    i=0
+    fence_re=re.compile(r'^ {0,3}(`{3,}|~{3,})([A-Za-z][A-Za-z0-9-]*)?[ \t]*$')
+    completion=re.compile(r'^\$ [A-Za-z][^\n]{0,512}[ \t]\[tab\]\[tab\][ \t]*$',re.I)
+    cells=re.compile(r'[ \t]{2,}')
+    name=re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z')
+    version=re.compile(r'[A-Za-z][A-Za-z -]{0,40} Version: v?[0-9]+\.[0-9]+(?:\.[0-9]+)(?:[-+][A-Za-z0-9.-]+)?\Z')
+    config=re.compile(r'[A-Za-z][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+){2,}[ \t]+=[ \t]+[0-9]+\Z')
+    while i<len(lines):
+        start=fence_re.fullmatch(lines[i]);i+=1
+        if not start:continue
+        marker,lang=start.groups();begin=i
+        while i<len(lines) and not re.fullmatch(r' {0,3}'+re.escape(marker[0])+r'{'+str(len(marker))+r',}[ \t]*',lines[i]):i+=1
+        if i==len(lines):break
+        end=i;i+=1
+        if not lang or lang.lower() not in {'sh','shell','bash','zsh','azurecli','azurecli-interactive'} or end-begin>256:continue
+        # Explicit prose immediately introduces a single config-style value.
+        if begin>=3 and end==begin+1 and not lines[begin-2].strip() and lines[begin-3].strip().casefold()=='you should see:' and config.fullmatch(lines[begin].strip()):
+            result[begin+1]='introduced-config-output-candidate'
+        for j in range(begin,end):
+            line=lines[j]
+            if len(line)>1024:continue
+            if completion.fullmatch(line) and j+1<end:
+                values=cells.split(lines[j+1].strip())
+                if 2<=len(values)<=32 and all(name.fullmatch(x) for x in values):
+                    result[j+2]='completion-output-candidate'
+            if line.startswith('$ ') and j+3<end:
+                head=cells.split(lines[j+1].strip());divider=cells.split(lines[j+2].strip())
+                if 2<=len(head)==len(divider)<=16 and all(name.fullmatch(x) for x in head) and all(re.fullmatch(r'-{2,128}',x) for x in divider):
+                    rows=[]
+                    for k in range(j+3,min(end,j+35)):
+                        values=cells.split(lines[k].strip())
+                        if len(values)!=len(head) or not all(name.fullmatch(x) for x in values):break
+                        rows.append(k)
+                    if rows:
+                        for k in [j+1,j+2,*rows]:result[k+1]='table-output-candidate'
+            if re.fullmatch(r'> [A-Za-z][A-Za-z0-9_.-]{0,63} version(?: --client)?',line) and j+2<end and version.fullmatch(lines[j+1]) and version.fullmatch(lines[j+2]):
+                result[j+2]='version-output-candidate';result[j+3]='version-output-candidate'
+    return result

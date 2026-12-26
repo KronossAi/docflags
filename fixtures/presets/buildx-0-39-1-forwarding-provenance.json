@@ -1,0 +1,42 @@
+{
+  "aliases": {
+    "build": {
+      "help_sha256": "0ff277e292493b7f1a327bccf9142e87b48961d05458bb182407e1ad96ddbd0c",
+      "hidden_probes_accepted": 16,
+      "invalid_control_exit": 125,
+      "unknown_after_optional_check_exit": 125,
+      "valid_control_exit": 0,
+      "visible_option_spellings": 42
+    },
+    "builder build": {
+      "help_sha256": "0ff277e292493b7f1a327bccf9142e87b48961d05458bb182407e1ad96ddbd0c",
+      "hidden_probes_accepted": 16,
+      "invalid_control_exit": 125,
+      "unknown_after_optional_check_exit": 125,
+      "valid_control_exit": 0,
+      "visible_option_spellings": 42
+    },
+    "image build": {
+      "help_sha256": "0ff277e292493b7f1a327bccf9142e87b48961d05458bb182407e1ad96ddbd0c",
+      "hidden_probes_accepted": 16,
+      "invalid_control_exit": 125,
+      "unknown_after_optional_check_exit": 125,
+      "valid_control_exit": 0,
+      "visible_option_spellings": 42
+    }
+  },
+  "buildx": {
+    "binary_sha256": "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4",
+    "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64",
+    "version": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25"
+  },
+  "definition": "Exact official binaries, isolated empty config directory and nonexistent daemon socket, fixed help-only controls. No build, registry, daemon or user documents executed.",
+  "docker": {
+    "archive_sha256": "4f798b3ee1e0140eab5bf30b0edc4e84f4cdb53255a429dc3bbae9524845d640",
+    "binary_sha256": "242c7a8de606afba2acada7c7af00d77f92c3601678b2f3a60911b49a892c722",
+    "url": "https://download.docker.com/linux/static/stable/x86_64/docker-27.5.1.tgz",
+    "version": "Docker version 27.5.1, build 9f9e405"
+  },
+  "explicit_environment": "DOCKER_BUILDKIT=1",
+  "forwarding_source": "https://github.com/docker/cli/blob/v27.5.1/cmd/docker/builder.go"
+}

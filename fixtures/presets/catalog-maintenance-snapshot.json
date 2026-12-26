@@ -14,8 +14,16 @@
       "sha256": "8b69b4b3b2875b254e663c35e6b3dca24a0248363807c895c177c4059c7b1e4a"
     },
     {
+      "file": "azure-group-help-provenance.json",
+      "sha256": "6bb37b0e09674a12a5d6486d8a6cc0c7c30bbd4a86c12cf2023ba1e0a9954f33"
+    },
+    {
       "file": "azure-provenance.json",
       "sha256": "290ad6102e561bceb00a2c88a9d14e6427605d42b2790add16a0aa7ac0607891"
+    },
+    {
+      "file": "buildx-0-39-1-forwarding-provenance.json",
+      "sha256": "834bc5a3b5a0f8ee7234a4e12ed418bfdfd949df98db43fe254b62daa08c2b5e"
     },
     {
       "file": "buildx-0-39-1-provenance.json",
@@ -213,13 +221,13 @@
       "version": "2.44.8"
     },
     {
-      "catalog_digest": "sha256:ca956b34a4b3fc78c44645f8104113f1b66c8e0bf362332678baf516d51d97ab",
-      "command_prefixes": 2689,
+      "catalog_digest": "sha256:5eb907a7b317a0edd6ea7150adc957e45a8e14af09b761fd0c130efc1f3d4467",
+      "command_prefixes": 2719,
       "family": "azure-cli",
-      "option_spellings": 62106,
+      "option_spellings": 62166,
       "preset": "azure-cli-2.94.1",
-      "source_digest": "sha256:ea89a6f99393cbb8ba13a160427ecd73e399f543b40856ae4ddc7c7284a51112",
-      "source_references": 5378,
+      "source_digest": "sha256:9857e67c0f594b360e58113b59ac5f7fc2ab79c773647319a3116e332d4e8a39",
+      "source_references": 5438,
       "unique_source_references": 2,
       "version": "2.94.1"
     },

@@ -1,0 +1,2538 @@
+{
+  "definition": "Review of all 184 records in the fixed original 31-document replay. All 129 matched records are command examples; the other 55 use the unchanged residual review. Real examples can still contain dynamic values or illustration placeholders. Do not equate matches with runtime validation.",
+  "manifest_sha256": "0d185f626a55dd565717f3cb0be1d99526d8fd91f9a6fb2cc3ce598dd3dca56f",
+  "records": [
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "git"
+      ],
+      "line": 80,
+      "line_sha256": "03dad26fb265b428c3b037ffe5897547ab44d59edd4c317b027ebad52c401897",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "helm/helm",
+      "revision": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "git"
+      ],
+      "line": 86,
+      "line_sha256": "84d9057c4f8dcbad845ea8d215ffc380720c49e7d2fa7ba342ae931693c53ff4",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "helm/helm",
+      "revision": "b7d816c989077db831c8a6b7f80bd7f4fe7fd71b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "curl.exe"
+      ],
+      "line": 79,
+      "line_sha256": "c75a396a15f77e8a7e935d542bbbc826a5f15023f7683a41da4b27cae1945892",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "Move-Item"
+      ],
+      "line": 80,
+      "line_sha256": "6c48b1a5c0f8d00cf87037b37a4ed55431ad28d5734bf1da8c5814a56b6848a4",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "curl.exe"
+      ],
+      "line": 82,
+      "line_sha256": "0d71e1cc92ca0e81d0d915eb5c8bc833d5a7c159deb8337de54511cdf5617c8f",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "Move-Item"
+      ],
+      "line": 83,
+      "line_sha256": "d04996328d5392dd8fe7b47979ccbb13f5b48c54ec67895de2402ebc3f3bbfa7",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "choco"
+      ],
+      "line": 86,
+      "line_sha256": "bcd5cf75db88f00786a95ca141be31e56718bed2cb1e0a5bbd1670e18aac7b9c",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "kind"
+      ],
+      "line": 149,
+      "line_sha256": "9880651999ed2511c6b5a1a0cef72c57d14e05e0263a0dcbc3437707fc2e3223",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 150,
+      "line_sha256": "cc709e97e7856e494c1bd4c6d394b6df5ad941f17c21a2fe1f23d1d212de9ea0",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 151,
+      "line_sha256": "86df998af1d8642584316db3e6b02104b1adcfd779d94c418e9ed9452e1def33",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "kind"
+      ],
+      "line": 249,
+      "line_sha256": "682ba4a1cea88c2cce13d5ecc2d4d74ffcc93d0ceacddda61e8fb88f47e0dad5",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "kind"
+      ],
+      "line": 253,
+      "line_sha256": "5e68ac9e3e942f391aa3d813de98c56c021ba53209022642c700375184556f88",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "kind"
+      ],
+      "line": 259,
+      "line_sha256": "d36fa2bd0585db62cfa8c9a4f747d8519693d380802e7bcadd2d1ae779deed72",
+      "path": "site/content/docs/user/quick-start.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "sysctl"
+      ],
+      "line": 113,
+      "line_sha256": "dbbea7cb652d68b4c23161dae40b0e8fa768926be5de865551d8c2ad83f5a68c",
+      "path": "site/content/docs/user/configuration.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 119,
+      "line_sha256": "64c7bb9a6b6a0dd19318f8f7bb92731f6304895d6863a645bb274cda71b73bda",
+      "path": "site/content/docs/user/configuration.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kind",
+      "revision": "a4c7cd678448e6e8e098151b1213638b8402ae7a"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "chmod"
+      ],
+      "line": 92,
+      "line_sha256": "a5151826dac83193cc381ffaf1dac6ba2a9f078156a8d024006a024b678b7fa4",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 111,
+      "line_sha256": "097288b69ade46a99f5c76775adff2a13566ff8de9d1c5d19624a46f5b063cbf",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "mkdir"
+      ],
+      "line": 112,
+      "line_sha256": "09d4ad5656886cb27aa158cded9bcdd11cba140beda35c5ed77f013de8963698",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "mv"
+      ],
+      "line": 113,
+      "line_sha256": "83edd86fb1a95cfe26c4c423c82122ef9b14bf8b4c3fcb388c04541a9a00f20d",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 116,
+      "line_sha256": "4f2ece9eb727ee248bff2a851b5c8f6986b080e9ad9420370f16120187c0ef83",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "mkdir"
+      ],
+      "line": 117,
+      "line_sha256": "09d4ad5656886cb27aa158cded9bcdd11cba140beda35c5ed77f013de8963698",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "mv"
+      ],
+      "line": 118,
+      "line_sha256": "7f701112378550844409692210a66d96e7d4a10b471afb2020291a9a5d9d8297",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "git"
+      ],
+      "line": 121,
+      "line_sha256": "03ceba25339e00c6f78bea22945f0eb537dcdd88e625f6694441525360caabd8",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "cd"
+      ],
+      "line": 121,
+      "line_sha256": "03ceba25339e00c6f78bea22945f0eb537dcdd88e625f6694441525360caabd8",
+      "path": "README.md",
+      "record_at_line": 2,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "make"
+      ],
+      "line": 122,
+      "line_sha256": "58f1139f21c9b03e2df5dcb0e1547a5e7d116deca532e8bce0d066c59753f6a3",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 141,
+      "line_sha256": "4b13df6948b0fdaf8bd9a81d41c5b0a50ed01b52d7a584be86186fa3888a876b",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 254,
+      "line_sha256": "a9cf16a695180e658e604e81553f8084f5956123befa849037b8ef450db3c4b2",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 264,
+      "line_sha256": "89b70b93ed6dbfa9df63683401fb4285fa9e882bb9ed01fdc8736c000faaccb6",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 266,
+      "line_sha256": "499b65b708cfcb2d760299abbe4539206c2ee2e56eb6c3ae7d4dcfad21992b02",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 267,
+      "line_sha256": "4613e619fd2bf1500eda5297ec3d549bcedf2a80224aafdbc3c893250474aeac",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 75,
+      "line_sha256": "bd8ea737f066dae202553a41a9e6f48ff5ff900da07ec9be62754c894c4dcd66",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 83,
+      "line_sha256": "a0ae8f601a1ccc2fe7a4be1be89797eac18bbcabe710b596b483450bc9a73869",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 91,
+      "line_sha256": "d31b4f179e534fb7fa4c3cbecec33e15e08f414fe3e442d565b0931c0233d078",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 105,
+      "line_sha256": "ac69a9f74efc5768aa7ba6ec630ef12e1d4831357f63076cfa19e48568bbcb3b",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 113,
+      "line_sha256": "b720ee9cd6d32d649feb50d746f4311970e35dc41b750858ada069cf270f5800",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 121,
+      "line_sha256": "46f0c7a210ccc6dfdcf46d0ced8f2353e2f2c33ee670f26688eaa332e856d532",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 130,
+      "line_sha256": "cf506fbd9d20e592c42f7b177b353bfc7883979e6c4108de7625ab3eb7953c49",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 192,
+      "line_sha256": "d26fe261e3fe5526181ea2efcea2900a8082c894d958ecf4ad20733f3c7ce2b9",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 193,
+      "line_sha256": "53b4b92b3bccc9d9709d45439d40e659604fd646dd87c7f00f8d08dac3e91ccc",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 208,
+      "line_sha256": "05d509b9f7d083d3a1dc7947bd44c5ef9c39a22669f663d44a8f60ed269122ca",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "export"
+      ],
+      "line": 226,
+      "line_sha256": "a30d36288a381434c588becf029732c329800fec33b3bd647c914cf606dc7130",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 227,
+      "line_sha256": "07a7ab11f74a5b0aaf64b0b459f6a70263999674d58b9851d3631ff424607797",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 240,
+      "line_sha256": "e730c61fac23205299c235202d76eed8dc7bd5081244d2e34a2edfb8dac8e96f",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 272,
+      "line_sha256": "1251373304d18d1e3f336c41e42551aa7ed2732a47f4a9132bb1508ce625dd52",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 283,
+      "line_sha256": "56d9ad830439b6a6f40ea0f15cc23922d187dbb659f7c20ecc10f208435fd827",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 301,
+      "line_sha256": "48fa211eb874565682f1b806e4350d7d16dfb172cec9df349e99832ab4c39e64",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 302,
+      "line_sha256": "6771d49347f44537210901c767b93de6f65bdbd4de46d56ee93c8d807f4cc7c3",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 346,
+      "line_sha256": "59e385067214815c99b6b5e2874f3815c2ad91bcf3e9a76aae3595b341b94219",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 347,
+      "line_sha256": "11092f6f31e818590efa825f54609489f3b33b96de2b129d606c7fb17094e1fb",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 348,
+      "line_sha256": "d5701ebadf34cdf572875a5de239d84888cacc0b60dd66f6ea97777234f899e1",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 349,
+      "line_sha256": "e43ff4966ffc741146d5deb7b79f6574f929cfa235b6ec4ca04425177d450fa4",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 350,
+      "line_sha256": "ef8b228c13b6a42deeff556da3ee2eb6a0c3fce53c567757bfd4fe87408a7a14",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 351,
+      "line_sha256": "ae53f6d0c178df3b50d881f0b2d9b10ef40820e60cf4f5231aa49af5c4bb7f29",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 380,
+      "line_sha256": "5eec11af7b32c1e8f441ee9e8423f69e8d769f27af8032f2392564c05bfed796",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 381,
+      "line_sha256": "e82aeb62c8658b3d33b7d2cde4ed09d168343bdb2fc740610cb7d9ef0d2c142d",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 382,
+      "line_sha256": "412b44d4eadeec0d736f9c0ca06be1f2b9a3da121854613fc4c54cefea4a9e99",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 383,
+      "line_sha256": "7274126b29eb4e54696427dc7f5138703edc8be25e2babd676ab099effb8bc7f",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 384,
+      "line_sha256": "9218b6f9cbc05ac50281906452619b3055309810697fc927548bedf147eaa7a8",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 385,
+      "line_sha256": "f1413c9e3ab10c90ec76063b9c4b5d9aa4b8fd6dcd55aa6213f3e41bccaf5a48",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 422,
+      "line_sha256": "aebd1e508470e69fbc2659c1bbea26c8026d03008b366fb889fb316f60cd0419",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 453,
+      "line_sha256": "7f2c0b0e35054d041b9e2a4c684c52b99846aab83445a1c5ce244b3a8d8c7c02",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 472,
+      "line_sha256": "5b907d215cb77d4f06f2d1b16f1b039c8a1699da00e67db6009b38efc0d3961a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 498,
+      "line_sha256": "cd0149f6c28a501f934e08dca241fc7f6b0aaf36287ab35ec84e1d5aa8e72d7a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 514,
+      "line_sha256": "1689152c5f31cf9f738b3273ac4a43003cf278515c2847e1dcc14f6a8cd8324b",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 531,
+      "line_sha256": "94b7bbf20e73c7aebfb25d016f7cd94c01b6fe7e169070fe37ce0533b2913aa5",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 562,
+      "line_sha256": "6ab1fe8cff6427bdb40359ba62c0312c6c88658d44a63b174ccf06bd2c7f10d8",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 579,
+      "line_sha256": "64afeafbbd5d00688638ff0d7bfc186a9f045e3b4da9bff82fc268f187299162",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 587,
+      "line_sha256": "52fa3b90885649b92724f9f73751fe5c96551c8f6622a75337fc423445b0645d",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "cat"
+      ],
+      "line": 595,
+      "line_sha256": "ef139d3e6dad53b89031e9543baf0924932d929052f3b69e135534dc7d613568",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 595,
+      "line_sha256": "ef139d3e6dad53b89031e9543baf0924932d929052f3b69e135534dc7d613568",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 2,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 610,
+      "line_sha256": "f62eea6b32ffece6e62ad4a82eb278981c227f778925a81224f957ebe8a5d220",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "cat"
+      ],
+      "line": 611,
+      "line_sha256": "f1694ec0d516b1cde945d864b0aeaedf74866d43aa75458d30a27d9d047172fe",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 664,
+      "line_sha256": "138b047c7db1ee4bfa8074c49cf4891268bea7439b365358902bbada5bba54fd",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 701,
+      "line_sha256": "62d8f92122d7a07f46e2b02eef4fa695b6ce6bd02e3f792ee9cc3654367066d7",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 707,
+      "line_sha256": "7816969587a5e36a573b44bff02984c5d621f8be94df1beab25ffdc53906fbfa",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 733,
+      "line_sha256": "0732a3e82cdd0cebace3f764d14d5a2899de72419a2e988f2d7bf3858a46c195",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 734,
+      "line_sha256": "e6ca3f456a340d0f6e33743ba2026551f924b69ee854039e8115430b452c7981",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 735,
+      "line_sha256": "51bae07bbabb4cbf51bc3814f465fc1d9dc308bb8cfaa524587bbcc7e079cab9",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 736,
+      "line_sha256": "ca2ae12b13628ccdca006c6ab922c9daf301d99cf2629dceeebe1a08c116638a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 737,
+      "line_sha256": "d5ec0703d76cbebc9f8659a55cc4c26cf5e6a3c89d527f3d07d455ce4eb9ca81",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 738,
+      "line_sha256": "2b7d955e31ba3f70cccb4c3a3707e81ae54db3d2e5b22b95ab0b41dbe56a1288",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 873,
+      "line_sha256": "5880d45f9df797329b24931f0689d2af57d1089c77667634ca8aee6a21373b98",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 874,
+      "line_sha256": "3acd2b23c97195acbf2e993087bc042c1271b89f359a550b9adb2e745bc9ba68",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 875,
+      "line_sha256": "b11fc3fe7c56a17d33a0ab1a9f0472c6cd976790fd9c4cc36e08f15fe0ffe6fd",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 897,
+      "line_sha256": "bb57b55406abfeeaaa88ea24bf7e01a49c911ce8d424dbcf714e493dbc6ea9f4",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 987,
+      "line_sha256": "df55a8a4edbc797492da2e60de2212f2c4a41b0282addf98c23444db4546a9f0",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1003,
+      "line_sha256": "3bc2e3a4a0e84fdef0f4a8efc45e79e0655654df2181b91995e373d434a93f12",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 1021,
+      "line_sha256": "f9c6a122e2a9dd1085b538145b373393118bbd8f6401ac4958d76a1d4006ba11",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1037,
+      "line_sha256": "d864cdf7db38c1a12cf982f219e9d2a9f86182e0b374358fbbc35f3eb55bf811",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1052,
+      "line_sha256": "1361d793aa7ee4b7cd560e5a3eb0b7456af0ec80e5612b05ca70afdea2efca97",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1058,
+      "line_sha256": "e5c67ce01cba3306c23a7091e3698508ade1893606d3e5a6a5e368eddf844431",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "eval"
+      ],
+      "line": 1107,
+      "line_sha256": "012d845e6cd82b2b608eb577f20487386bfd891d4df5401abec28efd31c32907",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "ssh-add"
+      ],
+      "line": 1108,
+      "line_sha256": "6325053558f1a1fa9ba077570edaeb5525f3a993e46e5bb510588a0d24ad55b2",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1110,
+      "line_sha256": "ca65923277c8836f07948c63107ff6c96b1f55827cc29ce3580951fb4a7c96c8",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1116,
+      "line_sha256": "1456b41be41aa06f7ea2b1d9763d2132829f3a2ad21297520698b78bb9a3d256",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1132,
+      "line_sha256": "28997b7aaa206a2564c0d661657efdeaf18bf4b60822e4a17a04ef60d099aeb9",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1150,
+      "line_sha256": "b7fa57e28b6a961fe4cee843dcd0093a010f92be7f964469ab2b362394822b4a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1160,
+      "line_sha256": "a01496a1a2b09aaee2800180b374d3edc41bb765a0a5b7aaef3b0250653f023a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 1190,
+      "line_sha256": "7fdd5828da1fcdf9206f4f37dbd7e5e6404c2d79e85f7584bcc1c27ef4d78d7a",
+      "path": "docs/reference/buildx_build.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 103,
+      "line_sha256": "960d9da366a5adbf5b527cf98bf89379d6ea1197879bad633cea6c06e16847bc",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 104,
+      "line_sha256": "4637cfa69aa4ca3ea9e2195cd2b873b1edb1b728302df17e01a4c8632762d6a6",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 105,
+      "line_sha256": "27f53b17d0bdac9c8e7ff756a09d3b6b7abdfdf025eec719d18211e190af1fe9",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 124,
+      "line_sha256": "bd54cfdbfc9cc1235e2ffe0fbd567160919fdbe4a770fbc9e1091fdc2d2e1d98",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 125,
+      "line_sha256": "cf00a717b408a8133c654472477db18da942eb9041ef0a33a6e26f49371accb3",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 126,
+      "line_sha256": "862540f668bd84292d417432094356327216aeeb4e6b192cb50e0a5bd8a979f7",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 178,
+      "line_sha256": "3da1d81516da33a7813ff7ae0d1ff3c52471996e360f45a94c09dfe0ee1a6f4b",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 179,
+      "line_sha256": "2e2646022b235fcdfd534b25aa8e3275aa335b1d3bdbf884f9aa90651362a2cd",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 189,
+      "line_sha256": "7f70051e9f65ea1095118d1918cbc46545081c9549a719acd43e18b84c91dddf",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 190,
+      "line_sha256": "c173a61c416f416cf3f86b5f6ab3e61686d60706eabc33c6ada4c86458b01ed1",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 191,
+      "line_sha256": "5955aa7254bd6c5b57c760ec0a67a19597c32f748c4e7df518b4b19735a4aa90",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 247,
+      "line_sha256": "563d68bf2032f1c15fd217f42f6a10ca7e47994748f84991bb527b9c723cdfdf",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 262,
+      "line_sha256": "e817ae74c25ffb1087125242d33177c0c1ee2083a6e0ea04ea6001411023b5cf",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 274,
+      "line_sha256": "e6da1ed3d99f778235c0f2a02e057727874f59c66434bc3a13c43311c826e624",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 296,
+      "line_sha256": "e6da1ed3d99f778235c0f2a02e057727874f59c66434bc3a13c43311c826e624",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 307,
+      "line_sha256": "7d1df62f7065c201df756f76764d444379b3c93cf67dfe8079f9393fd441f1f4",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 339,
+      "line_sha256": "84dc3dbe20b7a7fb56e5cf337f11bd6cbdc11efe1eae2bddb7379c5d74439e1d",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 374,
+      "line_sha256": "dad208326581f992e1953d53b73eaaddf9a03d3d744aea6fb34e3c68a15e1bd3",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "cat"
+      ],
+      "line": 375,
+      "line_sha256": "f1694ec0d516b1cde945d864b0aeaedf74866d43aa75458d30a27d9d047172fe",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 437,
+      "line_sha256": "f9ace468cff336584a90f73a791152c408f7961a4a2b8aa032b6fb6301e32f94",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 492,
+      "line_sha256": "e41e39d194bacad60a52c962919d3628729334599d8c155baffc0476cc9cf241",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 493,
+      "line_sha256": "49bc6cb6535d750a8d14b83d3610cac3140e8940f6d05b6095265013de6f9fc5",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 494,
+      "line_sha256": "8797081c10608d16fc9604513ddd8b612b47d9921edc2e2adb6492a7cb46c646",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 495,
+      "line_sha256": "f66fd1e5c5c7e85eac976010a6002fe1e3d4ebb36a9cca611e20077f11db9dd9",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 496,
+      "line_sha256": "23df2a5a8221aef5348532e894aa75078bde3261422301e41a6564f74fdbd989",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 497,
+      "line_sha256": "dcdeb0c6d5cdd280c75a638f21af0601000ce75524afb64d723a0bf238368348",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 498,
+      "line_sha256": "8b371e3784e71b23e7bbbe9bec79b1358035a29555cf3451c73c5275d1d59367",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 499,
+      "line_sha256": "9ff315a5b85dd0dcac2eda36bfe87ba290e384072996c33c9e70e5652eaf9bb0",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 500,
+      "line_sha256": "c7fa4fd33ce7f0bbd88e0f6b2c1b05d1a270d566cead7d87010175cf4898bd7d",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 501,
+      "line_sha256": "7a5dc002ee2b87f8199f3788297e72602c678aac240b8a53751103208a3db829",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 605,
+      "line_sha256": "78d72594e9766875118260156025caa9e4d23d1973d5f198d76cb250306910d2",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 612,
+      "line_sha256": "32202f86e63c5ce8c0d41050ed56588e53646b41d4f32744a41ff20b949f69b5",
+      "path": "docs/reference/buildx_bake.md",
+      "record_at_line": 1,
+      "repo": "docker/buildx",
+      "revision": "3dbbf64e5ca16631ab9afa08d2aac9d99da4fd09"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 26,
+      "line_sha256": "f626a67e4418f7711b1a89a7231cda09cc9b9cd17633bcaea0cadca4aa384617",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "missing-exact-catalog-or-route",
+      "expected_top_level_roots": [
+        "az"
+      ],
+      "line": 36,
+      "line_sha256": "02465a8cb25b0a7c278957e8af11807b09d0bca87b5b04bf789509fa5b7de700",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "az"
+      ],
+      "line": 37,
+      "line_sha256": "96d27ca1f904d61d7601f30ec66051bdbd8920bc2494661c271674c246ead8cb",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 54,
+      "line_sha256": "3c304fda0ccffea24c378180485a5c9e4a0e2a0f9904a2d2f2e47f3b19545ab8",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 55,
+      "line_sha256": "737c1483758a6a84285142030e70d9c68315bc7cc8126f0b4c2739dac6a1ba1e",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 57,
+      "line_sha256": "c2caf41f4af5567df74fbcc4cd728b063c9a331e13359482550f669553af787c",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 58,
+      "line_sha256": "440f6290fbdba436702bd435a405509d9d0bd603f1be5654f45a7ff999bacf4b",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "az"
+      ],
+      "line": 60,
+      "line_sha256": "f4efc3952d7fe4dc5e3fc40937afe3da544f3cbb3c0a24166571ac7e208ff43f",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "az"
+      ],
+      "line": 68,
+      "line_sha256": "47ee2860c1aa0d1e1c81627e5e9c4f603c308d76ae260d97ed52a264e0b3bd80",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 69,
+      "line_sha256": "0b7e9abed55836a7819c255abccc5794fcaf106e9f4a8e486a16faceb79cd1a5",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 70,
+      "line_sha256": "b3429117c899dcd46e81ecbe3556f913487e697515bb839b526359b8b276a1ef",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 71,
+      "line_sha256": "c31b4d3087d1394fad5d3b307646df471341941aeb9118974172ca5ce311f187",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 72,
+      "line_sha256": "9b45b2e198d8d81ae46fa29cd22d080df179616285e813ae1b456b7cb36fad31",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 73,
+      "line_sha256": "428392c99d25cacee35c71ab71d52e3ecd6e4959d80ee2cae033ab5766c7622d",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 74,
+      "line_sha256": "54d6f7327a49280a4abbf9eb823de173aba081ec6c13322508da9162001913ed",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 143,
+      "line_sha256": "110b418991169006ac5c1ad4edee002bc4b52b433afdcf0a5e199f87ac3bb34e",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "curl"
+      ],
+      "line": 165,
+      "line_sha256": "4ad6023a9e8a92f0ea63f17b5aa94a8c52eed6f07ef4fa8dfed632446be9b1ab",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "dpkg"
+      ],
+      "line": 165,
+      "line_sha256": "4ad6023a9e8a92f0ea63f17b5aa94a8c52eed6f07ef4fa8dfed632446be9b1ab",
+      "path": "README.md",
+      "record_at_line": 2,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "dnf"
+      ],
+      "line": 171,
+      "line_sha256": "f4dacfd469a11f4c7dc274cb1b6347091a6bb9bf86c23d3108ed30a46a034832",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "python3"
+      ],
+      "line": 177,
+      "line_sha256": "e48c070e8faebf30a25a7014b8bc4a464fac0e2464e4c4f24a7c455a34f7149f",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "."
+      ],
+      "line": 178,
+      "line_sha256": "1d258dc73c9313371f4f618ffe0237e7e2f747f869ce5c5348b71dc4347336a2",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip3"
+      ],
+      "line": 179,
+      "line_sha256": "4a9d2b80c2eff571179ba757cef4c9acca4b7ddaf4e96108f372d47e64b63397",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip3"
+      ],
+      "line": 186,
+      "line_sha256": "7086853ded78a57a9633f6d77c0c4ad7ba3669874feaf2ddbc96371526eb901f",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "Azure/azure-cli",
+      "revision": "c5ba71e8ca0ca9c8c6365582a9902ac2658daa0c"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "git"
+      ],
+      "line": 31,
+      "line_sha256": "f7a4a4a86bdfa03747c7d950b2fcddc2b5bc487117d1922edfcf48f85e02d010",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "go"
+      ],
+      "line": 37,
+      "line_sha256": "5aebdf7446ebca99f13ca2b455880d5d55233a2d83498cf097922da02828b02f",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "go"
+      ],
+      "line": 43,
+      "line_sha256": "5d6ab9e5c041f5bef814ea100b895bcb61892b7a200d4f7b4c02ad4f6434ddaf",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./goreleaser"
+      ],
+      "line": 44,
+      "line_sha256": "bc3d848ced66c4632a2ccde6939b1facb87a84d29c6286a063b1b7e0aa0449eb",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "task"
+      ],
+      "line": 59,
+      "line_sha256": "833493fda7d1dd3f6d142a5ce038af4d1772b73c643a036943588d2acda8bf43",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "task"
+      ],
+      "line": 65,
+      "line_sha256": "b199daa9822d324d315c5a43ac0f4ac1c48476923c944d82cb0ef321d5ae6eb6",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "task"
+      ],
+      "line": 71,
+      "line_sha256": "791c18a951719943362cb61f097c8160c66a284e7eea1475bf668d3b98b37d17",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "task"
+      ],
+      "line": 81,
+      "line_sha256": "cc2bf80a53afe437e8bfebc312982e44da42778ac3f447986c696ff60884ddd9",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "goreleaser/goreleaser",
+      "revision": "cf0a859384e83ea2e4b1a45cdd04864a2ccfcf0d"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip"
+      ],
+      "line": 20,
+      "line_sha256": "7ab6bdbc8b08546a2744840ee9f2298249107b1acb41fade8f33a0e04d0018ca",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "dynamic-shell-argument",
+      "expected_top_level_roots": [
+        "pip"
+      ],
+      "line": 291,
+      "line_sha256": "4ef13b79ed028dfb983cae3d9846402deed1f9e1d4cffcea39e74e5f6c874f0b",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "export"
+      ],
+      "line": 960,
+      "line_sha256": "0d73b2b4cb5e6ee40267350fa612e64e020f21c188443258a4c98b817964b04c",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip"
+      ],
+      "line": 1256,
+      "line_sha256": "029b34e12e4530fe4eda8bceb6e831210b1c78adc823f737c7a101b41ef4b652",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/bootstrap"
+      ],
+      "line": 34,
+      "line_sha256": "3ae113e4eeaaf46e97ed95986758e9aa22d2682f75578a8d99b64d91dc4b0e81",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/steady/install"
+      ],
+      "line": 51,
+      "line_sha256": "3d2b6dae9179420edc2582bb75fbdcc4e5aa58c3d530d60abc1b00564b6ed0d7",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 148,
+      "line_sha256": "2ac6fb111c81db25fd05b84196e4ef3b08ddd787ed1bef98bddedecb5a4b93d8",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "template-or-completion",
+      "expected_top_level_roots": [],
+      "line": 150,
+      "line_sha256": "4b071d5971c68ce1f31e351d2cca2ca3677171df5d2fe5de4b281fa59627685d",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip"
+      ],
+      "line": 160,
+      "line_sha256": "e4f7c90ece3539fdd25b513c979097b1a4243eb3e6deec638c082c36468a9c47",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/build"
+      ],
+      "line": 170,
+      "line_sha256": "ada20793074f953a79aec653073dc24724f1e0508b3ec9a884dc991e4d67faa3",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "scanned-to-parser-end",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "pip"
+      ],
+      "line": 179,
+      "line_sha256": "8f4a4e6f03618951a9606dbf1ea7bf8766b3c98202467fb59dd1b1b61b9e88ba",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/mock"
+      ],
+      "line": 209,
+      "line_sha256": "828d0f5c5fcabd2cbc71e6adb91aa90989c790f336aadfbd18826394ae606b1d",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/test"
+      ],
+      "line": 213,
+      "line_sha256": "a8ca9a4b325fd6c5a113925c20b07f83f6c27a8f6c9a65d0315bc587fa0f9968",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/lint"
+      ],
+      "line": 229,
+      "line_sha256": "94e256d1c274b1196d8652ff5be09abf4a26b1e6940dd02e56b916b754176d0c",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "local-project-definition",
+      "expected_top_level_roots": [
+        "./scripts/format"
+      ],
+      "line": 235,
+      "line_sha256": "678c50648fc195f3ced1a46720626d57b5bced30829f4dee8279244e80654403",
+      "path": "CONTRIBUTING.md",
+      "record_at_line": 1,
+      "repo": "openai/openai-python",
+      "revision": "feea9da036222246eecef6fcdd8778c57734be6b"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "presentation-boundary",
+      "expected_top_level_roots": [
+        "kubectl"
+      ],
+      "line": 26,
+      "line_sha256": "bf243a6541b8e2815b9b7065162fbe518224c7e03981ce4f6bad3905a81fd8b5",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 27,
+      "line_sha256": "7093280a9b39b025dd2e6f8eb09ad0f8bd22510b725c105e388a68105c29458a",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "non-command-output-or-config",
+      "expected_top_level_roots": [],
+      "line": 28,
+      "line_sha256": "62e20d6d73d2088f033ff8d9130b594f9583370a93161da75a797d730426bc9d",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "opaque-argument",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "kustomize"
+      ],
+      "line": 197,
+      "line_sha256": "372ae1af48f407f2d4bba4380f3a90e82ba735b2f78ed576011f16253c3cf0f9",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99"
+    },
+    {
+      "baseline_matched": false,
+      "baseline_parser_status": null,
+      "category": "presentation-boundary",
+      "expected_top_level_roots": [
+        "kustomize",
+        "kubectl"
+      ],
+      "line": 203,
+      "line_sha256": "b3be4bff9d9f784c47c51288c9419fc06c13f478a244dbe5fb27edbddbcd7aed",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "kubernetes-sigs/kustomize",
+      "revision": "5fcaa5b4464acc074e681066098c42adbfb3ef99"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 27,
+      "line_sha256": "2b1fed5ba95a64671beeab9ecb38ff3f5f2a24aab04084b3b30b094de42eaafe",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "jqlang/jq",
+      "revision": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8"
+    },
+    {
+      "baseline_matched": true,
+      "baseline_parser_status": "positional-payload-boundary",
+      "category": "documented-command-example",
+      "expected_top_level_roots": [
+        "docker"
+      ],
+      "line": 33,
+      "line_sha256": "24ef890ae007bd3af3f5c96603ff6fccad6849c2bbadd95d41eba5bbdc762d5c",
+      "path": "README.md",
+      "record_at_line": 1,
+      "repo": "jqlang/jq",
+      "revision": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8"
+    }
+  ],
+  "schema": "docflags-reviewed-scope-ledger/v1"
+}

@@ -54,5 +54,8 @@ Version choices are explicit. Verify the supported inventory of your installed r
 | `bash-5.2.37` | 10 | 46 |
 | `dpkg-1.22.22` | 3 | 258 |
 | `kustomize-5.4.2` | 42 | 252 |
+| `azure-cli-2.94.1` | 2,719 | 62,166 |
 
-Candidate: 40 catalogs, 29 families, 11,600 prefixes, 381,438 spellings. The stable inventory remains unchanged.
+Azure’s development row includes the 30 additional exact group help-only routes; it replaces the stable Azure row, rather than adding a second catalog.
+
+Candidate: 40 catalogs, 29 families, 11,630 prefixes, 381,498 spellings. The stable inventory remains unchanged.
