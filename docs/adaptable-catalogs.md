@@ -431,3 +431,46 @@ A real local control used the installed `sqv` help output and its packaged
 Fish and Zsh completion files: all 16 option spellings were observed in
 three distinct snapshots, no incompatible observations were reported,
 and an invented spelling remained unobserved (not asserted invalid).
+
+### Actionable evidence resolution plan
+
+`detect-commands` and `discover --interpret` include a
+`resolution_plan` object (`docflags-resolution-plan/v1`) alongside the
+existing command and interpretation reports. Instead of one undifferentiated
+unresolved count, it groups occurrences by literal command and the missing
+evidence. Each group contains bounded location samples, observed statuses
+and parser states, candidate catalog names, applicable version evidence,
+stable `required_evidence` identifiers and a human-readable `next_step`.
+Examples include an unbound executable, unavailable catalog version,
+conflicting version declarations, missing nested command scope, unresolved
+local parser or wrapper, opaque shell expansion, a positional payload
+boundary, and incompatible or unobserved reference spellings.
+
+The plan separates presentation/output candidates and ignored records,
+proven issues, unresolved interpretation records and records without a
+resolution blocker. Multiple missing-evidence groups can refer to the same
+record; reason counts are not added as if they were distinct commands.
+A known finding is not silently downgraded into an evidence request;
+separately observed limitations can still be reported. Input and
+report truncation, unavailable dependencies and incomplete project
+boundaries produce bounded global blockers. No advice includes runnable
+commands assembled from input, raw argument values, or automatic execution.
+
+Groups are ordered by number of occurrences, with at most 256 groups,
+three source locations per group and bounded catalog candidates. If a
+group cap is reached the plan reports truncation while retaining aggregate
+counts. Plain-text output displays the first 20 groups; use JSON for the
+full bounded plan. Multi-project mode keeps the evidence and locations
+separate and provides aggregate counts and project-level input blockers.
+The existing detector exit codes and lint findings are unchanged.
+
+A real-document control used the pinned
+[ripgrep README](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/README.md)
+and [guide](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/GUIDE.md).
+Of 51 detected records, 46 were interpreted and five were ignored with
+explicit reasons. The default unpinned scan identified 37 `rg` records
+requiring version evidence. Choosing the 16.0.0 catalog after checking
+the pinned [Cargo package declaration](https://github.com/BurntSushi/ripgrep/blob/496a9db8afade4e21334133af92fabff15f7cf4e/Cargo.toml)
+removed the resolution blocker for those 37 records without running
+ripgrep, leaving nine interpreted records and five ignored records still
+unresolved. This is a static scope result, not a claim of runtime success.

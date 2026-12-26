@@ -405,6 +405,10 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     if len(presets)>32 or len(exclusions)>128:
         raise ValueError("too many selections")
     version_report=suggest(root)
+    planner=None
+    if interpret:
+        from docflags_resolution_plan import ResolutionPlanner,snapshot
+        planner=ResolutionPlanner(version_report)
     selected,blocked=select_presets(version_report,presets)
     specs=merge_presets(selected,load_preset)
     plan=compile_scan(specs,"structured")
@@ -576,6 +580,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         break
                     counts['records']+=1
                     ignored['workflow-parser-unavailable']+=1
+                    if planner:planner.ignored('workflow-parser-unavailable',{"file":relative,"line":1})
                     continue
             from docflags_documents import terminal_output_candidates
             output_candidates=(terminal_output_candidates(text) if include_source and document_kind=='markdown' else {})
@@ -595,9 +600,11 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     if not (executable in roots or executable in help_roots or executable in local or executable.startswith('./')
                             or (resolver is not None and executable in resolver.known_roots)):
                         ignored[output_candidates[line]]+=1
+                        if planner:planner.ignored(output_candidates[line],{"file":relative,"line":line})
                         continue
                 if not words:
                     ignored[reason or "nonliteral-executable"]+=1
+                    if planner:planner.ignored(reason or "nonliteral-executable",{"file":relative,"line":line})
                     continue
                 exe=str(words[0])
                 special=(exe=="." and key==(".",)) or (include_source and (exe=="." or exe in {"<ambiguous-prompt>","<relative-template>"}))
@@ -607,7 +614,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         if exe not in local_files:local_files[exe]=local_file(root,exe)
                     relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
-                        ignored[reason or "nonliteral-executable"]+=1;continue
+                        ignored[reason or "nonliteral-executable"]+=1
+                        if planner:planner.ignored(reason or "nonliteral-executable",{"file":relative,"line":line})
+                        continue
                 local_contract=None;local_definition=None;python_resolution=None;explicit_python=False
                 script_path=exe;script_invocation=exe;script_words=words;explicit_shell=None;explicit_node=False;node_bin=None;explicit_go=False
                 if interpreter is not None and source_context and not opaque and exe in {'python','python3'} and len(words)>=2:
@@ -729,6 +738,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     available=[]
                 elif (help_key:=help_prefix(words)) is not None:
                     name=" ".join(help_key);status=help_status(help_key);available=[]
+                elif exe in help_roots:
+                    name=exe;status="reference-scope-unresolved";available=[]
                 elif key is not None:
                     name=" ".join(key);status="selected-catalog-prefix"
                     available=[specs.owners[key]]
@@ -750,6 +761,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         name=exe;status="uncovered-executable"
                         available=[]
                 if interpreter is not None:
+                    before=snapshot(interpreter.counts)
                     if python_resolution is not None:
                         interpreter.consume_standalone_python(python_resolution,line,{"file":relative,"line":line})
                     elif status=="project-task-declared":
@@ -762,6 +774,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         target=tuple(name.split())
                         interpreter.consume_supplied_help(target,help_specs,help_provenance,words,{"file":relative,"line":line},opaque)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
+                    planner.record(name,status,{"file":relative,"line":line},available,before,interpreter.counts,opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))
                 if group not in rows:
@@ -806,6 +819,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         report["interpretation"]=interpreter.report()
         report["project_task_sources"]=project_tasks.sources
         report["project_task_inventory"]=project_tasks.inventory()
+        report["resolution_plan"]=planner.report(report)
     if budget is not None:
         budget.update({name:counts[name] for name in ("visited_entries","documents_read","bytes_read","records")})
     return report
@@ -881,6 +895,10 @@ def discover_projects(root, *, presets=(), exclusions=(), include_source=True, i
     # to checking a child's documents using its parent's command contracts.
     if stops:
         result["summary"]["identified_projects"]=len(roots)
+        if interpret:
+            result["resolution_plan_input_blockers"]=[{"reason":"project-boundaries-unresolved",
+                "required_evidence":["complete-project-inventory"],"next_step":"Narrow the scan or resolve unreadable project directories before selecting a working directory.",
+                "stop_reasons":sorted(stops)}]
         return result
     budget=Counter();status=Counter();encoded_bytes=0;exit_codes=[];has_records=False
     for folder,markers in sorted(roots.items(),key=lambda item:item[0].relative_to(root).as_posix()):
@@ -901,6 +919,15 @@ def discover_projects(root, *, presets=(), exclusions=(), include_source=True, i
             exit_codes.append(detection_exit(report))
     result["summary"]={**dict(budget),"identified_projects":len(roots),"scanned_projects":len(result["projects"])}
     result["status_counts"]=dict(sorted(status.items()))
+    if interpret:
+        diagnostics=Counter()
+        for project in result["projects"]:
+            diagnostics.update(project["report"]["resolution_plan"]["summary"])
+        result["resolution_plan_summary"]=dict(sorted(diagnostics.items()))
+        if result["stop_reasons"]:
+            result["resolution_plan_input_blockers"]=[{"reason":"aggregate-project-input-incomplete",
+                "required_evidence":["complete-bounded-project-scan"],"next_step":"Scan fewer projects or narrow the document inputs.",
+                "stop_reasons":result["stop_reasons"]}]
     if 1 in exit_codes:result["exit_code"]=1
     elif result["partial"] or 2 in exit_codes or not has_records:result["exit_code"]=2
     return result
@@ -941,8 +968,14 @@ def main(argv, *, detect=False):
                     print(f"  {finding['file']}:{finding['line']} {finding['command']} {finding['flag']} [{finding['kind']}]")
                 for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations","repository_cross_reference_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
                     print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
+                if "resolution_plan" in scoped:
+                    for group in scoped["resolution_plan"]["groups"][:20]:
+                        print(f"  Missing evidence ({group['occurrences']}): {group['command'] or 'unresolved input'} [{group['reason']}] {group['next_step']}")
+                    for blocker in scoped["resolution_plan"]["input_blockers"]:print(f"  Input blocker [{blocker['reason']}]: {blocker['next_step']}")
+                    if len(scoped["resolution_plan"]["groups"])>20 or scoped["resolution_plan"]["truncated"]:print("  More missing evidence groups or truncation in JSON output.")
                 if scoped["partial"]:print("  Partial inventory.")
             print(f"Scanned projects: {len(report['projects'])}; records: {report['summary'].get('records',0)}")
+            for blocker in report.get("resolution_plan_input_blockers",[]):print(f"Input blocker [{blocker['reason']}]: {blocker['next_step']}")
             if report["partial"]:print("Partial inventory: inspect skipped inputs and limits in JSON output.")
         return report["exit_code"] if detect else 0
     if args.format=="json":
@@ -995,7 +1028,7 @@ def main(argv, *, detect=False):
             print(f"Static .NET source: {ss['command_constructors']} commands, {ss['option_spellings']} literal spellings, {ss['exportable_prefixes']} exportable prefixes.")
         if report["partial"]:
             print("Partial inventory: inspect skipped inputs and limits in JSON output.")
-    if detect:
+    if detect or args.interpret:
         details=report['interpretation']
         if args.format!='json':
             print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
@@ -1003,5 +1036,10 @@ def main(argv, *, detect=False):
                 print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
             for f in details['findings']:
                 print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")
-        return detection_exit(report)
+            missing=report["resolution_plan"]
+            for group in missing["groups"][:20]:
+                print(f"Missing evidence ({group['occurrences']}): {group['command'] or 'unresolved input'} [{group['reason']}] {group['next_step']}")
+            for blocker in missing["input_blockers"]:print(f"Input blocker [{blocker['reason']}]: {blocker['next_step']}")
+            if len(missing["groups"])>20 or missing["truncated"]:print("More missing evidence groups or truncation in JSON output.")
+        if detect:return detection_exit(report)
     return 0
