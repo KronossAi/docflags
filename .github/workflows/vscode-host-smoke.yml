@@ -2,7 +2,7 @@ name: VS Code installed VSIX smoke test
 on:
   workflow_dispatch:
   push:
-    branches: [main, "release/**", "feature/excellence-vscode-targets", "feature/excellence-release-readiness"]
+    branches: [main, "release/**", "feature/excellence-vscode-targets", "feature/excellence-release-readiness", "feature/excellence-final-preflight"]
     paths:
       - ".github/workflows/vscode-host-smoke.yml"
       - "tests/vscode-host/**"
