@@ -1297,11 +1297,10 @@
             "file": "src/bin/bat/clap_app.rs",
             "issues": [
               "dynamic-command-metadata",
-              "dynamic-command-name",
               "unsupported-command-method"
             ],
             "line": 28,
-            "name": null
+            "name": "bat"
           },
           {
             "aliases": [],

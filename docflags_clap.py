@@ -420,12 +420,13 @@ def analyze(root):
     root=Path(root)
     if root.is_symlink():raise ValueError("symlink root")
     root=root.resolve(strict=True)
-    sources=[];rows=[];file_evidence=[];issues=set();catalog={};version=None;bins={};units={};total=0;builder_units=[];derive_enabled=False;builder_count=0
+    sources=[];rows=[];file_evidence=[];issues=set();catalog={};version=None;bins={};units={};total=0;builder_units=[];derive_enabled=False;builder_count=0;cargo={}
     def read(path,limit):
         data,digest=read_local(root,path,limit)
         s={"file":path.relative_to(root).as_posix(),"sha256":digest,"bytes":len(data.encode())}
         return data,s
     from docflags_clap_builder import evidence as builder_evidence, export as builder_export
+    from docflags_clap_graph import export_graph
     try:
         try:import tomllib
         except ModuleNotFoundError:raise ValueError("TOML reader unavailable")
@@ -438,6 +439,7 @@ def analyze(root):
         declared=clap.get("version")
         features=clap.get("features",[])
         derive_enabled=isinstance(features,list) and "derive" in features
+        cargo={"name":name if safe_name(name) else None,"version":package.get("version") if isinstance(package.get("version"),str) else None,"cargo_macros":isinstance(features,list) and "cargo" in features}
         if isinstance(declared,str) and declared.startswith("=") and declared[1:] in VERIFIED:version=declared[1:]
         if not isinstance(declared,str):issues.add("no-declared-clap")
         lock_path=root/"Cargo.lock"
@@ -462,7 +464,7 @@ def analyze(root):
             except (OSError,ValueError,TypeError,KeyError,AttributeError,RecursionError):issues.add("unverified-cargo-lock")
         # Closed manifest: no feature-selected source, build scripts, alternate
         # registry, other dependencies, workspaces or source overrides.
-        if set(doc)&{"workspace","target","patch","replace","build-dependencies","dev-dependencies","features","lib"} or set(deps)!={"clap"} or set(clap)-{"version","features"} or features not in ([],["derive"]) or any(k in package for k in ("build","autolib")):
+        if set(doc)&{"workspace","target","patch","replace","build-dependencies","dev-dependencies","features","lib"} or set(deps)!={"clap"} or set(clap)-{"version","features"} or not isinstance(features,list) or any(x not in ("derive","cargo") for x in features) or len(features)!=len(set(features)) or any(k in package for k in ("build","autolib")):
             issues.add("nonclosed-cargo-metadata")
         forbidden=("build.rs","src/lib.rs",".cargo/config",".cargo/config.toml","rust-toolchain","rust-toolchain.toml")
         if any((root/p).exists() or (root/p).is_symlink() for p in forbidden):issues.add("build-or-toolchain-overrides")
@@ -502,7 +504,7 @@ def analyze(root):
             if total>MAX_TOTAL_SOURCE_BYTES:raise ValueError("source limit")
             if "clap" not in raw:continue
             found,main,reasons=scan(raw,src["file"])
-            built=builder_evidence(raw,src["file"])
+            built=builder_evidence(raw,src["file"],cargo)
             if built["commands"] or built["arguments"]:
                 builder_count+=sum(len(a["options"]) for a in built["arguments"])
                 if builder_count>MAX_TOTAL_OPTIONS or sum(len(b["commands"])+len(b["arguments"]) for b in builder_units)+len(built["commands"])+len(built["arguments"])>MAX_TOTAL_OPTIONS:
@@ -517,13 +519,18 @@ def analyze(root):
     if not issues:
         for name,path in sorted(bins.items()):
             unit=units.get(root/path)
-            if unit is None:continue
-            found,main,reasons,src,raw=unit
             try:
-                candidate=build_catalog(found,main,name,src) if not reasons and derive_enabled and found else {}
-                built=builder_export(raw,name,src)
+                candidate={};built={}
+                if unit is not None:
+                    found,main,reasons,src,raw=unit
+                    candidate=build_catalog(found,main,name,src) if not reasons and derive_enabled and found else {}
+                    built=builder_export(raw,name,src,cargo)
                 if candidate and built:raise ValueError("ambiguous framework")
                 entry=candidate or built
+                if not entry:
+                    entry,dependencies=export_graph(root,root/path,name,cargo)
+                    for dep in dependencies:
+                        if dep not in sources:sources.append(dep)
                 if set(entry)&set(catalog):raise ValueError("duplicate prefix")
                 catalog.update(entry)
             except ValueError:issues.add("unsupported-or-ambiguous-rust-graph")

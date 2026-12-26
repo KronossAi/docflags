@@ -9,7 +9,7 @@ from docflags_clap import lex, vals, group, split, literal, attrs, visibility
 from docflags_discovery import safe_name
 from docflags_source_catalog import valid_flag, MAX_TOTAL_OPTIONS, MAX_TOTAL_SCOPES
 
-TYPES={"Command","Arg","ArgAction"}
+TYPES={"Command","Arg","ArgAction","arg","command","crate_name","crate_version"}
 MAX_CALLS=128
 MAX_DEPTH=10
 MAX_CONSTRUCTORS=512
@@ -59,6 +59,68 @@ def constructor(tokens,i,bindings):
     if len(p)==3 and bindings.get(p[0]) in {"Arg","Command"} and p[1:]==["::","new"]:
         return bindings[p[0]],i+3
     return None
+
+
+def macro_call(tokens,i,bindings):
+    if i>=len(tokens) or i>0 and tokens[i-1][0] in {"::","."}:return None
+    v=vals(tokens[i:i+4])
+    if len(v)==4 and v[:2]==["clap","::"] and v[2] in {"arg","command","crate_name","crate_version"} and v[3]=="!":return v[2],i+4
+    if len(v)>=2 and bindings.get(v[0]) in {"arg","command","crate_name","crate_version"} and v[1]=="!":return bindings[v[0]],i+2
+    return None
+
+
+def cargo_value(tokens,bindings,cargo,kind):
+    direct=literal(tokens)
+    if direct is not None:return direct
+    call=macro_call(tokens,0,bindings)
+    if not cargo or not cargo.get("cargo_macros") or not call or call[0]!=kind:return None
+    try:
+        body,end=group(tokens,call[1])
+        if body or end!=len(tokens):return None
+    except ValueError:return None
+    return cargo.get("name" if kind=="crate_name" else "version")
+
+
+def macro_arg(body,path,line):
+    """Literal token munching for Clap 4.6.7 arg!; no macro expansion."""
+    i=0;identifier=None;short=None;long=None;value=None;optional=False;repeat=False;issues=set()
+    def word(t,kind="string"):
+        return t[0] if t[2]=="id" else literal([t],kind)
+    if len(body)>=2 and body[1][0]==":":
+        identifier=word(body[0]);i=2
+    if vals(body[i:i+1])==["-"] and vals(body[i:i+2])!=["-","-"]:
+        if i+1>=len(body):raise ValueError("short flag")
+        v=word(body[i+1],"char");short="-"+v if v else None;i+=2
+        if not valid_flag(short):raise ValueError("invalid short")
+    if vals(body[i:i+2])==["-","-"]:
+        if i+2>=len(body):raise ValueError("long flag")
+        v=word(body[i+2]);long="--"+v if v else None;i+=3
+        if not valid_flag(long):raise ValueError("invalid long")
+        identifier=identifier or v
+    if vals(body[i:i+1]) in (["<"],["["]):
+        optional=body[i][0]=="["
+        if i+2>=len(body) or body[i+2][0]!=("]" if optional else ">"):raise ValueError("value notation")
+        value=word(body[i+1]);i+=3
+        if not safe_name(value):raise ValueError("invalid value name")
+        identifier=identifier or value
+    if vals(body[i:i+3])==[".",".","."]:repeat=True;i+=3
+    if i<len(body) and len(body)==i+1 and body[i][2] in {"string","raw"}:i+=1
+    if i!=len(body) or not (short or long or value):raise ValueError("unsupported arg macro")
+    row=new_arg(identifier,path,line);row["short"]=short;row["long"]=long
+    row["action"]=("Append" if repeat else "Set") if value else ("Count" if repeat else "SetTrue")
+    if value and ((optional and (short or long)) or repeat and not (short or long)):
+        row["num_args"]="unknown";row["issues"].add("optional-or-variadic-arity")
+    if not identifier:row["issues"].add("missing-macro-id")
+    return row
+
+
+def macro_command(body,path,line,bindings,cargo):
+    name=cargo_value(body,bindings,cargo,"crate_name") if body else (cargo or {}).get("name")
+    row=new_command(name,path,line)
+    if not cargo or not cargo.get("cargo_macros") or not cargo.get("version") or not safe_name(name):
+        row["issues"].add("unverified-cargo-macro")
+    else:row["version"]=True
+    return row
 
 
 def array(body):
@@ -144,12 +206,13 @@ def arg_options(row):
     return [{"flag":f,"canonical":canonical,"takes_value":arity,"global":row["global"],"file":row["file"],"line":row["line"]} for f in sorted(set(flags))]
 
 
-def apply_command(row,method,body):
+def apply_command(row,method,body,bindings=None,cargo=None):
     issues=row["issues"]
     if method in {"version","long_version","disable_help_flag","disable_version_flag","disable_help_subcommand"} and method in row["seen"]:issues.add("repeated-command-setting")
     row["seen"].add(method)
     if method in {"about","long_about","author","version","long_version"}:
-        if len(body)!=1 or body[0][2] not in {"string","raw"}:issues.add("dynamic-command-metadata")
+        if method in {"version","long_version"} and cargo_value(body,bindings or {},cargo,"crate_version") is not None:row["version"]=True
+        elif len(body)!=1 or body[0][2] not in {"string","raw"}:issues.add("dynamic-command-metadata")
         elif method in {"version","long_version"}:row["version"]=True
     elif method in {"alias","visible_alias","aliases","visible_aliases"}:
         try:parts=array(body) if method.endswith("aliases") else [body]
@@ -177,26 +240,27 @@ def method_chain(tokens,start):
         i=j
 
 
-def evidence(source,path):
+def evidence(source,path,cargo=None):
     tokens,complete=lex(source);bindings=imports(tokens);args=[];commands=[];issues=set()
     for i,t in enumerate(tokens):
         if len(args)+len(commands)>=MAX_CONSTRUCTORS:issues.add("builder-constructor-limit");break
         start=constructor(tokens,i,bindings)
-        if not start:continue
-        kind,j=start
+        macro=macro_call(tokens,i,bindings)
+        if not start and (not macro or macro[0] not in {"arg","command"}):continue
+        kind,j=start or macro
         try:
             body,end=group(tokens,j)
-            identifier=literal(body)
-            if kind=="Command":
-                row=new_command(identifier,path,t[1])
+            identifier=cargo_value(body,bindings,cargo,"crate_name") if kind=="Command" else literal(body)
+            if kind in {"Command","command"}:
+                row=macro_command(body,path,t[1],bindings,cargo) if kind=="command" else new_command(identifier,path,t[1])
                 for method,body,end in method_chain(tokens,end):
-                    if method not in {"arg","args","subcommand","subcommands","get_matches"}:apply_command(row,method,body)
-                commands.append({"name":row["name"],"file":path,"line":row["line"],"aliases":row["aliases"],"issues":sorted(row["issues"]|({"dynamic-command-name"} if identifier is None else set()))})
+                    if method not in {"arg","args","subcommand","subcommands","get_matches"}:apply_command(row,method,body,bindings,cargo)
+                commands.append({"name":row["name"],"file":path,"line":row["line"],"aliases":row["aliases"],"issues":sorted(row["issues"]|({"dynamic-command-name"} if row["name"] is None else set()))})
             else:
-                row=new_arg(identifier,path,t[1])
+                row=macro_arg(body,path,t[1]) if kind=="arg" else new_arg(identifier,path,t[1])
                 for method,body,end in method_chain(tokens,end):apply_arg(row,method,body,bindings)
                 options=arg_options(row)
-                args.append({"id":row["id"],"file":path,"line":row["line"],"options":options,"issues":sorted(row["issues"]|({"dynamic-arg-id"} if identifier is None else set()))})
+                args.append({"id":row["id"],"file":path,"line":row["line"],"options":options,"issues":sorted(row["issues"]|({"dynamic-arg-id"} if row["id"] is None else set()))})
         except (ValueError,RecursionError):issues.add("incomplete-builder-expression")
     if not complete:issues.add("unsupported-rust-lexical-syntax")
     return {"file":path,"commands":commands,"arguments":args,"issues":sorted(issues)}
@@ -249,26 +313,29 @@ def unit(source,path):
 
 
 class Evaluator:
-    def __init__(self,bindings,functions,path):
-        self.bindings=bindings;self.functions=functions;self.path=path
+    def __init__(self,bindings,functions,path,cargo=None):
+        self.bindings=bindings;self.functions=functions;self.path=path;self.cargo=cargo
         self.used=set();self.calls=0
 
     def expression(self,tokens,env,stack,allow_parse=False,depth=0):
         self.calls+=1
         if not tokens or self.calls>MAX_CALLS or depth>MAX_DEPTH:raise ValueError("expression limits")
         start=constructor(tokens,0,self.bindings)
-        if start:
-            kind,j=start;body,i=group(tokens,j);identifier=literal(body)
+        macro=macro_call(tokens,0,self.bindings)
+        if macro and macro[0] in {"arg","command"}:
+            body,i=group(tokens,macro[1])
+            row=macro_arg(body,self.path,tokens[0][1]) if macro[0]=="arg" else macro_command(body,self.path,tokens[0][1],self.bindings,self.cargo)
+        elif start:
+            kind,j=start;body,i=group(tokens,j);identifier=cargo_value(body,self.bindings,self.cargo,"crate_name") if kind=="Command" else literal(body)
             if not safe_name(identifier):raise ValueError("dynamic constructor")
             row=new_arg(identifier,self.path,tokens[0][1]) if kind=="Arg" else new_command(identifier,self.path,tokens[0][1])
         elif tokens[0][0] in env:
             name=tokens[0][0]
             row=env.pop(name);i=1  # ownership: builder calls consume their receiver
-        elif len(tokens)>=3 and vals(tokens[1:3])==["(",")"] and tokens[0][0] in self.functions:
-            name=tokens[0][0]
-            if name=="main":raise ValueError("recursive main")
-            row=self.function(name,stack);i=3
-        else:raise ValueError("unresolved expression")
+        else:
+            call=self.resolve_call(tokens)
+            if call is None:raise ValueError("unresolved expression")
+            target,i=call;row=self.call_factory(target,stack)
         if row.get("parsed"):raise ValueError("post-parse expression")
         for method,body,j in method_chain(tokens,i):
             if row["kind"]=="Arg":
@@ -286,14 +353,29 @@ class Evaluator:
             elif method=="get_matches":
                 if not allow_parse or body or j!=len(tokens):raise ValueError("unsupported parse")
                 row["parsed"]=True
-            else:apply_command(row,method,body)
+            else:apply_command(row,method,body,self.bindings,self.cargo)
             i=j
         if i!=len(tokens) or row["issues"]:raise ValueError("dynamic builder operation")
         return row
 
+    def resolve_call(self,tokens):
+        if len(tokens)>=3 and vals(tokens[1:3])==["(",")"] and tokens[0][0] in self.functions and tokens[0][0]!="main":
+            return tokens[0][0],3
+        return None
+
+    def call_factory(self,target,stack):
+        return self.function(target,stack)
+
+    def function_key(self,name):
+        return name
+
+    def reserved(self,name):
+        return name in self.bindings or name in self.functions
+
     def function(self,name,stack=()):
-        if name in stack or len(stack)>=MAX_DEPTH or name not in self.functions:raise ValueError("factory graph")
-        self.used.add(name)
+        key=self.function_key(name)
+        if key in stack or len(stack)>=MAX_DEPTH or name not in self.functions:raise ValueError("factory graph")
+        self.used.add(key)
         body,ret=self.functions[name];env={};mutable=set();defined=set();result=None;i=0
         while i<len(body):
             j=i
@@ -306,23 +388,23 @@ class Evaluator:
             if result is not None:raise ValueError("statements after terminal")
             if v[0]=="let":
                 k=1;mut=v[k:k+1]==["mut"];k+=int(mut)
-                if k+2>=len(v) or not IDENT.fullmatch(v[k]) or v[k+1]!="=" or not terminated or v[k] in defined or v[k] in self.bindings or v[k] in self.functions:raise ValueError("let binding")
+                if k+2>=len(v) or not IDENT.fullmatch(v[k]) or v[k+1]!="=" or not terminated or v[k] in defined or self.reserved(v[k]):raise ValueError("let binding")
                 var=v[k];defined.add(var)
                 if mut:mutable.add(var)
-                obj=self.expression(part[k+2:],env,stack+(name,),allow_parse=name=="main")
+                obj=self.expression(part[k+2:],env,stack+(key,),allow_parse=name=="main")
                 if obj.get("parsed"):
                     result=obj
                 else:env[var]=obj
             elif len(v)>2 and v[1]=="=":
                 var=v[0]
                 if var not in env or var not in mutable or not terminated:raise ValueError("mutation")
-                obj=self.expression(part[2:],env,stack+(name,))
+                obj=self.expression(part[2:],env,stack+(key,))
                 if var in env:raise ValueError("overwriting live builder")
                 env[var]=obj
             elif v[0]=="return":
-                result=self.expression(part[1:],env,stack+(name,))
+                result=self.expression(part[1:],env,stack+(key,))
             else:
-                obj=self.expression(part,env,stack+(name,),allow_parse=name=="main")
+                obj=self.expression(part,env,stack+(key,),allow_parse=name=="main")
                 if terminated and not obj.get("parsed"):raise ValueError("discarded value")
                 result=obj
         if env or result is None:raise ValueError("unconsumed state")
@@ -332,7 +414,7 @@ class Evaluator:
         return result
 
 
-def build_catalog(root,binary,source):
+def build_catalog(root,binary,source,source_map=None):
     commands={}
     def visit(row,prefix,inherited,global_ids,disabled_help=False,disabled_version=False):
         if len(prefix)>8 or len(commands)>=MAX_TOTAL_SCOPES or row["issues"]:raise ValueError("command graph")
@@ -360,6 +442,9 @@ def build_catalog(root,binary,source):
         name=" ".join(prefix)
         if name in commands:raise ValueError("duplicate prefix")
         commands[name]={"options":{k:[v["canonical"],v["takes_value"]] for k,v in effective.items()}|auto,"global":sorted(k for k,v in effective.items() if v["global"]),"is_parent":bool(row["children"]),"source":source}
+        if source_map is not None:
+            commands[name]["source"]=source_map[row["file"]]
+            commands[name]["option_sources"]={k:{"file":v["file"],"line":v["line"]} for k,v in effective.items()}
         passed={k:v for k,v in effective.items() if v["global"]}
         next_ids=global_ids|{a["id"] for a in row["args"] if a["global"]}
         for child in row["children"]:
@@ -372,10 +457,10 @@ def build_catalog(root,binary,source):
     return commands
 
 
-def export(source,binary,metadata):
+def export(source,binary,metadata,cargo=None):
     try:
         bindings,functions=unit(source,metadata["file"])
-        evaluator=Evaluator(bindings,functions,metadata["file"])
+        evaluator=Evaluator(bindings,functions,metadata["file"],cargo)
         root=evaluator.function("main")
         if evaluator.used!=set(functions):raise ValueError("unreachable factory")
         return build_catalog(root,binary,metadata)
