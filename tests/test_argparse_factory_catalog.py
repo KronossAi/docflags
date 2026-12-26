@@ -132,6 +132,71 @@ def main():
         self.put("src/pkg/cli.py",CLI_SOURCE.replace("return parser.parse_args(argv)","args=parser.parse_args(argv)\n    parser.add_argument('--late')\n    return args"))
         self.assertEqual(analyze(self.root)[1]["commands"],{})
 
+    def test_parameterized_factory_literal_arguments_and_native_oracle(self):
+        self.put("src/pkg/parser.py",'''import argparse as ap
+from .options import register
+def build_parser():
+    p=ap.ArgumentParser(allow_abbrev=False)
+    prefix="--shared"
+    register(p,prefix,"store")
+    subs=p.add_subparsers(dest="command")
+    run=subs.add_parser("run",allow_abbrev=False)
+    register(run,"--force","store_true")
+    register(run,"--count","append")
+    return p
+''')
+        self.put("src/pkg/options.py",'''def declare(p,name,action):
+    p.add_argument(name,action=action)
+def register(p,name,action):
+    declare(p,name,action)
+''')
+        report,catalog=analyze(self.root)
+        self.assertEqual(report["entrypoints"][0]["status"],"exportable-static-subset")
+        expected={"demo":{"--shared":True,"-h":False,"--help":False},
+                  "demo run":{"--force":False,"--count":True,"-h":False,"--help":False}}
+        self.assertEqual({name:{flag:shape[1] for flag,shape in row["options"].items()} for name,row in catalog["commands"].items()},expected)
+        script='''import argparse,json
+from pkg.parser import build_parser
+p=build_parser()
+sub=next(a for a in p._actions if isinstance(a,argparse._SubParsersAction))
+def flags(parser): return {f:a.nargs!=0 for a in parser._actions for f in a.option_strings}
+print(json.dumps({"demo":flags(p),"demo run":flags(sub.choices["run"])}))
+'''
+        import os
+        env={**os.environ,"PYTHONPATH":str(self.root/"src"),"PYTHONDONTWRITEBYTECODE":"1"}
+        p=subprocess.run([sys.executable,"-c",script],cwd=self.root,env=env,capture_output=True,text=True,check=True)
+        self.assertEqual(json.loads(p.stdout),expected)
+        snapshot=self.put("catalog.json",json.dumps(catalog))
+        found,checked=source_lint("```bash\ndemo --shared x run --force --count 1\ndemo run --invented\n```",normalize_catalog(snapshot),shell_mode="structured")
+        self.assertEqual(checked,2)
+        self.assertEqual([x["flag"] for x in found],["--invented"])
+
+    def test_parameterized_factory_fail_closed(self):
+        template='''import argparse
+def reg(p,name,action):
+    p.add_argument(name,action=action)
+def main(argv=None):
+    p=argparse.ArgumentParser()
+    name="--yes"
+    reg(p,name,"store_true")
+    return p.parse_args(argv)
+'''
+        p=self.put("src/pkg/cli.py",template)
+        self.assertTrue(analyze(self.root)[1]["commands"])
+        variants=[
+            template.replace('reg(p,name,"store_true")','reg(p,other(),"store_true")'),
+            template.replace('reg(p,name,"store_true")','name="--no"\n    reg(p,name,"store_true")'),
+            template.replace('reg(p,name,"store_true")','reg(p,name,action="store_true")'),
+            template.replace('reg(p,name,"store_true")','reg(p,*args)'),
+            template.replace('p.add_argument(name,action=action)','name="--different"\n    p.add_argument(name,action=action)'),
+            template.replace('return p.parse_args(argv)','argv="fixed"\n    return p.parse_args(argv)'),
+            template.replace('return p.parse_args(argv)','return p.parse_args(name)'),
+        ]
+        for variant in variants:
+            with self.subTest(variant=variant):
+                p.write_text(variant)
+                self.assertEqual(analyze(self.root)[1]["commands"],{})
+
     def test_import_alias_and_stale_initializer(self):
         self.put("src/pkg/cli.py","import pkg.parser as local\ndef main():\n    return local.build_parser().parse_args()\n")
         _,c=analyze(self.root)

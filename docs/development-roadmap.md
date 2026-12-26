@@ -1,0 +1,44 @@
+# DocFlags excellence programme (development only)
+
+This is a working engineering checklist, not a release commitment or a claim of market leadership. The starting candidate is `d3a23072ccbf8853205a8297ab232f9da53490f0` (1.5.0), with 420 Python and 40 JavaScript passing tests in the full native-oracle environment. The stable public version remains 1.4.0. No automatic release or deployment is part of this programme.
+
+## Priorities and acceptance gates
+
+Every stage must record a reproducible before/after result, native or source evidence at an exact version, regression tests, and explicit abstentions. A metric is never a substitute for correctness. Static inspection must not import or execute a target repository or run examples. A separately authored, inert test fixture may be executed under controlled conditions to establish parser semantics.
+
+| Stage | Work | Evidence required to close |
+| --- | --- | --- |
+| 1. Repository discovery | Resolve closed registration graphs and metadata across modules; preserve positively observed but incomplete declarations separately; support additional parser families where useful. | Pinned real-project replay plus independently executed controlled parser fixtures; count authoritative prefixes separately from positive evidence. Report each unresolved dependency, scope and dynamic path. |
+| 2. Version resolution | Hierarchical exact version evidence per example/file/project; support multiple versions, conflicts, absent catalogues, and explicit user override. | Version-labeled corpus (including historical variants and ambiguous docs); never infer a documentation target merely from a documentation site's build dependency. |
+| 3. Command contracts | Missing commands, required positional/optional values, exact arity, enumerations/types, mutually exclusive options, and version-specific constraints. | Native parser controls for each enabled rule, diagnostics with positions and proven scope, unknown cases abstain; distinguish usage from invocation. |
+| 4. Corrective review | Preview evidence-backed replacements and migration advice; confidence/reasoning labels based on deterministic provenance. | Corrected controlled examples accepted by the exact target parser, no unsafe/conflicting edits, original files untouched by default. |
+| 5. Input coverage | Extend documented shell syntax and source formats (Bourne, PowerShell, CMD, Fish/Zsh, CI YAML and Dockerfile forms). | Per-format valid, invalid and ignored samples, no execution or expansion; measured improvement on pinned public docs, no false positives on output/data blocks. |
+| 6. Catalog maintenance | Discover command/version additions and changes, record source/checksum/coverage, propose reviewed updates. | Repeatable pipeline, stale/tampered metadata rejected, exact version controls, reviewed diffs and no automatic releases. |
+| 7. Integration | One-command audit and configuration preview; GitHub/GitLab, VS Code, IDE/MCP agent support with explicit capability limits. | Installed-wheel/extension end-to-end checks; hosted preproduction where available, static offline default. Never assume a registry listing equals adoption. |
+| 8. Independent evaluation | Broader preselected, pinned corpus with labeled valid, invalid and unknown cases, including held-out docs and projects; compare deterministic baselines. | Separate precision, recall, checked coverage, abstentions, false-positive types, timings and reproducible methodology; aspirational >90% coverage and >99% precision require actual evidence, not cherry-picked tests. |
+| 9. Robustness and speed | Resource limits, symlink/path boundaries, adversarial fixtures, bounded/invalidation-safe caches, incremental checks. | No target code execution, no credential or document leakage; deterministic output parity and resource/performance measurements. |
+| 10. Adoption readiness | Reproducible pilot workflow, simple CI onboarding, documented contribution path and controlled case studies. | Distinguish external independent CI usage from stars, marketplace downloads or our own CI. Prepare pilots; external outreach, account changes and production publication remain separately approved. |
+
+## Stage 1: baseline gap matrix
+
+The [source-discovery benchmark](../BENCHMARK.md#source-discovery-candidate-validation-december-26) found 746 literal spellings across 11 pinned real projects, **zero authoritative prefixes**. These are selected complex cases, not a random population. The matrix below is based on the checked-in exact-revision fixtures. A blocker is not a license to weaken the parser's proof requirements. Unknown runtime callbacks, dependencies, plugins, and build scripts must remain unknown until independently resolved.
+
+| Family / pinned project | Spellings | Main observed proof blockers | Next tractable work |
+| --- | ---: | --- | --- |
+| Python Click / Black | 45 | Wrapper unverified, Click evidence only; conflicting entrypoint; custom server parser | Closed wrapper/decorator graph and exact option semantics; separate per-entrypoint status. |
+| Python Typer / Typer | 11 | Dynamic decorators, completion arity, imports/helper signatures and module initialization | Exact-version completion options and bounded local declarations. |
+| Python Argparse / pip-audit | 36 | Dynamic argument metadata, custom types/optional arity, active module setup, parser use after parse | Resolve parameterized registration helpers; separate proven arity/choice metadata from full negative-checking eligibility. |
+| Go Cobra / cobra-cli | 10 | Literal commands but an open application graph, package initialization and callbacks | Prove local initialization and registration links, not arbitrary package execution. |
+| Go Cobra / Helm | 201 | 51 factories, 50 links; many take inputs or return errors | Model literal parameter binding and recognized local factory return shapes; preserve dynamic paths. |
+| Node Commander / tldr | 22 | No unique terminal root parse, unsupported statements; supplemental spellings only | Closed cross-module entrypoint graph and parser instance tracking. |
+| Rust Clap derive / fd | 85 | Build/toolchain overrides, Cargo metadata, dynamic help and arity, conditional attributes | Distinguish display metadata from topology where provably safe; parse exact typed attributes. |
+| Rust Clap builder / bat | 84 | Dynamic argument metadata, unsupported methods, build and lock resolution | Expand native-verified argument methods and exact module/lock identity. |
+| Java Picocli / JReleaser plugin | 187 | Unverified version from Gradle; inherited/unsupported members, classes and arity | Resolve static dependency evidence separately from executable Gradle; prove local annotation graphs. |
+| Node Yargs / semantic-release | 31 | Unverified lock, spread objects, optional arity, non-strict/dynamic parser | Bound literal object composition and exact parser settings; do not reject unknown flags on non-strict parsers. |
+| C# System.CommandLine / dotnet-trace | 34 | External MSBuild metadata, unverified version, unsupported initializer, dynamic constructors | Static property graph restricted to literal in-repository declarations; native tests for literal option metadata. |
+
+### Iteration 1: bounded Argparse helper parameters
+
+Support local closed registration helpers with up to eight positional parameters, using tracked parser objects and scalar literals only. Immutable local scalar bindings and nested forwarding are supported; reassignments, computed values, kwargs/spreads, unresolved calls and modified/fixed argv remain non-authoritative. The actual pip-audit revision remains partial (36 spellings); the new capability is demonstrated with an independent Python parser fixture across three local modules and two authoritative scopes rather than claiming that pip-audit is now fully understood.
+
+Next: investigate actual Cobra/Clap/Commander evidence and close one measurable real-project scope without relaxing safety; do not conflate source hints with runtime truth. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.

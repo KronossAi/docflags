@@ -13,6 +13,7 @@ from docflags_source_catalog import (MISSING, literal, imports, framework_name,
 MAX_CALLS=128
 MAX_DEPTH=8
 MAX_MODULES=32
+MAX_FACTORY_PARAMETERS=8
 SCALAR_TYPES={"str","int","float","bool"}
 RESERVED_MODULE_NAMES={"__name__","__package__","__path__","__builtins__","__loader__","__spec__","__file__","__cached__"}
 ARGPARSE_NAMES={"argparse.ArgumentParser","argparse.BooleanOptionalAction","argparse.HelpFormatter",
@@ -134,7 +135,9 @@ def extract_factory(root,module,tree,source,function,command,load):
         if counter>MAX_NODES:raise ValueError("factory operation limit")
         return "_df_object_"+str(counter)
     def ref(name):return ast.Name(id=name,ctx=ast.Load())
-    def normal_value(node,unit,method,key):
+    def normal_value(node,unit,method,key,constants):
+        if isinstance(node,ast.Name) and node.id in constants:
+            return copy.deepcopy(constants[node.id])
         if safe_literal(node):return copy.deepcopy(node)
         actual=framework_name(node,unit["aliases"])
         if actual in ARGPARSE_NAMES:return dotted(actual)
@@ -142,10 +145,10 @@ def extract_factory(root,module,tree,source,function,command,load):
         if method=="set_defaults" and isinstance(node,ast.Name) and len(unit["functions"].get(node.id,[]))==1:return ref("_df_handler")
         issues.add("factory-dynamic-argument-setting")
         return copy.deepcopy(node)
-    def normalized(call,unit,method,receiver=None):
+    def normalized(call,unit,method,constants,receiver=None):
         func=dotted("argparse.ArgumentParser") if receiver is None else ast.Attribute(value=ref(receiver[0]),attr=method,ctx=ast.Load())
-        args=[normal_value(x,unit,method,None) for x in call.args]
-        keys=[ast.keyword(arg=k.arg,value=normal_value(k.value,unit,method,k.arg)) for k in call.keywords]
+        args=[normal_value(x,unit,method,None,constants) for x in call.args]
+        keys=[ast.keyword(arg=k.arg,value=normal_value(k.value,unit,method,k.arg,constants)) for k in call.keywords]
         original=ast.copy_location(ast.Call(func=func,args=args,keywords=keys),call)
         original._docflags_source=unit["source"]
         return original
@@ -197,11 +200,15 @@ def extract_factory(root,module,tree,source,function,command,load):
         if f.decorator_list or params.posonlyargs or params.vararg or params.kwarg or params.kwonlyargs:
             issues.add("unsupported-factory-signature");return None
         names=[a.arg for a in params.args]
-        if not entry and (params.defaults or len(names)!=len(arguments) or len(names)>1):
+        if not entry and (params.defaults or len(names)!=len(arguments) or len(names)>MAX_FACTORY_PARAMETERS):
             issues.add("unsupported-factory-signature");return None
         if entry and (len(names)>1 or names and (len(params.defaults)!=1 or literal(params.defaults[0]) is not None)):
             issues.add("unsupported-entrypoint-signature")
-        env=dict(zip(names,arguments));locals_bound={x.id for x in ast.walk(f) if isinstance(x,ast.Name) and isinstance(x.ctx,(ast.Store,ast.Del))}
+        # Parser objects and immutable literal values occupy separate bindings.
+        # Never pass AST nodes that represent arbitrary executed expressions.
+        env={name:arg for name,arg in zip(names,arguments) if isinstance(arg,tuple)}
+        constants={name:arg for name,arg in zip(names,arguments) if isinstance(arg,ast.AST)}
+        locals_bound={x.id for x in ast.walk(f) if isinstance(x,ast.Name) and isinstance(x.ctx,(ast.Store,ast.Del))}
         locals_bound.update(names)
         for child in ast.walk(f):
             if isinstance(child,(ast.Import,ast.ImportFrom)):
@@ -218,33 +225,47 @@ def extract_factory(root,module,tree,source,function,command,load):
             if isinstance(call,ast.Name):return env.get(call.id)
             if not isinstance(call,ast.Call):return None
             if framework_name(call.func,unit["aliases"])=="argparse.ArgumentParser":
-                dest=new_name();emit(normalized(call,unit,"ArgumentParser"),dest);return dest,"parser"
+                dest=new_name();emit(normalized(call,unit,"ArgumentParser",constants),dest);return dest,"parser"
             if isinstance(call.func,ast.Attribute):
                 receiver=value(call.func.value)
                 if receiver:
                     method=call.func.attr
                     if method in CREATORS:
-                        dest=new_name();emit(normalized(call,unit,method,receiver),dest);return dest,CREATORS[method]
+                        dest=new_name();emit(normalized(call,unit,method,constants,receiver),dest);return dest,CREATORS[method]
                     if method in RECEIVER_METHODS:
-                        emit(normalized(call,unit,method,receiver))
+                        emit(normalized(call,unit,method,constants,receiver))
                         return "registration",None
                     if method=="parse_args":
                         if not (entry or parse_allowed) or parsed or local_parsed:issues.add("factory-parses-before-entrypoint");return None
-                        if call.keywords or len(call.args)>1 or call.args and not (literal(call.args[0]) is None or isinstance(call.args[0],ast.Name) and call.args[0].id in names):
+                        if call.keywords or len(call.args)>1:
                             issues.add("unsupported-factory-parse-arguments")
+                        elif call.args:
+                            arg=call.args[0]
+                            # Only the unmodified entrypoint argv or literal None
+                            # can be interpreted as the input invocation. A helper
+                            # with a fixed string cannot substitute a real argv.
+                            original_argv=(entry and isinstance(arg,ast.Name) and arg.id in names and arg.id not in constants and arg.id not in env and not any(isinstance(n,ast.Name) and n.id==arg.id and isinstance(n.ctx,(ast.Store,ast.Del)) for n in ast.walk(f)))
+                            none_value=(literal(arg) is None or isinstance(arg,ast.Name) and arg.id in constants and literal(constants[arg.id]) is None)
+                            if not (original_argv or none_value):issues.add("unsupported-factory-parse-arguments")
                         parse=ast.copy_location(ast.Call(func=ast.Attribute(value=ref(receiver[0]),attr="parse_args",ctx=ast.Load()),args=[],keywords=[]),call)
                         emit(parse,new_name());parsed=True;local_parsed=True;return "parsed",None
                     issues.add("unsupported-factory-parser-call");return None
             target=resolve(call.func,unit,env,locals_bound)
             if target:
                 used_factory=True
-                args=[env.get(x.id) if isinstance(x,ast.Name) else None for x in call.args]
-                if call.keywords or len(args)>1 or any(x is None for x in args):
+                # Literal positional arguments can parameterize a closed helper
+                # (for example a shared option spelling). Do not evaluate names,
+                # expressions, keyword expansion or user-defined constructors.
+                positional=[]
+                for x in call.args:
+                    if isinstance(x,ast.Name) and x.id in env:positional.append(env[x.id])
+                    elif isinstance(x,ast.Name) and x.id in constants:positional.append(constants[x.id])
+                    elif isinstance(x,ast.Constant) and safe_literal(x):positional.append(x)
+                    else:positional.append(None)
+                if call.keywords or len(positional)>MAX_FACTORY_PARAMETERS or any(x is None for x in positional):
                     issues.add("dynamic-factory-arguments")
-                    # Zero-argument analysis cannot safely synthesize dynamic
-                    # values. Keep the existing positive registrations only.
                     return None
-                result=interpret(*target,args,active=active,parse_allowed=entry and len(args)==1)
+                result=interpret(*target,positional,active=active,parse_allowed=entry and any(isinstance(x,tuple) for x in positional))
                 if result and result[0]=="parsed":local_parsed=True
                 return result
             return None
@@ -282,6 +303,10 @@ def extract_factory(root,module,tree,source,function,command,load):
                 issues.add("nonlinear-factory-setup");continue
             if dest in env:
                 issues.add("reassigned-parser-object");continue
+            if dest in constants:
+                issues.add("reassigned-factory-literal");continue
+            if isinstance(expression,ast.Constant) and safe_literal(expression):
+                constants[dest]=expression;continue
             if safe_literal(expression):continue
             obj=value(expression)
             if obj and obj[1] is not None:env[dest]=obj
