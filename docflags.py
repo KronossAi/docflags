@@ -415,6 +415,7 @@ class ScanPlan:
         for key in specs:
             if key:lengths.setdefault(key[0],set()).add(len(key))
         self.lengths={root:sorted(ns,reverse=True) for root,ns in lengths.items()}
+        self.source_contract_roots=frozenset(key[0] for key,flags in specs.items() if len(key)==1 and hasattr(flags,"argparse_contract"))
         self.single_long={key for key,flags in specs.items() if self.owners.get(key,'').startswith(('terraform-','go-'))
                           or (key not in self.owners and any(SINGLE_LONG.fullmatch(f) for f in flags))}
         self.terraform_prefix=shell_mode=='structured' and any(v.startswith('terraform-') for v in self.owners.values())
@@ -515,7 +516,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
-            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons) if structured else [tokenize(line, reasons=reasons)]
+            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots) if structured else [tokenize(line, reasons=reasons)]
         if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
@@ -577,10 +578,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         matched += 1
         before_findings = len(findings)
         if strict_options and isinstance(tokens,ContractWords):
-            from docflags_contracts import argparse_choices, native_enum_choices
+            from docflags_contracts import argparse_contracts, native_enum_choices
             if hasattr(flags,"enum_contract"):
                 outcome,item=native_enum_choices(lineno,tokens,key,flags)
-            else:outcome,item=argparse_choices(lineno,tokens.original,specs)
+            else:outcome,item=argparse_contracts(lineno,tokens.original,specs)
             if outcome:
                 if item:findings.append(item)
                 if on_check_status is not None:on_check_status(lineno,outcome)
@@ -766,6 +767,12 @@ def finding_message(item, *, short_label="flag"):
     kind = item.get("kind")
     if kind == "missing-option-value":
         text = f"{item['command']}: missing value for {item['flag']}"
+    elif kind == "unknown-subcommand":
+        text = f"{item['command']}: subcommand absent from verified parser"
+    elif kind == "missing-subcommand":
+        text = f"{item['command']}: required subcommand missing"
+    elif kind == "missing-required-option":
+        text = f"{item['command']}: required option {item['flag']} missing"
     elif kind == "invalid-option-value":
         text = f"{item['command']}: value for {item['flag']} is outside the verified choices"
     elif kind == "unknown-short-option":
@@ -854,7 +861,7 @@ def main(argv=None):
     cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
     cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")
     cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
-    cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and source- or version-verified literal choices")
+    cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and verified source or versioned contracts")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
     cli.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[], help="also discover this documentation format recursively")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")

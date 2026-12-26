@@ -182,6 +182,12 @@ def add_options(scope,names,takes,line,kind):
         scope["options"][name]={"flag":name,"canonical":canonical,"takes_value":takes,"line":line,"kind":kind}
 
 
+def attest_required(scope,names,kw):
+    if literal(kw.get("required")) is True:
+        canonical=next((x for x in names if x.startswith("--")),names[0])
+        scope.setdefault("required_options",[]).append({"flag":canonical,"aliases":sorted(set(names))})
+
+
 def argparse_option(scope,call,aliases):
     kw=kwargs(call)
     vals=[literal(x) for x in call.args]
@@ -208,9 +214,13 @@ def argparse_option(scope,call,aliases):
         add_options(scope,vals,False,call.lineno,"argparse")
         # These are distinct negative spellings, not aliases of positive
         # switches; preserve suggestion polarity.
+        negatives=[]
         for value in vals:
             if value.startswith("--"):
-                add_options(scope,["--no-"+value[2:]],False,call.lineno,"argparse")
+                negative="--no-"+value[2:]
+                negatives.append(negative)
+                add_options(scope,[negative],False,call.lineno,"argparse")
+        attest_required(scope,vals+negatives,kw)
         return
     takes=False if isinstance(action,str) and action in NO_VALUE and nargs is None else True if isinstance(action,str) and action in ONE_VALUE and (nargs is None or type(nargs) is int and nargs==1) else None
     if takes is None:scope["issues"].add("unsupported-option-arity")
@@ -221,6 +231,7 @@ def argparse_option(scope,call,aliases):
     add_options(scope,vals,takes,call.lineno,"argparse")
     if action in ("help","version"):
         scope.setdefault("early_options",set()).update(vals)
+    elif takes is not None:attest_required(scope,vals,kw)
     # Only a bounded, literal, string-valued set is independently attested.
     # Numeric conversions, custom types, computed containers and multiple
     # values are outside this contract; retain the existing spelling evidence.
@@ -320,6 +331,8 @@ def extract_argparse(tree, function, command):
                     if method=="add_subparsers" and kind=="parser" and dest and dest not in variables:
                         if any(k=="subparsers" and s is scope for k,s in variables.values()) or call.args or set(kw)-{"dest","required","title","description","help","metavar"}:
                             scope["issues"].add("unsupported-subparser-settings")
+                        if literal(kw.get("required")) is True:
+                            scope["required_subcommand"]=True
                         variables[dest]=("subparsers",scope);continue
                     if method=="add_parser" and kind=="subparsers" and dest and dest not in variables:
                         val=literal(call.args[0]) if len(call.args)==1 else None
@@ -963,7 +976,9 @@ def analyze(root):
                 # preserve parent-owned options instead of inheriting them.
                 todo=[(scopes[0],(command,))]
                 entry={}
-                has_contracts=(row["framework"]=="argparse" and any(scope.get("literal_choices") for scope in scopes))
+                has_contracts=(row["framework"]=="argparse" and any(
+                    scope.get("literal_choices") or scope.get("required_options") or
+                    (scope.get("required_subcommand") and scope["children"]) for scope in scopes))
                 while todo:
                     scope,key=todo.pop()
                     if len(entry)>=MAX_SCOPES:raise ValueError("alias expansion limit")
@@ -976,6 +991,10 @@ def analyze(root):
                             "literal_choices":dict(sorted(scope.get("literal_choices",{}).items())),
                             "early_options":sorted(scope.get("early_options",set())),
                         }
+                        if scope.get("required_subcommand") and scope["children"]:
+                            entry[" ".join(key)]["argparse_contract"]["required_subcommand"]=True
+                        if scope.get("required_options"):
+                            entry[" ".join(key)]["argparse_contract"]["required_options"]=sorted(scope["required_options"],key=lambda x:x["flag"])
                     if "source_dependencies" in row:entry[" ".join(key)]["source_dependencies"]=row["source_dependencies"]
                     for child in scope["children"]:
                         for part in [child["prefix"][-1],*child["aliases"]]:

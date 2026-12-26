@@ -70,7 +70,7 @@ class LocatedWord(str):
         return result
 
 
-def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None):
+def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=()):
     """Return decoded words per segment; return [] for unsupported syntax.
 
     No expansion is attempted. Redirections, grouping, expansions, globbing,
@@ -222,7 +222,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         # independent simple commands.
         if segment[0][0] in _RESERVED:
             return reject("unsupported-shell-control-flow")
-        result = _unwrap(segment, positions, source)
+        result = _unwrap(segment, positions, source, locate_roots)
         output.append(result)
         if reasons is not None:
             reasons.append(None if result else "noncommand-assignment" if all(w[1] for w in segment)
@@ -230,7 +230,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
     return output
 
 
-def _unwrap(words, positions=False,source=None):
+def _unwrap(words, positions=False,source=None,locate_roots=()):
     """Strip only prefixes with no ambiguity about the executable boundary."""
     i = 0
     while i < len(words) and words[i][1]:
@@ -252,7 +252,8 @@ def _unwrap(words, positions=False,source=None):
             return []
     if i < len(words) and words[i][0] in _RESERVED:
         return []
-    return [LocatedWord(word,start,end,source) if positions and word.startswith("-") else word
+    locate_all=i<len(words) and words[i][0] in locate_roots
+    return [LocatedWord(word,start,end,source) if positions and (locate_all or word.startswith("-")) else word
             for word, _, start, end in words[i:]]
 
 

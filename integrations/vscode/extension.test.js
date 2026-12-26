@@ -35,6 +35,9 @@ test('precise physical lines and UTF-16 ranges for Unicode source',()=>{
   assert.equal(safeLine({line:99},2),null);
   assert.match(findingMessage({kind:'missing-option-value',flag:'--output'}),/Missing required value/);
   assert.match(findingMessage({kind:'invalid-option-value',flag:'--format'}),/Value outside verified choices/);
+  assert.match(findingMessage({kind:'unknown-subcommand',flag:'<subcommand>'}),/Subcommand absent/);
+  assert.match(findingMessage({kind:'missing-subcommand',flag:'<subcommand>'}),/Required subcommand missing/);
+  assert.match(findingMessage({kind:'missing-required-option',flag:'--account'}),/Required option missing/);
   assert.equal(readReport(null,'{"findings":[],"matched_examples":0}','').matched,0);
 });
 

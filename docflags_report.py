@@ -19,7 +19,10 @@ SHAPE = ("read", "checked", "uncatalogued", "ignored")
 RULE = "docflags/unknown-cli-option"
 EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
                "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help"),
-               "invalid-option-value": ("docflags/invalid-option-value", "Value outside verified CLI choices")}
+               "invalid-option-value": ("docflags/invalid-option-value", "Value outside verified CLI choices"),
+               "unknown-subcommand": ("docflags/unknown-subcommand", "Subcommand absent from verified parser"),
+               "missing-subcommand": ("docflags/missing-subcommand", "Required subcommand missing"),
+               "missing-required-option": ("docflags/missing-required-option", "Required CLI option missing")}
 DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples in structured mode); "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "
@@ -524,7 +527,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     p.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative")
     p.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expansion")
     p.add_argument("--prompted-fences", action="store_true", help="also inspect $ prompts in unlabelled/text Markdown fences")
-    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values, unknown single-letter shorts and source- or version-verified literal choices")
+    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values, unknown single-letter shorts and verified source or versioned contracts")
     p.add_argument("--baseline", type=Path, help="prior audit JSON; suppress existing findings in Markdown and SARIF")
     p.add_argument("--min-coverage", type=percentage, metavar="PERCENT")
     p.add_argument("--require-match", action="store_true")

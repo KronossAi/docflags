@@ -10,8 +10,14 @@ from docflags_shell import OPAQUE
 _LITERAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 
 
-def argparse_choices(line, words, specs):
+def _finding(line,key,flag,kind,token):
+    return kind,{"line":line,"command":" ".join(key),"flag":flag,
+        "kind":kind,"suggestion":None,**getattr(token,"location",{})}
+
+
+def argparse_contracts(line, words, specs):
     key=(words[0],)
+    visited=[];seen=set();scope_token=words[0]
     i=1
     while i<len(words):
         flags=specs.get(key)
@@ -24,7 +30,12 @@ def argparse_choices(line, words, specs):
             # Never guess abbreviations, combined short options or positionals.
             child=key+(str(token),)
             if not token.startswith("-") and child in specs and getattr(flags,"source_parent",False):
-                key=child;i+=1;continue
+                visited.append((key,contract,seen,scope_token))
+                key=child;seen=set();scope_token=token;i+=1;continue
+            if contract.get("required_subcommand") and re.fullmatch(r"[a-z][a-z0-9_-]{0,63}",token):
+                # The closed parser has no positional argument before this
+                # required subparser, so the first literal word must be a child.
+                return _finding(line,key,"<subcommand>","unknown-subcommand",token)
             return None,None
         if name in contract["early_options"]:
             # Help/version are terminating parser actions, but malformed
@@ -43,9 +54,21 @@ def argparse_choices(line, words, specs):
             if OPAQUE in value or value.startswith("-"):return None,None
             choices=contract["literal_choices"].get(name)
             if choices and _LITERAL.fullmatch(value) and value not in choices:
-                return "invalid-option-value",{"line":line,"command":" ".join(key),"flag":name,
-                    "kind":"invalid-option-value","suggestion":None,**getattr(token,"location",{})}
+                return _finding(line,key,name,"invalid-option-value",token)
+        seen.add(name)
         i+=1
+    contract=getattr(specs.get(key),"argparse_contract",None)
+    if contract is None:return None,None
+    visited.append((key,contract,seen,scope_token))
+    # Missing requirements are only sound after scanning the whole literal
+    # invocation. In particular, a child's --help exits before a parent's
+    # required options are checked. Examine inner scopes first, like argparse.
+    for scope,current,used,anchor in reversed(visited):
+        for requirement in current.get("required_options",()):
+            if not used.intersection(requirement["aliases"]):
+                return _finding(line,scope,requirement["flag"],"missing-required-option",anchor)
+    if contract.get("required_subcommand"):
+        return _finding(line,key,"<subcommand>","missing-subcommand",scope_token)
     return None,None
 
 
