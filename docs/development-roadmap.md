@@ -41,4 +41,17 @@ The [source-discovery benchmark](../BENCHMARK.md#source-discovery-candidate-vali
 
 Support local closed registration helpers with up to eight positional parameters, using tracked parser objects and scalar literals only. Immutable local scalar bindings and nested forwarding are supported; reassignments, computed values, kwargs/spreads, unresolved calls and modified/fixed argv remain non-authoritative. The actual pip-audit revision remains partial (36 spellings); the new capability is demonstrated with an independent Python parser fixture across three local modules and two authoritative scopes rather than claiming that pip-audit is now fully understood.
 
-Next: investigate actual Cobra/Clap/Commander evidence and close one measurable real-project scope without relaxing safety; do not conflate source hints with runtime truth. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.
+### Iteration 2: bounded Cobra constructor parameters
+
+Support closed cross-package constructors with up to eight individually typed `string` or `bool` parameters and literal call-site arguments. Forwarded parameters can define command names, option spellings, descriptions, simple defaults and aliases. The interpreter substitutes only at recognized scalar value positions; grouping, variadic or computed arguments, shadowing/reassignment, unsupported types, and error-returning constructors remain unverified. A separately compiled Go 1.27.5 / Cobra 1.9.1 fixture independently checked all three authoritative prefixes against native help and verified a valid invocation and an injected absent flag. The actual pinned Helm revision was replayed unchanged: 51 factories, 50 links, 201 option spellings, zero authoritative prefixes. The pinned cobra-cli revision likewise retained 10 option spellings and zero authoritative prefixes. This is native evidence for the controlled subset, not a claim that Helm is fully understood.
+
+Reproduce the direct, factory and parameterized Cobra native controls with the verified Go 1.27.5 toolchain, optionally using an already prepared, checksummed module cache offline:
+
+```sh
+python tools/run_cobra_oracles.py --go /path/to/go
+python tools/run_cobra_oracles.py --go /path/to/go --module-cache /path/to/module-cache
+```
+
+The helper builds only the three locally authored fixtures, using exact dependency checksums and read-only dependency metadata. It executes no inspected real project.
+
+Next: investigate closed real-project scopes, including Clap/Commander, and correlate static positive evidence with documented option occurrences without treating missing evidence as invalidity. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.

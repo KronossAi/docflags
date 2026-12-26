@@ -39,6 +39,21 @@ func NewRun() *c.Command {
 }
 '''
 
+PARAM_ROOT=ROOT.replace('child.NewRun()', 'child.NewRun("run","output",true)')
+PARAM_CHILD='''package child
+import c "github.com/spf13/cobra"
+func Make(name string, option string, enabled bool) *c.Command {
+ cmd := &c.Command{Use:name,Aliases:[]string{"r"},Run:func(cmd *c.Command,args []string){}}
+ flags := cmd.Flags()
+ flags.StringP(option,"o","","output")
+ flags.Bool("force",enabled,"force")
+ return cmd
+}
+func NewRun(name string, option string, enabled bool) *c.Command {
+ return Make(name,option,enabled)
+}
+'''
+
 
 class CobraFactoryTests(unittest.TestCase):
     def setUp(self):
@@ -83,6 +98,62 @@ class CobraFactoryTests(unittest.TestCase):
         r,c=analyze(self.root)
         self.assertEqual(r["factory_discovery"]["summary"],{"factories":2,"links":1,"option_spellings":6,"exportable_prefixes":3})
         self.assertIn("demo r",c["commands"])
+
+    def test_literal_parameterized_factory_and_nested_forwarding(self):
+        self.put("cmd/root.go",PARAM_ROOT)
+        self.put("cmd/child/run.go",PARAM_CHILD)
+        report,catalog=analyze(self.root)
+        self.assertEqual(set(catalog["commands"]),{"demo","demo run","demo r"})
+        self.assertEqual(catalog["commands"]["demo run"]["options"]["--output"],["--output",True])
+        self.assertEqual(catalog["commands"]["demo run"]["options"]["--force"],["--force",False])
+        self.assertIn("demo run",report["exportable_prefixes"])
+        path=self.put("catalog.json",json.dumps(catalog))
+        findings,count=source_lint("```sh\ndemo run --output x --force\ndemo r --made-up\n```",normalize_catalog(path),shell_mode="structured")
+        self.assertEqual(count,2)
+        self.assertEqual([x["flag"] for x in findings],["--made-up"])
+
+    def test_parameterized_factory_rejects_dynamic_or_invalid_binding(self):
+        root=self.put("cmd/root.go",PARAM_ROOT);child=self.put("cmd/child/run.go",PARAM_CHILD)
+        for variant in (
+            PARAM_ROOT.replace('"run","output",true','name,"output",true'),
+            PARAM_ROOT.replace('"run","output",true','"run", getFlag(),true'),
+            PARAM_ROOT.replace('"run","output",true','"run","output","true"'),
+            PARAM_ROOT.replace('"run","output",true','"run","output"'),
+            PARAM_ROOT.replace('"run","output",true','"run","output",true,false'),
+        ):
+            with self.subTest(variant=variant):
+                root.write_text(variant);self.assertEqual(analyze(self.root)[1]["commands"],{})
+        root.write_text(PARAM_ROOT)
+        for variant in (
+            PARAM_CHILD.replace('name string, option string','name, option string'),
+            PARAM_CHILD.replace('name string','name int'),
+            PARAM_CHILD.replace('enabled bool','enabled ...bool'),
+            PARAM_CHILD.replace('flags := cmd.Flags()','name := "changed"\n flags := cmd.Flags()'),
+            PARAM_CHILD.replace('flags := cmd.Flags()','name = "changed"\n flags := cmd.Flags()'),
+            PARAM_CHILD.replace('return Make(name,option,enabled)','return Make(name,option,other())'),
+            PARAM_CHILD.replace('return Make(name,option,enabled)','return Make(name,option,!enabled)'),
+            PARAM_CHILD.replace('return cmd','return cmd\n mutate(cmd)'),
+            PARAM_CHILD.replace('flags.Bool("force",enabled,"force")','flags.Bool("force",option,"force")'),
+            PARAM_CHILD.replace('flags.StringP(option,"o","","output")','flags.StringP(option,"o",enabled,"output")'),
+            PARAM_CHILD.replace('flags.Bool("force",enabled,"force")','flags.Bool("force",enabled,enabled)'),
+            PARAM_CHILD.replace('flags.Bool("force",enabled,"force")','flags.Int("count",1.5,"count")'),
+
+        ):
+            with self.subTest(variant=variant):
+                child.write_text(variant);self.assertEqual(analyze(self.root)[1]["commands"],{})
+
+    def test_native_parameterized_factory_oracle(self):
+        binary=os.environ.get("DOCFLAGS_COBRA_PARAMETER_TEST_BINARY")
+        if not binary:self.skipTest("optional controlled parameterized factory CLI not built")
+        self.put("cmd/root.go",PARAM_ROOT);self.put("cmd/child/run.go",PARAM_CHILD)
+        _,c=analyze(self.root)
+        for key in ("demo","demo run","demo r"):
+            p=subprocess.run([binary,*key.split()[1:],"--help"],capture_output=True,text=True,check=True)
+            self.assertEqual({name:tuple(spec) for name,spec in c["commands"][key]["options"].items()},parse_help(p.stdout,"cobra"),key)
+        p=subprocess.run([binary,"--config","x","r","--output","y","--force"],capture_output=True,text=True)
+        self.assertEqual(p.stderr,"");self.assertEqual(p.returncode,0)
+        p=subprocess.run([binary,"r","--made-up"],capture_output=True,text=True)
+        self.assertIn("unknown flag: --made-up",p.stderr)
 
     def test_dynamic_factory_arguments_and_error_return_are_evidence(self):
         self.put("cmd/root.go",ROOT.replace('func NewRoot() *cobra.Command','func NewRoot(cfg string) (*cobra.Command,error)').replace('child.NewRun()','child.NewRun(cfg)').replace('return root','return root,nil'))

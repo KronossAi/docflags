@@ -101,12 +101,12 @@ def import_names(tokens,ends):
     return package,names,other,i
 
 
-def literal_field(tokens,ends,a,b):
-    if b-a==1:return string(tokens[a])
+def literal_field(tokens,ends,a,b,bindings=None):
+    if b-a==1:return string((bindings or {}).get(tokens[a],tokens[a]))
     return None
 
 
-def command_fields(tokens,ends,a,b):
+def command_fields(tokens,ends,a,b,bindings=None):
     fields={};errors=set()
     for x,y in pieces(tokens,ends,a,b):
         if y-x<3 or tokens[x+1]!=":" or not IDENT.fullmatch(tokens[x]):
@@ -114,14 +114,14 @@ def command_fields(tokens,ends,a,b):
         key=tokens[x]
         if key in fields:errors.add("duplicate-command-field")
         fields[key]=(x+2,y)
-    use=fields.get("Use");value=literal_field(tokens,ends,*use) if use else None
+    use=fields.get("Use");value=literal_field(tokens,ends,*use,bindings) if use else None
     name=value.split()[0] if isinstance(value,str) and value.split() else None
     if not safe_name(name):errors.add("dynamic-command-name");name=None
     aliases=[];alias_range=fields.get("Aliases")
     if alias_range:
         x,y=alias_range
         if tokens[x:x+4]==["[","]","string","{"] and ends.get(x+3)==y-1:
-            aliases=[literal_field(tokens,ends,j,k) for j,k in pieces(tokens,ends,x+4,y-1)]
+            aliases=[literal_field(tokens,ends,j,k,bindings) for j,k in pieces(tokens,ends,x+4,y-1)]
             if not all(safe_name(v) for v in aliases) or len(set(aliases))!=len(aliases) or name in aliases:
                 aliases=[];errors.add("dynamic-command-aliases")
         else:errors.add("dynamic-command-aliases")
@@ -129,9 +129,9 @@ def command_fields(tokens,ends,a,b):
     # description fields and a literal no-op Run/RunE function qualify.
     for key,(x,y) in fields.items():
         if key in {"Use","Aliases"}:continue
-        if key in {"Short","Long","Example","Deprecated","Version"} and literal_field(tokens,ends,x,y) is not None:
+        if key in {"Short","Long","Example","Deprecated","Version"} and literal_field(tokens,ends,x,y,bindings) is not None:
             continue
-        if key in {"Hidden","SilenceUsage","SilenceErrors"} and y-x==1 and tokens[x] in {"true","false"}:continue
+        if key in {"Hidden","SilenceUsage","SilenceErrors"} and y-x==1 and (bindings or {}).get(tokens[x],tokens[x]) in {"true","false"}:continue
         if key in {"Run","RunE"}:
             brace=next((j for j in range(x,y) if tokens[j]=="{"),None)
             if tokens[x]=="func" and brace is not None and ends.get(brace)==y-1 and tokens[brace+1:y-1] in ([],["return","nil"],["return","nil",";"]):
@@ -154,18 +154,18 @@ def flag_signature(method):
     return None
 
 
-def flag_declaration(tokens,ends,a,b,method):
+def flag_declaration(tokens,ends,a,b,method,bindings=None):
     sig=flag_signature(method)
     if sig is None:return [],None,False
     pointer,short,takes,base=sig
     args=pieces(tokens,ends,a,b)
     offset=int(pointer)
     if len(args)<=offset+int(short):return [],takes,False
-    val=literal_field(tokens,ends,*args[offset])
+    val=literal_field(tokens,ends,*args[offset],bindings)
     if not isinstance(val,str):return [],takes,False
     names=["--"+val]
     if short:
-        sh=literal_field(tokens,ends,*args[offset+1])
+        sh=literal_field(tokens,ends,*args[offset+1],bindings)
         if sh is None:return names,takes,False
         if sh:names.append("-"+sh)
     # Strict export accepts literal basic defaults, simple scalar pointer
@@ -175,10 +175,27 @@ def flag_declaration(tokens,ends,a,b,method):
     expected=1 if base=="Count" else 2
     complete=known and not pointer and takes is not None and len(rest)==expected
     if complete:
-        for x,y in rest:
-            if y-x==1 and (string(tokens[x]) is not None or tokens[x] in {"true","false"} or re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",tokens[x])):continue
-            if y-x==2 and tokens[x]=="-" and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",tokens[x+1]):continue
-            complete=False
+        # All supported pflag methods take a string usage description. A
+        # scalar's type matters even when its value is statically available.
+        description=literal_field(tokens,ends,*rest[-1],bindings)
+        complete=description is not None
+        if base!="Count" and complete:
+            x,y=rest[0]
+            value=(bindings or {}).get(tokens[x],tokens[x]) if y-x==1 else ""
+            if base=="String":complete=string(value) is not None
+            elif base=="Bool":complete=value in {"true","false"}
+            else:
+                if y-x==2 and tokens[x]=="-":value="-"+tokens[x+1]
+                # Restrict integer defaults to portable, bounded decimal
+                # forms. Other Go literal syntaxes remain positive evidence.
+                if base in {"Int","Int64","Uint","Uint64"}:
+                    if len(value)>21 or not re.fullmatch(r"-?(?:0|[1-9][0-9]*)",value):complete=False
+                    else:
+                        bits=32 if base in {"Int","Uint"} else 64
+                        low,high=(0,(1<<bits)-1) if base.startswith("Uint") else (-(1<<(bits-1)),(1<<(bits-1))-1)
+                        complete=low<=int(value)<=high
+                else:
+                    complete=len(value)<=32 and bool(re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?",value))
     return names,takes,complete
 
 
