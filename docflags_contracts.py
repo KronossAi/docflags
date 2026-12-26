@@ -19,7 +19,7 @@ def _finding(line,key,flag,kind,token,related=(),expected_type=None):
         **({"expected_type":expected_type} if expected_type else {})}
 
 
-def argparse_contracts(line, words, specs):
+def argparse_contracts(line, words, specs, *, on_choice_mismatch=None):
     key=(words[0],)
     visited=[];seen=set();scope_token=words[0]
     i=1
@@ -75,7 +75,12 @@ def argparse_contracts(line, words, specs):
             choices=contract["literal_choices"].get(name)
             if choices:
                 if not _LITERAL.fullmatch(value):return _ABSTAIN
-                if value not in choices:return _finding(line,key,name,"invalid-option-value",token)
+                if value not in choices:
+                    if on_choice_mismatch is not None:
+                        # Only the opt-in local review path sees the literal;
+                        # normal lint findings never include incoming values.
+                        on_choice_mismatch(token,words[i],len(name)+1 if sep else 0,value,choices)
+                    return _finding(line,key,name,"invalid-option-value",token)
         for group in contract.get("exclusive_groups",()):
             active=next((action for action in group["actions"] if name in action["aliases"]),None)
             if active is not None:

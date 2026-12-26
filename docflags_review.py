@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from docflags import command_records, source_lint, compile_scan
+from docflags import command_records, source_lint, compile_scan, ContractWords
 from docflags_migration import used_options
 from docflags_onboarding import markdown_files, merge_presets
 from docflags_presets import PRESETS, load_preset
@@ -126,6 +126,80 @@ def review_document(text,specs,*,document_format='markdown',prompted_fences=Fals
     return {'matched_examples':matched,'reviewed_examples':reviewed,'review_rule_prefixes':review_scope(specs),'findings':findings,'preview_edits':len(edits)},candidate
 
 
+
+def _choice_edit(lines, token, value_offset, value, choices):
+    """Return exact raw value range and unique case-only choice; never echo input."""
+    from bisect import bisect_right
+    matches=[choice for choice in choices if choice.casefold()==value.casefold()]
+    if len(matches)!=1:return None,'no-unique-case-match'
+    source=getattr(token,'source',None)
+    if source is None:return None,'unverified-literal-span'
+    raw,origins,offsets=source
+    start,end=token.start_offset,token.end_offset
+    if raw[start:end]!=str(token) or end-start!=len(token):return None,'unverified-literal-span'
+    left=start+value_offset;right=left+len(value)
+    if raw[left:right]!=value or right!=end or not offsets:return None,'unverified-literal-span'
+    first,last=bisect_right(offsets,left)-1,bisect_right(offsets,right-1)-1
+    if first<0 or first!=last:return None,'unverified-literal-span'
+    offset,physical,column=origins[first]
+    row=physical-1;col=column+left-offset-1
+    if not (0<=row<len(lines) and 0<=col<col+len(value)<=len(lines[row]) and lines[row][col:col+len(value)]==value):
+        return None,'unverified-literal-span'
+    return (row,col,col+len(value),matches[0]),'pending-validation'
+
+
+def review_source_choices(text,specs,*,document_format='markdown',prompted_fences=False,quoted_variables=False):
+    """Review only source-verified case-sensitive literal choices, without executing source."""
+    from docflags_contracts import argparse_contracts
+    validate_document_shape(text)
+    lines=text.splitlines(keepends=True);plan=compile_scan(specs,'structured')
+    opts=dict(shell_mode='structured',strict_options=True,document_format=document_format,
+              prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=plan)
+    findings=[];edits=[];changed=set();record_index=0;reviewed=0
+    before_rows=[];after_rows=[]
+    def signature(items):
+        return [(x['line'],x.get('flag_line'),x['command'],x['flag'],x.get('kind'),x.get('expected_type'),x.get('related_options')) for x in items]
+    for line,tokens,key in command_records(text,specs,shell_mode='structured',document_format=document_format,
+            prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=plan):
+        if key is None:continue
+        index=record_index;record_index+=1
+        if not isinstance(tokens,ContractWords):continue
+        if not any(getattr(specs.get(key[:i]),'argparse_contract',{}).get('literal_choices') for i in range(1,len(key)+1)):continue
+        reviewed+=1
+        candidate=[]
+        def capture(option,value_token,offset,value,choices):
+            candidate.append(_choice_edit(lines,value_token,offset,value,choices))
+        state,item=argparse_contracts(line,tokens.original,specs,on_choice_mismatch=capture)
+        if state!='invalid-option-value' or not candidate:continue
+        edit,status=candidate[0]
+        record={**item,'preview_status':status,'evidence':'verified-local-argparse-literal-choices'}
+        if edit:
+            row,start,end,replacement=edit
+            record.update(preview_replacement=replacement,value_line=row+1,value_column=start+1,value_end_column=end+1)
+            edits.append(edit);changed.add(index)
+        findings.append(record)
+    ordered=sorted(edits)
+    if any(a[0]==b[0] and a[2]>b[1] for a,b in zip(ordered,ordered[1:])):edits=[]
+    result=list(lines)
+    for row,start,end,replacement in sorted(edits,reverse=True):result[row]=result[row][:start]+replacement+result[row][end:]
+    preview=''.join(result)
+    if edits:
+        before,before_n=source_lint(text,specs,**opts,on_check_record=lambda *row:before_rows.append(row))
+        after,after_n=source_lint(preview,specs,**opts,on_check_record=lambda *row:after_rows.append(row))
+        expected=[(key,'scanned-to-parser-end',0) if i in changed else (key,state,n) for i,(key,state,n) in enumerate(before_rows)]
+        remaining=[];offset=0
+        for i,(key,state,n) in enumerate(before_rows):
+            if i not in changed:remaining.extend(before[offset:offset+n])
+            offset+=n
+        if before_n!=after_n or before_n!=record_index or expected!=after_rows or signature(remaining)!=signature(after):
+            edits=[];preview=text
+    for finding in findings:
+        if finding['preview_status']=='pending-validation':
+            finding['preview_status']='strict-static-recheck-passed' if edits else 'strict-static-recheck-rejected'
+            if not edits:
+                for key in ('preview_replacement','value_line','value_column','value_end_column'):finding.pop(key,None)
+    return {'matched_examples':record_index,'reviewed_examples':reviewed,'findings':findings,'preview_edits':len(edits)},preview
+
 def unified_patch(original,candidate,label):
     """Produce ordinary reviewable unified diff including final EOF markers."""
     for line in difflib.unified_diff(original.splitlines(keepends=True),candidate.splitlines(keepends=True),fromfile='a/'+label,tofile='b/'+label):
@@ -137,7 +211,9 @@ def unified_patch(original,candidate,label):
 
 def main(argv):
     p=argparse.ArgumentParser(prog='docflags review',description=LIMITATIONS)
-    p.add_argument('--preset',choices=sorted(PRESETS),action='append',required=True)
+    selected=p.add_mutually_exclusive_group(required=True)
+    selected.add_argument('--preset',choices=sorted(PRESETS),action='append')
+    selected.add_argument('--catalog',type=Path,help='verified Python source catalog; review literal choice case corrections')
     p.add_argument('--root',type=Path,default=Path('.'))
     p.add_argument('--format',choices=('text','json','diff'),default='text')
     p.add_argument('--include-format',choices=('rst','asciidoc'),action='append',default=[])
@@ -149,7 +225,15 @@ def main(argv):
     try:
         root=args.root.resolve(strict=True)
         if not root.is_dir():raise ValueError('--root must be a directory')
-        specs=merge_presets(args.preset,load_preset);paths=args.paths or [Path('.')]
+        if args.catalog:
+            catalog=workspace_path(root,root/args.catalog,file=True)
+            from docflags_io import MAX_CATALOG_BYTES,reject_duplicate_keys
+            from docflags_source_catalog import load_verified
+            raw=json.loads(read_text(catalog,MAX_CATALOG_BYTES),object_pairs_hook=reject_duplicate_keys)
+            if not isinstance(raw,dict):raise ValueError('expected a verified Python source catalog')
+            specs=load_verified(catalog,raw)
+        else:specs=merge_presets(args.preset,load_preset)
+        paths=args.paths or [Path('.')]
         scan_plan=compile_scan(specs,'structured')
         scoped=[workspace_path(root,root/path) for path in paths]
         docs=markdown_files(scoped,True,args.exclude,args.include_format)
@@ -157,14 +241,25 @@ def main(argv):
         for doc in docs:
             path=workspace_path(root,doc,file=True);label=path.relative_to(root).as_posix()
             original=read_text(path)
-            result,candidate=review_document(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables,scan_plan=scan_plan)
+            if args.catalog:
+                result,candidate=review_source_choices(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables)
+                result['review_rule_prefixes']=[]
+            else:result,candidate=review_document(original,specs,document_format=format_for_path(path),prompted_fences=args.prompted_fences,quoted_variables=args.quoted_variables,scan_plan=scan_plan)
             matched+=result['matched_examples'];reviewed+=result['reviewed_examples'];edits+=result['preview_edits'];findings+=len(result['findings'])
             results.append({'file':label,**result})
-            if candidate!=original:
+            if candidate!=original and (not args.catalog or args.format=='diff'):
                 patches.extend(unified_patch(original,candidate,label))
-        if args.require_match and not reviewed:raise ValueError('no examples matched a supported deprecation rule')
+        if args.require_match and not reviewed:raise ValueError('no examples matched a supported review rule' if args.catalog else 'no examples matched a supported deprecation rule')
     except (OSError,ValueError) as err:
         print(f'docflags review: {err}',file=sys.stderr);return 2
+    if args.catalog:
+        if args.format=='json':print(json.dumps({'schema_version':1,'review_mode':'source-choices','matched_examples':matched,'reviewed_examples':reviewed,'findings':findings,'preview_edits':edits,'files':results,'patch_included':False},indent=2))
+        elif args.format=='diff':sys.stdout.write(''.join(patches))
+        else:
+            for file in results:
+                for item in file['findings']:print(f"{file['file']}:{item.get('flag_line',item['line'])}: {item['flag']}: {item['preview_status']}")
+            print(f'{matched} examples matched; {findings} invalid literal choices; {edits} preview edits. No files changed.')
+        return int(args.fail_on_review and bool(findings))
     if args.format=='json':
         print(json.dumps({'schema_version':1,'catalogs':args.preset,'limitations':LIMITATIONS,'matched_examples':matched,'reviewed_examples':reviewed,'review_rule_prefixes':review_scope(specs),'findings':findings,'preview_edits':edits,'files':results,'patch':''.join(patches)},indent=2))
     elif args.format=='diff':sys.stdout.write(''.join(patches))
