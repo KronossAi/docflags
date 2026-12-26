@@ -30,7 +30,10 @@ jobs:
             gh-2.46.0
             kubectl-1.35
           files: fixtures
-          exclude: known-bugs.md
+          # Both directories/files are deliberately negative pilot controls.
+          exclude: |
+            known-bugs.md
+            pilot
       - uses: ./
         id: audit
         with:
