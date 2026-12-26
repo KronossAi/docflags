@@ -242,6 +242,7 @@ GH_EXPANDED_ROUTES = {'gh cache delete': {2: ['--repo', '-R']},
 # See fixtures/presets/gh-enum-contracts.json and tools/replay_gh_enum_contracts.py.
 GH_LITERAL_ENUMS = {
     'gh pr list': {'--state': ('open', 'closed', 'merged', 'all')},
+    'gh repo list': {'--visibility': ('public', 'private', 'internal')},
     'gh issue list': {'--state': ('open', 'closed', 'all')},
     'gh cache list': {
         '--order': ('asc', 'desc'),

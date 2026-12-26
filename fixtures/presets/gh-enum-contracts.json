@@ -85,6 +85,16 @@
         ]
       }
     },
+    "gh repo list": {
+      "--visibility": {
+        "short_aliases": [],
+        "values": [
+          "public",
+          "private",
+          "internal"
+        ]
+      }
+    },
     "gh run list": {
       "--status": {
         "short_aliases": [
@@ -119,6 +129,7 @@
     "pkg/cmd/issue/list/list.go": "de3468b4c0f21e77e4cfa4f821bfa5408ca6a8694b42574acd0b99bf70496817",
     "pkg/cmd/pr/list/list.go": "aab64a879085fa39972afbee765d4d2d35378ba7f9e91f6ecd129c88129bc324",
     "pkg/cmd/release/list/list.go": "292ae9221cec9522ed0a1c26eed9487bf863473b478073b2408cba02307288f5",
+    "pkg/cmd/repo/list/list.go": "3370f1dbad6251f2110d138cc9b038b4c65e366dfa55868f664f346ef33f7d13",
     "pkg/cmd/run/list/list.go": "0d6039a741319755d4e5db01fd75002ab7d4bf5edb2b70dce1642a2a313af342",
     "pkg/cmd/run/shared/shared.go": "8d547b72aceb159fa0971211b7daed1a125772c601600ba10469e50685abe932",
     "pkg/cmdutil/flags.go": "103a5c069a262740edd3a317eb6a38fc2eb73e5dbf1af10ce3bf320eb59d0a41"

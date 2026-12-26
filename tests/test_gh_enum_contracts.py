@@ -26,7 +26,7 @@ class GhEnumTests(unittest.TestCase):
                 if valid:accepted+=1;self.assertEqual(found,[])
                 else:
                     rejected+=1;self.assertEqual(len(found),1);self.assertEqual(found[0]['kind'],'invalid-option-value')
-        self.assertEqual((accepted,rejected),(52,16))
+        self.assertEqual((accepted,rejected),(56,17))
 
     def test_scope_and_explicit_version(self):
         doc='```bash\ngh pr list --state merged\ngh issue list --state merged\ngh pr list --state OPEN\n```'

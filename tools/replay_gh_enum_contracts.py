@@ -41,7 +41,7 @@ def main():
     if digest(binary)!=meta['binary_sha256']:raise ValueError('wrong official release binary')
     for name,sha in meta['source_sha256'].items():
         if digest(args.source_root/name)!=sha:raise ValueError(f'wrong official source: {name}')
-    specs=load_preset('gh-'+meta['version']);valid=invalid=0
+    specs=load_preset('gh-'+meta['version']);valid=invalid=review_pairs=0
     with tempfile.TemporaryDirectory() as home:
         env={'HOME':home,'GH_CONFIG_DIR':home,'PATH':'/usr/bin:/bin','LC_ALL':'C',
              'GH_PROMPT_DISABLED':'1','GH_NO_UPDATE_NOTIFIER':'1','GH_TELEMETRY':'false',
@@ -60,9 +60,20 @@ def main():
             findings,n=source_lint('```bash\n'+command+' '+option+' --help\n```',specs,shell_mode='structured',strict_options=True)
             if n!=1 or bool(findings)==accepted or not accepted and (len(findings)!=1 or findings[0]['kind']!='invalid-option-value'):
                 raise ValueError(f'static/native mismatch {command}')
+        from docflags_review import review_document
+        for visibility in ('public','private'):
+            old='--'+visibility;new='--visibility='+visibility
+            document='```bash\ngh repo list '+old+'\n```\n'
+            review,candidate=review_document(document,specs)
+            if review['preview_edits']!=1 or candidate!=document.replace(old,new) or review['findings'][0]['preview_status']!='strict-static-recheck-passed':
+                raise ValueError('review replacement not statically verified')
+            for option in (old,new):
+                result=subprocess.run([str(binary),'repo','list',option,'--help'],cwd=home,env=env,capture_output=True,text=True,timeout=10)
+                if result.returncode!=0 or 'USAGE' not in result.stdout:raise ValueError('native review parser acceptance mismatch')
+            review_pairs+=1
     print(json.dumps({'version':meta['version'],'source_files_verified':len(meta['source_sha256']),
           'command_prefixes':len(meta['contracts']),'enum_options':sum(map(len,meta['contracts'].values())),
-          'native_accepted_static_accepted':valid,'native_rejected_static_rejected':invalid},sort_keys=True))
+          'native_accepted_static_accepted':valid,'native_rejected_static_rejected':invalid,'native_review_pairs':review_pairs},sort_keys=True))
 
 
 if __name__=='__main__':main()

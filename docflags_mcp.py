@@ -327,6 +327,7 @@ class ReviewFinding:
     column: int | None = None
     end_column: int | None = None
     preview_replacement: str | None = None
+    preview_status: str | None = None
 
 
 @dataclass

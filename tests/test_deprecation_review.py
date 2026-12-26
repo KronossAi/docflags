@@ -26,6 +26,22 @@ class DeprecationReview(unittest.TestCase):
         self.assertEqual(result['preview_edits'],1)
         self.assertEqual(candidate,sample.replace('gh repo list --private','gh repo list --visibility=private',1))
         self.assertEqual(len(result['findings']),11)
+    def test_strict_contract_recheck_and_explicit_abstention(self):
+        catalog=load_preset('gh-2.108.0')
+        sample=fenced('gh repo list --private','gh repo list owner --private','gh repo list --public --visibility internal')
+        report,candidate=review_document(sample,catalog)
+        self.assertEqual(report['preview_edits'],1)
+        self.assertEqual([x['preview_status'] for x in report['findings']],['strict-static-recheck-passed','incomplete-or-invalid-record','competing-options'])
+        self.assertEqual(candidate,sample.replace('--private','--visibility=private',1))
+        # Simulate a changed target contract: spelling-only parity would
+        # permit the new value, but strict value validation must discard it.
+        catalog[('gh','repo','list')].enum_contract['choices']['--visibility'].remove('private')
+        original=fenced('gh repo list --private')
+        rejected,candidate=review_document(original,catalog)
+        self.assertEqual(candidate,original);self.assertEqual(rejected['preview_edits'],0)
+        self.assertEqual(rejected['findings'][0]['preview_status'],'strict-static-recheck-rejected')
+        self.assertNotIn('preview_replacement',rejected['findings'][0])
+
     def test_precise_multiline_and_multiple_per_physical_line(self):
         sample=fenced('gh repo list \\\n  --public; gh repo list --private')
         result,candidate=review_document(sample,load_preset('gh-2.108.0'))

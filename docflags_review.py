@@ -55,7 +55,7 @@ for prefix in (('docker','update'),('docker','container','update')):
         '--kernel-memory':_rule('Kernel-memory limiting is deprecated for API v1.42 and later; review the intended resource policy.',_DOCKER),
     }
 LIMITATIONS=('Review covers only explicitly evidenced deprecations in selected presets. '
-             'Preview is read-only and limited to exact, literal, nonconflicting options. '
+             'Preview is read-only and limited to exact, literal, nonconflicting options with unchanged strict check outcomes. '
              'It is a static candidate, not proof of runtime behaviour. No files are modified or commands executed.')
 
 
@@ -76,7 +76,9 @@ def review_document(text,specs,*,document_format='markdown',prompted_fences=Fals
         if not rules:continue
         reviewed+=1
         recognised=list(used_options(tokens,key,specs[key],True))
-        command_findings,_=source_lint('',specs,shell_mode='structured',strict_options=True,records=[(line,tokens,key)],scan_plan=scan_plan)
+        outcomes=[]
+        command_findings,_=source_lint('',specs,shell_mode='structured',strict_options=True,records=[(line,tokens,key)],scan_plan=scan_plan,
+                                       on_check_status=lambda _,state:outcomes.append(state))
         for name,token in recognised:
             if name not in rules:continue
             guidance,reference,replacement,conflicts=rules[name]
@@ -88,29 +90,39 @@ def review_document(text,specs,*,document_format='markdown',prompted_fences=Fals
             # raw token names conservatively. Never rewrite competing aliases.
             recognised_count=sum(opt in conflicts for opt,_ in recognised)
             literal_count=sum(t.partition('=')[0] in conflicts for t in tokens[len(key):])
-            if (replacement and name==token and recognised_count==literal_count==1 and not command_findings
-                    and not any(opt in {'--help','-h'} for opt,_ in recognised)
-                    and getattr(token,'end_offset',0)-getattr(token,'start_offset',0)==len(name)
-                    and replacement.partition('=')[0] in specs[key]):
+            if not replacement:record['preview_status']='manual-review'
+            elif recognised_count!=1 or literal_count!=1:record['preview_status']='competing-options'
+            elif any(opt in {'--help','-h'} for opt,_ in recognised):record['preview_status']='early-help'
+            elif command_findings or outcomes!=['scanned-to-parser-end']:record['preview_status']='incomplete-or-invalid-record'
+            elif replacement.partition('=')[0] not in specs[key]:record['preview_status']='replacement-not-in-catalog'
+            else:
+                record['preview_status']='unverified-literal-span'
                 row=position.get('flag_line',0)-1;start=position.get('column',0)-1;end=position.get('end_column',0)-1
-                if 0<=row<len(lines) and 0<=start<end<=len(lines[row]) and lines[row][start:end]==name:
+                if (name==token and getattr(token,'end_offset',0)-getattr(token,'start_offset',0)==len(name)
+                        and 0<=row<len(lines) and 0<=start<end<=len(lines[row]) and lines[row][start:end]==name):
                     record['preview_replacement']=replacement
+                    record['preview_status']='pending-validation'
                     edits.append((row,start,end,replacement))
             findings.append(record)
-    if len(set(edits))!=len(edits):  # unexpected duplicate locations: no patch
-        edits=[]
+    ordered=sorted(edits)
+    if any(a[0]==b[0] and a[2]>b[1] for a,b in zip(ordered,ordered[1:])):
+        edits=[]  # overlapping or duplicate physical edits are not safe
     new_lines=list(lines)
     for row,start,end,replacement in sorted(edits,reverse=True):
         new_lines[row]=new_lines[row][:start]+replacement+new_lines[row][end:]
     candidate=''.join(new_lines)
     if edits:
-        opts=dict(shell_mode='structured',document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=scan_plan)
-        before,before_n=source_lint(text,specs,**opts);after,after_n=source_lint(candidate,specs,**opts)
-        signature=lambda findings:[(x['line'],x['command'],x['flag'],x.get('kind')) for x in findings]
-        if before_n!=after_n or signature(before)!=signature(after):
+        opts=dict(shell_mode='structured',strict_options=True,document_format=document_format,prompted_fences=prompted_fences,quoted_variables=quoted_variables,scan_plan=scan_plan)
+        before_states=[];after_states=[]
+        before,before_n=source_lint(text,specs,**opts,on_check_record=lambda *row:before_states.append(row))
+        after,after_n=source_lint(candidate,specs,**opts,on_check_record=lambda *row:after_states.append(row))
+        signature=lambda items:[(x['line'],x.get('flag_line'),x['command'],x['flag'],x.get('kind'),x.get('expected_type'),x.get('related_options')) for x in items]
+        if before_n!=after_n or before_states!=after_states or signature(before)!=signature(after):
             candidate=text;edits=[]
-    if not edits:
-        for finding in findings:finding.pop('preview_replacement',None)
+    for finding in findings:
+        if finding.get('preview_status')=='pending-validation':
+            finding['preview_status']='strict-static-recheck-passed' if edits else 'strict-static-recheck-rejected'
+            if not edits:finding.pop('preview_replacement',None)
     return {'matched_examples':matched,'reviewed_examples':reviewed,'review_rule_prefixes':review_scope(specs),'findings':findings,'preview_edits':len(edits)},candidate
 
 
