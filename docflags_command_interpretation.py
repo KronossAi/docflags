@@ -178,6 +178,8 @@ class CommandInterpreter:
                     if self.option_count>=MAX_OPTIONS:
                         self.truncated=True;break
                     option={'spelling':flag,'canonical':contract.get('canonical',{}).get(flag,flag),'arity':'one-value' if takes else 'no-required-separate-value'}
+                    if framework=='node-util-parseargs':
+                        option['accepted_forms']=['separate-value','attached-value'] if takes else ['switch']
                     if framework=='shell-case-argv':
                         option['accepted_forms']=contract['modes'][flag]
                         if flag in contract['early_options']:option['terminates_parser']=True
@@ -187,7 +189,16 @@ class CommandInterpreter:
                     'known_option_spellings':len(contract['options']),'options':options,'options_truncated':len(options)<len(contract['options']),
                     'scope_kind':contract.get('scope_kind','initial-getopts-parser'),'known_subcommands':[],'subcommands_complete':False,
                     'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
-        state,flag=check_case_parser(words,contract) if framework=='shell-case-argv' else check_getopts(words,contract['options'])
+                if framework=='node-util-parseargs':
+                    definition=self.definitions[identity]
+                    definition['positional_semantics']='allowed' if contract['allow_positionals'] else 'rejected'
+                    if 'manifest' in contract:definition['provenance']['manifest']=contract['manifest']
+                    if 'module_manifest' in contract:definition['provenance']['module_manifest']=contract['module_manifest']
+        if framework=='node-util-parseargs':
+            from docflags_node_parseargs import check_node_parseargs
+            state,flag=check_node_parseargs(words,contract)
+        elif framework=='shell-case-argv':state,flag=check_case_parser(words,contract)
+        else:state,flag=check_getopts(words,contract['options'])
         self.counts['argument-check-attempted']+=1
         self.counts['parser:'+state]+=1
         if flag is not None:

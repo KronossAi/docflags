@@ -414,6 +414,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     local_contracts={}
     local_definitions={}
     python_contracts={}
+    node_contracts={}
     declarations,sources=project_declarations(root)
     local={x["name"] for x in declarations if x["kind"]=="project-cli"}
     scripts={x["name"] for x in declarations if x["kind"]=="package-script"}
@@ -423,7 +424,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         nonlocal standalone_bytes,standalone_scopes,standalone_options
         identity=(path,direct)
         if identity in python_contracts:return python_contracts[identity]
-        if len(python_contracts)>=MAX_STANDALONE_SCRIPTS:
+        if len(python_contracts)+len(node_contracts)>=MAX_STANDALONE_SCRIPTS:
             counts['standalone_source_limit']=1;return None
         try:size=(root/path[2:]).stat().st_size
         except OSError:return None
@@ -439,10 +440,30 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             else:standalone_scopes+=scopes;standalone_options+=options
         python_contracts[identity]=export
         return export
+    def node_export(path,direct):
+        nonlocal standalone_bytes,standalone_scopes,standalone_options
+        identity=(path,direct)
+        if identity in node_contracts:return node_contracts[identity]
+        if len(python_contracts)+len(node_contracts)>=MAX_STANDALONE_SCRIPTS:
+            counts['standalone_source_limit']=1;return None
+        try:size=(root/path[2:]).stat().st_size
+        except OSError:return None
+        if standalone_bytes+size>MAX_STANDALONE_SOURCE_BYTES:
+            counts['standalone_source_limit']=1;return None
+        standalone_bytes+=size
+        from docflags_node_parseargs import node_parseargs
+        contract=node_parseargs(root,path,direct=direct)
+        if contract:
+            options=len(contract['options'])
+            if standalone_scopes+1>MAX_STANDALONE_SCOPES or standalone_options+options>MAX_STANDALONE_OPTIONS:
+                counts['standalone_source_limit']=1;contract=None
+            else:standalone_scopes+=1;standalone_options+=options
+        node_contracts[identity]=contract
+        return contract
     rows={}
     status_counts=Counter()
     ignored=Counter()
-    source_reports={};observer=None;resolver=None;exports=[];interpreter=None;project_tasks=None
+    source_reports={};observer=None;resolver=None;exports=[];interpreter=None;project_tasks=None;node_bins={}
     if include_source:
         from docflags_source_catalog import analyze
         from docflags_command_detection import SourceCommandResolver,builtin_command_resolution,KIND_ROOTS,AZURE_BUILTIN_CHILDREN
@@ -473,6 +494,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             interpreter=CommandInterpreter(specs,plan,exports,resolver)
             from docflags_project_tasks import ProjectTasks
             project_tasks=ProjectTasks(root,safe_name)
+            from docflags_node_parseargs import node_bin_targets
+            node_bins=node_bin_targets(root,declarations)
     def used(name):
         return counts[name]+(budget or {}).get(name,0)
     for path in documents(root,exclusions,counts,execution_files=interpret,
@@ -547,7 +570,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
                         ignored[reason or "nonliteral-executable"]+=1;continue
                 local_contract=None;local_definition=None;python_resolution=None;explicit_python=False
-                script_path=exe;script_invocation=exe;script_words=words;explicit_shell=None
+                script_path=exe;script_invocation=exe;script_words=words;explicit_shell=None;explicit_node=False;node_bin=None
                 if interpreter is not None and source_context and not opaque and exe in {'python','python3'} and len(words)>=2:
                     token=str(words[1]);candidate=token if token.startswith('./') else './'+token
                     if len(candidate)<=260 and len(local_files)<MAX_ROWS and not token.startswith(('-', '/')) and candidate.endswith('.py'):
@@ -561,6 +584,18 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     if export:
                         explicit_python=True
                         python_resolution=interpreter.standalone_python_resolution(export,words[1:],exe)
+                if interpreter is not None and source_context and not opaque and exe=='node' and len(words)>=2:
+                    token=str(words[1]);candidate=token if token.startswith('./') else './'+token
+                    if len(candidate)<=260 and len(local_files)<MAX_ROWS and not token.startswith(('-', '/')) and candidate.endswith(('.mjs','.cjs','.js')):
+                        if candidate not in local_files:local_files[candidate]=local_file(root,candidate)
+                        if local_files.get(candidate,False):
+                            script_path=candidate;script_invocation='node '+candidate
+                            script_words=[candidate,*words[2:]];explicit_node=True
+                if interpreter is not None and source_context and not opaque and exe in node_bins and exe not in roots and exe not in resolver.by_root and exe not in resolver.ambiguous and exe not in RUNNERS|{'node','bash','sh','python','python3'}:
+                    candidate=node_bins[exe]['path']
+                    if len(local_files)<MAX_ROWS:
+                        if candidate not in local_files:local_files[candidate]=local_file(root,candidate)
+                        if local_files.get(candidate,False):script_path=candidate;node_bin=node_bins[exe]
                 if interpreter is not None and source_context and not opaque and exe in {'bash','sh'} and len(words)>=2:
                     token=str(words[1]);candidate=token if token.startswith('./') else './'+token
                     if len(candidate)<=260 and len(local_files)<MAX_ROWS and not token.startswith(('-', '/')):
@@ -569,11 +604,21 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                             script_path=candidate;script_invocation=exe+' '+candidate
                             script_words=[candidate,*words[2:]];explicit_shell=exe
                 if interpreter is not None and source_context and not opaque and local_files.get(script_path,False):
-                    cache_key=(script_path,explicit_shell)
+                    cache_key=(script_path,"node" if explicit_node else "node-bin" if node_bin else explicit_shell)
                     if not explicit_python and cache_key not in local_contracts and len(local_contracts)<MAX_DECLARATIONS:
-                        from docflags_local_scripts import local_script_contract
-                        local_contracts[cache_key]=local_script_contract(root,script_path,explicit_shell)
+                        if explicit_node or node_bin or (explicit_shell is None and script_path.endswith(('.mjs','.cjs','.js'))):
+                            local_contracts[cache_key]=node_export(script_path,not explicit_node)
+                            # Extensions alone are not interpreters. A directly
+                            # invoked file with a shell shebang may be named .js.
+                            if local_contracts[cache_key] is None and not explicit_node and not node_bin:
+                                from docflags_local_scripts import local_script_contract
+                                local_contracts[cache_key]=local_script_contract(root,script_path)
+                        else:
+                            from docflags_local_scripts import local_script_contract
+                            local_contracts[cache_key]=local_script_contract(root,script_path,explicit_shell)
                     local_contract=local_contracts.get(cache_key)
+                    if node_bin and local_contract:
+                        local_contract={**local_contract,"manifest":node_bin["manifest"]}
                     if local_contract is None and script_path not in local_definitions and len(local_definitions)<MAX_DECLARATIONS:
                         from docflags_local_scripts import describe_local_file
                         local_definitions[script_path]=describe_local_file(root,script_path)
@@ -597,9 +642,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     name=python_resolution['name'];status=python_resolution['status'];available=[]
                 elif explicit_python and local_definition is not None:
                     name=script_invocation;status="project-local-file";available=[]
-                elif explicit_shell and local_contract is not None:
+                elif (explicit_shell or explicit_node or node_bin) and local_contract is not None:
                     name=script_invocation;status="project-local-script-resolved";available=[]
-                elif explicit_shell and local_definition is not None:
+                elif (explicit_shell or explicit_node) and local_definition is not None:
                     name=script_invocation;status="project-local-file";available=[]
                 elif task is not None:
                     name=task["command"];status="project-task-declared";available=[]

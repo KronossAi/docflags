@@ -204,3 +204,19 @@ The traversal, project count (16), aggregate document/record/byte budget
 and JSON report size are bounded; incomplete boundary enumeration abstains
 rather than blending projects. A proven finding returns exit 1; an
 incomplete or unresolved result returns 2, as in single-project mode.
+
+### Native Node.js argument parsing
+
+The development detector recognizes a closed literal `node:util`
+`parseArgs` call in an explicit `node ./script.mjs` or
+`node ./script.cjs` invocation, a Node-shebang script, or a uniquely
+declared package `bin` with that shebang. A `.js` file requires a
+bounded package module-type context. Literal `options` objects may be
+inline or a preceding constant; string and boolean options, short aliases,
+clusters, attached/separate values, repeated options, and the explicit
+positional policy are checked. The default argv and the exact literal
+`process.argv.slice(2)` boundary are supported. Source and relevant manifest
+digests are recorded. An unsupported or non-strict call, spread/computed
+options, ambiguous executable name, custom argv, or additional imports
+remains unresolved. The scanner never evaluates the JavaScript, and does
+not attest the installed Node version or what the program does after parsing.
