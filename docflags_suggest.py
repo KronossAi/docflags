@@ -13,7 +13,7 @@ SCHEMA = "docflags-preset-suggestions/v1"
 MAX_BYTES = 256 * 1024
 MAX_EVIDENCE_PER_FILE = 128
 MAX_LOCK_BYTES = 2 * 1024 * 1024
-LOCK_FILES = ("package-lock.json", "npm-shrinkwrap.json", "uv.lock")
+LOCK_FILES = ("package-lock.json", "npm-shrinkwrap.json", "uv.lock", "pnpm-lock.yaml", "yarn.lock")
 FILES = ("package.json", ".tool-versions", ".terraform-version", ".go-version",
          "go.mod", "requirements.txt", "requirements-dev.txt", "requirements-ci.txt", ".docflags.json", "mise.toml", ".mise.toml", "pyproject.toml", "Cargo.toml") + LOCK_FILES
 FAMILIES = {name.rsplit("-", 1)[0] for name in PRESETS}
@@ -271,11 +271,15 @@ def extract_metadata(text, file, manifests=None):
         configured = sorted({x for x in values if isinstance(x, str) and x in PRESETS})
         extracted = []
     elif file in LOCK_FILES:
-        from docflags_lock_versions import npm_evidence, uv_evidence
+        from docflags_lock_versions import npm_evidence, uv_evidence, pnpm_evidence, yarn_evidence
         manifests=manifests or {}
         if file=="uv.lock":
             extracted=uv_evidence(toml_document(text),toml_document(manifests["pyproject.toml"])
                                   if "pyproject.toml" in manifests else None,file)
+        elif file in {"pnpm-lock.yaml","yarn.lock"}:
+            parser=pnpm_evidence if file=="pnpm-lock.yaml" else yarn_evidence
+            extracted=parser(text,decode_json(manifests["package.json"])
+                             if "package.json" in manifests else None,file)
         else:
             extracted=npm_evidence(decode_json(text),decode_json(manifests["package.json"])
                                    if "package.json" in manifests else None,file)
@@ -357,9 +361,10 @@ def summarize(rows,sources,configured):
         groups[row["family"]].append(row)
     result=[];suggested=[]
     for family,values in sorted(groups.items()):
-        pins=[x for x in values if x["kind"] not in {"constraint","minimum","project-release-candidate","lockfile-candidate"}]
+        pins=[x for x in values if x["kind"] not in {"constraint","minimum","project-release-candidate","lockfile-candidate","lockfile-manager-candidate"}]
         releases=sorted({x["version"] for x in values if x["kind"]=="project-release-candidate" and x["version"]})
         locked=sorted({x["version"] for x in values if x["kind"]=="lockfile-candidate" and x["version"]})
+        locked_managers=sorted({x["version"] for x in values if x["kind"]=="lockfile-manager-candidate" and x["version"]})
         constraints=[x for x in values if x["kind"]=="constraint"]
         versions={x["version"] for x in pins if x["version"] is not None}
         exact_constraints={x["version"] for x in constraints if x["version"] is not None}
@@ -368,6 +373,11 @@ def summarize(rows,sources,configured):
         if releases:
             row["project_release_versions"]=releases
             row["project_release_presets"]=[EXACT_PRESETS[family][v] for v in releases if v in EXACT_PRESETS[family]]
+        if locked_managers:
+            row["locked_manager_versions"]=locked_managers
+            row["locked_manager_presets"]=[EXACT_PRESETS[family][v] for v in locked_managers if v in EXACT_PRESETS[family]]
+            if len(locked_managers)>1 or versions and set(locked_managers)!=versions:
+                row["lockfile_manager_version_mismatch"]=True
         if locked:
             row["locked_versions"]=locked
             row["locked_presets"]=[EXACT_PRESETS[family][v] for v in locked if v in EXACT_PRESETS[family]]
@@ -378,10 +388,13 @@ def summarize(rows,sources,configured):
         elif not pins:
             row["status"]=("conflicting-lock-candidates" if len(locked)>1 else
                            "lockfile-resolved-candidate" if locked else
+                           "lockfile-manager-resolved-candidate" if len(locked_managers)==1 else
                            "project-release-candidate" if releases else "constraint-only")
         elif any(x["version"] is None for x in pins):
             row["status"]=("lockfile-resolved-candidate" if len(locked)==1 and not versions
                            and all(x["kind"]=="dependency-pin" and x["file"]=="pyproject.toml" for x in pins)
+                           else "lockfile-manager-resolved-candidate" if len(locked_managers)==1 and not versions
+                           and all(x["file"]=="package.json" and x["field"] in ("packageManager","devEngines.packageManager") for x in pins)
                            else "unresolved-version")
         elif len(versions)==1:
             version=next(iter(versions));preset=EXACT_PRESETS[family].get(version)
@@ -432,6 +445,8 @@ def main(argv):
         for row in report["tools"]:
             version=", ".join(row["declared_versions"]) or "no exact pin"
             print(f"{row['family']}: {version} — {row['status']}")
+            if row.get("locked_manager_versions"):
+                print("  contextual locked package manager: " + ", ".join(row["locked_manager_versions"]))
             if row.get("locked_versions"):
                 print("  contextual locked version: " + ", ".join(row["locked_versions"]))
                 if row.get("lockfile_version_mismatch"):print("  locked versions differ from other declarations")

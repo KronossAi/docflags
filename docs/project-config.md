@@ -72,6 +72,18 @@ package does not establish what a bare executable on PATH resolves to. Conflicti
 locks and other version evidence are reported separately. Local lockfile reads are
 bounded to 2 MiB each; literal browser/MCP inputs retain the 256 KiB combined budget.
 
+The same contextual matching supports pnpm lock schema 9.0 (including the
+two-document layout written by pnpm 12) and modern Yarn lock schemas 8 and 10
+with `package.json`. The pnpm bootstrap package-manager resolution is separate
+from the project dependency graph; boot and project records never overwrite one
+another. Only direct dependencies and matching registry package descriptors
+qualify; peer variants, patched/revised packages, local links and aliases abstain.
+Yarn requires a matching root workspace, literal npm locator, executable and
+checksum. The Yarn Classic format is not yet supported. These YAML readers
+require the optional `docflags[workflows]` extra and reject duplicate keys,
+anchors, aliases, explicit tags and unexpected document counts. Checksums are
+observed metadata, not downloaded or cryptographically attested artifacts.
+
 These TOML files are parsed without execution. Python 3.10 reports them as skipped rather than guessing their structure.
 
 The `docflags-preset-suggestions/v1` JSON report contains source status, per-tool evidence (file and field or line), exact declared versions, available catalog names, and `suggested_presets`. A suggestion is made only for a matching exact pin or explicit preferred toolchain. Package engine constraints and the Go language minimum are not pins; conflicting exact declarations, unresolved version specifiers, and unavailable versions are not guessed. A known two-component pip release is accepted as exact; a minor-only kubectl declaration is not. `kubectl-1.35` is the recorded exact 1.35.0 snapshot. Corepack integrity suffixes are recognized as syntax but not verified; no package is downloaded. Only safe normalized versions and known field names are printed. The text format lists copyable `--preset` arguments for review. Exit 0 means the discovery report was produced, not that every version was resolved; an inaccessible root returns 2.

@@ -167,3 +167,173 @@ def uv_evidence(lock, manifest, file):
         row=evidence(family,version,file,"root.dependencies","lockfile-candidate")
         if row["version"]:result.append(row)
     return result
+
+
+# pnpm 9 and modern Yarn lockfiles are data-only YAML. PyYAML is optional,
+# as it is for workflow analysis. BaseLoader retains scalar spellings.
+JS_LOCK_PACKAGES={"npm":("npm","npm"),"pnpm":("pnpm","pnpm"),"@yarnpkg/cli-dist":("yarn","yarn")}
+YAML_EVENTS=160000
+YAML_DEPTH=32
+SRI=re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/=]{32,100}\Z")
+YARN_CHECKSUM=re.compile(r"[A-Za-z0-9]{1,16}/[0-9a-f]{64,128}\Z")
+
+
+def yaml_documents(text, max_docs):
+    try:
+        import yaml
+    except ImportError:
+        raise RuntimeError("optional YAML reader unavailable") from None
+    depth=docs=0
+    try:
+        for i,event in enumerate(yaml.parse(text,Loader=yaml.BaseLoader)):
+            if (i>=YAML_EVENTS or isinstance(event,yaml.events.AliasEvent)
+                    or getattr(event,"anchor",None) is not None or getattr(event,"tag",None) is not None):
+                raise ValueError("ambiguous or excessive YAML")
+            if isinstance(event,yaml.events.DocumentStartEvent):
+                docs+=1
+                if docs>max_docs or event.version or event.tags:raise ValueError("unsupported YAML documents")
+            if isinstance(event,(yaml.events.MappingStartEvent,yaml.events.SequenceStartEvent)):
+                depth+=1
+                if depth>YAML_DEPTH:raise ValueError("YAML depth limit")
+            elif isinstance(event,(yaml.events.MappingEndEvent,yaml.events.SequenceEndEvent)):
+                depth-=1
+            elif isinstance(event,yaml.events.ScalarEvent) and len(event.value)>65536:
+                raise ValueError("YAML scalar limit")
+        def visit(node):
+            if isinstance(node,yaml.nodes.MappingNode):
+                result={}
+                for k,v in node.value:
+                    if not isinstance(k,yaml.nodes.ScalarNode) or k.value=="<<" or k.value in result:
+                        raise ValueError("ambiguous YAML mapping")
+                    result[k.value]=visit(v)
+                return result
+            if isinstance(node,yaml.nodes.SequenceNode):return [visit(x) for x in node.value]
+            if isinstance(node,yaml.nodes.ScalarNode):return node.value
+            raise ValueError("invalid YAML node")
+        result=[visit(x) for x in yaml.compose_all(text,Loader=yaml.BaseLoader)]
+    except yaml.YAMLError:
+        raise ValueError("invalid YAML") from None
+    if not result or not all(isinstance(x,dict) for x in result):raise ValueError("invalid lockfile document")
+    return result
+
+
+def direct_js(manifest, package):
+    choices=[]
+    for field in ("dependencies","devDependencies","optionalDependencies","peerDependencies"):
+        deps=manifest.get(field,{})
+        if not isinstance(deps,dict):return None
+        if package in deps:choices.append((field,deps[package]))
+    if len(choices)!=1 or choices[0][0] not in ("dependencies","devDependencies"):return None
+    return choices[0]
+
+
+def pnpm_entry(doc, package, request):
+    if not isinstance(request,dict) or set(request)!={"specifier","version"}:return None
+    version=request.get("version")
+    if not isinstance(version,str) or not npm_matches(request.get("specifier"),version):return None
+    packages=doc.get("packages",{});snapshots=doc.get("snapshots",{})
+    if not isinstance(packages,dict) or not isinstance(snapshots,dict):return None
+    key=f"{package}@{version}"
+    entry=packages.get(key);snapshot=snapshots.get(key)
+    if not isinstance(entry,dict) or not isinstance(snapshot,dict):return None
+    if entry.get("hasBin")!="true" or any(k in entry for k in ("os","cpu","libc","peerDependencies")):return None
+    if snapshot.get("optional")=="true":return None
+    resolution=entry.get("resolution")
+    # Default registry resolutions have an integrity field without a tarball URL.
+    # An overriding URL, git/dir source or substituted revision is not equivalent
+    # to the published catalog. Do not fetch or authenticate the integrity value.
+    if not isinstance(resolution,dict) or set(resolution)!={"integrity"}:return None
+    integrity=resolution.get("integrity")
+    return version if isinstance(integrity,str) and SRI.fullmatch(integrity) else None
+
+
+def pnpm_root(doc):
+    importers=doc.get("importers",{})
+    if not isinstance(importers,dict) or not isinstance(importers.get("."),dict):
+        raise ValueError("missing root importer")
+    return importers["."]
+
+
+def pnpm_evidence(text, manifest, file):
+    from docflags_suggest import evidence,manager_version
+    docs=yaml_documents(text,2)
+    if any(d.get("lockfileVersion")!="9.0" for d in docs):raise ValueError("unsupported pnpm lock schema")
+    project=docs[-1];root=pnpm_root(project)
+    if "packageManagerDependencies" in root or "configDependencies" in root:
+        raise ValueError("expected project dependency document")
+    if not manifest:return []
+    if manifest.get("overrides") or manifest.get("pnpm") or manifest.get("resolutions"):return []
+    if any(project.get(k) for k in ("overrides","patchedDependencies")):return []
+    result=[]
+    for package,(family,_) in JS_LOCK_PACKAGES.items():
+        direct=direct_js(manifest,package)
+        if not direct:continue
+        field,spec=direct
+        deps=root.get(field,{})
+        if not isinstance(deps,dict):continue
+        categories=("dependencies","devDependencies","optionalDependencies","peerDependencies")
+        if any(other!=field and isinstance(root.get(other),dict) and package in root[other]
+               for other in categories):continue
+        request=deps.get(package)
+        if not isinstance(request,dict) or request.get("specifier")!=spec:continue
+        version=pnpm_entry(project,package,request)
+        if version:result.append(evidence(family,version,file,"root."+field,"lockfile-candidate"))
+    if len(docs)==2:
+        boot=docs[0];boot_root=pnpm_root(boot)
+        if set(boot_root)-{"configDependencies","packageManagerDependencies"}:
+            raise ValueError("invalid bootstrap importer")
+        # A boot graph may describe pnpm itself, separately from a local
+        # pnpm dependency. Only matching literal manager declarations count.
+        managers=boot_root.get("packageManagerDependencies",{})
+        if not isinstance(managers,dict):raise ValueError("invalid bootstrap manager")
+        specs=[]
+        pm=manifest.get("packageManager")
+        if pm is not None:
+            if not isinstance(pm,str) or not pm.startswith("pnpm@"):return result
+            specs.append(manager_version(pm[5:]))
+        dev=manifest.get("devEngines",{})
+        if isinstance(dev,dict) and "packageManager" in dev:
+            manager=dev["packageManager"]
+            if not isinstance(manager,dict) or manager.get("name")!="pnpm":return result
+            specs.append(manager_version(manager.get("version")))
+        request=managers.get("pnpm")
+        if specs and all(isinstance(x,str) and x==specs[0] for x in specs) and isinstance(request,dict) and request.get("specifier")==specs[0]:
+            version=pnpm_entry(boot,"pnpm",request)
+            if version:result.append(evidence("pnpm",version,file,"boot.packageManagerDependencies","lockfile-manager-candidate"))
+    return result
+
+
+def yarn_evidence(text,manifest,file):
+    from docflags_suggest import evidence
+    lock=yaml_documents(text,1)[0]
+    meta=lock.get("__metadata")
+    if not isinstance(meta,dict) or meta.get("version") not in {"8","10"}:
+        raise ValueError("unsupported modern Yarn lock schema")
+    if not manifest or manifest.get("resolutions") or manifest.get("workspaces"):return []
+    name=manifest.get("name")
+    if not isinstance(name,str) or not name:return []
+    rootkey=name+"@workspace:."
+    root=lock.get(rootkey)
+    if not isinstance(root,dict) or root.get("resolution")!=rootkey or root.get("linkType")!="soft":return []
+    deps=root.get("dependencies",{})
+    if not isinstance(deps,dict):return []
+    result=[]
+    for package,(family,binary) in JS_LOCK_PACKAGES.items():
+        direct=direct_js(manifest,package)
+        if not direct:continue
+        field,spec=direct
+        if not isinstance(spec,str):continue
+        spec=spec[4:] if spec.startswith("npm:") else spec
+        if deps.get(package)!="npm:"+spec:continue
+        descriptor=package+"@npm:"+spec
+        entries=[v for k,v in lock.items() if descriptor in k.split(", ")]
+        if len(entries)!=1 or not isinstance(entries[0],dict):continue
+        entry=entries[0];version=entry.get("version")
+        if not isinstance(version,str) or not npm_matches(spec,version):continue
+        if (entry.get("resolution")!=package+"@npm:"+version or entry.get("languageName")!="node"
+                or entry.get("linkType")!="hard" or any(k in entry for k in ("conditions","peerDependencies"))):continue
+        bins=entry.get("bin");checksum=entry.get("checksum")
+        if not isinstance(bins,dict) or not isinstance(bins.get(binary),str) or not bins[binary]:continue
+        if not isinstance(checksum,str) or not YARN_CHECKSUM.fullmatch(checksum):continue
+        result.append(evidence(family,version,file,"root."+field,"lockfile-candidate"))
+    return result

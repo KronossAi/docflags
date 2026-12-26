@@ -131,6 +131,10 @@ class Contexts:
                         locked=group["locked_presets"][0]
                         if configured and configured!=[locked]:reason="conflicting-context"
                         else:candidate=locked
+                    elif group and group["status"]=="lockfile-manager-resolved-candidate" and len(group.get("locked_manager_presets",[]))==1:
+                        manager=group["locked_manager_presets"][0]
+                        if configured and configured!=[manager]:reason="conflicting-context"
+                        else:candidate=manager
                     elif group and group["status"]=="project-release-candidate" and len(group.get("project_release_presets",[]))==1:
                         release=group["project_release_presets"][0]
                         if configured and configured!=[release]:reason="conflicting-context"
