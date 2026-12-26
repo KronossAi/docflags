@@ -311,3 +311,42 @@ automatic bindings are discarded and the report is partial. Use
 still work. No program, script, shell completion or manual renderer runs,
 and no external reference is fetched. Arbitrary completion formats,
 compressed manuals and unrecognized structures remain unresolved.
+
+### Automatically discover static completion specifications
+
+The same bounded reference scan now recognizes literal Bash and Fish
+completion declarations, and closed Fig/Amazon Q completion specs. It
+recognizes `completions/tool.bash`, `tool.bash-completion`,
+`completions/tool.fish`, `completions/tool.ts` with a literal
+`const spec: Fig.Spec = {...}; export default spec;` declaration,
+`tool.fig.ts` and `tool.fig.json` containing the equivalent JSON data.
+For Bash, only a single literal `complete -W` registration is supported.
+Fish supports literal command, long/short/old-style option, description,
+and required-parameter registrations. Conditional Fish options are skipped;
+unrecognized statements, replacements, wrapping and dynamic code abstain.
+Literal positional completion words are not inferred to be subcommands.
+
+Fig specs provide exact command names, nested subcommand names and aliases,
+and option names/aliases, including scopes with no options. Argument objects
+are only a hint that the completion suggests a value. Imports, spread
+expressions, calls, unresolved references, duplicate properties, multiple
+exports and other dynamic structures are not evaluated. All completion
+suggestions are distinct from help and parser contracts:
+`repository-completion-prefix` and `repository_completion_observations`
+report suggested or unobserved spellings, not accepted or invalid options.
+Parser arity is never inferred; observations stop after the first literal
+option. Help/man evidence wins over completion evidence for the same scope;
+conflicting sources at equal priority abstain. No completion generator,
+script, importer, program, dependency, or network lookup runs during a scan.
+
+The formats follow the [Fish completion builtin](https://fishshell.com/docs/current/cmds/complete.html),
+[Bash programmable completion builtin](https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion-Builtins.html),
+and [Fig completion specification](https://github.com/withfig/autocomplete/tree/aef52acff84c45edde61ae610cc2c964802b9a38) conventions.
+Independent controls include an authored inert Bash registration, a local
+packaged `sqv.fish` reference (16 option spellings), and the upstream
+[omz](https://github.com/withfig/autocomplete/blob/aef52acff84c45edde61ae610cc2c964802b9a38/src/omz.ts)
+(19 declared scopes) and
+[uniq](https://github.com/withfig/autocomplete/blob/aef52acff84c45edde61ae610cc2c964802b9a38/src/uniq.ts)
+(20 option spellings) literal specs. The imported/dynamic upstream
+mix, src and echo specifications remain unsupported. The reference report
+contains actual per-file hashes rather than claiming installed versions.

@@ -29,7 +29,8 @@ def reference_name(path):
         return match[1], "help"
     if path.parent.name.casefold() in REFERENCE_DIRS and path.suffix.casefold() == ".txt":
         return path.stem, "help"
-    return None
+    from docflags_completion_reference import candidate
+    return candidate(path)
 
 
 def usage_prefix(line, slug):
@@ -148,7 +149,7 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
     from docflags_onboarding import IGNORED
     counts = Counter()
     sources = {}
-    ambiguous = set()
+    ambiguous = {}
     stack = [root]
     total_bytes = options = 0
     partial = False
@@ -190,27 +191,43 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
                     value = read_text(real, min(MAX_FILE_BYTES, MAX_BYTES-total_bytes))
                     payload = value.encode("utf-8");total_bytes += len(payload)
                     slug, kind = candidate
-                    parsed = plain_help(value, slug, parse_help) if kind=="help" else man_help(value, slug)
-                    if parsed is None:
-                        counts["unrecognized"] += 1;continue
-                    key,flags,family = parsed
-                    if key[0] in blocked_roots:
-                        counts["shadowed"] += 1;continue
-                    if not flags or any(not FLAG.fullmatch(s) or OPAQUE_NAME.fullmatch(s.lstrip("-")) for pair in flags.items() for s in (pair[0],pair[1][0])):
+                    completion=kind not in {"help","man"}
+                    if completion:
+                        from docflags_completion_reference import completion_specs
+                        parsed=completion_specs(value,slug,kind)
+                        entries=[(key,flags,kind) for key,flags in (parsed or {}).items()]
+                    else:
+                        parsed = plain_help(value, slug, parse_help) if kind=="help" else man_help(value, slug)
+                        entries=[parsed] if parsed else []
+                    if not entries:
                         counts["unrecognized"] += 1;continue
                     digest = hashlib.sha256(payload).hexdigest()
-                    if key in ambiguous:continue
-                    if key in sources:
-                        if sources[key][1]["snapshot_sha256"] != [digest]:
-                            options -= len(sources[key][0])
-                            sources.pop(key);ambiguous.add(key)
-                        continue
-                    if len(sources)>=MAX_SCOPES or options+len(flags)>MAX_OPTIONS:
-                        partial=True;break
-                    options+=len(flags)
-                    sources[key] = (flags, {"kind":"repository-help-reference","source":{"file":relative,"sha256":digest},
-                                             "snapshot_sha256":[digest],"formats":[family],
-                                             "declared_version":None,"version_verified":False,"completeness_verified":False})
+                    rank=1 if completion else 2
+                    for key,flags,family in entries:
+                        if key[0] in blocked_roots:
+                            counts["shadowed"] += 1;continue
+                        if (not flags and not completion) or any(not FLAG.fullmatch(s) or OPAQUE_NAME.fullmatch(s.lstrip("-")) for pair in flags.items() for s in (pair[0],pair[1][0])):
+                            counts["unrecognized"] += 1;continue
+                        if key in ambiguous:
+                            if ambiguous[key]>=rank:continue
+                            ambiguous.pop(key)
+                        if key in sources:
+                            old_flags,old_provenance,old_rank=sources[key]
+                            if old_rank>rank:continue
+                            if old_rank==rank:
+                                if old_provenance["snapshot_sha256"] != [digest]:
+                                    options -= len(old_flags)
+                                    sources.pop(key);ambiguous[key]=rank
+                                continue
+                            options-=len(old_flags);sources.pop(key)
+                        if len(sources)>=MAX_SCOPES or options+len(flags)>MAX_OPTIONS:
+                            partial=True;break
+                        options+=len(flags)
+                        sources[key] = (flags, {"kind":"repository-completion-reference" if completion else "repository-help-reference",
+                                                 "source":{"file":relative,"sha256":digest},
+                                                 "snapshot_sha256":[digest],"formats":[family],
+                                                 "declared_version":None,"version_verified":False,"completeness_verified":False},rank)
+                    if partial:break
                 except (OSError,ValueError,RuntimeError):
                     counts["unreadable_or_unsupported"]+=1
         except OSError:
@@ -222,5 +239,6 @@ def discover_help(root, *, exclusions=(), repository_root=None, boundaries=froze
     report={"summary":dict(sorted(counts.items())), "partial":partial,
             "ambiguous_scopes":len(ambiguous),"recognized_scopes":len(sources),
             "option_spellings":sum(len(item[0]) for item in sources.values()),
+            "completion_scopes":sum(row[2]==1 for row in sources.values()),
             "validation":"positive-evidence-only"}
     return {key:row[0] for key,row in sources.items()}, {key:row[1] for key,row in sources.items()}, report

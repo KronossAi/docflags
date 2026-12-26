@@ -420,7 +420,9 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             repository_root=repository_root,boundaries=boundaries,blocked_roots=help_roots|plan.lengths.keys())
         help_specs.update(found);help_provenance.update(provenance);help_roots.update(key[0] for key in found)
     def help_status(key):
-        return "repository-help-prefix" if help_provenance[key]["kind"]=="repository-help-reference" else "supplied-help-prefix"
+        kind=help_provenance[key]["kind"]
+        return {"repository-help-reference":"repository-help-prefix",
+                "repository-completion-reference":"repository-completion-prefix"}.get(kind,"supplied-help-prefix")
     def help_prefix(words):
         if not words or words[0] not in help_roots:return None
         return next((tuple(words[:n]) for n in range(min(len(words),16),0,-1)
@@ -742,7 +744,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         interpreter.consume_local_script(script_invocation,local_contract,script_words,line,{"file":relative,"line":line})
                     elif status=="project-local-file" and local_definition is not None:
                         interpreter.consume_local_file(script_invocation,local_definition)
-                    elif status in {"supplied-help-prefix","repository-help-prefix"}:
+                    elif status in {"supplied-help-prefix","repository-help-prefix","repository-completion-prefix"}:
                         target=tuple(name.split())
                         interpreter.consume_supplied_help(target,help_specs,help_provenance,words,{"file":relative,"line":line},opaque)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
@@ -894,7 +896,7 @@ def main(argv, *, detect=False):
     parser=argparse.ArgumentParser(prog="docflags detect-commands" if detect else "docflags discover",description=DEFINITION)
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
-    parser.add_argument("--no-auto-help",action="store_true",help="disable automatic local help/man page discovery")
+    parser.add_argument("--no-auto-help",action="store_true",help="disable automatic local help, manual and completion discovery")
     parser.add_argument("--help-catalog",type=Path,help="explicit hash-pinned help manifest inside root; positive evidence only, never executed")
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
     parser.add_argument("--all-projects",action="store_true",help="discover separate project roots and assume each document runs from its nearest marked project directory")
@@ -923,8 +925,8 @@ def main(argv, *, detect=False):
                     print(f"  {row['occurrences']:>5}  {row['name']}  [{row['status']}]")
                 for finding in scoped.get("interpretation",{}).get("findings",[]):
                     print(f"  {finding['file']}:{finding['line']} {finding['command']} {finding['flag']} [{finding['kind']}]")
-                for observation in [x for field in ("supplied_help_observations","repository_help_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
-                    print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; help evidence only]")
+                for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations") for x in scoped.get("interpretation",{}).get(field,[])]:
+                    print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
                 if scoped["partial"]:print("  Partial inventory.")
             print(f"Scanned projects: {len(report['projects'])}; records: {report['summary'].get('records',0)}")
             if report["partial"]:print("Partial inventory: inspect skipped inputs and limits in JSON output.")
@@ -983,8 +985,8 @@ def main(argv, *, detect=False):
         details=report['interpretation']
         if args.format!='json':
             print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
-            for observation in [x for field in ("supplied_help_observations","repository_help_observations") for x in details.get(field,[])]:
-                print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; help evidence only]")
+            for observation in [x for field in ("supplied_help_observations","repository_help_observations","repository_completion_observations") for x in details.get(field,[])]:
+                print(f"  {observation['file']}:{observation['line']} {observation['command']} {observation['flag']} [{observation['status']}; reference evidence only]")
             for f in details['findings']:
                 print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")
         return detection_exit(report)
