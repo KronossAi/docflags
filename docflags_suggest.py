@@ -45,7 +45,7 @@ def exact_version(value, family):
         return None
     # npm-family and most native CLIs use three-part versions.
     # pip uses PEP 440 releases with two components too.
-    if value.count(".")==1 and family!="pip":
+    if value.count(".")==1 and family not in {"pip","coreutils"}:
         return None
     return value
 

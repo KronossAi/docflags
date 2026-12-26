@@ -1,0 +1,111 @@
+{
+  "captures": [
+    {
+      "binary_sha256": "b4f6fa4b123e1c2e77964d803e5d80837c41b03c6cc870d1619cd3560193f7e1",
+      "command": "basename",
+      "help_sha256": "1106767d7fc3c3c2e77ff89c9782274f88980b7fdcadff340a31b1cc30c147ac",
+      "help_spellings": 8,
+      "required_value_spellings": 2,
+      "version": "basename (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "8a5c20c3400a4058a487cd806111cc5138ef4d0fbc6714ff67c9432e38c2705a",
+      "command": "cat",
+      "help_sha256": "039664800f6d6b220d85d6e061f1f6b2d9142d33952fa81028dfb7885567bb63",
+      "help_spellings": 19,
+      "required_value_spellings": 0,
+      "version": "cat (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "7e37f672db75ae783260e7565d26218d25cebbc5a6d61118284c9719d246a90e",
+      "command": "chmod",
+      "help_sha256": "91054dd526c7b211d4d001bebfaef336ffba73cec0caf70f76468dcd72a2341a",
+      "help_spellings": 20,
+      "required_value_spellings": 1,
+      "version": "chmod (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "5a3a8808bab81a67c6ac578670f5608595f1569948d4dc7d7d604c1d08d596d9",
+      "command": "cp",
+      "help_sha256": "e0db48c9bd5e9e68f1888c13a57328dc7836d7d007882fad87e72d91d44a825a",
+      "help_spellings": 51,
+      "required_value_spellings": 6,
+      "version": "cp (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "088e052097e35176c2714238a7cea6240c82ae3873f02ab77234b30263566768",
+      "command": "dirname",
+      "help_sha256": "2ba407a3ca3a4db36c21425925b0db1f6cd96a2a651cf81d22f8733d6531b1b0",
+      "help_spellings": 4,
+      "required_value_spellings": 0,
+      "version": "dirname (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "75bef899117adf42c64c2f15fee640755d18d4632ae0794578d268a74cc7af8b",
+      "command": "ln",
+      "help_sha256": "b780f046d5e6da59445b436348c737bbdae674b41c1440995a9dd3ffbe2f03af",
+      "help_spellings": 29,
+      "required_value_spellings": 4,
+      "version": "ln (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "bd3d9b36a1cc1c63b8dca7967003f4e5b0bb8556c87cbb7c1916aa358bf3f053",
+      "command": "mkdir",
+      "help_sha256": "b01f129198dbfbb8d3d7b43b1578a9674d81fd0dea19213e9fc76e75364f8101",
+      "help_spellings": 10,
+      "required_value_spellings": 2,
+      "version": "mkdir (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "7db4661c6397fe5fd5ba6837692aa5adb7dce1efc656369d7b08dfd6ece525a0",
+      "command": "mv",
+      "help_sha256": "257dc7fb6ee24cb27858d0d12180566b0bb8a3328a7bffcdb10a43f69f0d2457",
+      "help_spellings": 26,
+      "required_value_spellings": 4,
+      "version": "mv (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "1dcaf494f4dec175292b1684b3e978d18a4c3c703c52f81606d9e8eea30eb6db",
+      "command": "readlink",
+      "help_sha256": "b45b3db0ea250a9f726a79c492b56e9ef93d800ff502e5c30c5a70268fabe8e7",
+      "help_spellings": 18,
+      "required_value_spellings": 0,
+      "version": "readlink (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "43708156c6862ae153685c621c4b9c601ae3f77fefa737cf2f47f3a0f5afaf24",
+      "command": "realpath",
+      "help_sha256": "b42403c2e5c078c094a18588c46058041ec9f77ef8eda8324390f3a3ce6ee33d",
+      "help_spellings": 19,
+      "required_value_spellings": 2,
+      "version": "realpath (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "c959a237e7b95d229eea44764b2246fcb61a95dc679a10ad0cc97ad84c2316c1",
+      "command": "rm",
+      "help_sha256": "164dd637622cee08790feaefed479da72034b92e76126b130a601b5ecf079d52",
+      "help_spellings": 17,
+      "required_value_spellings": 0,
+      "version": "rm (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "d78acd70f897e47588f964663f26b0dd5f7787b25ce6d70a81d842563f952845",
+      "command": "rmdir",
+      "help_sha256": "f3bbf1736f87ccd774abeae5ea9a31a0cdb5583a13e3b8cc64cc592c9e582a93",
+      "help_spellings": 7,
+      "required_value_spellings": 0,
+      "version": "rmdir (GNU coreutils) 9.7"
+    },
+    {
+      "binary_sha256": "b6936efadcd64198cb2f62578bdc4dad5699fd5af8129b7606367c98767a3c4d",
+      "command": "touch",
+      "help_sha256": "1a2f690ac9354debf5e32efbc34c16b4d8a1ac1b677741fef271391824bc036d",
+      "help_spellings": 15,
+      "required_value_spellings": 6,
+      "version": "touch (GNU coreutils) 9.7"
+    }
+  ],
+  "definition": "Fixed local GNU coreutils --version and --help; literal documented options, not runtime availability or undocumented aliases.",
+  "schema": 1,
+  "version": "9.7"
+}

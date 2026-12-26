@@ -82,3 +82,12 @@ when forwarding nonempty arguments. Complex bodies, ambiguous branches,
 unknown versions, shell substitutions and unproven argument forwarding remain
 declaration-only and result in an incomplete check. No command, even
 `--help`, is executed by the detector.
+
+The unreleased GNU coreutils 9.7 catalog recognizes documented options on
+13 native utilities. Simple unquoted `~/literal/path` arguments in these
+explicit catalog scopes are represented as opaque one-word values, not expanded.
+An opaque positional stops further option inspection. The structured lexer also
+accepts one literal standard-input redirect such as `cat < file.txt --number`;
+it removes the redirect operand from argv. Numbered descriptors, multiple
+redirects, compounds with input redirection, unquoted globs and arbitrary
+expansions remain unsupported. The linter never reads the redirected file.

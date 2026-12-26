@@ -292,3 +292,32 @@ A second explicit development replay adds kind 0.33.0 and replaces ripgrep 15.2.
 
 
 Third explicit development replay adds Task 3.55.0. The pinned GoReleaser CI configuration installs a `3.x` range and its Taskfile has schema version `3`; neither proves the exact executable version. The latest exact, checksum-verified 3.55.0 CLI is selected here only for sensitivity, never inferred. Four additional `task` invocations now match the root option catalog; these bare task names are **not verified to exist or run**. Frozen corpus: **106/184 checked (57.61%), zero findings**, 38 uncatalogued and 40 ignored; native controls remain unchanged except timings. [Task development replay](fixtures/benchmark/heldout-task-355-development-replay.json) is reproducible with the preceding selections plus `--development-preset task-3.55.0`. No prior independent score is changed.
+
+### GNU coreutils and shell argument development replay
+
+The previous [curl replay](fixtures/benchmark/heldout-curl-development-replay.json)
+checked 109/184 records (59.24%). With the same 31 verified document bytes,
+all the same catalog selections plus exact `coreutils-9.7`, and the bounded
+literal stdin-redirection parser, the [new replay](fixtures/benchmark/heldout-coreutils-development-replay.json)
+checks **118/184 (64.13%)**, zero findings, 34 uncatalogued and 32 ignored.
+Nine extra checks consist of three literal `cat` invocations, five
+home-directory-path utility invocations, and one input-redirection invocation.
+The [interpretation replay](fixtures/benchmark/command-interpretation-coreutils-replay.json)
+distinguishes 108 parser-end scans from five opaque-argument stops and five
+positional-payload stops (118 attempted). The previous interpretation replay
+had 105 parser-end scans and four positional-payload stops. Thus only three
+additional examples reached the supported parser end; the other six gained
+partial inspection, not proof of validity. No denominator, original score or
+independent native labels changed.
+
+The local GNU coreutils 9.7 help-only verification accepts all 243 captured
+option spellings across 13 utilities and rejects an invented long option for
+each utility. Those authored controls are separate from the held-out native
+labels (26/26 invalid detected and 27/27 valid without findings). The new
+document replay explicitly selects coreutils 9.7 as a sensitivity, not a proof
+that each upstream document targets that version. It is not a new independent
+accuracy benchmark. No public-document example was executed.
+
+Reproduce with the previous development selections and
+`--development-preset coreutils-9.7`, or
+`python tools/replay_interpretation.py --corpus /tmp/new-heldout-corpus --output /tmp/coreutils-interpretation.json --additional-preset coreutils-9.7`.

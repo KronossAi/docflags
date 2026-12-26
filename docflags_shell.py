@@ -70,11 +70,12 @@ class LocatedWord(str):
         return result
 
 
-def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=()):
+def command_segments(line, *, quoted_variables=False, literal_variables=(), positions=False, origins=None, reasons=None, locate_roots=(), home_path_roots=()):
     """Return decoded words per segment; return [] for unsupported syntax.
 
-    No expansion is attempted. One trailing literal stdout redirect is excluded
-    from argv; other redirections, grouping, expansions, globbing,
+    No expansion is attempted. One trailing literal stdout redirect or one
+    simple literal stdin redirect is excluded from argv. Other redirections,
+    grouping, expansions, globbing,
     unsupported operators, and malformed logical lines are rejected atomically.
     Quoted operator characters are preserved as literal word content.
     """
@@ -93,6 +94,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
     i = size = 0
     last_separator = None
     used_literal = False
+    used_stdin = False
 
     def flush():
         nonlocal word, size
@@ -176,7 +178,28 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
                         word.append(match[0])
                         i += len(match[0])
                         continue
-        if char == ">" and word is None and words and not segments and not last_separator:
+        # POSIX home-directory tilde expansion is a single protected word,
+        # not field splitting or globbing. Its unknown value can still look
+        # like an option, so retain an opaque marker and let the scanner stop.
+        # Only enable this for explicitly selected exact catalog scopes.
+        if char == "~" and word is None and following == "/" and words and home_path_roots:
+            prefix = _unwrap(words)
+            if prefix and prefix[0] in home_path_roots and re.match(r"~/[A-Za-z0-9_./-]+(?=[ \t]|$)", line[i:]):
+                word, word_start, assignment = [OPAQUE], i, False
+                used_literal = True
+                i += 1
+                continue
+        if char == "<" and word is None and words and not segments and not last_separator and not used_stdin:
+            if not any(not w[1] for w in words) or any(OPAQUE in w[0] for w in words):
+                return reject("unsupported-shell-operator")
+            match = re.match(r"<[ \t]+[A-Za-z0-9_./-]+(?=[ \t]|$)", line[i:])
+            if match is None:
+                return reject("unsupported-shell-operator")
+            # Consume the file name as a redirect operand, not argv.
+            used_stdin = True
+            i += match.end()
+            continue
+        if char == ">" and word is None and words and not segments and not last_separator and not used_stdin:
             if not any(not w[1] for w in words) or any(OPAQUE in w[0] for w in words):
                 return reject("unsupported-shell-operator")
             if not re.fullmatch(r">{1,2}[ \t]+[A-Za-z0-9_./-]+(?:[ \t]+#.*)?[ \t]*",line[i:]):
@@ -216,7 +239,7 @@ def command_segments(line, *, quoted_variables=False, literal_variables=(), posi
         segments.append(words)
     elif last_separator not in {None, ";"}:
         return reject("unsupported-shell-operator")
-    if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)):
+    if len(segments) > _MAX_SEGMENTS or (used_literal and (len(segments) != 1 or last_separator is not None)) or (used_stdin and (len(segments) != 1 or last_separator is not None)):
         return reject("unsupported-shell-operator-or-limit")
     if used_literal and any(word.startswith('-') and OPAQUE in word.partition('=')[0]
                             for word,_,_,_ in segments[0]):

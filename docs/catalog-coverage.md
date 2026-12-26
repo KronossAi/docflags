@@ -48,5 +48,6 @@ Version choices are explicit. Verify the supported inventory of your installed r
 | Preset (unreleased) | Command-prefix entries | Per-entry option spellings |
 | --- | ---: | ---: |
 | `curl-8.14.1` | 1 | 596 |
+| `coreutils-9.7` | 13 | 243 |
 
-Candidate: 34 catalogs, 23 families, 11,529 prefixes, 380,586 spellings. The stable inventory remains unchanged.
+Candidate: 35 catalogs, 24 families, 11,542 prefixes, 380,829 spellings. The stable inventory remains unchanged.

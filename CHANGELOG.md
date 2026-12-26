@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add exact GNU coreutils 9.7 help-derived schemas for 13 utilities (243 spellings); recognize one literal stdin redirection and opaque home-path values in selected coreutils scopes without expanding or executing them. Keep unquoted globs, command substitutions and unknown option boundaries unresolved.
+
 - Inventory declared project scripts, literal Make targets, simple Just recipes and optional Taskfile v3 tasks with source digests. Resolve literal npm wrappers to exact known command definitions and validate explicitly forwarded arguments; undeclared or dynamic task names remain unresolved.
 
 ## 1.5.0

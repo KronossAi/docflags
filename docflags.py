@@ -518,6 +518,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         row=(lineno,tokens,key,reason)
         return (*row,evidence) if with_prefix_evidence else row
 
+    home_path_roots={key[0] for key,owner in plan.owners.items() if owner=="coreutils-9.7"} if structured else ()
     for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
         lineno, line = record[:2]
         if usage:
@@ -545,7 +546,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             from docflags_powershell import tokens as ps_tokens
             segments=[ps_tokens(line,positions=structured,origins=record[2] if structured else None, reasons=reasons)]
         else:
-            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots) if structured else [tokenize(line, reasons=reasons)]
+            segments = command_segments(line, quoted_variables=quoted_variables, literal_variables=record[-2], positions=True, origins=record[2], reasons=reasons,locate_roots=plan.source_contract_roots,home_path_roots=home_path_roots) if structured else [tokenize(line, reasons=reasons)]
         if record[-1]=="aws-rst-example" and (len(segments)>1 or (segments and segments[0] and segments[0][0]!="aws")):
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
@@ -606,6 +607,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         optional_shorts = GIT_STASH_SHOW_ATTACHED_SHORTS if stash_show else GIT_REVISION_SHORT_OPTIONAL if git_revision else GIT_INVENTORY_OPTIONAL_SHORTS.get(" ".join(key), ()) if git_inventory else ()
         go_flags = owners.get(key, "").startswith("go-")
         curl_flags = owners.get(key) == "curl-8.14.1"
+        coreutils_flags = owners.get(key) == "coreutils-9.7"
+        if coreutils_flags:
+            from docflags_coreutils_presets import COREUTILS_PRESETS
+            coreutils_optional = COREUTILS_PRESETS["coreutils-9.7"]["optional_attached"][" ".join(key)]
         npm_flags = owners.get(key, "").startswith("npm-")
         pnpm12_flags = owners.get(key, "").startswith("pnpm-12.")
         if npm_flags:
@@ -637,6 +642,12 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if coreutils_flags and shell_mode != "usage":
+                if sep and name.startswith("--") and name in flags and not flags[name][1] and name not in coreutils_optional:
+                    if strict_options:strict_finding(name,"invalid-option-syntax",token)
+                    status="invalid-option-syntax";break
+                if not sep and name in {"--help","--version"}:
+                    status="early-exit-option";break
             if curl_flags and shell_mode != "usage" and sep and name.startswith("--") and name in flags:
                 strict_finding(name,"invalid-option-syntax",token,{"guidance":"curl long options take separate values, not an attached equals sign.","reference":"https://github.com/curl/curl/blob/fdb8a789d2b446b77bd7cdd2eff95f6cbc814cf4/src/tool_getparam.c"})
                 status="invalid-option-syntax";break
@@ -733,7 +744,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if shell_mode != "usage":
                         status = "unknown-option"
                         break
-            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and (getattr(flags,"allows_abbrev",False) or owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-"))) and LONG.fullmatch(name) and any(
+            elif not git_shell_wrapper and not (git_bisect and len(key) == 3) and (getattr(flags,"allows_abbrev",False) or owners.get(key, "").startswith(("git-", "awscli-", "ansible-core-", "pnpm-11.", "azure-cli-", "coreutils-"))) and LONG.fullmatch(name) and any(
                     flag.startswith(name) for flag in flags if flag.startswith("--")):
                 # These pinned CLI parsers permit abbreviated long spellings.
                 # Do not mistake a prefix for a stale flag; stop rather than
@@ -791,7 +802,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     # In strict mode only a literal single alphabetic short
                     # spelling is certain enough to report. Negative numbers,
                     # clusters of unknown arity and positional payloads aren't.
-                    if strict_options and re.fullmatch(r"-[A-Za-z]", token):
+                    if strict_options and re.fullmatch(r"-[A-Za-z]", token) and not (owners.get(key)=="coreutils-9.7" and key==("chmod",) and token[1] in "rwxXstugoae"):
                         strict_finding(str(token), "unknown-short-option",token)
                     status = "unresolved-short-option" if shell_mode != "usage" else "unresolved-usage-option"
                     if shell_mode == "usage":

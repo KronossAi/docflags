@@ -34,6 +34,10 @@
       "sha256": "c74867675700eb4243aaee55bcbe7f29b3516f0a44e43a4a9199ecb187728e66"
     },
     {
+      "file": "coreutils-97-provenance.json",
+      "sha256": "5763afa3e2e679d7959e1dc6992c6acd98b072b6c795caf51c4250aea8b60e10"
+    },
+    {
       "file": "curl-8141-provenance.json",
       "sha256": "d6287ae98531b06192ad4905f717a1e91667bcbc867deb16eaf074468cc19734"
     },
@@ -250,6 +254,17 @@
       "source_references": 216,
       "unique_source_references": 33,
       "version": "2.39.4"
+    },
+    {
+      "catalog_digest": "sha256:44d615ceb6c7efba538a4c25ec12a196ee56cb8807bf8d2ed47db21b696c0c12",
+      "command_prefixes": 13,
+      "family": "coreutils",
+      "option_spellings": 243,
+      "preset": "coreutils-9.7",
+      "source_digest": "sha256:bf751dce7ad05aaa3a12a05e6a33203a0044aeb13f475e1da8518e4e662248d7",
+      "source_references": 13,
+      "unique_source_references": 13,
+      "version": "9.7"
     },
     {
       "catalog_digest": "sha256:81f71dccb77b37906590a67c61042b39d16cb9fdf3c7809b7a83605c4abca35e",

@@ -1,0 +1,148 @@
+"""GNU coreutils 9.7, exact local help capture."""
+
+COREUTILS_PRESETS = {'coreutils-9.7': {'aliases': {'basename': {'-a': '--multiple', '-s': '--suffix', '-z': '--zero'},
+                               'cat': {'-A': '--show-all',
+                                       '-E': '--show-ends',
+                                       '-T': '--show-tabs',
+                                       '-b': '--number-nonblank',
+                                       '-n': '--number',
+                                       '-s': '--squeeze-blank',
+                                       '-v': '--show-nonprinting'},
+                               'chmod': {'--quiet': '--silent',
+                                         '-R': '--recursive',
+                                         '-c': '--changes',
+                                         '-f': '--silent',
+                                         '-h': '--no-dereference',
+                                         '-v': '--verbose'},
+                               'cp': {'-L': '--dereference',
+                                      '-P': '--no-dereference',
+                                      '-R': '--recursive',
+                                      '-S': '--suffix',
+                                      '-T': '--no-target-directory',
+                                      '-a': '--archive',
+                                      '-f': '--force',
+                                      '-i': '--interactive',
+                                      '-l': '--link',
+                                      '-n': '--no-clobber',
+                                      '-r': '--recursive',
+                                      '-s': '--symbolic-link',
+                                      '-t': '--target-directory',
+                                      '-v': '--verbose',
+                                      '-x': '--one-file-system'},
+                               'dirname': {'-z': '--zero'},
+                               'ln': {'-F': '--directory',
+                                      '-L': '--logical',
+                                      '-P': '--physical',
+                                      '-S': '--suffix',
+                                      '-T': '--no-target-directory',
+                                      '-d': '--directory',
+                                      '-f': '--force',
+                                      '-i': '--interactive',
+                                      '-n': '--no-dereference',
+                                      '-r': '--relative',
+                                      '-s': '--symbolic',
+                                      '-t': '--target-directory',
+                                      '-v': '--verbose'},
+                               'mkdir': {'-m': '--mode', '-p': '--parents', '-v': '--verbose'},
+                               'mv': {'-S': '--suffix',
+                                      '-T': '--no-target-directory',
+                                      '-Z': '--context',
+                                      '-f': '--force',
+                                      '-i': '--interactive',
+                                      '-n': '--no-clobber',
+                                      '-t': '--target-directory',
+                                      '-v': '--verbose'},
+                               'readlink': {'-e': '--canonicalize-existing',
+                                            '-f': '--canonicalize',
+                                            '-m': '--canonicalize-missing',
+                                            '-n': '--no-newline',
+                                            '-q': '--quiet',
+                                            '-s': '--silent',
+                                            '-v': '--verbose',
+                                            '-z': '--zero'},
+                               'realpath': {'--no-symlinks': '--strip',
+                                            '-L': '--logical',
+                                            '-P': '--physical',
+                                            '-e': '--canonicalize-existing',
+                                            '-m': '--canonicalize-missing',
+                                            '-q': '--quiet',
+                                            '-s': '--strip',
+                                            '-z': '--zero'},
+                               'rm': {'-R': '--recursive',
+                                      '-d': '--dir',
+                                      '-f': '--force',
+                                      '-r': '--recursive',
+                                      '-v': '--verbose'},
+                               'rmdir': {'-p': '--parents', '-v': '--verbose'},
+                               'touch': {'-c': '--no-create',
+                                         '-d': '--date',
+                                         '-h': '--no-dereference',
+                                         '-r': '--reference'}},
+                   'commands': {'basename': 'help multiple suffix= version zero -a -s= -z',
+                                'cat': 'help number number-nonblank show-all show-ends '
+                                       'show-nonprinting show-tabs squeeze-blank version -A -E -T '
+                                       '-b -e -n -s -t -u -v',
+                                'chmod': 'changes dereference help no-dereference no-preserve-root '
+                                         'preserve-root quiet recursive reference= silent verbose '
+                                         'version -H -L -P -R -c -f -h -v',
+                                'cp': 'archive attributes-only backup context copy-contents debug '
+                                      'dereference force help interactive keep-directory-symlink '
+                                      'link no-clobber no-dereference no-preserve= '
+                                      'no-target-directory one-file-system parents preserve '
+                                      'recursive reflink remove-destination sparse= '
+                                      'strip-trailing-slashes suffix= symbolic-link '
+                                      'target-directory= update verbose version -H -L -P -R -S= -T '
+                                      '-Z -a -b -d -f -i -l -n -p -r -s -t= -u -v -x',
+                                'dirname': 'help version zero -z',
+                                'ln': 'backup directory force help interactive logical '
+                                      'no-dereference no-target-directory physical relative '
+                                      'suffix= symbolic target-directory= verbose version -F -L -P '
+                                      '-S= -T -b -d -f -i -n -r -s -t= -v',
+                                'mkdir': 'context help mode= parents verbose version -Z -m= -p -v',
+                                'mv': 'backup context debug exchange force help interactive '
+                                      'no-clobber no-copy no-target-directory '
+                                      'strip-trailing-slashes suffix= target-directory= update '
+                                      'verbose version -S= -T -Z -b -f -i -n -t= -u -v',
+                                'readlink': 'canonicalize canonicalize-existing '
+                                            'canonicalize-missing help no-newline quiet silent '
+                                            'verbose version zero -e -f -m -n -q -s -v -z',
+                                'realpath': 'canonicalize-existing canonicalize-missing help '
+                                            'logical no-symlinks physical quiet relative-base= '
+                                            'relative-to= strip version zero -L -P -e -m -q -s -z',
+                                'rm': 'dir force help interactive no-preserve-root one-file-system '
+                                      'preserve-root recursive verbose version -I -R -d -f -i -r '
+                                      '-v',
+                                'rmdir': 'help ignore-fail-on-non-empty parents verbose version -p '
+                                         '-v',
+                                'touch': 'date= help no-create no-dereference reference= time= '
+                                         'version -a -c -d= -f -h -m -r= -t='},
+                   'optional_attached': {'basename': [],
+                                         'cat': [],
+                                         'chmod': [],
+                                         'cp': ['--backup',
+                                                '--context',
+                                                '--preserve',
+                                                '--reflink',
+                                                '--update'],
+                                         'dirname': [],
+                                         'ln': ['--backup'],
+                                         'mkdir': ['--context'],
+                                         'mv': ['--backup', '--update'],
+                                         'readlink': [],
+                                         'realpath': [],
+                                         'rm': ['--interactive', '--preserve-root'],
+                                         'rmdir': [],
+                                         'touch': []},
+                   'sources': {'basename': ('https://github.com/coreutils/coreutils/blob/v9.7/src/basename.c',),
+                               'cat': ('https://github.com/coreutils/coreutils/blob/v9.7/src/cat.c',),
+                               'chmod': ('https://github.com/coreutils/coreutils/blob/v9.7/src/chmod.c',),
+                               'cp': ('https://github.com/coreutils/coreutils/blob/v9.7/src/cp.c',),
+                               'dirname': ('https://github.com/coreutils/coreutils/blob/v9.7/src/dirname.c',),
+                               'ln': ('https://github.com/coreutils/coreutils/blob/v9.7/src/ln.c',),
+                               'mkdir': ('https://github.com/coreutils/coreutils/blob/v9.7/src/mkdir.c',),
+                               'mv': ('https://github.com/coreutils/coreutils/blob/v9.7/src/mv.c',),
+                               'readlink': ('https://github.com/coreutils/coreutils/blob/v9.7/src/readlink.c',),
+                               'realpath': ('https://github.com/coreutils/coreutils/blob/v9.7/src/realpath.c',),
+                               'rm': ('https://github.com/coreutils/coreutils/blob/v9.7/src/rm.c',),
+                               'rmdir': ('https://github.com/coreutils/coreutils/blob/v9.7/src/rmdir.c',),
+                               'touch': ('https://github.com/coreutils/coreutils/blob/v9.7/src/touch.c',)}}}
