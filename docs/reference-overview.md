@@ -10,7 +10,7 @@ CLI options change. A README may be perfectly formatted and still tell users to 
 
 ## Try it in your browser — no installation
 
-**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified 1.4.0 engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation or import the default-branch README of a public GitHub repository. Choose the documented CLI version; it is not inferred. Imported README paths generate a targeted CI starter only after a supported match. Nothing from your document is uploaded or executed.
+**[Try the live playground](https://kronossai.github.io/docflags/?preset=helm-3.17.3).** The verified browser engine checks an obsolete Helm 3 example as soon as it loads, displaying the finding and source evidence. Select **Try the corrected example** and see the finding disappear. Then paste your own documentation or import the default-branch README of a public GitHub repository. Choose the documented CLI version; it is not inferred. Imported README paths generate a targeted CI starter only after a supported match. Nothing from your document is uploaded or executed.
 
 | Outdated for Helm 3.17.3 | Corrected |
 | --- | --- |
@@ -23,7 +23,7 @@ The release name is positional in Helm 3; [upstream source](https://github.com/h
 Python 3.10+; use an activated virtual environment. From a repository with Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.4.0
+python -m pip install --only-binary=:all: docflags==1.5.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
@@ -37,7 +37,7 @@ To test local changes, install a reviewed checkout with `python -m pip install .
 
 ## What can DocFlags check?
 
-**This development checkout** contains the unpublished 1.5.0 candidate, including the expanded catalogs below. Public PyPI, GitHub release, MCP registry and browser installation instructions remain on 1.4.0. Candidate-only capabilities require an independently reviewed local 1.5.0 wheel or checkout; draft registry/plugin/release metadata is not evidence of publication.
+This reference describes 1.5.0, including the expanded catalogs below. Check the actual version on PyPI, the registry and the browser badge; distribution channels may update independently.
 
 | Family | Explicit versions | Command-prefix entries |
 | --- | --- | ---: |
@@ -197,7 +197,7 @@ docflags check --format markdown
 Use the GitHub Action after checking out the repository. Pin a reviewed release tag or exact commit SHA:
 
 ```yaml
-- uses: KronossAi/docflags@3a9836c8a25ff95b904fbbdac2238264f77293eb # v1.4.0
+- uses: KronossAi/docflags@v1.5.0
   with:
     config: .docflags.json
     report-format: sarif

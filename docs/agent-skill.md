@@ -10,11 +10,11 @@ CLI or grant access to additional files or tools.
 
 ## Project-local setup
 
-1. Install the published DocFlags 1.4.0 CLI (or a separately reviewed local candidate wheel) into a Python virtual environment
+1. Install the DocFlags 1.5.0 CLI once available on PyPI (or a separately reviewed local 1.5.0 wheel) into a Python virtual environment
    (Python 3.10+), if not already installed:
 
    ```sh
-   python -m pip install docflags==1.4.0
+   python -m pip install docflags==1.5.0
    docflags --version
    ```
 
@@ -29,7 +29,7 @@ CLI or grant access to additional files or tools.
    DISABLE_TELEMETRY=1 npx skills@1.12.2 add /path/to/reviewed/docflags --skill docflags -a claude-code -a codex --copy
    ```
 
-   Prefer the released skill for the stable engine; this checkout also describes candidate-only discovery and target features. Do not install an unpublished release by name.
+   Use the reviewed skill matching the installed engine. Discovery and target features require 1.5.0.
 
    Replace the placeholder path with your checkout's absolute path. The
    installer is optional: you can instead copy `skills/docflags` into

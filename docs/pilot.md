@@ -7,7 +7,7 @@ branch. No documented command is executed.
 
 ## 1. Use the currently published engine
 
-The public release is **1.4.0**. With the reviewed version installed in a Python
+This baseline deliberately uses **1.4.0**, whose exact wheel and action were independently verified. With the reviewed version installed in a Python
 virtual environment, the supplied Helm 3.17.3 controls can be reproduced locally:
 
 ```sh
@@ -62,8 +62,7 @@ registry listings, or DocFlags' own CI as independent adoption.
 
 ## 3. Optional offline candidate pilot
 
-The **1.5.0 candidate is unpublished**. Only use a reviewed local wheel and its
-independently verified SHA-256, not a package name from the public index. The
+For 1.5.0, use a reviewed local or published wheel and its independently verified SHA-256. The
 following harness installs the exact wheel into a temporary Python environment
 with `--no-index --no-deps`, checks known valid, invalid and unresolved examples,
 and replays a simulated reviewed baseline without changing fixtures:
@@ -78,9 +77,7 @@ The released wheel can also be tested with `--track stable` and the official
 1.4.0 digest `8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65`.
 The candidate adds independently isolated exact targets, version-bound baselines
 and explicit abstention when declarations conflict. The harness is local and is
-not a claim that external maintainers have adopted the candidate. A hosted
-candidate workflow should pin its exact reviewed commit rather than assume a
-`v1.5.0` release exists. The local GitLab adapter is documented in
+not a claim that external maintainers have adopted the candidate. A hosted 1.5.0 workflow should pin its exact reviewed commit. The local GitLab adapter is documented in
 [CI integrations](integrations/ci.md#candidate-150-version-target-code-quality-preproduction-only).
 
 ## 4. Report useful findings, if you choose

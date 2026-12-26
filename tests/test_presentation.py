@@ -26,7 +26,9 @@ class PresentationTests(unittest.TestCase):
         option_count = sum(r["option_spellings"] for r in rows)
         readme = (ROOT / "README.md").read_text()
         coverage = (ROOT / "docs/catalog-coverage.md").read_text()
-        self.assertIn("This development checkout", readme)
+        self.assertIn("Version 1.5.0", readme)
+        self.assertIn("docflags==1.5.0", readme)
+        self.assertNotIn("This development checkout", readme)
         for count in (f"{len(rows):,}", f"{prefix_count:,}", f"{option_count:,}"):
             self.assertIn(count, readme)
             self.assertIn(count, coverage)

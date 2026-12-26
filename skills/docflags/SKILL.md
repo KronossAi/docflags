@@ -2,7 +2,7 @@
 name: docflags
 description: Check documented CLI flags against explicitly selected, versioned command catalogs without executing the examples. Use for README, Markdown/MDX, reStructuredText or AsciiDoc shell-example review, documentation regressions, stale options, and version-specific CLI migration or CI planning. Not a general shell validator or a guarantee that an example runs.
 license: MIT
-compatibility: Python 3.10+ and a separately installed DocFlags 1.4.0 CLI or a reviewed local 1.5.0 candidate wheel. Local filesystem access and terminal required; core checks need no network or credentials.
+compatibility: Python 3.10+ and a separately installed DocFlags 1.5.0 CLI (1.4.0 supports earlier checks). Local filesystem access and terminal required; core checks need no network or credentials.
 metadata:
   author: KronossAi
   version: "1.5.0"
@@ -31,7 +31,7 @@ authorization.
    docflags --list-presets --format json
    ```
 
-   The following discovery/compact inventory/document-target operations require the unpublished 1.5.0 candidate installed from a separately reviewed local artifact. If using the published 1.4.0 CLI, skip them and use step 3.
+   The following discovery/compact inventory/document-target operations require the 1.5.0 CLI. If using the 1.4.0 CLI, skip them and use step 3.
 
    For an authorized whole-repository inventory, `docflags discover --root . --format json` can identify literal documented executables, known prefixes, project entrypoints, declared scripts and uncovered scopes without executing code. Do not treat discovery as validation or automatically broaden a narrower user-approved scope. With `--source-options`, discovery can inspect Python and Go CLI source registrations as well; only narrow exportable argparse declarations and closed local parser factories, closed literal Click/Typer, or closed Cobra main/factory declarations may be used for a reviewed source catalog. Partial evidence never proves an option is absent.
 
@@ -45,7 +45,7 @@ authorization.
 
    If a document explicitly declares multiple CLI versions, use
    `docflags audit-targets --root . --require-targets --format json README.md`.
-   The candidate MCP `audit_document_targets` accepts literal authorized text
+   The 1.5.0 MCP `audit_document_targets` accepts literal authorized text
    and reports each exact version independently without file access. Check
    only explicit supported targets; never fall back to a build-tool version
    or global preset. Review gate failures and unchecked record reasons even
@@ -53,7 +53,7 @@ authorization.
    the CLI; the text tool does not silently suppress findings.
 
    When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
-   If neither the released stable engine nor the reviewed local candidate is installed, stop and explain the prerequisite. The published release is `docflags==1.4.0`; offer the documented
+   If no compatible engine is installed, stop and explain the prerequisite. For all features, use `docflags==1.5.0` once available on PyPI; offer the documented
    manual installation into an isolated environment, without installing it
    automatically.
 3. For a known version, run a scoped audit from the authorized workspace root.
@@ -90,4 +90,4 @@ authorization.
    or complete migration.
 
 Use the version-pinned release documentation for additional flags and report
-formats: https://github.com/KronossAi/docflags/tree/v1.4.0/docs. Candidate-only features use the reviewed checkout documentation, not an unpublished tag.
+formats: https://github.com/KronossAi/docflags/tree/v1.5.0/docs. If the tag is not available yet, consult the reviewed checkout documentation.

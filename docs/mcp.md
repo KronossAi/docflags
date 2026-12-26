@@ -10,10 +10,10 @@ python -m pip install '.[mcp]'
 
 Set your MCP client's local command to the **absolute path** of the installed `docflags-mcp` executable (e.g. `.venv/bin/docflags-mcp` or `.venv\Scripts\docflags-mcp.exe`). No arguments or environment secrets. Alternatively, use the venv's Python executable and args `["-m", "docflags_mcp"]`. The process waits for MCP protocol messages on stdin; launch with an MCP client instead of pasting Markdown into the terminal.
 
-For the currently published stable engine, the portable launch command is (candidate-only tools below require the separately reviewed local candidate wheel):
+For 1.5.0, once the package is available on PyPI, the portable launch command is:
 
 ```bash
-uvx --from 'docflags[mcp]==1.4.0' docflags --mcp
+uvx --from 'docflags[mcp]==1.5.0' docflags --mcp
 ```
 
 ## Tool: lint_markdown
@@ -88,7 +88,7 @@ Unsupported names or oversized inputs are rejected; malformed documents
 are reported as skipped. The server never opens these files, resolves paths,
 runs commands or makes network calls. Client logging is outside its control.
 
-## Tool: audit_document_targets (candidate 1.5.0)
+## Tool: audit_document_targets (1.5.0)
 
 Supply literal Markdown containing explicit document or fence targets, or a supported literal exact npm package invocation. For example:
 

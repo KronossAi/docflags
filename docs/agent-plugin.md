@@ -1,6 +1,6 @@
 # DocFlags agent plugin
 
-This opt-in package is a single [Agent Plugins 1.0.0](https://agent-plugins.org/specification) plugin containing the existing [DocFlags Agent Skill](agent-skill.md). It requires local terminal access and a separately installed DocFlags 1.4.0 CLI or a reviewed local 1.5.0 candidate wheel; package metadata in this checkout is a draft. The skill does not execute documentation examples, silently install software, or claim to validate all shell syntax. No MCP server, hooks, scripts or credentials are loaded by the plugin. The optional [stdio MCP server](mcp.md) is a separate integration.
+This opt-in package is a single [Agent Plugins 1.0.0](https://agent-plugins.org/specification) plugin containing the existing [DocFlags Agent Skill](agent-skill.md). It requires local terminal access and a separately installed DocFlags 1.5.0 CLI for all features, or 1.4.0 for the earlier checks. Verify the actual installed version. The skill does not execute documentation examples, silently install software, or claim to validate all shell syntax. No MCP server, hooks, scripts or credentials are loaded by the plugin. The optional [stdio MCP server](mcp.md) is a separate integration.
 
 ## Install locally
 

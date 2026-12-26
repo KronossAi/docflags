@@ -101,7 +101,7 @@ jobs:
           development=()
           if grep -Fq 'This development checkout' README.md; then development=(--development); fi
           python tools/release_preflight.py --version "$version" "${development[@]}" --wheel "$RUNNER_TEMP"/docflags-wheel/*.whl --sdist "$RUNNER_TEMP"/docflags-wheel/*.tar.gz
-          if [ "$version" = 1.5.0 ] && [ "${#development[@]}" -gt 0 ]; then
+          if [ "$version" = 1.5.0 ]; then
             wheel="$RUNNER_TEMP/docflags-wheel/docflags-1.5.0-py3-none-any.whl"
             python tools/pilot_candidate.py --track candidate --wheel "$wheel" --sha256 "$(sha256sum "$wheel" | cut -d' ' -f1)"
             python tools/pilot_candidate.py --track stable --wheel "$RUNNER_TEMP/legacy-docflags/docflags-1.4.0-py3-none-any.whl" --sha256 8c3f34b5f2fd17e871412815903fd5b0a53d12a2ef44c35d0e2e4da20bc11d65

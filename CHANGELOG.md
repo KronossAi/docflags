@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — candidate 1.5.0
+## 1.5.0
 
-- Expand from 501 to 11,463 explicit command/version prefixes across 32 presets and 22 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
+- Expand from 501 to 11,528 explicit command/version prefixes across 33 presets and 22 CLI families. Add Git 2.56.1, AWS CLI v1 1.46.3 and v2 2.44.8, ansible-core 2.21.7, pnpm 11.25.0 and native 12.30.1, Go 1.27.5, Cargo 1.101.0, Yarn 4.19.0, npm 12.2.3, Google Cloud CLI 596.0.2 (selected GA scopes) and Azure CLI 2.94.1 (31 built-in scopes).
 - Extend GitHub CLI 2.108.0 from 40 to 205 documented canonical leaf commands (1,330 added option spellings); exclude Copilot and extension dispatch, preserve existing hidden flags and verify inherited routing.
 - Expand kubectl 1.35.0 to 95 advertised leaves plus existing apply parent, Helm 3.17.3 to 48 leaves, adding 3,545 per-entry spellings. Preserve historical catalogs; check optional values and shadowed inherited flags, and preserve source-attested hidden deprecated flags accepted by help-only probes.
 - Expand Docker CLI 27.5.1 to 193 explicit prefixes using tagged generated documentation and source registrations, excluding four Buildx-forwarded paths; expand Compose 2.39.4 to 76 prefixes, covering all 37 advertised leaves in both invocation forms plus a verified alias. Add 988 per-entry spellings and preserve prefix-local and payload boundaries.
@@ -35,7 +35,7 @@
 - Add deterministic catalog inventories, official release metadata proposal and artifact-digest review, with separate pip 26.3.1 and Buildx 0.39.1 catalogs preserving old versions.
 - Add a fixed independent 31-document/17-repository held-out benchmark and 53 independently adjudicated native spelling controls; the candidate checked all 53 and detected all 26 confirmed invalid controls without findings on 27 confirmed valid controls. These finite controls do not establish population accuracy.
 - Add bounded audit-local identical-document caching, exact per-file baseline replay, aggregate analysis limits, and linear exact same-line diff previews. Real synthetic duplicate-file benchmark demonstrated approximately 10.7× ordinary and 6.4× target audit speedups with byte-identical reports; unique files received no benefit. No persistent cache.
-- Add offline verified-wheel stable and candidate pilot controls. Candidate release metadata is draft only; public installation stays on 1.4.0 until explicit publication.
+- Add offline verified-wheel stable and candidate pilot controls. Release artifacts are version-bound and reproducibly checked before publication.
 
 ## 1.4.0
 

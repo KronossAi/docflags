@@ -1,6 +1,6 @@
 # Exact versioned catalog inventory
 
-This is the **unpublished 1.5.0 development inventory**, not the public 1.4.0 package. Each row represents a separately selected catalog. Entries include scoped aliases and options may repeat across commands. Counts are not general runtime-validity or accuracy claims.
+This is the **1.5.0 inventory**, not the 1.4.0 package. Each row represents a separately selected catalog. Entries include scoped aliases and options may repeat across commands. Counts are not general runtime-validity or accuracy claims.
 
 | Preset | Command-prefix entries | Per-entry option spellings |
 | --- | ---: | ---: |

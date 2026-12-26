@@ -6,7 +6,7 @@ DocFlags checks Markdown, reStructuredText and AsciiDoc shell examples against e
 
 [Try DocFlags in your browser](https://kronossai.github.io/docflags/) · [Project documentation](https://github.com/KronossAi/docflags) · [Install the CLI](https://pypi.org/project/docflags/)
 
-> Extension 0.4.0 is a development candidate. The public CLI release is 1.4.0. Detailed coverage and exact document-version targets require a separately reviewed 1.5.0 engine. The extension does not install or upgrade the CLI.
+> Extension 0.4.0 requires the separately installed 1.5.0 engine for detailed coverage and exact document-version targets. Marketplace and CLI publication are independent; check availability. The extension does not install or upgrade the CLI.
 
 ## Get started in three steps
 

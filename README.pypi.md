@@ -14,7 +14,7 @@ A README can look perfect and still contain a flag removed from a CLI release. D
 
 The Python core runs locally, with no runtime dependencies, credentials or example execution.
 
-> **Release status:** 1.4.0 is the public stable release. **This development checkout** contains the validated, unpublished 1.5.0 candidate. Stable installation instructions and the live browser engine stay pinned to 1.4.0 until a reviewed release is published. Candidate-only capabilities below are marked clearly.
+> **Version 1.5.0:** this source tree documents the reviewed 1.5.0 release. Check the release and PyPI badges above for public availability; the browser, editor and registry may update separately.
 
 ## See the problem in seconds
 
@@ -32,17 +32,17 @@ Helm 3 expects the release name as a positional argument ([upstream source](http
 Python 3.10+; use an activated virtual environment. From a repository containing Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.4.0
+python -m pip install --only-binary=:all: docflags==1.5.0
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
 Choose the exact CLI version your documentation targets using `python -m docflags --list-presets`. Built-in presets do not require the target CLI to be installed. Exit code 2 means no supported example matched or another input/configuration problem, not a pass.
 
-For the development candidate, use a reviewed source checkout and `python -m pip install .`. Do not install an unpublished version from a package registry or pin CI to an unreviewed branch.
+If 1.5.0 is not yet available on PyPI, use a reviewed source checkout and `python -m pip install .`, or use 1.4.0 with its documented capabilities.
 
 ## Coverage by version
 
-| Verified inventory | Public 1.4.0 | Candidate 1.5.0 |
+| Verified inventory | 1.4.0 | 1.5.0 |
 | --- | ---: | ---: |
 | Exact versioned catalogs | 14 | **33** |
 | Versioned command-prefix entries | 501 | **11,528** |
@@ -50,7 +50,7 @@ For the development candidate, use a reviewed source checkout and `python -m pip
 
 Counts include aliases and repeated options across commands/versions. They are not unique flags, unique executables, or a guarantee of all-command coverage.
 
-The candidate spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm, Docker, Compose, Buildx, AWS CLI, Azure CLI, Google Cloud CLI, Ansible, Terraform, pip, uv/uvx, npm, pnpm, Yarn, Go, Cargo, ripgrep and Task. Exact versions and individual command scopes matter.
+Version 1.5.0 spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm, Docker, Compose, Buildx, AWS CLI, Azure CLI, Google Cloud CLI, Ansible, Terraform, pip, uv/uvx, npm, pnpm, Yarn, Go, Cargo, ripgrep and Task. Exact versions and individual command scopes matter.
 
 [Full version inventory and source evidence](https://github.com/KronossAi/docflags/blob/main/docs/catalog-coverage.md) · [Capture proofs](https://github.com/KronossAi/docflags/blob/main/fixtures/presets/README.md)
 
@@ -63,9 +63,9 @@ The candidate spans **22 CLI families**: Git, GitHub CLI, Kubernetes, kind, Helm
 | Migration and deprecation review | Compare explicit versions and review source-backed guidance, without executing commands. |
 | Custom CLI catalogs | Capture trusted help snapshots and check your own project's documentation. |
 | CI and editor integration | Report line-level findings in pull requests, JSON, Markdown, SARIF and VS Code. |
-| Candidate source discovery and document targets | Discover literal registrations in supported frameworks, suggest exact declared versions, and check examples that target several versions in one document. Ambiguous source graphs remain partial. |
+| Source discovery and document targets | Discover literal registrations in supported frameworks, suggest exact declared versions, and check examples that target several versions in one document. Ambiguous source graphs remain partial. |
 
-Markdown/MDX, reStructuredText and AsciiDoc shell blocks are supported. Bracketed usage declarations use a separate opt-in mode. Candidate Dockerfile RUN and GitHub Actions workflow checking are opt-in, with conservative parser boundaries. [Supported formats and limitations](https://github.com/KronossAi/docflags/blob/main/docs/document-formats.md).
+Markdown/MDX, reStructuredText and AsciiDoc shell blocks are supported. Bracketed usage declarations use a separate opt-in mode. Dockerfile RUN and GitHub Actions workflow checking are opt-in, with conservative parser boundaries. [Supported formats and limitations](https://github.com/KronossAi/docflags/blob/main/docs/document-formats.md).
 
 ## Add a repeatable CI gate
 
@@ -76,10 +76,10 @@ docflags init-config --preset gh-2.108.0 --preset compose-2.39.4 --path docs
 docflags check --format markdown
 ```
 
-After a repository checkout, pin the reviewed GitHub Action release:
+After a repository checkout, select the reviewed GitHub Action release (resolve its immutable commit SHA before pinning in production):
 
 ```yaml
-- uses: KronossAi/docflags@3a9836c8a25ff95b904fbbdac2238264f77293eb # v1.4.0
+- uses: KronossAi/docflags@v1.5.0
   with:
     config: .docflags.json
     report-format: sarif
@@ -103,9 +103,9 @@ The VS Code extension requires a separately installed matching CLI and a trusted
 
 ## Evidence, not hype
 
-The candidate was tested through the Python distribution, browser WebAssembly, real MCP stdio, the installed VS Code extension and the GitHub Actions test matrix. Captured upstream help and exact source/version records are inspectable.
+Version 1.5.0 was tested through the Python distribution, browser WebAssembly, real MCP stdio, the installed VS Code extension and the GitHub Actions test matrix. Captured upstream help and exact source/version records are inspectable.
 
-On a frozen independent set of 31 public documents (184 shell records), the post-holdout development replay checked **106/184 (57.6%)** versus **7/184 (3.8%)** using the stable engine and its selected catalogs. This is coverage on that corpus, not universal accuracy. Of the 53 independently confirmed native control cases, 26 invalid and 27 valid controls were correctly classified; 17 additional ambiguous cases are reported separately.
+On a frozen independent set of 31 public documents (184 shell records), the post-holdout development replay checked **106/184 (57.6%)** versus **7/184 (3.8%)** using the 1.4.0 engine and its selected catalogs. This is coverage on that corpus, not universal accuracy. Of the 53 independently confirmed native control cases, 26 invalid and 27 valid controls were correctly classified; 17 additional ambiguous cases are reported separately.
 
 [Benchmark methodology](https://github.com/KronossAi/docflags/blob/main/BENCHMARK.md) · [Frozen replay](https://github.com/KronossAi/docflags/blob/main/fixtures/benchmark/heldout-uv014-development-replay.json) · [Development and acceptance evidence](https://github.com/KronossAi/docflags/blob/main/docs/development-roadmap.md) · [Reproducible releases](https://github.com/KronossAi/docflags/blob/main/docs/reproducible-release.md)
 
