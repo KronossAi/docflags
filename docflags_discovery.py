@@ -438,7 +438,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     if interpret:
         from docflags_target_resolution import DetectorTargets
         from docflags_version_targets import Targets,MAX_DIRECTIVES
-        target_selector=DetectorTargets(prefixes,lengths,roots,presets,version_report)
+        target_selector=DetectorTargets(prefixes,lengths,roots,presets,version_report,root)
     selected_set=set(selected)
     local_files={}
     local_contracts={}
@@ -622,7 +622,8 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 # invocations route through their own isolated catalog plan.
                 # A non-resolvable declaration must never fall back silently.
                 if doc_targets:
-                    if opaque or str(words[0]) in {"cd","pushd","popd","chdir","source",".","eval","exec","command","builtin"}:
+                    if opaque or str(words[0]) in {"cd","pushd","popd","chdir","source",".","eval","exec","command","builtin",
+                                                 "export","unset","set","setenv","alias","unalias","hash","rehash"}:
                         local_scope=False
                     resolved_target=target_selector.resolve(words,doc_targets,record[5],line,opaque,local_scope)
                     if resolved_target is not None:
@@ -912,7 +913,7 @@ def detection_exit(report):
     safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
     if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
     if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
-    resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved','document-version-resolved','literal-invocation-version-resolved','locked-local-invocation-resolved'}
+    resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved','document-version-resolved','literal-invocation-version-resolved','locked-local-invocation-resolved','locked-manager-invocation-resolved'}
     if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
     return 0
 

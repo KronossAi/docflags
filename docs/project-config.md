@@ -73,8 +73,11 @@ can audit a literal `./node_modules/.bin/npm` or `./node_modules/.bin/pnpm`
 against the expected direct npm lock version when the paired manifest and
 lockfile prove a unique root shim and no competing lockfile or manager layout
 exists. It assumes the root of a root-level documentation example and abstains
-after directory changes or opaque statements. This is a declared local target,
-not proof that node_modules exists or that the shim actually runs. Conflicting
+after directory changes, environment/alias changes or opaque statements. This is a declared local target,
+not proof that node_modules exists or that the shim actually runs. Reviewed
+`pnpm exec` and `uv run --locked` shapes can likewise select an expected
+inner catalog when their corresponding project environment has uniquely bound
+locked dependency evidence; see [adaptive catalog resolution](adaptable-catalogs.md#locked-project-manager-invocations). Conflicting
 locks and other version evidence are reported separately. Local lockfile reads are
 bounded to 2 MiB each; literal browser/MCP inputs retain the 256 KiB combined budget.
 

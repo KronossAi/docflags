@@ -198,6 +198,16 @@ def uv_evidence(lock, manifest, file):
         if link[0].get("version",version)!=version or link[0].get("source",canonical)!=canonical:continue
         if not py_matches(terms[0],version):continue
         row=evidence(family,version,file,"root.dependencies","lockfile-candidate")
+        # A virtual project with exactly one locked dependency cannot have
+        # another declared package supplying the same console executable.
+        # This is expected project environment evidence, not PATH attestation.
+        known={"uv":{"0.13.15","0.14.0"},"pip":{"25.3","26.3","26.3.1"}}
+        if (row["version"] in known.get(family,set()) and root.get("source")=={"virtual":"."}
+                and len(packages)==2 and len(deps)==1 and len(links)==1 and len(requires)==1
+                and not project.get("optional-dependencies")
+                and not manifest.get("dependency-groups") and not root.get("dev-dependencies")
+                and not any(k in uv for k in ("dev-dependencies","default-groups","no-sync","managed","package"))):
+            row.update(local_wrapper="uv-run-locked",wrapper_executable=family)
         if row["version"]:result.append(row)
     return result
 
@@ -287,6 +297,31 @@ def pnpm_root(doc):
     return importers["."]
 
 
+def pnpm_direct_bin_unique(doc,root,manifest,package):
+    """The root importer must agree on every direct package and bin claimant.
+
+    pnpm lock entries record hasBin, not individual bin names. Abstain if
+    another direct package exposes any bin, or has an unresolved identity.
+    """
+    if set(doc.get("importers",{}))!={"."} or manifest.get("peerDependencies"):return False
+    packages=doc.get("packages",{})
+    if not isinstance(packages,dict):return False
+    observed=set()
+    for field in ("dependencies","devDependencies","optionalDependencies"):
+        expected=manifest.get(field,{})
+        resolved=root.get(field,{})
+        if not isinstance(expected,dict) or not isinstance(resolved,dict) or set(expected)!=set(resolved):return False
+        for name,value in resolved.items():
+            if name in observed or not isinstance(value,dict) or value.get("specifier")!=expected[name]:return False
+            observed.add(name)
+            version=value.get("version")
+            if not isinstance(version,str) or not NPM_VERSION.fullmatch(version):return False
+            target=packages.get(name+"@"+version)
+            if not isinstance(target,dict):return False
+            if name!=package and target.get("hasBin","false")!="false":return False
+    return package in observed
+
+
 def pnpm_evidence(text, manifest, file):
     from docflags_suggest import evidence,manager_version
     docs=yaml_documents(text,2)
@@ -310,7 +345,12 @@ def pnpm_evidence(text, manifest, file):
         request=deps.get(package)
         if not isinstance(request,dict) or request.get("specifier")!=spec:continue
         version=pnpm_entry(project,package,request)
-        if version:result.append(evidence(family,version,file,"root."+field,"lockfile-candidate"))
+        if version:
+            row=evidence(family,version,file,"root."+field,"lockfile-candidate")
+            if ((package,version) in NPM_LOCAL_BINS and pnpm_direct_bin_unique(project,root,manifest,package)
+                    and (len(docs)==1 or not pnpm_root(docs[0]).get("configDependencies"))):
+                row.update(local_wrapper="pnpm-exec",wrapper_executable=family)
+            result.append(row)
     if len(docs)==2:
         boot=docs[0];boot_root=pnpm_root(boot)
         if set(boot_root)-{"configDependencies","packageManagerDependencies"}:

@@ -611,7 +611,11 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
                      # Local dependency shims require a literal, unwrapped path
                      # at the start of one simple shell record.
                      "literal_local_lock_path":len(raw_segments)==1 and bool(re.match(
-                        r"^[ \t]*(?:\./)?node_modules/\.bin/(?:npm|pnpm)(?=[ \t]|$)",line))}
+                        r"^[ \t]*(?:\./)?node_modules/\.bin/(?:npm|pnpm)(?=[ \t]|$)",line)),
+                     "literal_locked_wrapper":len(raw_segments)==1 and bool(re.match(
+                        r"^[ \t]*(?:pnpm[ \t]+exec[ \t]+(?:--[ \t]+)?(?:npm|pnpm)|"
+                        r"uv[ \t]+run[ \t]+(?:--locked(?:[ \t]+--exact)?|--exact[ \t]+--locked)"
+                        r"[ \t]+(?:--[ \t]+)?(?:uv|pip))(?=[ \t]|$)",line))}
                      if with_route_context else None)
             yield describe(lineno,tokens,key,reason,evidence,context)
 

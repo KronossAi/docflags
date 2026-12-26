@@ -527,5 +527,25 @@ working directories. The report marks the source as `locked-local-invocation`
 and `runtime_verified: false`; its option findings concern that declared locked
 version. No installation, local executable execution or symlink traversal is
 performed. A bare executable still follows ordinary version selection, and
-pnpm, Yarn and Python lock dependency evidence remains contextual pending
-equivalent executable binding proof.
+Yarn lock dependency evidence remains contextual pending equivalent executable
+binding proof.
+
+### Locked project-manager invocations
+
+The detector also separates a literal `pnpm exec [--] npm ...` (or a same-version
+local pnpm) and `uv run --locked [--exact] [--] pip ...` / `uv ... uv ...`
+from the outer manager. The expected inner version is selected only when the
+paired lock and manifest establish a supported, unambiguous root dependency.
+For pnpm this additionally requires a reviewed manager version, one importer,
+no competing direct bin claimant and no custom workspace/manager settings;
+different local and self-switching pnpm manager versions abstain. For uv,
+the narrow supported project is virtual, has just one declared and locked
+CLI package, and has no competing dependency groups or custom configuration.
+Extra wrapper options that change environment, project, synchronization or
+recursive scope are not reinterpreted. Context changes such as directory,
+shell environment or alias updates also prevent inference.
+
+The inner command is checked with its own catalog, never the outer manager's.
+An ordinary `uv run --locked` is not a guarantee of exact synchronization;
+the report distinguishes `--exact` and marks all such claims as
+`runtime_verified: false`. No project code or installer runs during the audit.

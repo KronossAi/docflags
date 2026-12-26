@@ -10,13 +10,20 @@ MAX_TARGET_OPTIONS = 500000
 
 
 class DetectorTargets:
-    def __init__(self,prefixes,lengths,roots,explicit_presets,version_report=None):
+    def __init__(self,prefixes,lengths,roots,explicit_presets,version_report=None,root=None):
         self.prefixes,self.lengths,self.roots=prefixes,lengths,roots
         self.explicit={family_of(p):p for p in explicit_presets}
         self.cache={};self.commands=0;self.options=0
         self.version_report=version_report or {}
         self.lock_groups={row["family"]:row for row in self.version_report.get("tools",[])}
         self.lock_sources={row["file"]:row["status"] for row in self.version_report.get("sources",[])}
+        def present(name):
+            p=root/name if root is not None else None
+            return p is not None and (p.exists() or p.is_symlink())
+        # Do not interpret arbitrary package manager settings, hooks or workspace
+        # config. Their presence makes the simple expected-path binding opaque.
+        self.pnpm_external_config=any(present(x) for x in (".npmrc","pnpm-workspace.yaml",".pnpmfile.cjs",".pnpmfile.js",".pnpmfile.mjs","pnpmfile.cjs"))
+        self.uv_external_config=present("uv.toml")
 
     def prepare(self,preset):
         from docflags import compile_scan
@@ -69,11 +76,76 @@ class DetectorTargets:
                 state["status"]="conflicting-local-lock-target";state["preset"]=None
         return [family],state,downstream
 
+    def managed_target(self,raw,targets,context,line,local_scope):
+        if len(raw)<3:return None
+        manager=None;index=0;exact_sync=False
+        if tuple(raw[:2])==("pnpm","exec"):
+            manager="pnpm-exec";index=2
+        elif tuple(raw[:2])==("uv","run"):
+            manager="uv-run-locked";index=2;flags=[]
+            while index<len(raw) and raw[index] in {"--locked","--exact"} and len(flags)<2:
+                flags.append(raw[index]);index+=1
+            if "--locked" not in flags or len(set(flags))!=len(flags):return None
+            exact_sync="--exact" in flags
+        else:return None
+        if index<len(raw) and raw[index]=="--":index+=1
+        if index>=len(raw):return None
+        family=str(raw[index]);allowed={"npm","pnpm"} if manager=="pnpm-exec" else {"uv","pip"}
+        if family not in allowed:return None
+        downstream=[family,*raw[index+1:]]
+        row=self.lock_groups.get(family,{})
+        versions=row.get("locked_versions",[])
+        bindings=[x for x in row.get("evidence",[]) if x.get("local_wrapper")==manager and x.get("wrapper_executable")==family]
+        files=sorted({x["file"] for x in bindings})
+        source={"kind":"locked-manager-invocation","file":targets.file,"line":line,"lockfiles":files,
+                "manager":manager,"executable":family,"scope":"expected-project-managed-environment","runtime_verified":False}
+        if manager=="uv-run-locked":source["exact_sync"]=exact_sync
+        state={"status":"unresolved-managed-lock-target","versions":versions,"preset":None,"source":source}
+        permitted=(local_scope and context.get("literal_locked_wrapper")
+                   and context.get("language") in {"bash","sh","shell","zsh","console","shell-session",""})
+        conflict=len(versions)>1 or len({x["version"] for x in bindings})>1
+        wrapper_verified=True
+        if manager=="pnpm-exec":
+            manager_row=self.lock_groups.get("pnpm",{})
+            manager_preset=manager_row.get("suggested_preset")
+            if not manager_preset and manager_row.get("status")=="lockfile-manager-resolved-candidate" and len(manager_row.get("locked_manager_presets",[]))==1:
+                manager_preset=manager_row["locked_manager_presets"][0]
+            manager_declared=any(x.get("file")=="package.json" and x.get("field") in {"packageManager","devEngines.packageManager"}
+                                 for x in manager_row.get("evidence",[]))
+            wrapper_verified=manager_declared and manager_preset in {"pnpm-11.25.0","pnpm-12.30.1"} and not manager_row.get("lockfile_manager_version_mismatch")
+            if wrapper_verified:source["manager_preset"]=manager_preset
+            if self.explicit.get("pnpm") and self.explicit["pnpm"]!=manager_preset:conflict=True
+            permitted=permitted and not self.pnpm_external_config
+            conflict=conflict or any(f in self.lock_sources for f in ("package-lock.json","npm-shrinkwrap.json","yarn.lock"))
+            # A local pnpm may self-switch to the packageManager version; do
+            # not assume a differing inner pnpm release is the one executed.
+            if family=="pnpm" and versions and manager_preset!="pnpm-"+versions[0]:conflict=True
+            wrapper_verified=wrapper_verified and self.lock_sources.get("pnpm-lock.yaml")=="read"
+        else:
+            permitted=permitted and not self.uv_external_config
+            wrapper_verified=self.lock_sources.get("uv.lock")=="read"
+        if conflict:state["status"]="conflicting-managed-lock-target"
+        elif not permitted:state["status"]="unsupported-managed-lock-context"
+        elif wrapper_verified and bindings and len(versions)==1:
+            version=versions[0]
+            preset=(PINNED_PACKAGE_PRESETS.get((family,version)) if manager=="pnpm-exec"
+                    else EXACT_PRESETS.get(family,{}).get(version))
+            if preset:state.update(status="exact-managed-lock-target",preset=preset)
+            else:state["status"]="target-catalog-unavailable"
+        declared=targets.state(family)
+        if declared["status"]!="no-document-target":
+            state["document_source"]=declared["source"]
+            if (state["status"]!="exact-managed-lock-target" or declared["versions"]!=versions
+                    or declared["status"]!="exact-document-target"):
+                state["status"]="conflicting-managed-lock-target";state["preset"]=None
+        return [family],state,downstream
+
     def resolve(self,words,targets,context,line,opaque=False,local_scope=False):
         from docflags import route_for_language,ContractWords,SHELL
         from docflags_discovery import safe_name
         raw=context.get("words") or words
         local=self.local_target(raw,targets,context,line,local_scope)
+        if local is None:local=self.managed_target(raw,targets,context,line,local_scope)
         families,target,downstream=local if local is not None else resolve_record_target(raw,targets,self.prefixes,self.lengths,self.roots,line)
         if not families or target is None:return None
         # A family ambiguity without any declared target remains the ordinary
@@ -97,13 +169,13 @@ class DetectorTargets:
         candidate=sorted(self.prefixes.get(prefix or (root,),self.roots.get(root,())))[:16]
         result={"name":name,"status":"document-target-unresolved","catalogs":[preset] if preset else candidate,
                 "target":target,"scope":None,"words":None}
-        if state in {"conflicting-document-targets","conflicting-invocation-target","ambiguous-command-family","conflicting-local-lock-target"}:
+        if state in {"conflicting-document-targets","conflicting-invocation-target","ambiguous-command-family","conflicting-local-lock-target","conflicting-managed-lock-target"}:
             result["status"]="document-target-conflict";return result
         if state in {"target-catalog-unavailable","unverified-package-binary"}:
             result["status"]="document-target-unavailable";return result
-        if state=="unsupported-local-lock-context":
+        if state in {"unsupported-local-lock-context","unsupported-managed-lock-context"}:
             result["status"]="document-target-unsupported-context";return result
-        if not preset or state not in {"exact-document-target","exact-invocation-target","exact-local-lock-target"}:return result
+        if not preset or state not in {"exact-document-target","exact-invocation-target","exact-local-lock-target","exact-managed-lock-target"}:return result
         explicit=self.explicit.get(family_of(preset))
         if explicit and explicit!=preset:
             result["status"]="document-target-conflict";result["target"]={**target,"explicit_preset":explicit}
@@ -120,6 +192,6 @@ class DetectorTargets:
         if context["language"] in SHELL and hasattr(specs.get(key),"enum_contract"):
             routed=ContractWords(routed,downstream)
         result.update(name=" ".join(key),status={"exact-document-target":"document-version-resolved","exact-invocation-target":"literal-invocation-version-resolved",
-                              "exact-local-lock-target":"locked-local-invocation-resolved"}[state],
+                              "exact-local-lock-target":"locked-local-invocation-resolved","exact-managed-lock-target":"locked-manager-invocation-resolved"}[state],
                       scope=(specs,plan,key,preset,None),words=routed)
         return result
