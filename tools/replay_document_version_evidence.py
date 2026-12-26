@@ -12,6 +12,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from docflags_version_targets import scan_documents
+from docflags_target_audit import audit_targets
 from docflags_io import read_text, workspace_path
 
 
@@ -31,6 +32,9 @@ def main():
         digest=hashlib.sha256(json.dumps(report,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()).hexdigest()
         if digest!=row["report_sha256"] or report["target_status_counts"]!=row["target_status_counts"] or report["summary"]!=row["summary"] or report["partial"]!=row["partial"]:
             raise ValueError("different version evidence: "+row["repository"])
+        if "target_audit" in row:
+            audit=audit_targets(workspace,prompted_fences=True)
+            if any(audit[key]!=value for key,value in row["target_audit"].items()):raise ValueError("different targeted audit: "+row["repository"])
         print(row["repository"],report["target_status_counts"],"digest matched")
 
 

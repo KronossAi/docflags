@@ -52,6 +52,36 @@
         "unrecognized_records": 10,
         "visited_entries": 9
       },
+      "target_audit": {
+        "checks": {
+          "failures": [
+            "No records matched an explicit supported document target."
+          ],
+          "minimum_coverage_percent": null,
+          "require_targets": false
+        },
+        "partial": false,
+        "record_reasons": {
+          "no-document-target": 31,
+          "uncatalogued-executable": 1,
+          "unresolved-expansion": 1,
+          "unsupported-glob-or-tilde-marker": 1,
+          "unsupported-shell-operator": 4
+        },
+        "summary": {
+          "checked": 0,
+          "coverage_percent": 0.0,
+          "directive_count": 0,
+          "documents_read": 6,
+          "findings": 0,
+          "ignored": 6,
+          "malformed_directives": 0,
+          "read": 38,
+          "recognized_records": 31,
+          "recognized_unchecked": 31,
+          "uncatalogued": 32
+        }
+      },
       "target_status_counts": {
         "no-document-target": 31
       }
@@ -91,6 +121,34 @@
         "records": 43,
         "unrecognized_records": 20,
         "visited_entries": 6
+      },
+      "target_audit": {
+        "checks": {
+          "failures": [
+            "No records matched an explicit supported document target."
+          ],
+          "minimum_coverage_percent": null,
+          "require_targets": false
+        },
+        "partial": false,
+        "record_reasons": {
+          "no-document-target": 23,
+          "uncatalogued-executable": 14,
+          "unsupported-glob-or-tilde-marker": 4
+        },
+        "summary": {
+          "checked": 0,
+          "coverage_percent": 0.0,
+          "directive_count": 0,
+          "documents_read": 3,
+          "findings": 0,
+          "ignored": 4,
+          "malformed_directives": 0,
+          "read": 41,
+          "recognized_records": 23,
+          "recognized_unchecked": 23,
+          "uncatalogued": 37
+        }
       },
       "target_status_counts": {
         "no-document-target": 23

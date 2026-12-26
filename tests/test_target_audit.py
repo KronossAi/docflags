@@ -1,0 +1,119 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from decimal import Decimal
+from unittest.mock import patch
+
+from docflags_target_audit import audit_targets
+
+ROOT=Path(__file__).parent.parent
+
+
+class TargetAuditTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+
+    def put(self,name,text):
+        p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding="utf-8");return p
+
+    def run_cli(self,*args):
+        return subprocess.run([sys.executable,str(ROOT/"docflags.py"),"audit-targets","--root",str(self.root),"--format","json",*args],capture_output=True,text=True)
+
+    def test_isolated_versions_in_one_document_with_proven_flag_difference(self):
+        self.put("package.json",'{"packageManager":"pnpm@12.30.1"}')
+        self.put("README.md",'''<!-- docflags:target pnpm=11.25.0 -->
+```bash
+pnpm update --long
+```
+<!-- docflags:target pnpm=12.30.1 -->
+```bash
+pnpm update --long
+```
+''')
+        r=audit_targets(self.root,require_targets=True,minimum=Decimal(100))
+        self.assertEqual(r["summary"]["checked"],2);self.assertEqual(r["summary"]["coverage_percent"],100.0)
+        self.assertEqual(r["checks"]["failures"],[])
+        self.assertEqual([(x["flag"],x["preset"],x["line"],x["target_declaration_line"]) for x in r["findings"]],[("--long","pnpm-11.25.0",3,1)])
+        self.assertEqual([(c["preset"],c["checked"],c["findings"]) for c in r["catalogs"]],[("pnpm-11.25.0",1,1),("pnpm-12.30.1",1,0)])
+        self.assertNotEqual(r["catalogs"][0]["digest"],r["catalogs"][1]["digest"])
+        p=self.run_cli("--require-targets","--min-coverage","100")
+        self.assertEqual(p.returncode,1,p.stderr);self.assertEqual(json.loads(p.stdout)["summary"]["findings"],1)
+
+    def test_unavailable_unknown_and_ambiguous_never_inherit_project_pin(self):
+        self.put("package.json",'{"packageManager":"pnpm@12.30.1"}')
+        self.put("README.md",'''```bash
+pnpm update --long
+```
+<!-- docflags:target pnpm=12.18.0 -->
+```bash
+pnpm update --long
+```
+<!-- docflags:target pnpm=11.25.0 pnpm=12.30.1 -->
+```bash
+pnpm update --long
+```
+<!-- docflags:target docker=27.5.1 compose=2.39.4 -->
+```bash
+docker --context PRIVATE_CONTEXT compose ps
+```
+<!-- docflags:target pnpm=12.30.1 -->
+```bash
+pnpm update --long
+```
+''')
+        r=audit_targets(self.root,require_targets=True)
+        self.assertEqual(r["summary"]["read"],5);self.assertEqual(r["summary"]["checked"],1)
+        self.assertEqual(r["summary"]["findings"],0)
+        self.assertEqual(r["record_reasons"],{"ambiguous-command-family":1,"conflicting-document-targets":1,"no-document-target":1,"target-catalog-unavailable":1})
+        self.assertTrue(r["checks"]["failures"]);self.assertNotIn("PRIVATE_CONTEXT",json.dumps(r))
+        self.assertEqual(self.run_cli("--require-targets").returncode,2)
+        self.assertEqual(self.run_cli().returncode,2) # explicitly conflicting/unavailable targets fail closed
+        self.assertEqual(self.run_cli("--min-coverage","50").returncode,2)
+
+    def test_targeted_finding_retains_physical_flag_location_on_continuation(self):
+        self.put("README.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list \\\n  --made-up-option\n```\n")
+        r=audit_targets(self.root)
+        item=r["findings"][0]
+        self.assertEqual(item["target_declaration_line"],1)
+        self.assertEqual((item["flag_line"],item["column"]),(4,3))
+        self.assertEqual(item["preset"],"gh-2.108.0")
+
+    def test_no_explicit_match_and_path_selection_gate(self):
+        self.put("good.md","<!-- docflags:target gh=2.108.0 -->\n```bash\ngh pr list\n```\n")
+        self.put("other.md","```bash\ngh pr list --made-up\n```\n")
+        r=audit_targets(self.root,paths=[Path("good.md")],require_targets=True)
+        self.assertEqual(r["summary"]["read"],1);self.assertEqual(r["summary"]["checked"],1);self.assertEqual(r["checks"]["failures"],[])
+        self.assertEqual(self.run_cli().returncode,0) # no-target records are visible; no require-all gate
+        self.assertEqual(self.run_cli("--require-targets").returncode,2)
+        p=self.run_cli("other.md");self.assertEqual(p.returncode,2)
+        z=json.loads(p.stdout);self.assertEqual(z["summary"]["checked"],0);self.assertEqual(z["findings"],[])
+        p=self.run_cli("../outside.md");self.assertEqual(p.returncode,2)
+        self.assertNotIn("traceback",p.stderr.lower())
+
+    def test_fence_containment_and_traversal_resource_gate(self):
+        self.put("README.md",'''```text
+<!-- docflags:target gh=2.108.0 -->
+```
+```bash
+gh pr list --made-up
+```
+<!-- docflags:target gh=2.108.0 -->
+```bash
+gh pr list
+```
+''')
+        r=audit_targets(self.root)
+        self.assertEqual(r["summary"]["checked"],1);self.assertEqual(r["summary"]["findings"],0)
+        self.assertEqual(r["record_reasons"],{"no-document-target":1})
+        with patch("docflags_target_audit.MAX_RECORDS",1):
+            r=audit_targets(self.root);self.assertTrue(r["partial"]);self.assertTrue(r["checks"]["failures"])
+        with patch("docflags_target_audit.MAX_DOCUMENTS",0):
+            r=audit_targets(self.root);self.assertTrue(r["partial"])
+
+
+if __name__=="__main__":unittest.main()

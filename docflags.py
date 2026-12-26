@@ -9,6 +9,7 @@ import sys
 __version__ = "1.5.0"
 
 from pathlib import Path
+from docflags_routes import route_words
 
 FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
 QUOTE_PREFIX = re.compile(r"^ {0,3}>[ \t]?")
@@ -434,6 +435,26 @@ def _scan_plan(specs,shell_mode,scan_plan):
     return scan_plan
 
 
+def route_record(tokens, plan, *, structured=False):
+    """Route one already-tokenized literal record using exactly one catalog plan."""
+    # Terraform consumes one literal attached working-directory option
+    # before its subcommand; never treat it as a leaf flag.
+    if (plan.terraform_prefix and len(tokens)>2 and tokens[0]=="terraform"
+            and tokens[1].startswith("-chdir=") and len(tokens[1])>7):
+        candidate = tokens[:1]+tokens[2:]
+        routed = plan.lookup(candidate)
+        if routed is not None and plan.owners.get(routed, "").startswith("terraform-"):
+            tokens = candidate
+    key=plan.lookup(tokens)
+    if structured and tokens and tokens[0] in plan.lengths:
+        tokens, key = route_words(tokens, plan.routing, key)
+    if key == ("git", "bisect") and plan.owners.get(key) == "git-2.56.1" and len(tokens) > 2 and not tokens[2].startswith("-"):
+        # State names may be configured dynamically; opaque commands
+        # (including visualize/view) are not checked by the root.
+        key = None
+    return tokens,key
+
+
 def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
@@ -447,7 +468,6 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         raise ValueError("quoted variables require structured shell mode")
     if shell_mode == "structured":
         from docflags_shell import command_segments
-        from docflags_routes import route_words
     from docflags_documents import document_shell_lines
     structured = shell_mode == "structured"
     usage = shell_mode == "usage"
@@ -487,21 +507,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
         for index, tokens in enumerate(segments or [[]]):
-            # Terraform consumes one literal attached working-directory option
-            # before its subcommand; never treat it as a leaf flag.
-            if (plan.terraform_prefix and len(tokens)>2 and tokens[0]=="terraform"
-                    and tokens[1].startswith("-chdir=") and len(tokens[1])>7):
-                candidate = tokens[:1]+tokens[2:]
-                routed = plan.lookup(candidate)
-                if routed is not None and plan.owners.get(routed, "").startswith("terraform-"):
-                    tokens = candidate
-            key=plan.lookup(tokens)
-            if structured and tokens and tokens[0] in plan.lengths:
-                tokens, key = route_words(tokens, plan.routing, key)
-            if key == ("git", "bisect") and plan.owners.get(key) == "git-2.56.1" and len(tokens) > 2 and not tokens[2].startswith("-"):
-                # State names may be configured dynamically; opaque commands
-                # (including visualize/view) are not checked by the root.
-                key = None
+            tokens,key=route_record(tokens,plan,structured=structured)
             yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
 
@@ -766,6 +772,9 @@ def main(argv=None):
     if argv[:1] == ["suggest-presets"]:
         from docflags_suggest import main as suggest_main
         return suggest_main(argv[1:])
+    if argv[:1] == ["audit-targets"]:
+        from docflags_target_audit import main as target_audit_main
+        return target_audit_main(argv[1:])
     if argv[:1] == ["init-config"]:
         from docflags_config import init_main
         return init_main(argv[1:])
@@ -799,7 +808,7 @@ def main(argv=None):
     from docflags_presets import PRESETS, load_preset, preset_inventory
 
     cli = argparse.ArgumentParser(
-        description=__doc__, epilog="Setup: docflags discover --help; docflags source-catalog --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
+        description=__doc__, epilog="Setup: docflags discover --help; docflags source-catalog --help; docflags suggest-presets --help; docflags init-catalog --help; docflags import-catalog --help; docflags audit --help; docflags audit-targets --help; docflags migrate --help; docflags compare-catalogs --help; docflags review --help"
     )
     catalog_choice = cli.add_mutually_exclusive_group(required=True)
     catalog_choice.add_argument("--catalog", type=Path, help="command -> captured help file (JSON)")

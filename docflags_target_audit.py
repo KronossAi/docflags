@@ -1,0 +1,184 @@
+"""Check explicit document-version targets with isolated catalog routing.
+
+This mode deliberately has its own report schema. A document directive selects
+an intended version, but missing/ambiguous targets cannot produce findings.
+Project metadata is not consulted to select catalogs.
+"""
+import argparse
+from collections import Counter
+from pathlib import Path
+import json
+import sys
+
+from docflags_discovery import catalog_index, documents, MAX_FILE_BYTES, MAX_TOTAL_BYTES
+from docflags_documents import format_for_path
+from docflags_io import read_text, workspace_path
+from docflags_onboarding import merge_presets
+from docflags_presets import load_preset
+from docflags_report import catalog_scope, comment_or_blank, percentage, cell
+from docflags_routes import RoutedCatalog
+from docflags_version_targets import Targets, command_families, MAX_DOCUMENTS, MAX_RECORDS, MAX_DIRECTIVES
+
+SCHEMA="docflags-target-audit/v1"
+DEFINITION=("Structured shell records are checked only against an exact bundled catalog explicitly selected "
+            "by an active top-level document target directive. Every catalog is routed separately; "
+            "project/build metadata never selects targets. A checked record is not proof of runtime success.")
+
+
+def audit_targets(root, *, paths=(), exclusions=(), strict_options=False, prompted_fences=False,
+                  include_formats=(), require_targets=False, minimum=None):
+    from docflags import command_records, compile_scan, route_record, source_lint
+    root=Path(root)
+    if root.is_symlink():raise ValueError("symbolic link audit root")
+    root=root.resolve(strict=True)
+    if not root.is_dir() or len(exclusions)>128 or len(paths)>128:raise ValueError("invalid audit root or selections")
+    selected=[]
+    for value in paths:
+        p=Path(value)
+        if ".." in p.parts:raise ValueError("parent traversal in audit selection")
+        if not p.is_absolute():p=root/p
+        if p.is_symlink():raise ValueError("explicit audit selection is a symlink")
+        real=workspace_path(root,p)
+        if any(part.is_symlink() for part in (p.absolute(),*p.absolute().parents) if part!=root and part.is_relative_to(root)):
+            raise ValueError("symlink in explicit audit selection")
+        selected.append(real)
+    prefixes,lengths,roots=catalog_index()
+    empty=RoutedCatalog();empty_plan=compile_scan(empty,"structured")
+    prepared={};counts=Counter();reasons=Counter();outcomes=Counter();samples={};files=[];findings=[];catalog_counts={}
+    def plan_for(preset):
+        if preset not in prepared:
+            specs=merge_presets([preset],load_preset)
+            prepared[preset]=(specs,compile_scan(specs,"structured"))
+        return prepared[preset]
+    for path in documents(root,exclusions,counts):
+        if selected and not any(path==p or p.is_dir() and path.is_relative_to(p) for p in selected):continue
+        document_format=format_for_path(path)
+        if document_format!="markdown" and document_format not in include_formats:continue
+        if counts["documents_read"]>=MAX_DOCUMENTS:counts["document_limit"]=1;break
+        local=None;relative=None;start=len(findings);targets=None
+        try:
+            real=workspace_path(root,path,file=True)
+            size=real.stat().st_size
+            if size>MAX_FILE_BYTES:counts["skipped_oversized"]+=1;continue
+            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
+            text=read_text(real,MAX_FILE_BYTES)
+            if path.is_symlink():counts["skipped_symlinks"]+=1;continue
+            size=len(text.encode("utf-8"))
+            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:counts["byte_limit"]=1;break
+            counts["bytes_read"]+=size;counts["documents_read"]+=1
+            relative=real.relative_to(root).as_posix();targets=Targets(relative);lines=text.splitlines();local=Counter();local_reasons=Counter()
+            def skipped(reason,line,recognized=False,ignored=False):
+                field="ignored" if ignored else "uncatalogued"
+                counts[field]+=1;local[field]+=1;reasons[reason]+=1;local_reasons[reason]+=1
+                if recognized:counts["recognized_unchecked"]+=1;local["recognized_unchecked"]+=1
+                entries=samples.setdefault(reason,[])
+                if len(entries)<3:entries.append({"file":relative,"line":line})
+            for line,words,_,reason in command_records(text,empty,shell_mode="structured",document_format=document_format,
+                    prompted_fences=prompted_fences,scan_plan=empty_plan,with_diagnostics=True,target_events=targets.record):
+                if not words and comment_or_blank(lines[line-1]):continue
+                if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
+                counts["records"]+=1;local["read"]+=1
+                if not words:skipped(reason or "unparsed-record",line,ignored=True);continue
+                families=command_families(words,prefixes,lengths,roots)
+                if not families:skipped("uncatalogued-executable",line);continue
+                counts["recognized_records"]+=1;local["recognized_records"]+=1
+                if len(families)!=1:skipped("ambiguous-command-family",line,recognized=True);continue
+                target=targets.state(families[0]);preset=target["preset"]
+                if not preset or target["status"]!="exact-document-target":skipped(target["status"],line,recognized=True);continue
+                specs,plan=plan_for(preset)
+                routed,key=route_record(words,plan,structured=True)
+                if key is None:skipped("unmatched-versioned-prefix",line,recognized=True);continue
+                checked,matched=source_lint(text,specs,shell_mode="structured",records=[(line,routed,key)],
+                    strict_options=strict_options,scan_plan=plan,on_check_status=lambda _,state:outcomes.update([state]))
+                if matched!=1:raise ValueError("targeted record did not reconcile with linter")
+                counts["checked"]+=1;local["checked"]+=1
+                used=catalog_counts.setdefault(preset,Counter());used["checked"]+=1;used["findings"]+=len(checked)
+                for item in checked:
+                    findings.append({"file":relative,**item,"preset":preset,"target_version":target["versions"][0],
+                        "target_declaration_line":target["source"]["line"]})
+            counts["directive_count"]+=targets.count;counts["malformed_directives"]+=targets.malformed
+            if targets.count>MAX_DIRECTIVES:counts["directive_limit"]=1
+            files.append({"file":relative,"document_format":document_format,"partial":False,"read":local["read"],"checked":local["checked"],
+                "uncatalogued":local["uncatalogued"],"ignored":local["ignored"],"recognized_unchecked":local["recognized_unchecked"],
+                "findings":len(findings)-start,"record_reasons":dict(sorted(local_reasons.items()))})
+            if counts["record_limit"]:break
+        except (OSError,ValueError,RuntimeError,RecursionError):
+            # Refuse to claim completeness even if earlier records in this
+            # file were checked. Preserve any already proven findings.
+            counts["skipped_unreadable"]+=1
+            if local is not None:
+                missing=local["read"]-local["checked"]-local["uncatalogued"]-local["ignored"]
+                if missing>0:
+                    counts["ignored"]+=missing;local["ignored"]+=missing
+                    reasons["analysis-error"]+=missing;local_reasons["analysis-error"]+=missing
+                if targets is not None:
+                    counts["directive_count"]+=targets.count;counts["malformed_directives"]+=targets.malformed
+                files.append({"file":relative,"document_format":document_format,"partial":True,"read":local["read"],"checked":local["checked"],
+                              "uncatalogued":local["uncatalogued"],"ignored":local["ignored"],"recognized_unchecked":local["recognized_unchecked"],
+                              "findings":len(findings)-start,"record_reasons":dict(sorted(local_reasons.items()))})
+    partial=any(counts[x] for x in ("traversal_limit","document_limit","record_limit","byte_limit","directive_limit","skipped_oversized","skipped_unreadable"))
+    read=counts["records"];checked=counts["checked"]
+    if not partial and (read!=checked+counts["uncatalogued"]+counts["ignored"] or sum(reasons.values())!=counts["uncatalogued"]+counts["ignored"] or sum(outcomes.values())!=checked):
+        raise ValueError("target audit coverage does not reconcile")
+    catalogs=[]
+    for preset,stats in sorted(catalog_counts.items()):
+        scope=catalog_scope(prepared[preset][0],"structured")
+        catalogs.append({"preset":preset,"digest":scope["digest"],"checked":stats["checked"],"findings":stats["findings"]})
+    failures=[]
+    if partial:failures.append("The audit encountered a resource limit or unreadable input.")
+    if not checked:failures.append("No records matched an explicit supported document target.")
+    if counts["malformed_directives"] or reasons["conflicting-document-targets"] or reasons["target-catalog-unavailable"]:
+        failures.append("A malformed, conflicting or unavailable explicit target requires review.")
+    if require_targets and counts["recognized_unchecked"]:failures.append("Some recognized records could not be checked against an explicit supported target.")
+    if minimum is not None and (not read or checked*100<minimum*read):failures.append(f"Coverage did not meet {minimum}%.")
+    return {"schema":SCHEMA,"definition":DEFINITION,"shell_mode":"structured","strict_options":strict_options,
+            "prompted_fences":prompted_fences,"partial":partial,
+            "summary":{"documents_read":counts["documents_read"],"read":read,"checked":checked,"uncatalogued":counts["uncatalogued"],
+                "ignored":counts["ignored"],"recognized_records":counts["recognized_records"],"recognized_unchecked":counts["recognized_unchecked"],
+                "coverage_percent":round(100*checked/read,2) if read else None,"findings":len(findings),
+                "directive_count":counts["directive_count"],"malformed_directives":counts["malformed_directives"]},
+            "limits":dict(sorted((k,v) for k,v in counts.items() if k.endswith("_limit") or k.startswith("skipped_"))),
+            "record_reasons":dict(sorted(reasons.items())),"check_outcomes":dict(sorted(outcomes.items())),"sample_locations":dict(sorted(samples.items())),
+            "catalogs":catalogs,"files":files,"findings":findings,
+            "checks":{"require_targets":require_targets,"minimum_coverage_percent":str(minimum) if minimum is not None else None,"failures":failures}}
+
+
+def markdown(report):
+    from docflags import finding_message
+    s=report["summary"]
+    lines=["# DocFlags document-target audit","",f"Checked **{s['checked']} / {s['read']}** records; {s['findings']} findings. "
+           f"Recognized but unchecked: {s['recognized_unchecked']}.","",report["definition"],""]
+    if report["checks"]["failures"]:
+        lines.extend(["## Audit gates",*["- "+cell(x) for x in report["checks"]["failures"]],""])
+    if report["catalogs"]:
+        lines.extend(["## Versioned catalogs","| Preset | Checked | Findings |","| --- | ---: | ---: |",
+                      *[f"| {cell(x['preset'])} | {x['checked']} | {x['findings']} |" for x in report["catalogs"]],""])
+    if report["findings"]:
+        lines.extend(["## Findings","| Location | Target | Finding |","| --- | --- | --- |"])
+        for item in report["findings"]:
+            location=f"{item['file']}:{item['line']}"
+            lines.append(f"| {cell(location)} | {cell(item['preset'])} | {cell(finding_message(item))} |")
+    if report["record_reasons"]:
+        lines.extend(["","## Unchecked records",*[f"- {cell(reason)}: {count}" for reason,count in report["record_reasons"].items()]])
+    return "\n".join(lines)
+
+
+def main(argv):
+    p=argparse.ArgumentParser(prog="docflags audit-targets",description=DEFINITION)
+    p.add_argument("--root",type=Path,default=Path("."))
+    p.add_argument("--format",choices=("markdown","json"),default="markdown")
+    p.add_argument("--exclude",action="append",default=[],metavar="GLOB")
+    p.add_argument("--include-format",choices=("rst","asciidoc"),action="append",default=[])
+    p.add_argument("--strict-options",action="store_true")
+    p.add_argument("--prompted-fences",action="store_true")
+    p.add_argument("--require-targets",action="store_true",help="fail if any recognized CLI record lacks a matching explicit target")
+    p.add_argument("--min-coverage",type=percentage)
+    p.add_argument("paths",type=Path,nargs="*")
+    args=p.parse_args(argv)
+    try:
+        report=audit_targets(args.root,paths=args.paths,exclusions=args.exclude,include_formats=args.include_format,
+            strict_options=args.strict_options,prompted_fences=args.prompted_fences,require_targets=args.require_targets,minimum=args.min_coverage)
+    except (OSError,RuntimeError,ValueError):
+        print("docflags audit-targets: invalid input or workspace",file=sys.stderr);return 2
+    print(json.dumps(report,indent=2) if args.format=="json" else markdown(report))
+    return 2 if report["checks"]["failures"] else int(bool(report["summary"]["findings"]))

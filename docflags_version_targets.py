@@ -109,6 +109,16 @@ class Contexts:
         return {"status":"context-depth-limit","candidate_preset":None}
 
 
+def command_families(words,prefixes,lengths,roots):
+    """Known literal CLI-family identity, without guessing shared-root routing."""
+    if not words or words[0] not in roots:return []
+    matching=next((tuple(words[:n]) for n in lengths[words[0]] if n<=len(words) and tuple(words[:n]) in prefixes),None)
+    root_families={family_of(p) for p in roots[words[0]]}
+    # A shared executable may carry global options before its actual leaf.
+    if len(root_families)>1 and len(words)>1 and (matching is None or len(matching)==1):return sorted(root_families)
+    return sorted({family_of(p) for p in (prefixes[matching] if matching else roots[words[0]])})
+
+
 def scan_documents(root, *, exclusions=()):
     from docflags import command_records, compile_scan
     from docflags_discovery import catalog_index, documents, MAX_FILE_BYTES, MAX_TOTAL_BYTES
@@ -138,15 +148,8 @@ def scan_documents(root, *, exclusions=()):
                     prompted_fences=True,scan_plan=plan,with_diagnostics=True,target_events=targets.record):
                 if counts["records"]>=MAX_RECORDS:counts["record_limit"]=1;break
                 counts["records"]+=1
-                if not words or words[0] not in roots:counts["unrecognized_records"]+=1;continue
-                matching=next((tuple(words[:n]) for n in lengths[words[0]] if n<=len(words) and tuple(words[:n]) in prefixes),None)
-                root_families={family_of(p) for p in roots[words[0]]}
-                # A shared executable (e.g. Docker with Compose/Buildx)
-                # may carry global options before its actual subcommand.
-                # Do not assign the root's version to an unresolved leaf.
-                if len(root_families)>1 and len(words)>1 and (matching is None or len(matching)==1):
-                    candidates=sorted(root_families)
-                else:candidates=sorted({family_of(p) for p in (prefixes[matching] if matching else roots[words[0]])})
+                candidates=command_families(words,prefixes,lengths,roots)
+                if not candidates:counts["unrecognized_records"]+=1;continue
                 if len(candidates)!=1:
                     target={"status":"ambiguous-command-family","versions":[],"preset":None,"source":None};context=None
                 else:
