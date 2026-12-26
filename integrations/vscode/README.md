@@ -1,6 +1,14 @@
 # DocFlags for VS Code
 
-Report CLI documentation problems in the **Problems** panel. DocFlags checks text against captured versioned help; it never runs the examples. Extension 0.4.0 supports CLI 1.4.0; detailed coverage requires CLI 1.5.0. Choose only presets supported by the installed engine.
+**Catch stale command-line flags while writing documentation.**
+
+DocFlags checks Markdown, reStructuredText and AsciiDoc shell examples against explicitly selected CLI versions. Findings appear in the Problems panel, with physical flag locations where available. It never executes documented commands.
+
+[Try DocFlags in your browser](https://kronossai.github.io/docflags/) · [Project documentation](https://github.com/KronossAi/docflags) · [Install the CLI](https://pypi.org/project/docflags/)
+
+> Extension 0.4.0 is a development candidate. The public CLI release is 1.4.0. Detailed coverage and exact document-version targets require a separately reviewed 1.5.0 engine. The extension does not install or upgrade the CLI.
+
+## Get started in three steps
 
 1. Install the matching DocFlags CLI separately and check that `docflags --help` works from the local extension host's PATH.
 2. Open a trusted local folder. Set `docflags.presets` to explicit installed catalog names (for example `gh-2.108.0` and `uv-0.13.15`), or leave it empty to use a workspace-relative `docflags.catalog` (default `cli-help.json`).

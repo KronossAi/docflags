@@ -102,7 +102,7 @@
       }
     }
   },
-  "description": "Report CLI documentation problems in Markdown, reStructuredText and AsciiDoc using DocFlags.",
+  "description": "Catch stale CLI flags in documentation with version-aware, local checks powered by DocFlags.",
   "repository": {
     "type": "git",
     "url": "https://github.com/KronossAi/docflags.git",
@@ -110,5 +110,17 @@
   },
   "categories": [
     "Linters"
-  ]
+  ],
+  "icon": "icon.png",
+  "keywords": [
+    "documentation",
+    "cli",
+    "markdown",
+    "lint",
+    "developer-tools"
+  ],
+  "homepage": "https://kronossai.github.io/docflags/",
+  "bugs": {
+    "url": "https://github.com/KronossAi/docflags/issues"
+  }
 }

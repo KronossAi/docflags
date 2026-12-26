@@ -23,3 +23,12 @@ python tools/release_preflight.py --version VERSION --complete \\
 ```
 
 This checks exact artifact identity, metadata consistency, source-package completeness, browser wheel checksum, bundle source/launch/tool integrity and VSIX identity/implementation. Use `--development` with the exact candidate version to check the draft metadata and local artifacts while the published registry stays on its stable version. A development preflight reports `registry_metadata_is_draft: true`; this is not a registry lookup or publication. The development README and Unreleased changelog markers deliberately prevent production preflight. Upon explicit release approval, synchronize install pins and versioned links, remove those markers, update the release notes, and re-run production preflight. Do not tag or publish during development. The PyPI manual release workflow also runs the core preflight before artifact upload. These checks do **not** publish, authenticate with marketplaces, verify a GUI installation, or substitute for live post-release checks. After publication, confirm PyPI artifacts, official MCP registry metadata, GitHub Pages engine and Marketplace extension separately.
+
+### Presentation synchronization
+
+The canonical GitHub introduction is `README.md`. The PyPI description
+`README.pypi.md` is generated from it with absolute repository and image URLs.
+After editing the release notice or installation pins, run
+`python tools/render_pypi_readme.py` and
+`python tools/render_pypi_readme.py --check` before building. The release
+preflight rejects a stale generated presentation.

@@ -1,6 +1,6 @@
-include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md BENCHMARK.md
+include LICENSE README.md README.pypi.md CHANGELOG.md CONTRIBUTING.md SECURITY.md BENCHMARK.md
 include action.sh action.yml .pre-commit-hooks.yaml server.json
-include integrations/vscode/LICENSE integrations/vscode/.vscodeignore
+include integrations/vscode/LICENSE integrations/vscode/.vscodeignore integrations/vscode/icon.png
 recursive-include .github/workflows *.yml *.yaml
 recursive-include .github/ISSUE_TEMPLATE *.yml *.yaml
 recursive-include fixtures *.md *.mdx *.rst *.adoc *.asciidoc *.txt *.json
@@ -12,7 +12,7 @@ recursive-include tests *.sh *.txt
 include tests/vscode-host/bin/docflags
 recursive-include .github/releases *.md
 include plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .claude-plugin/icon.png .agents/plugins/marketplace.json
-include assets/docflags-icon.svg glama.json
+include assets/docflags-icon.svg assets/docflags-hero.svg assets/docflags-social-preview.png glama.json
 recursive-include skills *.md
 recursive-include mega-linter-plugin-docflags *.md *.yml *.yaml *.py *.sh
 recursive-include examples/linter-comparison *.md *.json *.py

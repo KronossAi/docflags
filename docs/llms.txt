@@ -10,6 +10,15 @@
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.KronossAi%2Fdocflags): local stdio server discovery.
 - [Browser playground](https://kronossai.github.io/docflags/): local document input, verified engine wheel, displays its actual loaded version. The 1.4.0 engine also checks explicit bracketed usage declarations in a dedicated mode. The browser can import one bounded default-branch README from a public GitHub repository and generate read-only CI starter snippets for its verified path. No CLI version is inferred.
 
+## Version and evidence
+
+- Public stable engine: 1.4.0, with 14 exact versioned catalogs and 501 command-prefix entries.
+- Unpublished development candidate on GitHub: 1.5.0, with 33 catalogs across 22 CLI families, 11,528 versioned command-prefix entries and 379,990 per-entry option spellings. Aliases and repeated options are counted by entry; these are not unique flags or universal coverage.
+- [Exact candidate inventory](https://github.com/KronossAi/docflags/blob/main/docs/catalog-coverage.md). Candidate-only features require a reviewed local candidate; never infer installation availability from this page.
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kronossai.docflags): editor integration with a separately installed local CLI.
+- [Glama server listing](https://glama.ai/mcp/servers/KronossAi/docflags): local MCP discovery.
+- [MegaLinter external plugin integration](https://github.com/oxsecurity/megalinter/pull/10027): accepted upstream integration, not evidence of independent usage.
+
 ## Reference documentation
 
 - [Supported document formats and parser limitations](https://github.com/KronossAi/docflags/blob/main/docs/document-formats.md)

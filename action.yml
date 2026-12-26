@@ -1,5 +1,5 @@
 name: DocFlags
-description: Detect CLI options in Markdown that are missing from versioned help snapshots.
+description: Catch stale CLI flags in documentation using exact versioned catalogs, without executing examples.
 inputs:
   config:
     description: Optional repository project config (.docflags.json); mutually exclusive with catalog, preset, files and scan overrides.

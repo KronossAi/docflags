@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">DocFlags — catch CLI documentation drift</title>
+  <desc id="desc">DocFlags static audits compare an obsolete Helm option with its corrected positional syntax, without executing the examples.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#102535"/><stop offset="1" stop-color="#0c1723"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#6ce7b9"/><stop offset="1" stop-color="#9fedd0"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="358" rx="22" fill="url(#background)" stroke="#315164" stroke-width="2"/>
+  <path d="M0 315H1200M0 328H1200M965 0v360M982 0v360" stroke="#76e0ba" opacity=".045"/>
+  <g transform="translate(48 39)">
+    <rect width="63" height="63" rx="13" fill="#204458"/>
+    <path d="M18 12h20l10 10v27H18z" fill="#f2f6f9"/>
+    <path d="M38 12v10h10" fill="#9bb9cb"/>
+    <path d="M25 29l5 5-5 5m10 0h8" stroke="#15344a" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="45" cy="46" r="10" fill="#16856d" stroke="#f2f6f9" stroke-width="1.5"/>
+    <path d="M41 46l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="128" y="67" font-size="17" font-weight="700" fill="#9fe7c8" letter-spacing="2">OPEN SOURCE / DEVELOPER TOOLS</text>
+    <text x="48" y="159" font-size="66" font-weight="800" fill="#f1faf6" letter-spacing="-2">DocFlags</text>
+    <text x="49" y="209" font-size="26" font-weight="600" fill="#c6dbe2">Catch CLI documentation drift.</text>
+    <text x="49" y="246" font-size="20" fill="#a2bac5">Version-aware checks. Zero example execution.</text>
+    <rect x="49" y="275" width="117" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
+    <text x="107.5" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">OFFLINE CORE</text>
+    <rect x="176" y="275" width="87" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
+    <text x="219.5" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">MIT</text>
+    <rect x="273" y="275" width="164" height="34" rx="17" fill="#1b3c3b" stroke="#407a6b"/>
+    <text x="355" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#a9f0cf">EXPLICIT VERSIONS</text>
+  </g>
+  <g transform="translate(604 42)">
+    <rect width="551" height="276" rx="17" fill="#0b141e" stroke="#3b5565" stroke-width="1.5"/>
+    <path d="M0 42H551" stroke="#2e4554"/>
+    <circle cx="22" cy="21" r="4.5" fill="#ef8c81"/><circle cx="39" cy="21" r="4.5" fill="#eac66e"/><circle cx="56" cy="21" r="4.5" fill="#77d6ab"/>
+    <text x="281" y="26" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#a8bdc7">README.md · Helm 3.17.3</text>
+    <g font-family="Consolas,Menlo,monospace">
+      <text x="24" y="79" font-size="14" fill="#eaa09b">BEFORE / unsupported option</text>
+      <rect x="24" y="90" width="503" height="43" rx="6" fill="#271c25"/>
+      <text x="36" y="117" font-size="18" fill="#d9e8ed">helm install <tspan fill="#ff9b94">--name</tspan> sample ./chart</text>
+      <text x="24" y="165" font-size="14" fill="#9de9c7">AFTER / positional release name</text>
+      <rect x="24" y="176" width="503" height="43" rx="6" fill="#142b2b"/>
+      <text x="36" y="203" font-size="18" fill="#d9e8ed">helm install <tspan fill="#9de9c7">sample</tspan> ./chart</text>
+      <text x="24" y="251" font-size="13" fill="#a2bac5">Static inspection · selected version · source evidence</text>
+    </g>
+  </g>
+</svg>

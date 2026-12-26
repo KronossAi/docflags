@@ -32,10 +32,10 @@ def project_version(path):
 
 
 def expected_sdist_paths(root):
-    paths={'MANIFEST.in','pyproject.toml','LICENSE','README.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','BENCHMARK.md','action.sh','action.yml','.pre-commit-hooks.yaml','server.json','integrations/vscode/LICENSE','integrations/vscode/.vscodeignore'}
+    paths={'MANIFEST.in','pyproject.toml','LICENSE','README.md','README.pypi.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','BENCHMARK.md','action.sh','action.yml','.pre-commit-hooks.yaml','server.json','integrations/vscode/LICENSE','integrations/vscode/.vscodeignore','integrations/vscode/icon.png'}
     paths.update(p.name for p in root.glob('docflags*.py'))
     paths.update(rel for rel in ('plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json',
-        '.claude-plugin/icon.png','.agents/plugins/marketplace.json','assets/docflags-icon.svg','glama.json','tests/vscode-host/bin/docflags')
+        '.claude-plugin/icon.png','.agents/plugins/marketplace.json','assets/docflags-icon.svg','assets/docflags-hero.svg','assets/docflags-social-preview.png','glama.json','tests/vscode-host/bin/docflags')
         if (root/rel).is_file())
     formats={
         'fixtures':{'.md','.mdx','.rst','.adoc','.asciidoc','.txt','.json'},
@@ -82,6 +82,9 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
         marketplace['plugins'][0]['version']==rv,'Claude marketplace version mismatch')
     skill=(root/'skills/docflags/SKILL.md').read_text(encoding='utf-8')
     require(re.search(r'^  version: "'+re.escape(rv)+r'"$',skill,re.M) is not None,'agent skill version mismatch')
+    if str(root.resolve()) not in sys.path:sys.path.insert(0,str(root.resolve()))
+    from tools.render_pypi_readme import render as render_pypi_readme
+    require((root/'README.pypi.md').is_file() and (root/'README.pypi.md').read_text(encoding='utf-8')==render_pypi_readme(root),'PyPI presentation is stale')
     results={'version':version,'registry_version':rv,'development':development,'registry_metadata_is_draft':development,'metadata':'verified'}
     require(not complete or all([wheel,sdist,playground,mcpb,vsix]),'complete preflight requires all five artifacts')
     wheel_hash=None;modules={}

@@ -1,7 +1,7 @@
 {
   "name": "docflags",
   "version": "1.5.0",
-  "description": "Review documented CLI flags against versioned catalogs without executing the examples. Requires a separately installed DocFlags CLI.",
+  "description": "Catch stale CLI flags in documentation using exact versioned catalogs. Requires a local DocFlags CLI; never executes examples.",
   "author": {
     "name": "KronossAi",
     "url": "https://github.com/KronossAi"
@@ -13,7 +13,9 @@
     "documentation",
     "cli",
     "markdown",
-    "lint",
-    "developer-tools"
+    "linter",
+    "developer-tools",
+    "ci",
+    "mcp"
   ]
 }
