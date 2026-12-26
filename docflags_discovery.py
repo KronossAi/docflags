@@ -37,6 +37,14 @@ MAX_STANDALONE_SOURCE_BYTES = 4*1024*1024
 MAX_STANDALONE_SCOPES = 512
 MAX_STANDALONE_OPTIONS = 8192
 MAX_SAMPLES = 3
+MAX_PROJECTS = 16
+MAX_PROJECT_REPORT_BYTES = 16 * 1024 * 1024
+PROJECT_MARKERS = frozenset((
+    "package.json", "pyproject.toml", "setup.cfg", "Cargo.toml", "go.mod",
+    "pom.xml", "build.gradle", "build.gradle.kts", ".docflags.json",
+    "Makefile", "makefile", "GNUmakefile", "justfile", "Justfile",
+    "Taskfile.yml", "Taskfile.yaml", "taskfile.yml", "taskfile.yaml"))
+PROJECT_IGNORED = IGNORED | {"vendor", "target", "obj", "bin", "testdata"}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}\Z")
 # Reject common credential-like literal executable tokens and long opaque
 # hexadecimal identifiers; never include command arguments or script bodies.
@@ -186,7 +194,12 @@ def local_file(root, token):
         return False
 
 
-def documents(root, exclusions, counts, *, execution_files=False):
+def excluded(relative, basename, exclusions):
+    return any(fnmatchcase(relative,x) or ("/" not in x and fnmatchcase(basename,x)) for x in exclusions)
+
+
+def documents(root, exclusions, counts, *, execution_files=False,
+              repository_root=None, boundaries=frozenset(), budget=None):
     """Bound traversal; only explicit CI workflow directories may be hidden."""
     extensions=MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc')))
     stack=[root]
@@ -197,14 +210,16 @@ def documents(root, exclusions, counts, *, execution_files=False):
                 entries=[]
                 for entry in iterator:
                     counts["visited_entries"]+=1
-                    if counts["visited_entries"]>MAX_ENTRIES:
+                    if counts["visited_entries"]+(budget or {}).get("visited_entries",0)>MAX_ENTRIES:
                         counts["traversal_limit"]=1
                         return
                     entries.append(entry)
             for entry in sorted(entries,key=lambda e:e.name,reverse=True):
                 path=Path(entry.path)
                 relative=path.relative_to(root).as_posix()
-                if any(fnmatchcase(relative,x) or ("/" not in x and fnmatchcase(entry.name,x)) for x in exclusions):
+                if path in boundaries or excluded(path.relative_to(repository_root or root).as_posix(),entry.name,exclusions):
+                    continue
+                if repository_root is not None and entry.name in PROJECT_IGNORED:
                     continue
                 try:
                     if entry.is_symlink():
@@ -377,7 +392,8 @@ class SourceObservations:
                 "observations":sorted(self.rows.values(),key=lambda x:(-x["occurrences"],x["command"],x["framework"],x["flag"],x["source"]["file"],x["source"]["line"]))}
 
 
-def discover(root, *, presets=(), exclusions=(), include_source=False, interpret=False):
+def discover(root, *, presets=(), exclusions=(), include_source=False, interpret=False,
+             repository_root=None, boundaries=frozenset(), budget=None):
     if interpret:include_source=True
     from docflags import command_records, compile_scan
     root=Path(root)
@@ -457,8 +473,11 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             interpreter=CommandInterpreter(specs,plan,exports,resolver)
             from docflags_project_tasks import ProjectTasks
             project_tasks=ProjectTasks(root,safe_name)
-    for path in documents(root,exclusions,counts,execution_files=interpret):
-        if counts["documents_read"]>=MAX_FILES:
+    def used(name):
+        return counts[name]+(budget or {}).get(name,0)
+    for path in documents(root,exclusions,counts,execution_files=interpret,
+                          repository_root=repository_root,boundaries=boundaries,budget=budget):
+        if used("documents_read")>=MAX_FILES:
             counts["file_limit"]=1
             break
         try:
@@ -467,7 +486,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             if size>MAX_FILE_BYTES:
                 counts["skipped_oversized"]+=1
                 continue
-            if counts["bytes_read"]+size>MAX_TOTAL_BYTES:
+            if used("bytes_read")+size>MAX_TOTAL_BYTES:
                 counts["byte_limit"]=1
                 break
             text=read_text(real,MAX_FILE_BYTES)
@@ -475,7 +494,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 counts["skipped_symlinks"]+=1
                 continue
             actual=len(text.encode("utf-8"))
-            if counts["bytes_read"]+actual>MAX_TOTAL_BYTES:
+            if used("bytes_read")+actual>MAX_TOTAL_BYTES:
                 counts["byte_limit"]=1
                 break
             counts["bytes_read"]+=actual
@@ -490,7 +509,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             if document_kind=='github-workflow':
                 import importlib.util
                 if importlib.util.find_spec('yaml') is None:
-                    if counts['records']>=MAX_RECORDS:
+                    if used('records')>=MAX_RECORDS:
                         counts['record_limit']=1
                         break
                     counts['records']+=1
@@ -503,7 +522,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 line,words,key,reason=record[:4]
                 opaque=not words and include_source and bool(record[4])
                 if opaque:words=record[4]
-                if counts["records"]>=MAX_RECORDS:
+                if used("records")>=MAX_RECORDS:
                     counts["record_limit"]=1
                     break
                 counts["records"]+=1
@@ -674,7 +693,104 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         report["interpretation"]=interpreter.report()
         report["project_task_sources"]=project_tasks.sources
         report["project_task_inventory"]=project_tasks.inventory()
+    if budget is not None:
+        budget.update({name:counts[name] for name in ("visited_entries","documents_read","bytes_read","records")})
     return report
+
+
+def project_roots(root, exclusions):
+    """Enumerate manifest boundaries before resolving any scoped commands."""
+    roots={root:[]}
+    stack=[root]
+    visited=0
+    stops=set()
+    while stack:
+        folder=stack.pop()
+        try:
+            with os.scandir(folder) as iterator:
+                entries=[]
+                for entry in iterator:
+                    visited+=1
+                    if visited>MAX_ENTRIES:
+                        return roots,{"traversal-limit"}
+                    entries.append(entry)
+            markers=[]
+            for entry in sorted(entries,key=lambda e:e.name,reverse=True):
+                path=Path(entry.path)
+                relative=path.relative_to(root).as_posix()
+                try:
+                    safe_path_text(relative)
+                    marker=entry.name in PROJECT_MARKERS or entry.name.endswith(".csproj")
+                    if marker and (entry.is_file(follow_symlinks=False) or entry.is_symlink()):
+                        markers.append(entry.name)
+                    elif entry.is_dir(follow_symlinks=False) and not excluded(relative,entry.name,exclusions) and not entry.name.startswith(".") and entry.name not in PROJECT_IGNORED:
+                        stack.append(path)
+                except (OSError,ValueError):
+                    stops.add("unreadable-entry")
+            if markers:
+                roots[folder]=sorted(markers)
+                if len(roots)>MAX_PROJECTS:
+                    return roots,{"project-limit"}
+        except OSError:
+            stops.add("unreadable-directory")
+    return roots,stops
+
+
+def detection_exit(report):
+    details=report['interpretation']
+    if details['summary'].get('findings',0):return 1
+    counts=report['status_counts']
+    if any(counts.get(name,0) for name in ('source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected')):return 1
+    safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
+    if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
+    if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
+    resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved'}
+    if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
+    return 0
+
+
+def discover_projects(root, *, presets=(), exclusions=(), include_source=True, interpret=True):
+    """Explicit local-project context: each document uses its nearest manifest directory.
+
+    Reports retain project-relative provenance and never combine identically
+    named command definitions or conflicting version selections across projects.
+    """
+    root=Path(root)
+    if root.is_symlink():raise ValueError("root must not be a symlink")
+    root=root.resolve(strict=True)
+    if not root.is_dir() or len(exclusions)>128 or len(presets)>32:raise ValueError("invalid root or selection")
+    roots,stops=project_roots(root,exclusions)
+    result={"schema":"docflags-project-discovery/v1",
+            "context_assumption":"Documents are evaluated from the nearest marked project directory, not an inferred shell working directory. Relative evidence paths are relative to project_root.",
+            "projects":[],"partial":bool(stops),"stop_reasons":sorted(stops),
+            "summary":{},"status_counts":{},"exit_code":2 if stops else 0}
+    # If traversal did not finish, unknown additional boundaries could lead
+    # to checking a child's documents using its parent's command contracts.
+    if stops:
+        result["summary"]["identified_projects"]=len(roots)
+        return result
+    budget=Counter();status=Counter();encoded_bytes=0;exit_codes=[];has_records=False
+    for folder,markers in sorted(roots.items(),key=lambda item:item[0].relative_to(root).as_posix()):
+        if any(budget[k]>=limit for k,limit in (("visited_entries",MAX_ENTRIES),("documents_read",MAX_FILES),("bytes_read",MAX_TOTAL_BYTES),("records",MAX_RECORDS))):
+            result["stop_reasons"].append("aggregate-input-limit");result["partial"]=True;break
+        boundaries=frozenset(p for p in roots if p!=folder and p.is_relative_to(folder))
+        report=discover(folder,presets=presets,exclusions=exclusions,include_source=include_source,
+                        interpret=interpret,repository_root=root,boundaries=boundaries,budget=budget)
+        row={"project_root":folder.relative_to(root).as_posix(),"markers":markers,"report":report}
+        encoded_bytes+=len(json.dumps(row,ensure_ascii=True,separators=(',',':')).encode())
+        if encoded_bytes>MAX_PROJECT_REPORT_BYTES:
+            result["stop_reasons"].append("aggregate-report-limit");result["partial"]=True;break
+        result["projects"].append(row)
+        status.update(report["status_counts"])
+        if report["partial"]:result["partial"]=True
+        if interpret and (report["summary"].get("records",0) or report["partial"]):
+            has_records |= bool(report["summary"].get("records",0))
+            exit_codes.append(detection_exit(report))
+    result["summary"]={**dict(budget),"identified_projects":len(roots),"scanned_projects":len(result["projects"])}
+    result["status_counts"]=dict(sorted(status.items()))
+    if 1 in exit_codes:result["exit_code"]=1
+    elif result["partial"] or 2 in exit_codes or not has_records:result["exit_code"]=2
+    return result
 
 
 def main(argv, *, detect=False):
@@ -682,15 +798,32 @@ def main(argv, *, detect=False):
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--preset",action="append",choices=sorted(PRESETS),default=[])
     parser.add_argument("--exclude",action="append",default=[],metavar="GLOB")
+    parser.add_argument("--all-projects",action="store_true",help="discover separate project roots and assume each document runs from its nearest marked project directory")
     parser.add_argument("--source-options",action="store_true",help="also extract static Python, Go, JavaScript, Rust, Java and .NET CLI declarations")
     parser.add_argument("--interpret",action="store_true",help="also define resolved commands and check their arguments against verified schemas")
     parser.add_argument("--format",choices=("text","json"),default="text")
     args=parser.parse_args(argv)
     try:
-        report=discover(args.root,presets=args.preset,exclusions=args.exclude,include_source=detect or args.source_options,interpret=detect or args.interpret)
+        scan=discover_projects if args.all_projects else discover
+        report=scan(args.root,presets=args.preset,exclusions=args.exclude,include_source=detect or args.source_options,interpret=detect or args.interpret)
     except (OSError,ValueError,RuntimeError):
         print("docflags discover: invalid root or overlapping catalog selection",file=sys.stderr)
         return 2
+    if args.all_projects:
+        if args.format=="json":print(json.dumps(report,indent=2))
+        else:
+            print(report["context_assumption"])
+            for project in report["projects"]:
+                scoped=project["report"]
+                print(f"Project: {project['project_root']} ({', '.join(project['markers']) or 'repository root'})")
+                for row in scoped["commands"]:
+                    print(f"  {row['occurrences']:>5}  {row['name']}  [{row['status']}]")
+                for finding in scoped.get("interpretation",{}).get("findings",[]):
+                    print(f"  {finding['file']}:{finding['line']} {finding['command']} {finding['flag']} [{finding['kind']}]")
+                if scoped["partial"]:print("  Partial inventory.")
+            print(f"Scanned projects: {len(report['projects'])}; records: {report['summary'].get('records',0)}")
+            if report["partial"]:print("Partial inventory: inspect skipped inputs and limits in JSON output.")
+        return report["exit_code"] if detect else 0
     if args.format=="json":
         print(json.dumps(report,indent=2))
     else:
@@ -745,12 +878,5 @@ def main(argv, *, detect=False):
             print("Definitions: "+str(len(details['definitions']))+"; argument checks attempted: "+str(details['summary'].get('argument-check-attempted',0)))
             for f in details['findings']:
                 print(f"  {f['file']}:{f['line']} {f['command']} {f['flag']} [{f['kind']}]")
-        if details['summary'].get('findings',0):return 1
-        counts=report['status_counts']
-        if any(counts.get(name,0) for name in ('source-subcommand-rejected','source-subcommand-missing','catalog-subcommand-rejected')):return 1
-        safe_end={"scanned-to-parser-end","explicit-end-of-options","early-exit-option","early-parser-exit"}
-        if any(name.startswith("parser:") and name.split(":",1)[1] not in safe_end for name in details['summary']):return 2
-        if details['truncated'] or any(details['summary'].get(k,0) for k in ('argument-routing-unresolved','definition-unresolved','arguments-opaque','project-task-argument-unresolved')):return 2
-        resolved={'source-command-resolved','selected-catalog-prefix','catalog-command-resolved','project-task-declared','project-local-script-resolved'}
-        if report['partial'] or report['ignored_reasons'] or not counts or any(name not in resolved for name in counts):return 2
+        return detection_exit(report)
     return 0

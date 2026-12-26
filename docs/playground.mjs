@@ -22,7 +22,7 @@ with zipfile.ZipFile(io.BytesIO(bytes(_df_wheel_bytes.to_py()))) as _df_zip:
     _df_names=_df_zip.namelist()
     _df_dist='docflags-'+_df_expected_version+'.dist-info/'
     _df_allowed={n for n in _df_names if re.fullmatch(r'docflags(?:_[a-z0-9_]+)?\\.py',n)} | {_df_dist+n for n in ('METADATA','WHEEL','entry_points.txt','top_level.txt','RECORD','licenses/LICENSE')}
-    if len(_df_names)>128 or len(set(_df_names))!=len(_df_names) or set(_df_names)!=_df_allowed or not {'docflags.py','docflags_presets.py','docflags_review.py'}<=set(_df_names) or sum(x.file_size for x in _df_zip.infolist())>4*1024*1024:
+    if len(_df_names)>128 or len(set(_df_names))!=len(_df_names) or set(_df_names)!=_df_allowed or not {'docflags.py','docflags_presets.py','docflags_review.py'}<=set(_df_names) or sum(x.file_size for x in _df_zip.infolist())>8*1024*1024 or any(x.file_size>2*1024*1024 for x in _df_zip.infolist()) or _df_zip.getinfo(_df_dist+'METADATA').file_size>256*1024:
         raise ValueError('Unsafe or incomplete wheel member set')
     _df_meta=BytesParser().parsebytes(_df_zip.read(_df_dist+'METADATA'))
     if _df_meta['Name']!='docflags' or _df_meta['Version']!=_df_expected_version: raise ValueError('Wheel metadata mismatch')`);
@@ -180,6 +180,9 @@ const SAMPLES={
  'kind-0.33.0':['kind create cluster --cluster demo','kind create cluster --name demo'],
  'task-3.55.0':['task --dry-run build','task --dry build'],
  'curl-8.14.1':['curl --locatioon https://example.invalid','curl --location https://example.invalid'],
+ 'curl-windows-8.21.0':['curl.exe --invented --help','curl.exe --help'],
+ 'powershell-windows-7.6.11':[`Move-Item -DocFlagsAbsentWindows .\\sample c:\\tmp\\sample`,`Move-Item -Path .\\sample -Destination c:\\tmp\\sample -WhatIf`],
+ 'choco-windows-2.8.0':['choco install --invented','choco install --help'],
  'coreutils-9.7':['cat --numbeer sample.txt','cat --number sample.txt'],
  'python-3.13.5':['python3 -m venv --without-pipp env','python3 -m venv --without-pip env'],
  'procps-4.0.4':['sysctl --namess kernel.hostname','sysctl --names kernel.hostname'],
@@ -248,14 +251,15 @@ const USAGE_SAMPLES={
  'gcloud-596.0.2':["gcloud compute instances list [--lim N]", "gcloud compute instances list [--limit N]"],
  'azure-cli-2.94.1':["az group list [--outputt FORMAT]", "az group list [--output FORMAT]"]
 };
-const UNRELEASED_PRESETS=new Set(["curl-8.14.1","coreutils-9.7","python-3.13.5","procps-4.0.4","bash-5.2.37","dpkg-1.22.22","kustomize-5.4.2"]);
+const WINDOWS_INVOCATION_PRESETS=new Set(["curl-windows-8.21.0","powershell-windows-7.6.11","choco-windows-2.8.0"]);
+const UNRELEASED_PRESETS=new Set([...WINDOWS_INVOCATION_PRESETS,"curl-8.14.1","coreutils-9.7","python-3.13.5","procps-4.0.4","bash-5.2.37","dpkg-1.22.22","kustomize-5.4.2"]);
 const NEW_150_PRESETS=new Set(["uv-0.14.0", "task-3.55.0", "kind-0.33.0", "ripgrep-16.0.0", "pip-26.3.1", "buildx-0.20.1", "buildx-0.39.1", "git-2.56.1", "awscli-1.46.3", "awscli-2.44.8", "ansible-core-2.21.7", "pnpm-11.25.0", "pnpm-12.30.1", "go-1.27.5", "cargo-1.101.0", "yarn-4.19.0", "npm-12.2.3", "gcloud-596.0.2", "azure-cli-2.94.1"]);
 const REVIEWED_RELEASES={
  '1.3.0':'6299fca98100a2f9b9b0e91e74e3b1c59b3552df',
  '1.4.0':'3a9836c8a25ff95b904fbbdac2238264f77293eb',
  '1.5.0':'6a340f8cd486b1f810f6c02c68a92c811189150f'
 };
-function wrap(command,format){if(format==='rst')return '.. code-block:: bash\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,bash]\n----\n'+command+'\n----\n';return '```bash\n'+command+'\n```\n';}
+function wrap(command,format,language='bash'){if(format==='rst')return '.. code-block:: '+language+'\n\n'+command.split('\n').map(l=>'   '+l).join('\n')+'\n';if(format==='asciidoc')return '[source,'+language+']\n----\n'+command+'\n----\n';return '```'+language+'\n'+command+'\n```\n';}
 function renderFinding(f){return `Line ${f.flag_line||f.line}${f.column?':'+f.column:''} · ${f.command} · ${f.flag||f.option}${f.kind?': '+f.kind.replaceAll('-',' '):''}${f.suggestion?' (possible fix: '+f.suggestion+')':''}${f.guidance?' · '+f.guidance+' Reference: '+f.reference:''}${f.preview_replacement?' · Preview replacement: '+f.preview_replacement:''}`;}
 
 export function renderCatalogFindings(result,presets){
@@ -505,11 +509,18 @@ export async function wirePlayground(document,{loadEngine=loadBrowserEngine,chec
   if(mode==='review'&&source==='docker-27.5.1')examples=['docker update --kernel-memory 32m sample','docker update --memory 128m sample'];
   if(mode==='migration'&&source==='kubectl-1.17.17'&&target==='kubectl-1.35')examples=['kubectl run sample --image=nginx --generator=run-pod/v1','kubectl run sample --image=nginx'];
   if(mode==='migration'&&source==='pip-26.3'&&target==='pip-25.3')examples=['python -m pip install --only-deps package','python -m pip install --no-deps package'];
-  const command=examples?.[good?1:0]||((metadata.presets.find(p=>p.name===source)?.commands[0]||'')+(good?'':' --example-invalid-option'));
-  const sampleCommands=[command,...selectedNames().slice(1).map(name=>(mode==='usage'?USAGE_SAMPLES:SAMPLES)[name]?.[good?1:0]).filter(Boolean)];
-  el('document').value=sampleCommands.map(value=>wrap(value,el('format').value)).join('\n');
+  const names=selectedNames();
+  const sampleCommands=names.map((name,index)=>{
+   const pair=index===0?examples:(mode==='usage'?USAGE_SAMPLES:SAMPLES)[name];
+   // A Windows invocation is deliberately not a usage-template contract.
+   const command=pair?.[good?1:0]||((metadata.presets.find(p=>p.name===name)?.commands[0]||'')+(good?'':' --example-invalid-option'));
+   return wrap(command,el('format').value,WINDOWS_INVOCATION_PRESETS.has(name)?'powershell':'bash');
+  });
+  el('document').value=sampleCommands.join('\n');
   el('sample-explanation').textContent=mode==='usage'?'This bracketed example declares CLI syntax; it is not an executable invocation. The corrected example shows supported option names for the selected version.':mode==='lint'&&source==='helm-3.17.3'?'Helm 3 expects a release name before the chart. The old --name flag is not accepted. The correction moves the same name into the first positional argument.':'This is a built-in illustration for '+source+'. No command runs.';
   if(sampleCommands.length>1)el('sample-explanation').textContent='One built-in example per selected catalog. No commands run.';
+  if(mode==='usage'&&names.some(name=>WINDOWS_INVOCATION_PRESETS.has(name)))el('sample-explanation').textContent+=' Windows catalogs validate explicit invocations only; usage templates are not checked.';
+  if(mode==='lint'&&names.includes('choco-windows-2.8.0'))el('sample-explanation').textContent+=' Chocolatey only attests help and a literal package name; unsupported arguments remain unresolved, not proven invalid.';
   active();run();
  };
  try{

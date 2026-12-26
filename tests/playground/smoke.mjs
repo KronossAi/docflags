@@ -64,7 +64,8 @@ if(metadata.multiPresets){
   el('extra-preset').onchange();el('extra-toggle').onclick();families.add(family);
  }
  assert.equal(families.size,new Set(metadata.presets.map(p=>p.name.slice(0,p.name.lastIndexOf('-')))).size);
- el('bad').onclick();assert.equal(el('matched').textContent,families.size);assert.equal(el('findings').textContent,families.size);
+ const partialChocolatey=families.has('choco-windows')?1:0;
+ el('bad').onclick();assert.equal(el('matched').textContent,families.size-partialChocolatey);assert.equal(el('findings').textContent,families.size-partialChocolatey);
  el('good').onclick();assert.equal(el('matched').textContent,families.size);assert.equal(el('findings').textContent,0);
  console.log('single merged audit of '+families.size+' different CLI families passed');
  el('extra-clear').onclick();
@@ -102,23 +103,26 @@ if(['1.4.0','1.5.0'].includes(metadata.version)){
  // and its corrected sample must retain coverage with zero findings.
  for(const preset of metadata.presets){
   el('source').value=preset.name;el('source').onchange();el('bad').onclick();
-  assert.equal(el('matched').textContent,1,preset.name+' bad usage match');assert.equal(el('findings').textContent,1,preset.name+' bad usage finding');
-  el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
+  const supported=preset.name.includes('-windows-')?0:1;
+  assert.equal(el('matched').textContent,supported,preset.name+' bad usage match');assert.equal(el('findings').textContent,supported,preset.name+' bad usage finding');
+  el('good').onclick();assert.equal(el('matched').textContent,supported,preset.name+' corrected usage match');assert.equal(el('findings').textContent,0,preset.name+' corrected usage finding');
  }
+ el('source').value='helm-3.17.3';el('source').onchange();el('good').onclick();
  await el('copy-workflow').onclick();assert.match(copied,/shell-mode: usage/);assert.match(copied,metadata.version==='1.4.0'?/3a9836c8a25ff95b904fbbdac2238264f77293eb/:/6a340f8cd486b1f810f6c02c68a92c811189150f/);
  const mixed=runCheck(py,{mode:'usage',format:'markdown',source:'helm-3.17.3',document:'```bash\nhelm install --name sample ./chart\n```'});
  assert.equal(mixed.matched,0);
- console.log('all '+metadata.presets.length+' bracketed usage sample pairs pass with the verified WASM engine');
+ console.log('usage sample pairs checked; '+metadata.presets.filter(p=>p.name.includes('-windows-')).length+' Windows catalogs explicitly abstain');
 }
 
 if(metadata.version==='1.5.0'){
  el('mode').value='lint';el('mode').onchange();
  for(const preset of metadata.presets){
   el('source').value=preset.name;el('source').onchange();el('bad').onclick();
-  assert.equal(el('matched').textContent,1,preset.name+' bad lint match');assert.equal(el('findings').textContent,1,preset.name+' bad lint finding');
+  const proven=preset.name==='choco-windows-2.8.0'?0:1;
+  assert.equal(el('matched').textContent,proven,preset.name+' bad lint match');assert.equal(el('findings').textContent,proven,preset.name+' bad lint finding');
   el('good').onclick();assert.equal(el('matched').textContent,1,preset.name+' corrected lint match');assert.equal(el('findings').textContent,0,preset.name+' corrected lint finding');
  }
- console.log('all '+metadata.presets.length+' invocation sample pairs pass');
+ console.log('invocation sample pairs checked; unsupported Chocolatey flags remain unresolved');
  el('source').value='git-2.56.1';el('source').onchange();
  el('document').value='~~~bash\ngit status --porc\ngit status --short\ngit status $UNKNOWN\ncat value\n~~~';
  el('document').oninput();assert.equal(el('diagnostics-panel').hidden,true);
@@ -205,6 +209,21 @@ const bad=badProxy.toJs?badProxy.toJs():badProxy;
 const badHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bad)),x=>x.toString(16).padStart(2,'0')).join('');
 await assert.rejects(initializeEngine(py,{...config,sha256:badHash},bad),/Unsafe or incomplete wheel member set/);
 if(badProxy.destroy)badProxy.destroy();
+// The browser and wheel builder share the same bounded limits; a valid
+// member name must not let an oversized member bypass extraction checks.
+const oversizedProxy=py.runPython(`import io,zipfile
+_df_large=io.BytesIO()
+with zipfile.ZipFile(_df_large,'w',compression=zipfile.ZIP_DEFLATED) as _df_z:
+    for _df_name in ('docflags.py','docflags_presets.py','docflags_review.py'):
+        _df_z.writestr(_df_name, b'x'*(2*1024*1024+1) if _df_name=='docflags.py' else b'')
+    for _df_name in ('METADATA','WHEEL','entry_points.txt','top_level.txt','RECORD','licenses/LICENSE'):
+        _df_z.writestr('docflags-'+docflags.__version__+'.dist-info/'+_df_name,b'')
+_df_large.getvalue()`);
+const oversized=oversizedProxy.toJs?oversizedProxy.toJs():oversizedProxy;
+const oversizedHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',oversized)),x=>x.toString(16).padStart(2,'0')).join('');
+await assert.rejects(initializeEngine(py,{...config,sha256:oversizedHash},oversized),/Unsafe or incomplete wheel member set/);
+if(oversizedProxy.destroy)oversizedProxy.destroy();
+
 await assert.rejects(initializeEngine(py,{...config,sha256:'f'.repeat(64)},new Uint8Array(bytes)),/checksum/);assert.throws(()=>validateConfig({...config,wheel:'https://example.net/x.whl'}));console.log('all WASM smoke paths pass');
 
 // The development engine also handles Microsoft Learn labels and initial scalar bindings.

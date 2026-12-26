@@ -177,3 +177,30 @@ These generic source and input adapters are tested against independent authored
 repositories and native harmless parser controls. No catalog, benchmark or
 static proof can establish every arbitrary program's runtime behavior; unknown
 or unsupported semantics are reported as such, never invented as valid or invalid.
+
+### Multiple projects in one repository
+
+```sh
+docflags detect-commands --root . --all-projects --format json
+```
+
+This opt-in mode identifies project directories by package/build manifests,
+task files and local DocFlags configuration, then assigns documentation to
+its nearest marked project directory. Each project is evaluated independently:
+two packages can expose the same executable name with different options or
+pin different CLI versions without merging the contracts. Nested documentation
+is excluded from its parent's scan. Project-level reports retain relative
+source paths and findings; prepend the reported `project_root` to locate
+them in the repository. Explicit preset selections apply to every project;
+otherwise version evidence is selected independently.
+
+The working-directory convention is explicit, not inferred from arbitrary
+documentation prose or shell commands. For documentation intended to run
+from the repository root, use the normal root scan instead. No ancestor
+configuration is silently inherited; a missing version remains unresolved.
+Dockerfile and workflow commands still do not bind local source contracts.
+Discovery skips symlinks, hidden and common dependency/build directories.
+The traversal, project count (16), aggregate document/record/byte budget
+and JSON report size are bounded; incomplete boundary enumeration abstains
+rather than blending projects. A proven finding returns exit 1; an
+incomplete or unresolved result returns 2, as in single-project mode.
