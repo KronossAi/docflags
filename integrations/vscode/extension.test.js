@@ -34,6 +34,7 @@ test('precise physical lines and UTF-16 ranges for Unicode source',()=>{
   assert.equal(codePointRange(text,{line:1,flag:'--bad'}),null);
   assert.equal(safeLine({line:99},2),null);
   assert.match(findingMessage({kind:'missing-option-value',flag:'--output'}),/Missing required value/);
+  assert.match(findingMessage({kind:'invalid-option-value',flag:'--format'}),/Value outside verified choices/);
   assert.equal(readReport(null,'{"findings":[],"matched_examples":0}','').matched,0);
 });
 

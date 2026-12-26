@@ -461,6 +461,13 @@ def route_record(tokens, plan, *, structured=False):
     return tokens,key
 
 
+class ContractWords(list):
+    """Retain original POSIX argv for source contracts even if routing drops parent flags."""
+    def __init__(self,routed,original):
+        super().__init__(routed)
+        self.original=original
+
+
 def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
@@ -513,7 +520,10 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             yield describe(lineno, [], None, "unsupported-aws-rst-compound")
             continue
         for index, tokens in enumerate(segments or [[]]):
+            original=tokens
             tokens,key=route_record(tokens,plan,structured=structured)
+            if structured and record[-1] in SHELL and original and hasattr(specs.get((original[0],)),"argparse_contract"):
+                tokens=ContractWords(tokens,original)
             yield describe(lineno, tokens, key, reasons[index] if reasons and index < len(reasons) else None)
 
 
@@ -565,6 +575,14 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
             from docflags_npm_presets import NPM_REJECTED_SINGLE_HYPHEN
         matched += 1
         before_findings = len(findings)
+        if strict_options and isinstance(tokens,ContractWords):
+            from docflags_contracts import argparse_choices
+            outcome,item=argparse_choices(lineno,tokens.original,specs)
+            if outcome:
+                if item:findings.append(item)
+                if on_check_status is not None:on_check_status(lineno,outcome)
+                if on_check_record is not None:on_check_record(key,outcome,len(findings)-before_findings)
+                continue
         status = "scanned-to-parser-end"
         args = iter(tokens[len(key):])
         bisect_run_first = True
@@ -745,6 +763,8 @@ def finding_message(item, *, short_label="flag"):
     kind = item.get("kind")
     if kind == "missing-option-value":
         text = f"{item['command']}: missing value for {item['flag']}"
+    elif kind == "invalid-option-value":
+        text = f"{item['command']}: value for {item['flag']} is outside the verified choices"
     elif kind == "unknown-short-option":
         text = f"{item['command']}: short option {item['flag']} absent from captured help"
     else:
@@ -831,7 +851,7 @@ def main(argv=None):
     cli.add_argument("--workspace-root", type=Path, help="confine documentation/catalog/help inputs to this workspace")
     cli.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expanding them")
     cli.add_argument("--prompted-fences", action="store_true", help="also inspect literal $ prompts in unlabelled or text Markdown fences")
-    cli.add_argument("--strict-options", action="store_true", help="also flag a missing required value at command end and unknown single-letter short options")
+    cli.add_argument("--strict-options", action="store_true", help="also flag missing terminal values, unknown single-letter short options and source-verified literal choices")
     cli.add_argument("--require-match", action="store_true", help="fail if no supported example matched")
     cli.add_argument("--include-format", choices=("rst", "asciidoc"), action="append", default=[], help="also discover this documentation format recursively")
     cli.add_argument("--recursive", action="store_true", help="discover Markdown in directory arguments")

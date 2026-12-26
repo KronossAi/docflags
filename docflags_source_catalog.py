@@ -36,6 +36,7 @@ TARGET = re.compile(r"([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){0,7}):
 FLAG = re.compile(r"--[A-Za-z0-9][A-Za-z0-9_-]{0,63}|-[A-Za-z0-9]\Z")
 NO_VALUE = {"store_true","store_false","store_const","append_const","count","help","version"}
 ONE_VALUE = {"store","append","extend"}
+CHOICE_LITERAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 MISSING = object()
 
 
@@ -218,6 +219,19 @@ def argparse_option(scope,call,aliases):
     if "type" in kw and name_of(kw["type"],aliases) not in {"str","int","float","bool"}:
         scope["issues"].add("custom-option-type")
     add_options(scope,vals,takes,call.lineno,"argparse")
+    if action in ("help","version"):
+        scope.setdefault("early_options",set()).update(vals)
+    # Only a bounded, literal, string-valued set is independently attested.
+    # Numeric conversions, custom types, computed containers and multiple
+    # values are outside this contract; retain the existing spelling evidence.
+    choices=literal(kw.get("choices"))
+    if (takes is True and action in ("store","append") and
+        ("type" not in kw or name_of(kw["type"],aliases)=="str") and
+        isinstance(choices,list) and 0<len(choices)<=64 and
+        all(type(x) is str and CHOICE_LITERAL.fullmatch(x) and not OPAQUE_NAME.fullmatch(x) for x in choices)):
+        for name in vals:
+            if name in scope["options"]:
+                scope.setdefault("literal_choices",{})[name]=sorted(set(choices))
 
 
 def extract_argparse(tree, function, command):
@@ -342,6 +356,7 @@ def extract_argparse(tree, function, command):
     for scope in scopes:
         if scope["help_flag"]:
             add_options(scope,["-h","--help"],False,scope["line"],"argparse-default-help")
+            scope.setdefault("early_options",set()).update(("-h","--help"))
         if scope["children"] and scope["positional"]:
             scope["issues"].add("positional-before-subcommand")
     if function.decorator_list:issues.add("decorated-entrypoint")
@@ -913,7 +928,7 @@ def analyze(root):
                         proved,proof_issues,proof_eligible,dependencies,_=factory_result
                         def signature(rows):
                             return [(s["prefix"],s["aliases"],s["allow_abbrev"],
-                                {flag:(opt["canonical"],opt["takes_value"]) for flag,opt in s["options"].items()}) for s in rows]
+                                {flag:(opt["canonical"],opt["takes_value"]) for flag,opt in s["options"].items()},s.get("early_options",set())) for s in rows]
                         if proof_eligible and (not eligible or signature(scopes)==signature(proved)):
                             scopes,issues,eligible=proved,proof_issues,True
                             row["source_dependencies"]=dependencies;row["construction"]="closed-direct-parser"
@@ -948,6 +963,7 @@ def analyze(root):
                 # preserve parent-owned options instead of inheriting them.
                 todo=[(scopes[0],(command,))]
                 entry={}
+                has_contracts=(row["framework"]=="argparse" and any(scope.get("literal_choices") for scope in scopes))
                 while todo:
                     scope,key=todo.pop()
                     if len(entry)>=MAX_SCOPES:raise ValueError("alias expansion limit")
@@ -955,6 +971,11 @@ def analyze(root):
                         "is_parent":bool(scope["children"]),
                         "options":{x["flag"]:[x["canonical"],x["takes_value"]] for x in sorted(scope["options"].values(),key=lambda x:x["flag"])},
                         "source":scope.get("source",source)}
+                    if has_contracts:
+                        entry[" ".join(key)]["argparse_contract"]={
+                            "literal_choices":dict(sorted(scope.get("literal_choices",{}).items())),
+                            "early_options":sorted(scope.get("early_options",set())),
+                        }
                     if "source_dependencies" in row:entry[" ".join(key)]["source_dependencies"]=row["source_dependencies"]
                     for child in scope["children"]:
                         for part in [child["prefix"][-1],*child["aliases"]]:
@@ -991,6 +1012,7 @@ def load_verified(catalog_file,document):
         flags=FlagSpecs({k:tuple(v) for k,v in row["options"].items()})
         flags.allows_abbrev=row["allow_abbrev"]
         flags.source_parent=row["is_parent"]
+        if "argparse_contract" in row:flags.argparse_contract=row["argparse_contract"]
         result[key]=flags
     for key in result:
         for i in range(1,len(key)):

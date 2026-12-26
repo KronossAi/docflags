@@ -146,6 +146,7 @@ function codePointRange(text,f) {
 }
 function findingMessage(f) {
   let message=f.kind==='missing-option-value'?'Missing required value for '+f.flag:
+    f.kind==='invalid-option-value'?'Value outside verified choices for '+f.flag:
     f.kind==='unknown-short-option'?'Short option absent from captured help: '+f.flag:'Unknown CLI option '+f.flag;
   if(typeof f.suggestion==='string') message+='; possible fix: '+f.suggestion;
   if(typeof f.guidance==='string') message+='; '+f.guidance+(typeof f.reference==='string'?' Reference: '+f.reference:'');

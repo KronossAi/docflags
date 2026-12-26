@@ -18,7 +18,8 @@ SCHEMA_VERSION = 1
 SHAPE = ("read", "checked", "uncatalogued", "ignored")
 RULE = "docflags/unknown-cli-option"
 EXTRA_RULES = {"missing-option-value": ("docflags/missing-option-value", "Missing required CLI option value"),
-               "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help")}
+               "unknown-short-option": ("docflags/unknown-short-option", "Short option absent from captured help"),
+               "invalid-option-value": ("docflags/invalid-option-value", "Value outside verified CLI choices")}
 DEFINITION = ("Read = nonblank, noncomment shell records emitted from supported shell blocks (including explicitly introduced AWS RST examples in structured mode); "
               "checked = catalog prefix matched and checking attempted; uncatalogued = parsed "
               "record with no catalog prefix; ignored = unsupported record. Prose, unsupported "
@@ -180,6 +181,9 @@ def catalog_scope(specs, shell_mode="conservative"):
     source_parser_semantics=[[list(prefix),flags.allows_abbrev,flags.source_parent] for prefix,flags in ordered_specs if hasattr(flags,"source_parent")]
     if source_parser_semantics:
         canonical='{"effective_catalog":'+canonical+',"source_parser_semantics":'+_scope_json(source_parser_semantics)+"}"
+    contracts=[[list(prefix),flags.argparse_contract] for prefix,flags in ordered_specs if hasattr(flags,"argparse_contract")]
+    if contracts:
+        canonical='{"effective_catalog":'+canonical+',"argparse_contracts":'+_scope_json(contracts)+"}"
     return {"digest":"sha256:"+hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "prefixes":[" ".join(prefix) for prefix,_ in ordered_specs]}
 
@@ -517,7 +521,7 @@ def audit_main(argv, *, source_lint, command_records, normalize_catalog):
     p.add_argument("--shell-mode", choices=("conservative", "structured", "usage"), default="conservative")
     p.add_argument("--quoted-variables", action="store_true", help="structured mode: allow simple quoted variable values without expansion")
     p.add_argument("--prompted-fences", action="store_true", help="also inspect $ prompts in unlabelled/text Markdown fences")
-    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values and unknown single-letter short options")
+    p.add_argument("--strict-options", action="store_true", help="also report missing terminal values, unknown single-letter shorts and source-verified literal choices")
     p.add_argument("--baseline", type=Path, help="prior audit JSON; suppress existing findings in Markdown and SARIF")
     p.add_argument("--min-coverage", type=percentage, metavar="PERCENT")
     p.add_argument("--require-match", action="store_true")
