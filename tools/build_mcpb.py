@@ -48,7 +48,7 @@ def stage_bundle(wheel,out):
         if wheel.name!=f'docflags-{version}-py3-none-any.whl':raise ValueError('unexpected wheel filename')
         modules=sorted(n for n in names if re.fullmatch(r'docflags(?:_[a-z0-9_]+)?\.py',n))
         if not {'docflags.py','docflags_mcp.py','docflags_presets.py'}<=set(modules):raise ValueError('incomplete wheel modules')
-        if sum(z.getinfo(n).file_size for n in modules)>4*1024*1024:raise ValueError('wheel source exceeds bundle limit')
+        if sum(z.getinfo(n).file_size for n in modules)>8*1024*1024 or any(z.getinfo(n).file_size>2*1024*1024 for n in modules):raise ValueError('wheel source exceeds bundle limit')
         licenses=[n for n in names if n.endswith('.dist-info/licenses/LICENSE')]
         if len(licenses)!=1 or z.getinfo(licenses[0]).file_size>128*1024:raise ValueError('wheel license missing or oversized')
         registered=declared_tools(z.read('docflags_mcp.py'))

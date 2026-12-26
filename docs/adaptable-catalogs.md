@@ -143,3 +143,37 @@ arguments and runtime behavior remain unresolved. Prefix-only attempts are
 reported separately. An opaque single home-directory word may also be
 retained inside a simple pipeline for detector command separation. These
 additional detector paths do not alter the default lint benchmark.
+
+
+### Repository-local scripts and executable files
+
+The development detector now recognizes direct and interpreter-invoked local
+Python Argparse scripts without a package manifest, including closed same-file
+factory graphs, literal subcommands, aliases, required options, numeric types
+and choices. A plain `python path/to/tool.py` or `python3 ./tool.py` resolves from
+fresh AST source evidence. Direct `./tool.py` requires a matching Python shebang.
+Dynamic registration, uncertain imports, local standard-library shadows, and
+unsupported entrypoints stay unresolved; source is never imported or executed.
+
+For Bash and POSIX shell scripts, the detector recognizes a bounded leading
+`while ...; do case "$1" in ... esac; done` parser. Exact option/alias arms,
+separate and attached (`--key=value`) values, explicit missing-value guards,
+help exits, end-of-options and a rejecting wildcard are extracted from the
+source. `./script`, `bash script` and `sh script` are supported when the exact
+local source and dialect can be established. Unsupported constructs (dynamic
+setup, source/include, eval, arbitrary commands and open catch-alls) abstain.
+The contract applies to the initial parser, not the script's execution.
+
+`detect-commands` also inspects Dockerfile exec-form or explicitly understood
+shell-form `RUN` commands and literal GitHub Actions `run` steps, without
+executing them. Workflow YAML parsing requires `docflags[workflows]`; when it
+is unavailable the detector reports an explicit unresolved input. Only the
+root `.github/workflows` directory is traversed; symlinks, unrelated hidden
+files and dynamic/ambiguous workflow syntax are not treated as commands. The
+execution environment's working directory and local tool identity are not
+assumed to match the checkout; selected exact catalog scopes are still checked.
+
+These generic source and input adapters are tested against independent authored
+repositories and native harmless parser controls. No catalog, benchmark or
+static proof can establish every arbitrary program's runtime behavior; unknown
+or unsupported semantics are reported as such, never invented as valid or invalid.

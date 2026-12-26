@@ -3,6 +3,10 @@ import argparse,hashlib,json,shutil,re,zipfile
 from pathlib import Path
 from email.parser import BytesParser
 
+# Keep a strict uncompressed budget as versioned catalogs grow.
+MAX_WHEEL_BYTES=8*1024*1024
+MAX_MEMBER_BYTES=2*1024*1024
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--wheel',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--wheel-url',help='optional exact files.pythonhosted.org wheel URL after verified publication');a=p.parse_args()
  wheel=a.wheel.resolve(strict=True)
@@ -10,9 +14,9 @@ def main():
  if not re.fullmatch(r'docflags-[A-Za-z0-9_.-]+\.whl',wheel.name):p.error('invalid DocFlags wheel filename')
  with zipfile.ZipFile(wheel) as z:
   names=z.namelist()
-  if len(names)>128 or len(set(names))!=len(names) or sum(m.file_size for m in z.infolist())>4*1024*1024:p.error('unsafe wheel member count or size')
+  if (len(names)>128 or len(set(names))!=len(names) or sum(m.file_size for m in z.infolist())>MAX_WHEEL_BYTES or any(m.file_size>MAX_MEMBER_BYTES for m in z.infolist())):p.error('unsafe wheel member count or size')
   metadata=[n for n in names if n.endswith('.dist-info/METADATA')]
-  if len(metadata)!=1:p.error('wheel must contain exactly one METADATA file')
+  if len(metadata)!=1 or z.getinfo(metadata[0]).file_size>256*1024:p.error('wheel must contain exactly one bounded METADATA file')
   info=BytesParser().parsebytes(z.read(metadata[0]));version=info['Version']
   if info['Name']!='docflags' or not version or not re.fullmatch(r'\d+\.\d+\.\d+(?:\.dev\d+)?',version) or wheel.name!=f'docflags-{version}-py3-none-any.whl':p.error('wheel metadata/name mismatch')
   names=z.namelist();dist=f'docflags-{version}.dist-info/'

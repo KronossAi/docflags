@@ -29,3 +29,14 @@ class MCPBBuilderTests(unittest.TestCase):
         self.assertEqual(declared_tools(b'def create_server():\n    for tool in (lint_markdown, list_presets):\n        server.add_tool(tool)\n'),['lint_markdown','list_presets'])
         for source in (b'def create_server():\n    for tool in dynamic(): pass\n', b'def create_server():\n    for tool in (unknown_tool,): pass\n', b'pass'):
             with self.assertRaises(ValueError):declared_tools(source)
+
+    def test_expanded_source_budget_has_per_member_and_total_limits(self):
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            for count,size,valid in [(3,1536*1024,True),(1,2*1024*1024+1,False),(5,1800*1024,False)]:
+                wheel=self.wheel(root)
+                with zipfile.ZipFile(wheel,'a',compression=zipfile.ZIP_DEFLATED) as z:
+                    for i in range(count):z.writestr(f'docflags_extra_{i}.py',b'#'*size)
+                if valid:stage_bundle(wheel,root/f'bundle-{count}')
+                else:
+                    with self.assertRaisesRegex(ValueError,'bundle limit'):stage_bundle(wheel,root/f'bundle-{count}')

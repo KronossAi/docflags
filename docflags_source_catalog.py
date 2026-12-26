@@ -1142,3 +1142,94 @@ def main(argv):
         print("docflags source-catalog: no exportable static parser; inspect JSON evidence",file=sys.stderr);return 2
     print(json.dumps(catalog if args.format=="catalog" else report,indent=2,sort_keys=True))
     return 0
+
+
+def standalone_argparse(root, script, *, direct=False):
+    """Freshly prove an explicitly invoked Python script's local Argparse CLI.
+
+    This reuses the same closed AST factory proof as console-entrypoint
+    discovery. A packaging manifest is not required. Imports from other local
+    modules are not assumed to resolve like installed packages; only same-file
+    registrations and inert package initialization are accepted here.
+    """
+    if not isinstance(script,str) or not re.fullmatch(r'\./(?:[A-Za-z][A-Za-z0-9._-]{0,63}/){0,3}[A-Za-z][A-Za-z0-9._-]{0,63}\.py',script):return None
+    root=Path(root);path=root/script[2:]
+    try:
+        text,digest=read_local(root,path,MAX_SOURCE_BYTES)
+        if direct and text.split('\n',1)[0] not in {'#!/usr/bin/env python3','#!/usr/bin/python3','#!/usr/bin/env python','#!/usr/bin/python'}:return None
+        tree=ast.parse(text,filename='<standalone project script>')
+        if sum(1 for _ in ast.walk(tree))>MAX_NODES:return None
+        if any(p.exists() or p.is_symlink() for directory in (path.parent,root,root/'src') for p in (directory/'argparse.py',directory/'argparse'/'__init__.py')):return None
+        source={'file':path.relative_to(root).as_posix(),'sha256':digest,'bytes':len(text.encode())}
+        parts=Path(source['file']).with_suffix('').parts
+        if not all(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',part) for part in parts[:-1]) or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_-]*',parts[-1]):return None
+        module='.'.join(parts)
+        def main_guard(stmt):
+            return (isinstance(stmt,ast.If) and isinstance(stmt.test,ast.Compare) and isinstance(stmt.test.left,ast.Name)
+                    and stmt.test.left.id=='__name__' and len(stmt.test.ops)==1 and isinstance(stmt.test.ops[0],ast.Eq)
+                    and len(stmt.test.comparators)==1 and literal(stmt.test.comparators[0])=='__main__' and not stmt.orelse)
+        guards=[stmt for stmt in tree.body if main_guard(stmt)]
+        if guards:
+            if len(guards)!=1 or guards[0] is not tree.body[-1] or len(guards[0].body)!=1:return None
+            stmt=guards[0].body[0]
+            call=stmt.value if isinstance(stmt,ast.Expr) else stmt.exc if isinstance(stmt,ast.Raise) and stmt.cause is None else None
+            if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='SystemExit' and len(call.args)==1 and not call.keywords:
+                call=call.args[0]
+            if not isinstance(call,ast.Call) or not isinstance(call.func,ast.Name) or call.args or call.keywords:return None
+            functions=[s for s in tree.body if isinstance(s,ast.FunctionDef) and s.name==call.func.id]
+            if len(functions)!=1:return None
+            function=functions[0]
+        else:
+            # Inline scripts are handled through an equivalent AST-only
+            # synthetic entrypoint. Leading standard-library parser imports
+            # are kept in their original order; no arbitrary top-level setup
+            # is moved past the parser construction or executed.
+            preamble=[];body=[];started=False
+            for stmt in tree.body:
+                allowed_import=(isinstance(stmt,ast.Import) and all(x.name=='argparse' for x in stmt.names) or isinstance(stmt,ast.ImportFrom) and stmt.level==0 and stmt.module=='argparse' and all(x.name!='*' for x in stmt.names))
+                docstring=isinstance(stmt,ast.Expr) and isinstance(stmt.value,ast.Constant) and isinstance(stmt.value.value,str)
+                if not started and (allowed_import or docstring):preamble.append(stmt);continue
+                started=True;body.append(stmt)
+            if not body or any(isinstance(s,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) for s in body):return None
+            names={n.id for n in ast.walk(tree) if isinstance(n,ast.Name)}
+            entry='_docflags_standalone_entry'
+            if entry in names:return None
+            function=ast.parse('def '+entry+'():\n    pass\n').body[0];function.body=body
+            tree=ast.Module(body=[*preamble,function],type_ignores=[])
+        args=function.args
+        if function.decorator_list or args.posonlyargs or args.args or args.kwonlyargs or args.vararg or args.kwarg or args.defaults or args.kw_defaults:return None
+        # Direct script import resolution is not package import resolution.
+        # Only inert ancestor initialization may be queried by the shared
+        # proof engine; never resolve sibling factories through guessed paths.
+        ancestors={'.'.join(module.split('.')[:i]) for i in range(1,len(module.split('.')))}
+        def load(name):
+            if name not in ancestors:raise ValueError('standalone external module unresolved')
+            return locate(root,name)
+        from docflags_argparse_factory import extract_factory
+        proof=extract_factory(root,module,tree,source,function,'standalone-python',load)
+        if proof is None:return None
+        scopes,issues,eligible,dependencies,_=proof
+        if not eligible or issues or not scopes:return None
+        # Keep the existing tested catalog shape, including choices, type and
+        # required/subcommand contracts. The internal root is a fixed token;
+        # the caller renders the actual script invocation without argument data.
+        commands={};todo=[(scopes[0],('standalone-python',))]
+        while todo:
+            scope,key=todo.pop()
+            if len(commands)>=MAX_SCOPES:return None
+            row={'allow_abbrev':scope['allow_abbrev'],'is_parent':bool(scope['children']),
+                 'options':{x['flag']:[x['canonical'],x['takes_value']] for x in sorted(scope['options'].values(),key=lambda x:x['flag'])},
+                 'source':scope.get('source',source),'source_dependencies':dependencies}
+            contract={'literal_choices':dict(sorted(scope.get('literal_choices',{}).items())), 'early_options':sorted(scope.get('early_options',set()))}
+            if scope.get('required_subcommand') and scope['children']:contract['required_subcommand']=True
+            if scope.get('required_options'):contract['required_options']=sorted(scope['required_options'],key=lambda x:x['flag'])
+            if scope.get('exclusive_groups'):contract['exclusive_groups']=scope['exclusive_groups']
+            for field in ('numeric_types','integer_choices'):
+                if scope.get(field):contract[field]=dict(sorted(scope[field].items()))
+            if scope.get('unverified_numeric_choices'):contract['unverified_numeric_choices']=sorted(scope['unverified_numeric_choices'])
+            row['argparse_contract']=contract;commands[' '.join(key)]=row
+            for child in scope['children']:
+                for part in [child['prefix'][-1],*child['aliases']]:todo.append((child,(*key,part)))
+        if sum(len(r['options']) for r in commands.values())>MAX_TOTAL_OPTIONS:return None
+        return {'schema':CATALOG_SCHEMA,'manifest_sources':[],'commands':commands}
+    except (OSError,ValueError,RuntimeError,SyntaxError,RecursionError):return None

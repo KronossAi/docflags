@@ -32,6 +32,10 @@ MAX_TOTAL_BYTES = 64 * 1024 * 1024
 MAX_RECORDS = 100000
 MAX_ROWS = 1000
 MAX_DECLARATIONS = 256
+MAX_STANDALONE_SCRIPTS = 64
+MAX_STANDALONE_SOURCE_BYTES = 4*1024*1024
+MAX_STANDALONE_SCOPES = 512
+MAX_STANDALONE_OPTIONS = 8192
 MAX_SAMPLES = 3
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}\Z")
 # Reject common credential-like literal executable tokens and long opaque
@@ -182,8 +186,8 @@ def local_file(root, token):
         return False
 
 
-def documents(root, exclusions, counts):
-    """Bound traversal and skip symlink files/directories and hidden directories."""
+def documents(root, exclusions, counts, *, execution_files=False):
+    """Bound traversal; only explicit CI workflow directories may be hidden."""
     extensions=MARKDOWN|set().union(*(FORMAT_EXTENSIONS[k] for k in ('rst','asciidoc')))
     stack=[root]
     while stack:
@@ -207,11 +211,17 @@ def documents(root, exclusions, counts):
                         counts["skipped_symlinks"]+=1
                         continue
                     if entry.is_dir(follow_symlinks=False):
-                        if entry.name not in IGNORED and not entry.name.startswith("."):
+                        if execution_files and relative in {'.github','.github/workflows'}:
                             stack.append(path)
-                    elif entry.is_file(follow_symlinks=False) and path.suffix.casefold() in extensions and not entry.name.startswith("."):
-                        safe_path_text(relative)
-                        yield path
+                        elif not relative.startswith('.github/') and entry.name not in IGNORED and not entry.name.startswith("."):
+                            stack.append(path)
+                    elif entry.is_file(follow_symlinks=False) and not entry.name.startswith("."):
+                        kind=format_for_path(path)
+                        ordinary=path.suffix.casefold() in extensions and not relative.startswith('.github/')
+                        execution=execution_files and ((kind=='dockerfile' and not relative.startswith('.github/')) or (kind=='github-workflow' and path.parent==root/'.github'/'workflows'))
+                        if ordinary or execution:
+                            safe_path_text(relative)
+                            yield path
                 except (OSError,ValueError):
                     counts["skipped_unreadable"]+=1
         except OSError:
@@ -387,10 +397,32 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     local_files={}
     local_contracts={}
     local_definitions={}
+    python_contracts={}
     declarations,sources=project_declarations(root)
     local={x["name"] for x in declarations if x["kind"]=="project-cli"}
     scripts={x["name"] for x in declarations if x["kind"]=="package-script"}
     counts=Counter()
+    standalone_bytes=standalone_scopes=standalone_options=0
+    def python_export(path,direct):
+        nonlocal standalone_bytes,standalone_scopes,standalone_options
+        identity=(path,direct)
+        if identity in python_contracts:return python_contracts[identity]
+        if len(python_contracts)>=MAX_STANDALONE_SCRIPTS:
+            counts['standalone_source_limit']=1;return None
+        try:size=(root/path[2:]).stat().st_size
+        except OSError:return None
+        if standalone_bytes+size>MAX_STANDALONE_SOURCE_BYTES:
+            counts['standalone_source_limit']=1;return None
+        standalone_bytes+=size
+        from docflags_source_catalog import standalone_argparse
+        export=standalone_argparse(root,path,direct=direct)
+        if export:
+            scopes=len(export['commands']);options=sum(len(row['options']) for row in export['commands'].values())
+            if standalone_scopes+scopes>MAX_STANDALONE_SCOPES or standalone_options+options>MAX_STANDALONE_OPTIONS:
+                counts['standalone_source_limit']=1;export=None
+            else:standalone_scopes+=scopes;standalone_options+=options
+        python_contracts[identity]=export
+        return export
     rows={}
     status_counts=Counter()
     ignored=Counter()
@@ -425,7 +457,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             interpreter=CommandInterpreter(specs,plan,exports,resolver)
             from docflags_project_tasks import ProjectTasks
             project_tasks=ProjectTasks(root,safe_name)
-    for path in documents(root,exclusions,counts):
+    for path in documents(root,exclusions,counts,execution_files=interpret):
         if counts["documents_read"]>=MAX_FILES:
             counts["file_limit"]=1
             break
@@ -449,10 +481,25 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             counts["bytes_read"]+=actual
             counts["documents_read"]+=1
             relative=real.relative_to(root).as_posix()
+            document_kind=format_for_path(real)
+            # Docker/workflow execution directories and environments can differ
+            # from the checked-out root. Keep exact selected catalog checks,
+            # but do not bind relative scripts or repo-defined commands there.
+            source_context=document_kind not in {'dockerfile','github-workflow'}
+            counts['format:'+document_kind]+=1
+            if document_kind=='github-workflow':
+                import importlib.util
+                if importlib.util.find_spec('yaml') is None:
+                    if counts['records']>=MAX_RECORDS:
+                        counts['record_limit']=1
+                        break
+                    counts['records']+=1
+                    ignored['workflow-parser-unavailable']+=1
+                    continue
             from docflags_documents import terminal_output_candidates
-            output_candidates=(terminal_output_candidates(text) if include_source and format_for_path(real)=='markdown' else {})
+            output_candidates=(terminal_output_candidates(text) if include_source and document_kind=='markdown' else {})
             for record in command_records(text,specs,shell_mode="structured",
-                    document_format=format_for_path(real),scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source):
+                    document_format=document_kind,scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source):
                 line,words,key,reason=record[:4]
                 opaque=not words and include_source and bool(record[4])
                 if opaque:words=record[4]
@@ -473,25 +520,47 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     continue
                 exe=str(words[0])
                 special=(exe=="." and key==(".",)) or (include_source and (exe=="." or exe in {"<ambiguous-prompt>","<relative-template>"}))
-                if observer and not opaque:observer.consume(words,{"file":relative,"line":line},plan.lengths)
+                if observer and source_context and not opaque:observer.consume(words,{"file":relative,"line":line},plan.lengths)
                 if not safe_name(exe) and not special:
-                    if exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
+                    if source_context and exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
                         if exe not in local_files:local_files[exe]=local_file(root,exe)
                     relative_candidate=exe.startswith("./") and 1<=len(exe[2:].split("/"))<=4 and all(safe_name(x) for x in exe[2:].split("/"))
                     if not local_files.get(exe,False) and not (include_source and relative_candidate):
                         ignored[reason or "nonliteral-executable"]+=1;continue
-                local_contract=None;local_definition=None
-                if interpreter is not None and not opaque and local_files.get(exe,False):
-                    if exe not in local_contracts and len(local_contracts)<MAX_DECLARATIONS:
-                        from docflags_local_scripts import local_getopts
-                        local_contracts[exe]=local_getopts(root,exe)
-                    local_contract=local_contracts.get(exe)
-                    if local_contract is None and exe not in local_definitions and len(local_definitions)<MAX_DECLARATIONS:
+                local_contract=None;local_definition=None;python_resolution=None;explicit_python=False
+                script_path=exe;script_invocation=exe;script_words=words;explicit_shell=None
+                if interpreter is not None and source_context and not opaque and exe in {'python','python3'} and len(words)>=2:
+                    token=str(words[1]);candidate=token if token.startswith('./') else './'+token
+                    if len(candidate)<=260 and len(local_files)<MAX_ROWS and not token.startswith(('-', '/')) and candidate.endswith('.py'):
+                        if candidate not in local_files:local_files[candidate]=local_file(root,candidate)
+                        if local_files.get(candidate,False):
+                            script_path=candidate;script_invocation=exe+' '+candidate;explicit_python=True
+                            export=python_export(candidate,False)
+                            if export:python_resolution=interpreter.standalone_python_resolution(export,words[2:],script_invocation)
+                if interpreter is not None and source_context and not opaque and exe.startswith('./') and exe.endswith('.py') and local_files.get(exe,False):
+                    export=python_export(exe,True)
+                    if export:
+                        explicit_python=True
+                        python_resolution=interpreter.standalone_python_resolution(export,words[1:],exe)
+                if interpreter is not None and source_context and not opaque and exe in {'bash','sh'} and len(words)>=2:
+                    token=str(words[1]);candidate=token if token.startswith('./') else './'+token
+                    if len(candidate)<=260 and len(local_files)<MAX_ROWS and not token.startswith(('-', '/')):
+                        if candidate not in local_files:local_files[candidate]=local_file(root,candidate)
+                        if local_files.get(candidate,False):
+                            script_path=candidate;script_invocation=exe+' '+candidate
+                            script_words=[candidate,*words[2:]];explicit_shell=exe
+                if interpreter is not None and source_context and not opaque and local_files.get(script_path,False):
+                    cache_key=(script_path,explicit_shell)
+                    if not explicit_python and cache_key not in local_contracts and len(local_contracts)<MAX_DECLARATIONS:
+                        from docflags_local_scripts import local_script_contract
+                        local_contracts[cache_key]=local_script_contract(root,script_path,explicit_shell)
+                    local_contract=local_contracts.get(cache_key)
+                    if local_contract is None and script_path not in local_definitions and len(local_definitions)<MAX_DECLARATIONS:
                         from docflags_local_scripts import describe_local_file
-                        local_definitions[exe]=describe_local_file(root,exe)
-                    local_definition=local_definitions.get(exe)
-                task=project_tasks.resolve(words) if project_tasks is not None and not opaque else None
-                missing_task=project_tasks.missing(words) if project_tasks is not None and not opaque and task is None else None
+                        local_definitions[script_path]=describe_local_file(root,script_path)
+                    local_definition=local_definitions.get(script_path)
+                task=project_tasks.resolve(words) if project_tasks is not None and source_context and not opaque else None
+                missing_task=project_tasks.missing(words) if project_tasks is not None and source_context and not opaque and task is None else None
                 # Only expose a script argument if it exactly matches a
                 # manifest-declared name in an explicit runner invocation.
                 if special and exe=="." and key is None:name=".";status="shell-builtin-candidate";available=[]
@@ -500,33 +569,41 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     candidate=words[1:];root_name=candidate[0];match=next((tuple(candidate[:n]) for n in lengths.get(root_name,()) if n<=len(candidate) and tuple(candidate[:n]) in prefixes),None)
                     name=" ".join(match) if match else root_name if safe_name(root_name) else "<command>";status="ambiguous-prompt-candidate";available=sorted(prefixes[match]) if match else []
                 elif opaque:
-                    match=next((tuple(words[:n]) for n in lengths.get(exe,()) if n<=len(words) and tuple(words[:n]) in prefixes),None);source_match=resolver.positive_prefix(words) if resolver else None
+                    match=next((tuple(words[:n]) for n in lengths.get(exe,()) if n<=len(words) and tuple(words[:n]) in prefixes),None);source_match=resolver.positive_prefix(words) if resolver and source_context else None
                     if match:name=" ".join(match);status="opaque-arguments-known-prefix";available=sorted(prefixes[match])
                     elif source_match:name=" ".join(source_match);status="opaque-arguments-known-prefix";available=[]
                     else:name=exe if safe_name(exe) else "./<relative-command>";status="opaque-arguments-unresolved";available=[]
-                elif exe.startswith("./") and not local_files.get(exe,False):name="./<relative-command>";status="project-relative-command-unresolved";available=[]
+                elif exe.startswith("./") and (not source_context or not local_files.get(exe,False)):name="./<relative-command>";status="project-relative-command-unresolved";available=[]
+                elif python_resolution is not None:
+                    name=python_resolution['name'];status=python_resolution['status'];available=[]
+                elif explicit_python and local_definition is not None:
+                    name=script_invocation;status="project-local-file";available=[]
+                elif explicit_shell and local_contract is not None:
+                    name=script_invocation;status="project-local-script-resolved";available=[]
+                elif explicit_shell and local_definition is not None:
+                    name=script_invocation;status="project-local-file";available=[]
                 elif task is not None:
                     name=task["command"];status="project-task-declared";available=[]
                 elif missing_task is not None:
                     name=missing_task["runner"];status="project-script-unresolved" if missing_task["family"]=="package-script" else "project-task-unresolved";available=[]
-                elif exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
+                elif source_context and exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and words[2] in scripts:
                     name=f"{exe} {words[1]} {words[2]}"
                     status="project-script"
                     available=[]
-                elif resolver is not None and exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and safe_name(words[2],script=True) and any(x['file']=='package.json' and x['status']=='read' for x in sources):
+                elif source_context and resolver is not None and exe in RUNNERS and len(words)>=3 and words[1] in {"run","run-script"} and safe_name(words[2],script=True) and any(x['file']=='package.json' and x['status']=='read' for x in sources):
                     name=f"{exe} {words[1]}";status="project-script-unresolved";available=[]
                 elif resolver is not None and key is None and exe not in resolver.known_roots and (resolution:=builtin_command_resolution(words,selected_set)) is not None:
                     name,status=resolution;available=["azure-cli-2.94.1" if status=="catalog-subcommand-absent-built-in" else "kind-0.33.0"]
-                elif interpreter is not None and (routed_resolution:=interpreter.resolve_routed(words)) is not None:
+                elif source_context and interpreter is not None and (routed_resolution:=interpreter.resolve_routed(words)) is not None:
                     name,status=routed_resolution;available=[]
-                elif resolver is not None and (resolved:=resolver.resolve(words)) is not None:
+                elif source_context and resolver is not None and (resolved:=resolver.resolve(words)) is not None:
                     name,status=resolved;available=[]
-                elif exe in local:
+                elif source_context and exe in local:
                     name=exe;status="project-cli"
                     available=[]
                 elif local_contract is not None:
                     name=exe;status="project-local-script-resolved";available=[]
-                elif local_files.get(exe,False):
+                elif source_context and local_files.get(exe,False):
                     name=exe;status="project-local-file"
                     available=[]
                 elif key is not None:
@@ -550,12 +627,14 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         name=exe;status="uncovered-executable"
                         available=[]
                 if interpreter is not None:
-                    if status=="project-task-declared":
+                    if python_resolution is not None:
+                        interpreter.consume_standalone_python(python_resolution,line,{"file":relative,"line":line})
+                    elif status=="project-task-declared":
                         interpreter.consume_project_task(task,words,line,{"file":relative,"line":line},project_tasks)
                     elif status=="project-local-script-resolved":
-                        interpreter.consume_local_script(exe,local_contract,words,line,{"file":relative,"line":line})
+                        interpreter.consume_local_script(script_invocation,local_contract,script_words,line,{"file":relative,"line":line})
                     elif status=="project-local-file" and local_definition is not None:
-                        interpreter.consume_local_file(exe,local_definition)
+                        interpreter.consume_local_file(script_invocation,local_definition)
                     else:interpreter.consume(name,status,words,key,line,{"file":relative,"line":line},opaque)
                 status_counts[status]+=1
                 group=(name,status,tuple(available))
@@ -564,7 +643,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         counts["unlisted_records"]+=1
                         continue
                     rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
-                    if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=resolver.expected_children(name)
+                    if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=python_resolution['children'] if python_resolution is not None else resolver.expected_children(name)
                     elif status=="catalog-subcommand-rejected":rows[group]["expected_subcommands"]=sorted(x for x in KIND_ROOTS if not x.startswith('_'))
                     elif status=="catalog-subcommand-absent-built-in":
                         rows[group]["expected_subcommands"]=list(AZURE_BUILTIN_CHILDREN[name])[:32]
@@ -579,7 +658,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
         except (OSError,ValueError,RuntimeError):
             counts["skipped_unreadable"]+=1
     partial=any(counts[x] for x in ("traversal_limit","file_limit","byte_limit","record_limit","unlisted_records",
-                                   "skipped_unreadable","skipped_oversized"))
+                                   "skipped_unreadable","skipped_oversized","standalone_source_limit"))
     partial = partial or any(row["status"]!="read" for row in sources+version_report["sources"])
     if project_tasks is not None:partial = partial or any(row["status"]!="read" for row in project_tasks.sources)
     report={"schema":SCHEMA,"definition":DEFINITION,"partial":partial,

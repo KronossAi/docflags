@@ -36,7 +36,7 @@ class CommandInterpreter:
             source=materialize(family,export)
             self.sources[family]=(source,compile_scan(source,'structured'))
             self.source_metadata[family]={k:v for k,v in export.items() if k.endswith('_version') and isinstance(v,str) and len(v)<=32 and all(c.isdigit() or c=='.' for c in v)}
-        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False
+        self.definitions={};self.counts=Counter();self.findings=[];self.option_count=0;self.truncated=False;self.standalone_sources={}
 
     def resolve_routed(self,words):
         """Use established framework-specific routing, never guess parent arity."""
@@ -62,8 +62,8 @@ class CommandInterpreter:
                 if parts in specs:return specs,plan,parts,family,rows[parts]
         return None
 
-    def _definition(self,scope):
-        specs,plan,key,owner,row=scope;name=' '.join(key);identity=(name,owner)
+    def _definition(self,scope,display_name=None,children_override=None):
+        specs,plan,key,owner,row=scope;name=display_name or ' '.join(key);identity=(name,owner)
         if identity in self.definitions:return
         if len(self.definitions)>=MAX_DEFINITIONS:self.truncated=True;return
         flags=specs[key];contract=getattr(flags,'argparse_contract',{});enums=getattr(flags,'enum_contract',{}).get('choices',{})
@@ -82,7 +82,7 @@ class CommandInterpreter:
             if isinstance(source,dict):provenance['source']={k:source[k] for k in ('file','sha256','line') if k in source}
             deps=row.get('source_dependencies',[])
             if isinstance(deps,list):provenance['dependencies']=[{k:d[k] for k in ('file','sha256') if k in d} for d in deps[:MAX_REFERENCES] if isinstance(d,dict)]
-            children=self.resolver.expected_children(name)
+            children=self.resolver.expected_children(name) if children_override is None else children_override
         options=[]
         for flag,(canonical,takes) in sorted(flags.items()):
             if self.option_count>=MAX_OPTIONS or len(options)>=MAX_PER_DEFINITION:self.truncated=True;break
@@ -164,10 +164,11 @@ class CommandInterpreter:
                 'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
 
     def consume_local_script(self,name,contract,words,line,location):
-        from docflags_local_scripts import check_getopts
+        from docflags_local_scripts import check_getopts,check_case_parser
+        framework=contract.get('framework','shell-getopts')
         self.counts['records']+=1
         self.counts['local-script-contract']+=1
-        identity=(name,'shell-getopts')
+        identity=(name,framework)
         if identity not in self.definitions:
             options=[]
             if len(self.definitions)>=MAX_DEFINITIONS:
@@ -176,13 +177,17 @@ class CommandInterpreter:
                 for flag,takes in sorted(contract['options'].items()):
                     if self.option_count>=MAX_OPTIONS:
                         self.truncated=True;break
-                    options.append({'spelling':flag,'canonical':flag,'arity':'one-value' if takes else 'no-required-separate-value'})
+                    option={'spelling':flag,'canonical':contract.get('canonical',{}).get(flag,flag),'arity':'one-value' if takes else 'no-required-separate-value'}
+                    if framework=='shell-case-argv':
+                        option['accepted_forms']=contract['modes'][flag]
+                        if flag in contract['early_options']:option['terminates_parser']=True
+                    options.append(option)
                     self.option_count+=1
-                self.definitions[identity]={'command':name,'provenance':{'kind':'static-project-source','framework':'shell-getopts','source':contract['source']},
+                self.definitions[identity]={'command':name,'provenance':{'kind':'static-project-source','framework':framework,'source':contract['source']},
                     'known_option_spellings':len(contract['options']),'options':options,'options_truncated':len(options)<len(contract['options']),
-                    'scope_kind':'initial-getopts-parser','known_subcommands':[],'subcommands_complete':False,
+                    'scope_kind':contract.get('scope_kind','initial-getopts-parser'),'known_subcommands':[],'subcommands_complete':False,
                     'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
-        state,flag=check_getopts(words,contract['options'])
+        state,flag=check_case_parser(words,contract) if framework=='shell-case-argv' else check_getopts(words,contract['options'])
         self.counts['argument-check-attempted']+=1
         self.counts['parser:'+state]+=1
         if flag is not None:
@@ -190,6 +195,37 @@ class CommandInterpreter:
             self.counts['findings']+=1
             if len(self.findings)>=MAX_FINDINGS:self.truncated=True
             else:self.findings.append({'file':location['file'],'line':line,'command':name,'flag':flag,'kind':state})
+
+    def standalone_python_resolution(self,export,arguments,invocation):
+        from docflags_command_detection import SourceCommandResolver
+        rootrow=export['commands']['standalone-python'];source=rootrow['source']
+        identity=(source.get('file'),source.get('sha256'))
+        if identity not in self.standalone_sources:
+            if len(self.standalone_sources)>=64:return None
+            specs=materialize('python',export);plan=compile_scan(specs,'structured')
+            resolver=SourceCommandResolver([('python',{},export)])
+            self.standalone_sources[identity]=(specs,plan,resolver)
+        specs,plan,resolver=self.standalone_sources[identity]
+        words=['standalone-python',*arguments]
+        resolution=resolver.resolve(words)
+        _,key=route_record(words,plan,structured=True)
+        if key is not None and len(key)>1:
+            resolution=(' '.join(key),'source-command-resolved')
+        if resolution is None:return None
+        command,status=resolution;key=tuple(command.split());row=export['commands'].get(command)
+        if row is None:return None
+        name=invocation+(' '+ ' '.join(key[1:]) if len(key)>1 else '')
+        return {'name':name,'status':status,'scope':(specs,plan,key,'python',row),'words':words,
+                'children':resolver.expected_children(command)}
+
+    def consume_standalone_python(self,resolved,line,location):
+        self.counts['records']+=1;self.counts['standalone-python-contract']+=1
+        name,status,scope=resolved['name'],resolved['status'],resolved['scope']
+        self._definition(scope,display_name=name,children_override=resolved['children'])
+        if status in {'source-subcommand-rejected','source-subcommand-missing'}:
+            self.counts['command-rejected']+=1;return
+        if status!='source-command-resolved':self.counts['definition-unresolved']+=1;return
+        self._check_scope(scope,resolved['words'],line,location,display_name=name)
 
     def consume(self,name,status,words,key,line,location,opaque):
         self.counts['records']+=1
@@ -234,9 +270,9 @@ class CommandInterpreter:
         self.counts['prefix-option-findings']+=len(confirmed)
         self._record_findings(confirmed,' '.join(target),line,location,validation_scope='literal-prefix-only')
 
-    def _check_scope(self,scope,words,line,location,task_name=None):
+    def _check_scope(self,scope,words,line,location,task_name=None,display_name=None):
         specs,plan,target,owner,row=scope
-        name=' '.join(target)
+        name=display_name or ' '.join(target)
         if row is not None:
             original=words;words,routed=route_record(words,plan,structured=True)
             if routed!=target:self.counts['argument-routing-unresolved']+=1;return
@@ -244,6 +280,8 @@ class CommandInterpreter:
         findings,matched=source_lint('',specs,shell_mode='structured',strict_options=True,records=[(line,words,target)],scan_plan=plan,on_check_status=lambda _,state:self.counts.update(['parser:'+state]))
         if matched!=1: self.counts['argument-routing-unresolved']+=1;return
         self.counts['argument-check-attempted']+=1
+        if display_name:
+            findings=[{**f,'command':display_name} for f in findings]
         self._record_findings(findings,name,line,location,task_name=task_name)
 
     def _record_findings(self,findings,name,line,location,task_name=None,validation_scope=None):
