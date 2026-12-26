@@ -344,3 +344,31 @@ tested separately on authored scripts; source files are absent from this
 document-only benchmark, so those local-script tests do not inflate its score.
 Reproduce by adding `--development-preset python-3.13.5 --development-preset procps-4.0.4`
 to the preceding replay's selections.
+
+### System tools and Kustomize development replay
+
+With the previous exact selections plus Bash 5.2.37, dpkg 1.22.22 and
+Kustomize 5.4.2, the [development replay](fixtures/benchmark/heldout-system-development-replay.json)
+checks **129/184 (70.11%)**, versus 123/184 (66.85%). The 31 pinned documents
+are unchanged; there are zero reported findings, 27 uncatalogued records and
+28 ignored records. Six additional examples match: two exported-variable
+declarations, one directory change, one sourced script, one package-manager
+invocation and one Kustomize build with an opaque home-directory path.
+The [interpretation replay](fixtures/benchmark/command-interpretation-system-replay.json)
+shows 111 parser-end scans (unchanged), six opaque-argument stops and 12
+payload stops: all six added matches are partial checks, not full validation.
+Its raw 194 records are unchanged, while one formerly opaque candidate is now
+an ignored compound; neither changes the fixed 184-record benchmark denominator.
+
+The Kustomize 5.4.2 release archive was independently matched to its official
+checksum. All 42 included advertised leaves rejected the invented sentinel
+in native help-only probes. Local Bash and dpkg suite help provides exact
+version-attested declarations, and separate authored help/unknown-option
+controls verify selected response behavior without package operations or
+sourced scripts. Confirmed held-out controls remain 26/26 invalid detected
+and 27/27 valid without findings. The development replay is not a new
+independent accuracy measurement, nor does catalog selection assert the
+intended versions of upstream examples.
+
+Reproduce by adding `--development-preset bash-5.2.37 --development-preset dpkg-1.22.22 --development-preset kustomize-5.4.2`
+to the preceding development selections.

@@ -1,0 +1,128 @@
+{
+  "captures": [
+    {
+      "binary_sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f",
+      "commands": {
+        ".": {
+          "help_sha256": "ebdfc88ce9096b1687a7e247a4f8e764269aa5c9b2438e9755ca95f4c5292c0b",
+          "native_help_exit": 2,
+          "option_spellings": 1
+        },
+        "cd": {
+          "help_sha256": "58cce264badd4fb70f959f7db09d181c4431af7118757bba5985a4b10b828887",
+          "native_help_exit": 2,
+          "option_spellings": 5
+        },
+        "command": {
+          "help_sha256": "2f189bb9e8387d164face06230e0c8a514ee3478543a41b3d7e2e661430d7f12",
+          "native_help_exit": 2,
+          "option_spellings": 4
+        },
+        "export": {
+          "help_sha256": "f1590cfdde2cd74031c3a3e3ea7b1b5d1a0de7dc950d6fed3c0149f5c1fec039",
+          "native_help_exit": 2,
+          "option_spellings": 4
+        },
+        "hash": {
+          "help_sha256": "820f45389f0d5f401701f8bad8b3aee959df6e088422bfcbd4bda25559310dee",
+          "native_help_exit": 2,
+          "option_spellings": 6
+        },
+        "pwd": {
+          "help_sha256": "2fe1a94cdef0572deece6bb9d7261f14aae28f18975148d5ca6a69adf1726d86",
+          "native_help_exit": 2,
+          "option_spellings": 3
+        },
+        "read": {
+          "help_sha256": "0de61c81c72fc2d4f1fce19d915d451d3bd609d1f9e831297291bdc89305812b",
+          "native_help_exit": 2,
+          "option_spellings": 12
+        },
+        "source": {
+          "help_sha256": "645284a3f9d24baa92bc1168ce2446c9f84ff173ade99177097899f8832248b5",
+          "native_help_exit": 2,
+          "option_spellings": 1
+        },
+        "type": {
+          "help_sha256": "5337c4a9d9b47dd0772d3a5e060e59e3dd0fe88b44556ee88d9186e275280521",
+          "native_help_exit": 2,
+          "option_spellings": 6
+        },
+        "unset": {
+          "help_sha256": "258989bbd766cfd030ffb3ec46950581f9ffd5f179baa8a7a2b90b7ac16a16ba",
+          "native_help_exit": 2,
+          "option_spellings": 4
+        }
+      },
+      "preset": "bash-5.2.37",
+      "version": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)"
+    },
+    {
+      "commands": {
+        "dpkg": {
+          "assert_help_sha256": "3e9e4fbd850b4a11acbfde673152c31af3418b5cb5261755c566baa9931f1fc6",
+          "assertion_names": [
+            "support-predepends",
+            "working-epoch",
+            "long-filenames",
+            "multi-conrep",
+            "multi-arch",
+            "versioned-provides",
+            "protected-field"
+          ],
+          "binary_sha256": "0a20f6015fbb7c011571f3ed227a138b12ce282e46b7fdfc239558bc5a7bc9e5",
+          "force_help_sha256": "564d5c580d4faeae21ae97c076a64ab49d7358211301c214e9bf065defcf4e55",
+          "force_names": [
+            "all",
+            "security-mac",
+            "downgrade",
+            "configure-any",
+            "hold",
+            "not-root",
+            "bad-path",
+            "bad-verify",
+            "bad-version",
+            "statoverride-add",
+            "statoverride-remove",
+            "overwrite",
+            "overwrite-diverted",
+            "overwrite-dir",
+            "unsafe-io",
+            "script-chrootless",
+            "confnew",
+            "confold",
+            "confdef",
+            "confmiss",
+            "confask",
+            "architecture",
+            "breaks",
+            "conflicts",
+            "depends",
+            "depends-version",
+            "remove-reinstreq",
+            "remove-protected",
+            "remove-essential"
+          ],
+          "help_sha256": "327d7b6f17e108758ea9feddd12d191fe0d2353e5d228daaba04812d74ead50d",
+          "option_spellings": 192,
+          "version": "Debian 'dpkg' package management program version 1.22.22 (amd64)."
+        },
+        "dpkg-deb": {
+          "binary_sha256": "5346e5fdfdc81d58bbc9d2a3de20ff3738dc479cdb04cc52b91503cbb13440eb",
+          "help_sha256": "a954cb92ea25c9cbcb8e47ec3f2b1180e3bc90d76ff6ac6396e1bb5bc7553785",
+          "option_spellings": 41,
+          "version": "Debian 'dpkg-deb' package archive backend version 1.22.22 (amd64)."
+        },
+        "dpkg-query": {
+          "binary_sha256": "095817337215129933918cacae5fd62e86202fe238591bea207a75b73561e8c5",
+          "help_sha256": "26efbdac362fbf6afbebe5196f7b65862f1642ce5ac60867ff0e6df801e6a92a",
+          "option_spellings": 25,
+          "version": "Debian dpkg-query package management program query tool version 1.22.22 (amd64)."
+        }
+      },
+      "preset": "dpkg-1.22.22"
+    }
+  ],
+  "definition": "Fixed trusted help/version invocations only; no package operations, script sourcing or user commands.",
+  "schema": 1
+}

@@ -30,6 +30,7 @@ KUBECTL_FLAG_ROW = re.compile(
 KUBECTL_GLOBAL_SECTION = "THE FOLLOWING OPTIONS CAN BE PASSED TO ANY COMMAND"
 LONG = re.compile(r"--[a-zA-Z0-9][\w-]*\Z")
 SINGLE_LONG = re.compile(r"-[a-zA-Z][a-zA-Z0-9-]+\Z")
+BASH_CATALOG_LANGUAGES = {"bash", "sh", "shell", "console", "shell-session", "bash-session", "sh-session", "terminal"}
 SHELL = {"bash", "sh", "shell", "zsh", "console", "shell-session", "azurecli", "azurecli-interactive"}
 TRANSCRIPT_LANGUAGES = {"bash-session", "sh-session", "zsh-session", "terminal"}
 from docflags_powershell import LANGUAGES as POWERSHELL_LANGUAGES
@@ -518,7 +519,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         row=(lineno,tokens,key,reason)
         return (*row,evidence) if with_prefix_evidence else row
 
-    home_path_roots={key[0] for key,owner in plan.owners.items() if owner=="coreutils-9.7"} if structured else ()
+    home_path_roots={key[0] for key,owner in plan.owners.items() if owner in {"coreutils-9.7","kustomize-5.4.2"}} if structured else ()
     for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
         lineno, line = record[:2]
         if usage:
@@ -530,6 +531,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
                 continue
             prefix, options = usage_words(line, record[2])
             key = tuple(prefix)
+            if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
             yield describe(lineno, prefix + options, key if key in specs else None, "not-supported-usage-template")
             continue
         reasons = [] if with_diagnostics else None
@@ -559,6 +561,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         for index, tokens in enumerate(segments or [[]]):
             original=tokens
             tokens,key=route_record(tokens,plan,structured=structured)
+            if plan.owners.get(key)=="bash-5.2.37" and record[-1] not in BASH_CATALOG_LANGUAGES:key=None
             if structured and record[-1] in SHELL and original and (not specs or
                     hasattr(specs.get((original[0],)),"argparse_contract") or hasattr(specs.get(key),"enum_contract")):
                 tokens=ContractWords(tokens,original)
@@ -616,6 +619,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
         coreutils_flags = owners.get(key) == "coreutils-9.7"
         python_venv = owners.get(key) == "python-3.13.5"
         procps = owners.get(key) == "procps-4.0.4"
+        bash_builtin = owners.get(key) == "bash-5.2.37"
+        dpkg_flags = owners.get(key) == "dpkg-1.22.22"
+        if dpkg_flags and key==("dpkg",):
+            dpkg_backend_flags=set(specs.get(("dpkg-deb",),{}))|set(specs.get(("dpkg-query",),{}))
         if coreutils_flags:
             from docflags_coreutils_presets import COREUTILS_PRESETS
             coreutils_optional = COREUTILS_PRESETS["coreutils-9.7"]["optional_attached"][" ".join(key)]
@@ -656,6 +663,12 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 status = "explicit-end-of-options"
                 break
             name, sep, _ = token.partition("=")
+            if shell_mode!="usage":
+                if bash_builtin and token=="--help":
+                    status="early-exit-option";break
+                if dpkg_flags:
+                    if key==("dpkg",) and name not in flags and (name in dpkg_backend_flags or name.startswith(("--force-","--no-force-","--refuse-","--assert-","--validate-"))):
+                        status="delegated-or-dynamic-option-unresolved";break
             if shell_mode != "usage" and not sep and ((python_venv and name in {"-h","--help"}) or (procps and name in {"-h","--help","-d","-V","--version"})):
                 status="early-exit-option";break
             if coreutils_flags and shell_mode != "usage":
@@ -811,6 +824,10 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     from docflags_shell import curl_short_cluster
                     consume,early=curl_short_cluster(token,flags)
                     if early:status="early-exit-option";break
+                if dpkg_flags and len(token)>2:
+                    # Suite action dispatch and compact short forms are not a
+                    # proven uniform getopt cluster grammar.
+                    consume=None
                 if git_shell_wrapper:
                     # Shell case arms accept only explicitly attached value
                     # aliases; unlike parse-options, they do not split clusters.
@@ -834,7 +851,7 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                     if value is None:
                         status = "missing-terminal-value"
                         if strict_options:strict_finding("-" + token[-1], "missing-option-value",token)
-            elif getattr(flags,"source_parent",False) or git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or procps or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
+            elif getattr(flags,"source_parent",False) or git_shell_wrapper or git_legacy_config or git_bisect or (git_inventory and key == ("git", "for-each-repo")) or key in PAYLOAD_BOUNDARIES or procps or bash_builtin or dpkg_flags or key[0] == "terraform" or go_flags or (pnpm12_flags and key[1] in {"install-test", "it"}):
                 # The first positional token is IMAGE/CONTAINER. All subsequent
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"

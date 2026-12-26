@@ -110,6 +110,10 @@
       "sha256": "ed47fe52d556a4c07d33ad8f3bb1610394bcff2eadf83f7a73c60ba72a3b147c"
     },
     {
+      "file": "kustomize-542-provenance.json",
+      "sha256": "49f6fef4105fccf65109564ae196db8877775058b40595eb4aea4363fd6023b4"
+    },
+    {
       "file": "legacy-kubectl-provenance.json",
       "sha256": "699cb8af6eef00bcb1b92713aeb65cd0c806d9fd5372d169ba8a935e342b2c83"
     },
@@ -144,6 +148,10 @@
     {
       "file": "rg16-provenance.json",
       "sha256": "c79529edd83c8c9faa6bbc159c1cd88e1045fa3eba2717ff8c260313f4ba1f0f"
+    },
+    {
+      "file": "system-cli-provenance.json",
+      "sha256": "c5852765565c2a1ad770a421d5db2369f6f67ca3be662bc67590ec719cc46721"
     },
     {
       "file": "task-355-provenance.json",
@@ -214,6 +222,17 @@
       "source_references": 5378,
       "unique_source_references": 2,
       "version": "2.94.1"
+    },
+    {
+      "catalog_digest": "sha256:74b0389b64c1f0739a9ebf6833aa7b0ef0c42bbbc0a69cb4dabec7ce01892e84",
+      "command_prefixes": 10,
+      "family": "bash",
+      "option_spellings": 46,
+      "preset": "bash-5.2.37",
+      "source_digest": "sha256:e058f80220957ba4bb7219d956e9fdc48a336c35008d9763fcd8d78ae605b53b",
+      "source_references": 10,
+      "unique_source_references": 1,
+      "version": "5.2.37"
     },
     {
       "catalog_digest": "sha256:97cf6640600d9677a087fffb4905f808c87f88956ada6e561951a8171f19e005",
@@ -291,6 +310,17 @@
       "source_references": 278,
       "unique_source_references": 151,
       "version": "27.5.1"
+    },
+    {
+      "catalog_digest": "sha256:e3899701e0244305a16f685b9883bb50673902fd00a12f22fb898426addb1e14",
+      "command_prefixes": 3,
+      "family": "dpkg",
+      "option_spellings": 258,
+      "preset": "dpkg-1.22.22",
+      "source_digest": "sha256:161ab76f4d74642970c4b3847863abc01db4bccb3516dfd7974cf70276f8390c",
+      "source_references": 3,
+      "unique_source_references": 3,
+      "version": "1.22.22"
     },
     {
       "catalog_digest": "sha256:7a5eff97f1be6924a6b7bece3d5186768e148ea3ac117fff5287448951f4f5ed",
@@ -412,6 +442,17 @@
       "source_references": 453,
       "unique_source_references": 35,
       "version": "1.35.0"
+    },
+    {
+      "catalog_digest": "sha256:6fb42181924a189276ce3b3770bfdacdbd8d493240755fdb5631ac5d58114fbb",
+      "command_prefixes": 42,
+      "family": "kustomize",
+      "option_spellings": 252,
+      "preset": "kustomize-5.4.2",
+      "source_digest": "sha256:eb3751aa99379d9ecdcec484f086fde1b80380fd325164296d028a6b358732b9",
+      "source_references": 84,
+      "unique_source_references": 2,
+      "version": "5.4.2"
     },
     {
       "catalog_digest": "sha256:c8dd17d2ea6c8ca20079a0c32135bf6083b4e48e7851f898a3a1687f70a09ef5",

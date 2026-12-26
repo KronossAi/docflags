@@ -51,5 +51,8 @@ Version choices are explicit. Verify the supported inventory of your installed r
 | `coreutils-9.7` | 13 | 243 |
 | `python-3.13.5` | 2 | 22 |
 | `procps-4.0.4` | 1 | 31 |
+| `bash-5.2.37` | 10 | 46 |
+| `dpkg-1.22.22` | 3 | 258 |
+| `kustomize-5.4.2` | 42 | 252 |
 
-Candidate: 37 catalogs, 26 families, 11,545 prefixes, 380,882 spellings. The stable inventory remains unchanged.
+Candidate: 40 catalogs, 29 families, 11,600 prefixes, 381,438 spellings. The stable inventory remains unchanged.

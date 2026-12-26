@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add checksum-verified Kustomize 5.4.2 native help for 42 leaves, Bash 5.2.37 for ten builtins, and dpkg 1.22.22 for three suite tools. Explicit shell and delegated-action boundaries prevent treating payload arguments as host options.
+
 - Recover quoted scalar variables only in proven required Docker/Buildx option-value slots; preserve opaque values and reject unquoted or compound expressions. Detect the initial option parser in a closed literal local shell getopts loop without executing it. Add exact CPython venv 3.13.5 and procps sysctl 4.0.4 help-derived catalogs.
 
 - Add exact GNU coreutils 9.7 help-derived schemas for 13 utilities (243 spellings); recognize one literal stdin redirection and opaque home-path values in selected coreutils scopes without expanding or executing them. Keep unquoted globs, command substitutions and unknown option boundaries unresolved.

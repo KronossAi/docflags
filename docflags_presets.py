@@ -1297,6 +1297,10 @@ from docflags_coreutils_presets import COREUTILS_PRESETS
 PRESETS.update(COREUTILS_PRESETS)
 from docflags_local_cli_presets import LOCAL_CLI_PRESETS
 PRESETS.update(LOCAL_CLI_PRESETS)
+from docflags_system_cli_presets import SYSTEM_CLI_PRESETS
+PRESETS.update(SYSTEM_CLI_PRESETS)
+from docflags_kustomize_presets import KUSTOMIZE_PRESETS, KUSTOMIZE_ROUTES
+PRESETS.update(KUSTOMIZE_PRESETS)
 
 from docflags_pip_presets import PIP_PRESETS, PIP_GLOBALS
 
@@ -1484,6 +1488,8 @@ def _routing(name, result):
             positions = versions.get(" ".join(key), {})
         elif name in KIND_PRESETS:
             positions = KIND_ROUTES.get(" ".join(key), {})
+        elif name in KUSTOMIZE_PRESETS:
+            positions = KUSTOMIZE_ROUTES.get(" ".join(key), {})
         elif name == "compose-2.39.4":
             positions = {i: {"--dry-run"} for i in range(2 if key[0] == "docker" else 1, len(key))}
         elif name == "docker-27.5.1" and key[:2] == ("docker", "stack"):

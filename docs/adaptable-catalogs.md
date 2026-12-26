@@ -116,3 +116,14 @@ The additional exact local catalogs cover `python3 -m venv` and the verified
 Configuration-loading sysctl options abstain at their separate operand
 boundary. These are help-derived parser schemas, not permission to execute
 the documented operations.
+
+The Bash 5.2.37 catalog is a ten-builtin subset, not a catalog of the
+`bash` program's invocation flags. It is selected explicitly for POSIX shell
+documentation, never PowerShell, CMD, Fish or explicitly Zsh examples. Source
+and command payloads are not interpreted as builtin options. The dpkg 1.22.22
+suite schemas cover dpkg, dpkg-deb and dpkg-query help declarations; forwarding
+actions and unresolved dynamic option families abstain, and no package
+operation runs. The Kustomize 5.4.2 catalog includes 42 checksum-verified
+advertised leaves that rejected an invented option in native help-only probes.
+Unverified parent/hidden dispatch is left unresolved. Simple home-directory
+paths for the exact Kustomize scope are opaque words, not expanded.

@@ -461,7 +461,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     ignored[reason or "nonliteral-executable"]+=1
                     continue
                 exe=str(words[0])
-                special=include_source and (exe=="." or exe in {"<ambiguous-prompt>","<relative-template>"})
+                special=(exe=="." and key==(".",)) or (include_source and (exe=="." or exe in {"<ambiguous-prompt>","<relative-template>"}))
                 if observer and not opaque:observer.consume(words,{"file":relative,"line":line},plan.lengths)
                 if not safe_name(exe) and not special:
                     if exe.startswith("./") and len(exe)<=260 and len(local_files)<MAX_ROWS:
@@ -479,7 +479,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                 missing_task=project_tasks.missing(words) if project_tasks is not None and not opaque and task is None else None
                 # Only expose a script argument if it exactly matches a
                 # manifest-declared name in an explicit runner invocation.
-                if special and exe==".":name=".";status="shell-builtin-candidate";available=[]
+                if special and exe=="." and key is None:name=".";status="shell-builtin-candidate";available=[]
                 elif special and exe=="<relative-template>":name="./<template-command>";status="template-executable-unresolved";available=[]
                 elif special and exe=="<ambiguous-prompt>":
                     candidate=words[1:];root_name=candidate[0];match=next((tuple(candidate[:n]) for n in lengths.get(root_name,()) if n<=len(candidate) and tuple(candidate[:n]) in prefixes),None)

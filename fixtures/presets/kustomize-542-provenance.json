@@ -1,0 +1,634 @@
+{
+  "archive_sha256": "881c6e9007c7ea2b9ecc214d13f4cdd1f837635dcf4db49ce4479898f7d911a3",
+  "binary_sha256": "6bb59fec087d2d06e2bbf523ac48370665d5c565bdaeefe7ec3987a7f422ee4e",
+  "checksums_url": "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.4.2/checksums.txt",
+  "commands": {
+    "kustomize build": {
+      "help_sha256": "ae20c339a202ce8bbc1f3f62cc5084b5859d8fa9b27a9b41de3c22377a9e2ba1",
+      "option_spellings": 19,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize cfg cat": {
+      "help_sha256": "af25d034916e4b9d71bebf084f5cb07114d5e909a48470c172d57799df38fb24",
+      "option_spellings": 15,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize cfg count": {
+      "help_sha256": "c303977c21ad782968f40d6c4cfef8afd8d8aef909ca8c6714bec23709fd2cce",
+      "option_spellings": 6,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize cfg grep": {
+      "help_sha256": "c9d44011bf10e6988ceb74c8516e8846e4c9f450ea5665d0c03b8900cf547863",
+      "option_spellings": 7,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize cfg tree": {
+      "help_sha256": "1e62d2c7d4cb6ae66574b012c16fc8f9808bdff63cdbd7e483efcfe49956ffa9",
+      "option_spellings": 16,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize completion": {
+      "help_sha256": "c0d50b48693b3617ac6f1943bb3599394bd6d79fcd8438a68f4ac212ea156659",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize create": {
+      "help_sha256": "1d83975c372fc41e9fd9ff092dfc13fb20c11057258b4349a9803d47fedf465c",
+      "option_spellings": 11,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add annotation": {
+      "help_sha256": "bd0c5e07193e15429138163ae82670b035619d04e5a28ae32e6b135e40897e67",
+      "option_spellings": 5,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add base": {
+      "help_sha256": "893a255df9c4aa779ddc74682c66fd15504650205dd120449222368fe9ae4a3b",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add buildmetadata": {
+      "help_sha256": "4b925def3fd367dbb62f4efded9db650e01158c63c976f43dfbe8cd230900168",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add component": {
+      "help_sha256": "82c5cddcc61e3d143cc55e66f5f930387f0f056496a838562896836013c8f41c",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add configmap": {
+      "help_sha256": "b9a079a16057f7c4c0005906a87aab9ec451e40348385560a3e56cfae631abae",
+      "option_spellings": 9,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add generator": {
+      "help_sha256": "394b27289eb7e6c835372d77e696bc2bc2a1e8ffa08c07193770452a7dfd506a",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add label": {
+      "help_sha256": "6c6713ce3e9363c63d62ef6947e2f5562cd120f9d9bded977ff294495319a014",
+      "option_spellings": 6,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add patch": {
+      "help_sha256": "fec97a5a9265859eeec3c1393f1cdaedd0e9bc0dc2760bdec50be20d732e8ddd",
+      "option_spellings": 12,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add resource": {
+      "help_sha256": "57b4340da6e66d43a59e4180b36fe5e8ddde0beec271e0aaa7b62302b29d3dfb",
+      "option_spellings": 4,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add secret": {
+      "help_sha256": "071ab70874d27f8817b3420285e25550c8eaec6f479ac0825dd3da9e43b4424d",
+      "option_spellings": 9,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit add transformer": {
+      "help_sha256": "c32c0aae222c0f27a6a3ae6cabb8177bf5b1aac3d4b9b9b3fec02db5f0eb69e6",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit alpha-list-builtin-plugin": {
+      "help_sha256": "e7e5217e0602b2f34d3ce01d29cf4a59124d1934383c80fa43edf90ab1c06c69",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit fix": {
+      "help_sha256": "dcfe1e8d0cf8ba9a516c88fd7270e1e422a43e27e4f417988ea57185a0129e62",
+      "option_spellings": 4,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove annotation": {
+      "help_sha256": "c014e31177184152fa70443e454b12e98048fd2e08390612809e4ad1b0d87094",
+      "option_spellings": 5,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove buildmetadata": {
+      "help_sha256": "ced1d19d6bc70f887483ec428acef52da5b1363831ea55493fef760f6bf3143d",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove configmap": {
+      "help_sha256": "e196e102e1709170f20e7376a66180d26cae3cdd817fd6d1e0ac8de0647085de",
+      "option_spellings": 4,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove label": {
+      "help_sha256": "56a3864994d7e37b7f27be9608d68fc67b527e2b8e71c9f665004f01cfb8973e",
+      "option_spellings": 5,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove patch": {
+      "help_sha256": "33986c5375778b219cbde3da11fd2ea8638f4d5d7326d952c5c42ef5d7352474",
+      "option_spellings": 12,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove resource": {
+      "help_sha256": "46f6e6d91f5f93796d276f4b5ae60c433bde619b2c16ad9f21306ffef643ee01",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove secret": {
+      "help_sha256": "0029fa2af701afe2f0779617e01a31b64b68f54181ff94a5540a25b9871cb34a",
+      "option_spellings": 4,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit remove transformer": {
+      "help_sha256": "2a1effb3b610f7724241749244662c20374c9e9211e11f97bad43d0f33636949",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set annotation": {
+      "help_sha256": "573a1508f1d567a8ad4d4759ce16c0efaba54231009691ed8501d0182eac0f67",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set buildmetadata": {
+      "help_sha256": "6c5bd7857dba6f54c827020158a725b563913b5f531acdfbecd8f7d07e0f1592",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set configmap": {
+      "help_sha256": "463d8da3d2800a63cee5f535ed9f3241ae954c38d5521f81a2213c381d972bf0",
+      "option_spellings": 6,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set image": {
+      "help_sha256": "1a47ad3c4a82718cbc747a848c15f10084a9a60faf00d0927c526dbe8eb8f446",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set label": {
+      "help_sha256": "121d51f282e9307ebe7acf8cddb6a8e9ed729674759a0035e4793ada878c4225",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set nameprefix": {
+      "help_sha256": "899ebc673110c3164a456702eba5573819b1792f0e15c8c96b29fb6a1a0a69a8",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set namespace": {
+      "help_sha256": "7e74ab438be7dfcb1a7311a4ed4faa9f30c9f6df96b1901a35492f91cf1e2083",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set namesuffix": {
+      "help_sha256": "e4a53077123573f750e0c2ef8ca3086469cabb388b58b8672a99b329e542bdd9",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set replicas": {
+      "help_sha256": "d919763b228e3c96e850443aa77d472e32ceb57d33c4c9ac107cb0ccb89b4b23",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize edit set secret": {
+      "help_sha256": "e3064b169cfe674c057be246a6b70034c9bb0e8324c7c7a328da007d730802ee",
+      "option_spellings": 6,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ],
+        "3": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize fn run": {
+      "help_sha256": "18c96ba88e5d69b307a90cd92856a4ade21d2342350f0566b1e393e637786b29",
+      "option_spellings": 21,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ],
+        "2": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize help": {
+      "help_sha256": "e31fd13edc64b9aaa7d06668073be3b95810ea89c585545b89eea0c7b91a14b3",
+      "option_spellings": 3,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize localize": {
+      "help_sha256": "99425fd7e4145b2b9596b5aaaae279409d265b303264527964c5860c33226c0a",
+      "option_spellings": 4,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    },
+    "kustomize version": {
+      "help_sha256": "b2e4094139a6b398333a4fb5867d1052e8cc7dcb96c932fe7412726475ac38e8",
+      "option_spellings": 5,
+      "unknown_flag_rejected": true,
+      "verified_global_positions": {
+        "1": [
+          "--stack-trace"
+        ]
+      }
+    }
+  },
+  "definition": "Advertised leaves with parsed native help and unknown-option rejection. Parent and unsupported scopes omitted. No build, cluster, plugin or repository examples execute.",
+  "excluded": {
+    "kustomize ": "parent dispatch",
+    "kustomize cfg": "parent dispatch",
+    "kustomize edit": "parent dispatch",
+    "kustomize edit add": "parent dispatch",
+    "kustomize edit remove": "parent dispatch",
+    "kustomize edit set": "parent dispatch",
+    "kustomize fn": "parent dispatch"
+  },
+  "release": "https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.4.2",
+  "version": "5.4.2"
+}
