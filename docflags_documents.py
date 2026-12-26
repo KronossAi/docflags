@@ -145,10 +145,10 @@ def asciidoc_blocks(text, with_indent=False):
         i+=1
 
 
-def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, aws_rst_examples=False):
+def document_shell_lines(text, document_format, structured, markdown_shell_lines, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, aws_rst_examples=False, target_events=None):
     """Reuse Markdown shell logic with original line coordinates for other formats."""
     if document_format=='markdown':
-        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events)
+        yield from markdown_shell_lines(text,structured=structured,prompted_fences=prompted_fences,with_origins=with_origins,with_language=with_language,with_literals=with_literals,scope_events=scope_events,target_events=target_events)
         return
     if document_format not in FORMAT_EXTENSIONS:
         raise ValueError(f'unsupported document format {document_format!r}')

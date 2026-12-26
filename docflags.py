@@ -106,7 +106,7 @@ def parse_help(text, help_format="auto"):
     return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None):
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, target_events=None):
     from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues, leading_literal_names
 
     fence, active, console, pending, first = "", False, False, [], 0
@@ -188,7 +188,13 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             stripped=line.lstrip(' ')
             if len(line)-len(stripped)<=3:
                 end=None
-                if stripped.startswith('<!--'):end=re.compile(r'-->')
+                if stripped.startswith('<!--'):
+                    # Standalone top-level target metadata shares the existing
+                    # fence/HTML/list/quote boundaries; never inspect a code or
+                    # raw-content region as a directive.
+                    if target_events is not None and not quote_depth and not container and line==original and re.match(r"<!-- docflags:target(?:[ \t]|-->|$)",stripped):
+                        target_events(lineno,stripped)
+                    end=re.compile(r'-->')
                 elif stripped.startswith('{/*'):end=re.compile(r'\*/\}')
                 elif (raw:=HTML_RAW.match(stripped)):
                     end=re.compile(r'</'+raw.group(1)+r'\s*>',re.I)
@@ -428,7 +434,7 @@ def _scan_plan(specs,shell_mode,scan_plan):
     return scan_plan
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None):
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
     Audit callers may request a fourth field with a bounded reason code.
@@ -458,7 +464,7 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
             reason = reason or "empty-or-unparsed-record"
         return lineno, tokens, key, reason
 
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples):
+    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events):
         lineno, line = record[:2]
         if usage:
             from docflags_shell import usage_words

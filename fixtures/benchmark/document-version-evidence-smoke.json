@@ -1,0 +1,100 @@
+{
+  "definition": "Exact pinned subset of the existing public-doc and metadata corpora; project build dependencies are not document targets. No examples executed.",
+  "repositories": [
+    {
+      "partial": false,
+      "report_sha256": "c5219ebca0cf9d03b79a863dce489ee673f731aff90c17d89152b2ac3e0fdd3c",
+      "repository": "pnpm/pnpm.io",
+      "sources": [
+        {
+          "path": "docs/cli/add.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "25fe3a7d46e5bf8e37b0424b1486e2a8afba1adf9299d06371b1f57567e19abb"
+        },
+        {
+          "path": "docs/cli/install.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "8685f76928e2f9b23da77cb6d2b201957f86844f09c6ae78f6b79097f163e46e"
+        },
+        {
+          "path": "docs/cli/fetch.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "7dcbcd9c936a850a8f6ae0868672fcf860a5b2a690efa3b66e5f791644be025b"
+        },
+        {
+          "path": "docs/cli/run.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "6c7a6b3cfe63bbc646ad37b60a355cdc0b7c311494c6d580c4ea52f1a3446e67"
+        },
+        {
+          "path": "docs/cli/update.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "0c4ddcffb50da4903860ef9dfb094d5d5f4877ea07c33f1a36feadb139b18870"
+        },
+        {
+          "path": "docs/cli/deploy.md",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "8df233206e13201acec671878bc46859feee77eac988dd17e95d9c9911ab1b32"
+        },
+        {
+          "path": "package.json",
+          "revision": "c5a55df1900e40db69d377efa85826c23915f2a7",
+          "sha256": "f1b707a4efd447cf8154f6fcece1b5d22192ab797419eb6e1781d5106b8979c3"
+        }
+      ],
+      "summary": {
+        "bytes_read": 66827,
+        "directive_count": 0,
+        "documents_read": 6,
+        "malformed_directives": 0,
+        "recognized_records": 31,
+        "records": 41,
+        "unrecognized_records": 10,
+        "visited_entries": 9
+      },
+      "target_status_counts": {
+        "no-document-target": 31
+      }
+    },
+    {
+      "partial": false,
+      "report_sha256": "32de6c64ffa38705bdf5c35b47fb15fd6463f8ab46dfd6e482d4dd78ba8806c5",
+      "repository": "vitejs/vite",
+      "sources": [
+        {
+          "path": "docs/guide/index.md",
+          "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+          "sha256": "6a66574988783e1057b1d73ee4ed23a02e5f0e67b041ac4105fb930b5431194a"
+        },
+        {
+          "path": "docs/guide/static-deploy.md",
+          "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+          "sha256": "d2de45903bdc6d2ecbb82e05234d7bcd012e062f40cea96e8107ab118aec30e6"
+        },
+        {
+          "path": "docs/guide/cli.md",
+          "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+          "sha256": "482584490aaafad7dbd26b06a74d883baa3b34ab1d03cab897fca77cb111cb96"
+        },
+        {
+          "path": "package.json",
+          "revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+          "sha256": "c1b62ff6adbf2cedd78d9e8a7983247810f838d34c18c124c1d7934ee8df2d7e"
+        }
+      ],
+      "summary": {
+        "bytes_read": 41547,
+        "directive_count": 0,
+        "documents_read": 3,
+        "malformed_directives": 0,
+        "recognized_records": 23,
+        "records": 43,
+        "unrecognized_records": 20,
+        "visited_entries": 6
+      },
+      "target_status_counts": {
+        "no-document-target": 23
+      }
+    }
+  ]
+}

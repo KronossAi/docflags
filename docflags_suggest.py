@@ -286,9 +286,15 @@ def main(argv):
                                    description="Suggest exact bundled catalogs from local, explicitly declared tool versions.")
     parser.add_argument("--root",type=Path,default=Path("."))
     parser.add_argument("--format",choices=("text","json"),default="text")
+    parser.add_argument("--documents",action="store_true",help="report explicit per-document target directives and contextual version candidates")
+    parser.add_argument("--exclude",action="append",default=[],metavar="GLOB",help="exclude documents from --documents scan")
     args=parser.parse_args(argv)
+    if args.exclude and not args.documents:parser.error("--exclude requires --documents")
     try:
         report=scan(args.root)
+        if args.documents:
+            from docflags_version_targets import scan_documents
+            report["document_versions"]=scan_documents(args.root,exclusions=args.exclude)
     except (OSError,ValueError,RuntimeError):
         print("docflags suggest-presets: invalid or inaccessible root",file=sys.stderr)
         return 2
@@ -309,6 +315,15 @@ def main(argv):
         for source in report["sources"]:
             if source["status"]!="read":
                 print(f"{source['file']}: {source['status']}")
+        if "document_versions" in report:
+            version_report=report["document_versions"]
+            print("Document targets (explicit only; project metadata is contextual):")
+            for row in version_report["documents"]:
+                target=row["target"];context=row["project_context"] or {}
+                print(f"  {row['file']}:{row['lines'][0]} {','.join(row['families'])} [{target['status']}]"
+                      + (" " + target["preset"] if target["preset"] else "")
+                      + (" (project candidate: " + context["candidate_preset"] + ")" if context.get("candidate_preset") else ""))
+            if version_report["partial"]:print("Partial document inventory; inspect JSON limits.")
         if report["suggested_presets"]:
             print("Review before use: "+" ".join("--preset "+x for x in report["suggested_presets"]))
         else:

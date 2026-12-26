@@ -158,6 +158,21 @@ For measured coverage, controlled-source regression and catalog-fingerprint perf
 For version declarations alone, use `docflags suggest-presets --root . --format json`.
 It reports exact versions declared in supported project metadata and proposes only exact bundled catalog matches. Conflicts, ranges and missing versions require review; project declarations are not necessarily the versions used by documentation examples. It never writes configuration, runs an installed CLI or installs dependencies. The browser playground on a compatible engine can also analyze pasted version declarations locally and lets you explicitly select one exact catalog before auditing. See [project configuration](docs/project-config.md#discover-declared-tool-versions).
 
+For documentation that intentionally describes several published CLI versions, use `docflags suggest-presets --root . --documents --format json`. A standalone, top-level Markdown/MDX comment declares an explicit target for a family until another declaration changes it:
+
+~~~markdown
+<!-- docflags:target gh=2.46.0 -->
+```bash
+gh pr list
+```
+<!-- docflags:target gh=2.108.0 -->
+```bash
+gh pr list --limit 10
+```
+~~~
+
+The report distinguishes exact supported document targets, exact unavailable targets, conflicting or unresolved declarations, and absent targets. Nearby project manifests may suggest versions, but never silently become documentation targets. A malformed directive blocks inherited target evidence until an explicit valid declaration; declarations inside code, list/quote containers or raw HTML are ignored. This is a read-only evidence report, not a new lint mode. See [document version evidence](docs/project-config.md#document-version-evidence).
+
 Use `docflags --list-presets --summary-only --format json` for a compact inventory, and `docflags --list-presets --preset-name awscli-2.44.8 --command-prefix "aws s3" --format json` for targeted details. The MCP `list_presets` tool also supports compact and filtered responses. AI clients can call [`suggest_presets_from_metadata`](docs/mcp.md#tool-suggest_presets_from_metadata) with literal authorized version declarations and review exact catalog suggestions without server-side file access.
 
 Markdown/MDX, reStructuredText and AsciiDoc explicit shell blocks are supported. The structured parser handles a conservative subset of Bourne-shell commands, pipelines, literal wrappers and continuations. Explicit PowerShell blocks use a separate literal native-argument parser. Microsoft Learn Azure CLI and PowerShell labels are recognized; structured mode safely recognizes bounded initial literal scalar bindings. [Supported document formats and limitations](docs/document-formats.md).

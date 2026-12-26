@@ -61,3 +61,14 @@ The `docflags-preset-suggestions/v1` JSON report contains source status, per-too
 **A declaration is not runtime verification and does not prove which version a documentation example describes.** Inspect the evidence and choose explicit presets yourself, then use `docflags init-config --preset NAME`. Existing files are never changed by the suggestion command. The [pinned metadata smoke sample](../fixtures/benchmark/preset-suggestions-smoke.json) includes a real exact match, unsupported declared versions, a language-minimum-only declaration and a missing source.
 
 In VS Code 0.4.0, **DocFlags: Suggest Workspace Presets** shows the same read-only evidence for a trusted local folder. **DocFlags: Review and Apply Suggested Presets** optionally updates only the workspace-folder editor setting after explicit selection and confirmation; it never edits this shared project config. The extension rechecks changed evidence or settings before making a change.
+
+
+## Document version evidence
+
+`docflags suggest-presets --root . --documents --format json` adds a bounded inventory of known CLI-family shell records and their target version evidence to the ordinary project metadata suggestions. Use `--exclude GLOB` to restrict the documentation traversal.
+
+A top-level standalone comment `<!-- docflags:target gh=2.108.0 helm=3.17.3 -->` declares exact documentation targets for the named families, beginning with later examples in the same Markdown/MDX file. A subsequent declaration for that family changes the target; other families retain their existing declarations. Use `gh=unknown` to remove certainty. An explicitly unsupported version remains an unavailable target, and conflicting or malformed declarations cannot select a catalog. Directives in fenced code, nested lists/quotes and raw HTML/MDX comments are not interpreted. Other supported document formats currently receive contextual project candidates only.
+
+At each recognized record, the report can include the nearest directory's exact tool metadata and configuration, with provenance. These are contextual candidates, **not** inferred documentation targets, including a package manager used to build a documentation site. Where multiple CLI families share an executable and its subcommand is unresolved, no target is selected. Unknown input token text and arguments are not copied into the report.
+
+The `document_versions` report is advisory and does not change `audit` or write `.docflags.json`. The [pinned fixture](../fixtures/benchmark/document-version-evidence-smoke.json) replays nine source files from pnpm.io and Vite (54 recognized records): their root manifests declare different pnpm versions, but neither proves the target of an example. Run `python tools/replay_document_version_evidence.py --corpus /path/to/selected/checkouts` on the exact listed files to reproduce the results.
