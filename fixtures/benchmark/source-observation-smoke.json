@@ -60,6 +60,20 @@
         "observed_option_occurrences": 16,
         "records_with_observation": 12
       }
+    },
+    {
+      "authoritative_python_prefixes": 0,
+      "authoritative_yargs_prefixes": 0,
+      "checkout": "semantic-release",
+      "commit": "ee30deb381b48a6a0fdc98dadd6dba79bf85ed4c",
+      "distinct_observations": 0,
+      "documentation_partial": false,
+      "documents_read": 3,
+      "indexed_source_scopes": 1,
+      "observations_sha256": "3ea3f9a6d3a6aa9989bf07de97ff727ccbf460516e0461ffd0edbc6cb0211808",
+      "repository": "semantic-release/semantic-release",
+      "stop_reasons": {},
+      "summary": {}
     }
   ]
 }

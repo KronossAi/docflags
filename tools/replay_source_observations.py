@@ -1,7 +1,7 @@
 """Replay source-observation evidence on clean, pinned public checkouts.
 
 No example, target project code, installer or help executable is run. Supply a
-corpus directory containing black/, typer/ and pip-audit/ at recorded commits.
+corpus directory containing black/, typer/, pip-audit/ and semantic-release/ at recorded commits.
 """
 import argparse
 import hashlib
@@ -32,6 +32,8 @@ def main():
                 "authoritative_python_prefixes":report["source_discovery"]["summary"]["exportable_prefixes"],
                 "indexed_source_scopes":observed["indexed_source_scopes"],"distinct_observations":len(observed["observations"]),
                 "summary":observed["summary"],"stop_reasons":observed["stop_reasons"],"observations_sha256":hashlib.sha256(encoded).hexdigest()}
+        if "authoritative_yargs_prefixes" in row:
+            actual["authoritative_yargs_prefixes"]=report["yargs_source_discovery"]["summary"]["exportable_prefixes"]
         if any(row[key]!=value for key,value in actual.items()):raise ValueError("evidence replay mismatch: "+row["checkout"])
         print(row["checkout"],actual["summary"],"digest matched")
 

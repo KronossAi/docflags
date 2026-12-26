@@ -439,12 +439,13 @@ def analyze(root):
             if total>MAX_TOTAL_SOURCE_BYTES:issues.add("source-limit");break
             if "yargs" not in raw:continue
             sources.append(src);raw_units[path]=(raw,src)
-            names=[n for n,p in bins.items() if root/p==path]
+            direct_names=[n for n,p in bins.items() if root/p==path]
             linked=entry_links.get(path,[])
-            names=names or sorted({n for n,_ in linked})
+            names=direct_names or sorted({n for n,_ in linked})
             found=evidence(raw,src["file"],names[0] if len(names)==1 else None)
             if found:
                 unit={"source":src,"scopes":[display(r) for r in found]}
+                if direct_names:unit["literal_bin_targets"]=sorted(direct_names)
                 if linked:
                     unit["literal_bin_imports"]=[{"command":n,"source":s} for n,s in linked]
                     for _,s in linked:

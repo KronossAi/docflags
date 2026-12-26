@@ -83,6 +83,25 @@ class YargsTests(unittest.TestCase):
         self.assertEqual(p.returncode,1,p.stderr)
         self.assertEqual(json.loads(p.stdout)["summary"]["findings"],3)
 
+    def test_documented_source_observations_require_literal_bin_identity(self):
+        self.put("README.md","```bash\ndemo r --output-file PRIVATE_VALUE --force\n```\n")
+        s=discover(self.root,include_source=True)["source_observations"]
+        self.assertEqual({(r["framework"],r["command"],r["flag"]) for r in s["observations"]},{("yargs","demo run","--output-file"),("yargs","demo run","--force")})
+        self.assertNotIn("PRIVATE_VALUE",json.dumps(s))
+        self.put("cli.mjs",SOURCE.replace('requiresArg: true','requiresArg: false'))
+        s=discover(self.root,include_source=True)["source_observations"]
+        self.assertEqual({r["flag"] for r in s["observations"]},{"--output-file"})
+        self.assertEqual(s["stop_reasons"],{"uncertain-value-arity":1})
+        self.put("cli.mjs",SOURCE)
+        self.manifest("18.2.1","bin.mjs")
+        self.put("bin.mjs",'import run from "./cli.mjs"; run();')
+        s=discover(self.root,include_source=True)["source_observations"]
+        self.assertEqual({r["flag"] for r in s["observations"]},{"--output-file","--force"})
+        self.assertEqual({r["source_scope_status"] for r in s["observations"]},{"partial-evidence"})
+        self.put("bin.mjs",'console.log("not the CLI");')
+        s=discover(self.root,include_source=True)["source_observations"]
+        self.assertEqual(s["observations"],[])
+
     def test_object_builder_and_parser_configuration(self):
         self.put("cli.mjs",OBJECT)
         _,c=analyze(self.root)

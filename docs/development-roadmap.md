@@ -60,4 +60,8 @@ The helper builds only the three locally authored fixtures, using exact dependen
 
 The exact pinned project replay was run on 117 documentation files across Black (33), Typer (81), and pip-audit (3). It associated 50 option occurrences with 25 distinct source registrations across 32 documented command records. The projects still have zero fully authoritative exported prefixes. This is a new actionable source-evidence view on real complex repositories, not an increase in authoritative checking or the public coverage benchmark. Reproduce using `python tools/replay_source_observations.py --corpus /path/to/checkouts`; the stored fixture pins three revisions and output SHA-256 digests.
 
+### Iteration 4: Yargs bin-linked source observations
+
+Extend observation to Yargs only when the parser analyzer established an explicit manifest bin-to-file identity (direct bin or literal relative import from that bin) and a unique root scope. Multiple possible bins, unlinked files, duplicate roots and uncertain arity never become authoritative. The pinned semantic-release repository associates 31 literal source spellings with one bin-linked scope; its three documentation files contain no matching leading `semantic-release` invocations, so the honest observation count is zero. Controlled direct and linked fixtures confirm exact alias matching, source provenance and abstention on optional arity or unlinked sources.
+
 Next: broaden this positive-evidence view across the other parser families with explicit scope identity, followed by version evidence resolution. Investigate closed real-project scopes, including Clap/Commander, without relaxing proof requirements. Then continue the stage table. Keep this checkpoint up-to-date as each stage is tested.

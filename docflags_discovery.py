@@ -218,6 +218,39 @@ def documents(root, exclusions, counts):
             counts["skipped_unreadable"]+=1
 
 
+def yargs_observation_entries(report):
+    """Use explicit bin-to-file identity, never a basename or class-name guess."""
+    entries=[]
+    for unit in report.get("files",[]):
+        names=set(unit.get("literal_bin_targets",[]))
+        names.update(link.get("command") for link in unit.get("literal_bin_imports",[]))
+        if len(names)!=1:continue
+        name=next(iter(names))
+        if not safe_name(name) or name not in report.get("binaries",[]):continue
+        roots=[row for row in unit.get("scopes",[]) if row.get("name")==name]
+        if len(roots)!=1:continue
+        entry={"command":name,"source":unit.get("source"),"scopes":[]}
+        todo=[((name,),roots[0])];overflow=False
+        while todo:
+            prefix,scope=todo.pop()
+            if len(prefix)>32 or len(entry["scopes"])>=MAX_DECLARATIONS:
+                overflow=True;break
+            options=[]
+            for opt in scope.get("options",[]):
+                for flag in opt.get("literal_flags",[]):
+                    # Even a literal Yargs option can have optional or dynamic
+                    # arity; do not skip a token as its value without proof.
+                    options.append({"flag":flag,"file":opt.get("file"),"line":opt.get("line"),
+                        "takes_value":None if opt.get("issues") else opt.get("takes_value"),
+                        "optional_value":"optional-value-arity" in opt.get("issues",[])})
+            entry["scopes"].append({"prefix":prefix,"aliases":scope.get("aliases",[]),"options":options})
+            for child in scope.get("children",[]):
+                if safe_name(child.get("name")):todo.append((prefix+(child["name"],),child))
+        if overflow:continue
+        entries.append(entry)
+    return entries
+
+
 class SourceObservations:
     """Correlate explicit source registrations with leading documentation tokens.
 
@@ -234,12 +267,12 @@ class SourceObservations:
         self.scopes={};self.ambiguous=set();self.rows={};self.counts=Counter();self.stops=Counter()
         for family,report in reports:
             exportable=set(report.get("exportable_prefixes",()))
-            for entry in report.get("entrypoints",[]):
+            for entry in (yargs_observation_entries(report) if family=="yargs" else report.get("entrypoints",[])):
                 name=entry.get("entrypoint") if family=="python" else entry.get("command")
                 if not safe_name(name):continue
                 if family=="python" and entry.get("status") not in {"partial-evidence","exportable-static-subset"}:continue
                 framework=entry.get("framework") if family=="python" else family
-                if framework not in {"argparse","click","typer","commander"}:continue
+                if framework not in {"argparse","click","typer","commander","yargs"}:continue
                 for scope in entry.get("scopes",[]):
                     raw=scope.get("command") if family=="python" else scope.get("prefix")
                     prefix=tuple(raw.split()) if isinstance(raw,str) else tuple(raw or ())
@@ -367,6 +400,10 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
             from docflags_commander import analyze as analyze_js
             source_reports["javascript_source_discovery"]=analyze_js(root)[0]
             entry_reports.append(("commander",source_reports["javascript_source_discovery"]))
+            from docflags_yargs import has_yargs, analyze as analyze_yargs
+            if has_yargs(root):
+                source_reports["yargs_source_discovery"]=analyze_yargs(root)[0]
+                entry_reports.append(("yargs",source_reports["yargs_source_discovery"]))
         observer=SourceObservations(entry_reports)
     for path in documents(root,exclusions,counts):
         if counts["documents_read"]>=MAX_FILES:
@@ -471,9 +508,6 @@ def discover(root, *, presets=(), exclusions=(), include_source=False):
         if (root/"go.mod").exists() or (root/"go.mod").is_symlink():
             from docflags_cobra import analyze as analyze_go
             report["go_source_discovery"] = analyze_go(root)[0]
-        if (root/"package.json").exists() or (root/"package.json").is_symlink():
-            from docflags_yargs import has_yargs, analyze as analyze_yargs
-            if has_yargs(root):report["yargs_source_discovery"] = analyze_yargs(root)[0]
         if (root/"Cargo.toml").exists() or (root/"Cargo.toml").is_symlink():
             from docflags_clap import analyze as analyze_rust
             report["rust_source_discovery"] = analyze_rust(root)[0]
