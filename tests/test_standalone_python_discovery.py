@@ -36,7 +36,7 @@ class StandalonePythonTests(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);self.root=Path(temp.name)
     def put(self,name,text):
-        p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);return p
+        p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(text.encode('utf-8'));return p
 
     def test_explicit_interpreter_direct_and_same_file_factory(self):
         self.put('ops/tool.py',SCRIPT);self.put('build/make.py',GUARDED)

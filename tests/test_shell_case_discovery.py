@@ -45,7 +45,7 @@ class ShellCaseDiscoveryTests(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);self.root=Path(temp.name)
     def put(self,name,text):
-        p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text);return p
+        p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(text.encode('utf-8'));return p
 
     def test_generic_source_parser_and_interpreter_calls(self):
         self.put('ops/deploy.sh',BASH_SCRIPT+'# runtime body is not executed\n')
@@ -94,7 +94,7 @@ class ShellCaseDiscoveryTests(unittest.TestCase):
         self.put('ops/bash',BASH_SCRIPT)
         self.assertIsNone(local_script_contract(self.root,'./ops/bash','sh'))
         with tempfile.TemporaryDirectory() as external:
-            outside=Path(external)/'run';outside.write_text(BASH_SCRIPT)
+            outside=Path(external)/'run';outside.write_bytes(BASH_SCRIPT.encode('utf-8'))
             (self.root/'alias').symlink_to(outside)
             self.assertIsNone(local_case_parser(self.root,'./alias'))
 

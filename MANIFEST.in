@@ -1,6 +1,7 @@
 include LICENSE README.md README.pypi.md CHANGELOG.md CONTRIBUTING.md SECURITY.md BENCHMARK.md
 include action.sh action.yml .pre-commit-hooks.yaml server.json
 include integrations/vscode/LICENSE integrations/vscode/.vscodeignore integrations/vscode/icon.png
+include docs/playground-config.json docs/playground-deployment.json
 recursive-include .github/workflows *.yml *.yaml
 recursive-include .github/ISSUE_TEMPLATE *.yml *.yaml
 recursive-include fixtures *.md *.mdx *.rst *.adoc *.asciidoc *.txt *.json

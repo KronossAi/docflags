@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from docflags import __version__
+from tools.build_mcpb import stage_bundle
 from tools.release_preflight import preflight, expected_sdist_paths
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -72,3 +73,47 @@ class ReleasePreflightTests(unittest.TestCase):
                 preflight(ROOT,__version__,development=DEVELOPMENT,wheel=wheel)
             (root/'docs/assets').mkdir(parents=True);(root/'docs/assets/example.md').write_text('generated');(root/'docs/guide.md').write_text('source')
             self.assertIn('docs/guide.md',expected_sdist_paths(root));self.assertNotIn('docs/assets/example.md',expected_sdist_paths(root))
+
+    def test_packed_mcpb_requires_unmodified_project_license_and_source(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            version = __version__
+            wheel = root / f'docflags-{version}-py3-none-any.whl'
+            dist = f'docflags-{version}.dist-info/'
+            with zipfile.ZipFile(wheel, 'w') as archive:
+                for module in ROOT.glob('docflags*.py'):
+                    archive.write(module, module.name)
+                archive.writestr(dist+'METADATA', f'Name: docflags\nVersion: {version}\n\nmcp-name: io.github.KronossAi/docflags\n')
+                archive.write(ROOT/'LICENSE', dist+'licenses/LICENSE')
+                for name in ('WHEEL', 'entry_points.txt', 'top_level.txt', 'RECORD'):
+                    archive.writestr(dist+name, b'')
+            stage = root/'stage'
+            stage_bundle(wheel, stage)
+            files = {path.relative_to(stage).as_posix(): path.read_bytes()
+                     for path in stage.rglob('*') if path.is_file() and path.name != '.mcpbignore'}
+            bundle = root/'candidate.mcpb'
+
+            def pack(entries):
+                with zipfile.ZipFile(bundle, 'w') as archive:
+                    for name, data in entries.items():
+                        archive.writestr(name, data)
+
+            pack(files)
+            self.assertIn('mcpb_sha256', preflight(ROOT, version, development=DEVELOPMENT, wheel=wheel, mcpb=bundle))
+            for name in ('pyproject.toml', 'LICENSE', 'src/docflags.py'):
+                with self.subTest(missing=name):
+                    pack({key: value for key, value in files.items() if key != name})
+                    with self.assertRaisesRegex(ValueError, 'missing required files'):
+                        preflight(ROOT, version, development=DEVELOPMENT, wheel=wheel, mcpb=bundle)
+            project = files['pyproject.toml']
+            for key, replacement in ((b'mcp==1.30.0', b'mcp==1.30.1'),
+                                     (b'>=3.10', b'>=3.9'),
+                                     (f'version = "{version}"'.encode(), b'version = "99.0.0"')):
+                with self.subTest(changed=key):
+                    self.assertIn(key, project)
+                    pack({**files, 'pyproject.toml': project.replace(key, replacement)})
+                    with self.assertRaisesRegex(ValueError, 'MCPB project metadata mismatch'):
+                        preflight(ROOT, version, development=DEVELOPMENT, wheel=wheel, mcpb=bundle)
+            pack({**files, 'LICENSE': b'Modified license'})
+            with self.assertRaisesRegex(ValueError, 'MCPB license mismatch'):
+                preflight(ROOT, version, development=DEVELOPMENT, wheel=wheel, mcpb=bundle)

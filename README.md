@@ -1,5 +1,7 @@
 # DocFlags
 
+**This development checkout** contains unreleased changes.
+
 ![DocFlags: catch CLI documentation drift without executing examples](assets/docflags-hero.svg)
 
 **Discover, understand and verify documented CLI commands before users copy them.**
@@ -36,7 +38,7 @@ python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match 
 
 Choose the exact CLI version your documentation targets using `python -m docflags --list-presets`. Built-in presets do not require the target CLI to be installed. Exit code 2 means no supported example matched or another input/configuration problem, not a pass.
 
-If 1.6.0 is not yet available on PyPI, use a reviewed source checkout or pinned 1.5.0 with its documented capabilities.
+Check the [exact release on PyPI](https://pypi.org/project/docflags/1.6.0/). The browser engine and editor extension have independent release versions.
 
 ## Discover commands across a repository
 

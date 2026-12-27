@@ -2,6 +2,15 @@
 from collections import defaultdict
 import re
 from docflags_shell import OPAQUE
+MAX_CHILDREN=32
+
+
+def subcommand_list(children, *, closed=False):
+    truncated=len(children)>MAX_CHILDREN
+    return {'known_subcommands':children[:MAX_CHILDREN], 'subcommands_truncated':truncated,
+            'subcommands_complete':closed and not truncated, 'subcommand_graph_complete':closed}
+
+
 TOKEN=re.compile(r'[A-Za-z][A-Za-z0-9._-]{0,63}\Z');CHILD=re.compile(r'[a-z][a-z0-9_-]{0,63}\Z')
 
 def _names(report,family):
@@ -28,7 +37,8 @@ class SourceCommandResolver:
         key=tuple(name.split())
         if not key or key[0] not in self.by_root:return []
         _,rows=self.by_root[key[0]]
-        return sorted(child[-1] for child in rows if len(child)==len(key)+1 and child[:-1]==key)[:32]
+        # Retain one overflow item internally to distinguish exactly full lists.
+        return sorted(child[-1] for child in rows if len(child)==len(key)+1 and child[:-1]==key)[:MAX_CHILDREN+1]
     def resolve(self,words):
         if not words:return None
         root=str(words[0]);key=(root,)

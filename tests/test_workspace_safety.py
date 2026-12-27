@@ -31,7 +31,9 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'exceeds'):read_text(path,2)
         path.write_bytes(b'\xff');
         with self.assertRaisesRegex(ValueError,'UTF-8'):read_text(path)
-        strange=self.root/'line\n::error.md';strange.write_text('x')
+        # Reject the raw path before checking existence. Win32 cannot create it.
+        with self.assertRaisesRegex(ValueError,'control characters'):read_text(self.root/'line\n::error.md')
+        strange=self.root/'line\u2028error.md';strange.write_text('x')
         with self.assertRaisesRegex(ValueError,'control characters'):read_text(strange)
         with self.assertRaisesRegex(ValueError,'regular file'):read_text(self.root)
     def test_duplicate_catalog_keys_not_silently_overwritten(self):

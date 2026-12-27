@@ -38,4 +38,9 @@ The reproducible build helper is separate from the linter: use it only on a trus
 
 Git changed-file discovery disables lazy fetch and all Git protocols, and kills a metadata process if its stdout/stderr exceeds the allowed bound. Reads verify regular files at descriptor level after nonblocking open where supported. Action reports require a relative, non-control-character output path with nonsymlink parents; exact-target hard-link creation refuses existing destinations, including a directory created while a scan was running.
 
+For local worktree comparisons only, an isolated Git config query can read
+the user's literal `core.autocrlf` preference from a regular file up to 1 MiB.
+Includes are disabled. The diff process receives only the allowlisted value,
+never the user configuration file. A repository setting takes precedence.
+
 Document scanning caps line-index size at 200,000 logical lines, each pending logical command at 16,384 characters and its continuation accumulation at 512 physical lines. Overlong/ambiguous commands are skipped conservatively, with later explicit fences still eligible for checking. This prevents pathological multiline data or giant continuation chains from growing unbounded source mappings. The format-specific lexer also bounds tokens and container nesting.

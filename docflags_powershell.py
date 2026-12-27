@@ -8,8 +8,44 @@ from docflags_shell import LocatedWord
 
 LANGUAGES={'powershell','pwsh','ps1','posh','powershell-session','pwsh-session','azurepowershell','azurepowershell-interactive'}
 PROMPT=re.compile(r'^PS(?: [^>\r\n]+)?>[ \t]+',re.I)
-HERE_HEADER=re.compile(r'@([\'\"])[ \t]*$')
 MAX_LINE=16384
+
+
+def here_terminator(line):
+    """Return a closing marker only for a header outside quotes and comments."""
+    end=len(line.rstrip(' \t'))
+    if end<2 or line[end-2:end] not in ('@"',"@'"):return None
+    quote=None;i=0
+    while i<end-2:
+        c=line[i]
+        if c=='`' and quote!="'":
+            i+=2;continue
+        if quote:
+            if c==quote:
+                if line[i+1]==quote:i+=2;continue
+                quote=None
+        elif c in "'\"":quote=c
+        elif c=='#' and (not i or line[i-1].isspace()):return None
+        elif line.startswith('<#',i):
+            close=line.find('#>',i+2)
+            if close<0:return None
+            i=close+2;continue
+        i+=1
+    if not quote and i==end-2 and (not i or line[i-1].isspace() or line[i-1] in '=([{,;|'):
+        return line[end-1]+'@'
+    return None
+
+
+def leading_comments(line):
+    """Mask leading block comments without moving any subsequent tokens."""
+    i=0
+    while i<len(line):
+        if line[i] in ' \t':i+=1;continue
+        if not line.startswith('<#',i):break
+        close=line.find('#>',i+2)
+        if close<0:return None
+        i=close+2
+    return ' '*i+line[i:]
 
 
 def tokens(logical,*,positions=False,origins=None, reasons=None):

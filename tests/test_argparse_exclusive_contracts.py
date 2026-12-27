@@ -76,6 +76,16 @@ class ExclusiveContractTests(unittest.TestCase):
                 else:self.assertEqual(found,[])
                 self.assertFalse(any(f.get('kind') in ('conflicting-options','missing-required-option-group') for f in source_lint(doc,specs,shell_mode='structured')[0]))
 
+    def test_required_group_must_be_satisfied_before_terminator(self):
+        _,specs=self.generate()
+        for args,expected in (('r -- --fast','contract-abstained'),
+                              ('run -s -- --fast','explicit-end-of-options'),
+                              ('run -s -f -- payload','conflicting-options')):
+            states=[]
+            source_lint('~~~sh\ndemo '+args+'\n~~~',specs,shell_mode='structured',
+                        strict_options=True,on_check_status=lambda _,state:states.append(state))
+            self.assertEqual(states,[expected])
+
     def test_groups_with_uncertain_semantics_remain_spelling_only(self):
         variants=(SOURCE.replace('"--fast", "-f", action="store_true"','"--fast", "-f", action="store_true", default=True'),
                   SOURCE.replace('run.add_argument("--file")','run.set_defaults(fast=True)\n    run.add_argument("--file")'),

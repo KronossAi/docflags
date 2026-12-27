@@ -72,6 +72,12 @@ working directory, workspace, imported task, implicit target, or runner is
 available on a user's machine. Names absent from the root inventory are
 reported as unresolved, with known alternatives, rather than rejected.
 
+When two supported spellings match the same directory entry on a
+case-insensitive filesystem, development builds use the stored filename.
+Distinct Just or Task files remain ambiguous. Make keeps its search order.
+The extra directory check stops after 30,000 entries and leaves the
+affected inventory unresolved if it cannot verify the names.
+
 For a deliberately narrow but useful case, a bare literal npm script body
 that matches a complete exact-version catalog prefix or freshly extracted CLI
 source can be interpreted through the wrapper. For example, with
@@ -193,6 +199,11 @@ is excluded from its parent's scan. Project-level reports retain relative
 source paths and findings; prepend the reported `project_root` to locate
 them in the repository. Explicit preset selections apply to every project;
 otherwise version evidence is selected independently.
+
+Development builds share task filenames with project discovery, including
+`.justfile`, `Taskfile.dist.yml` and `Taskfile.dist.yaml`. A case variant such
+as `PACKAGE.JSON` identifies a project only if the supported spelling resolves
+to the same entry in that directory. Unreadable boundaries stop the scan.
 
 The working-directory convention is explicit, not inferred from arbitrary
 documentation prose or shell commands. For documentation intended to run
@@ -377,6 +388,11 @@ Multiple state-dependent tables, dynamically expanded option arrays and
 unknown formats stay unresolved. Neither Zsh nor Bash is invoked on
 a repository's files, and no completion values are produced by executing
 callbacks. Findings remain positive suggestions only.
+
+Development builds accept LF and CRLF line endings in these generated
+tables, including files with both forms. A bare carriage return prevents
+recognition. The recorded SHA-256 covers the original bytes. This parsing
+rule does not establish that the completion script would run in a shell.
 
 The formats were checked against [Cobra's V1 generator](https://github.com/spf13/cobra/blob/v1.10.1/bash_completions.go)
 and [Zsh's completion system documentation](https://zsh.sourceforge.io/Doc/Release/Completion-System.html).

@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Report early-parser ambiguity for a simple unknown option immediately before a verified Argparse help or version action.
+
+- Respect a literal user core.autocrlf preference during worktree comparison when no repository setting applies.
+
+- Distinguish a closed command graph from its bounded list of 32 displayed subcommands.
+
+- Use the same task filenames for discovery and project boundaries, checking case aliases against the directory before binding nested commands.
+
+- Keep unresolved Argparse requirements visible at `--` without treating positional data as options.
+
+- Preserve PowerShell commands after quoted values ending in `@` and leading block comments. Report unclosed here-strings and block comments during detection.
+
+- Report abandoned shell continuations as incomplete in `detect-commands` and `discover --interpret`. A supported command elsewhere no longer hides a lost fragment.
+- Keep standalone blank lines and shell comments out of interpreted command counts. They no longer invalidate an otherwise supported local lockfile context.
+- Recognize CRLF in generated Cobra Bash v1 and Zsh suggestion tables while preserving the original file hashes.
+- Count a single Justfile or Taskfile once on case-insensitive filesystems and retain the actual Makefile spelling in provenance.
+
 ## 1.6.0
 
 - Introduce `detect-commands` and source-backed command interpretation: known command prefixes, accepted options, source-attested required values and choices, closed-parser rejection of missing subcommands, and an actionable resolution plan for unresolved evidence.

@@ -49,6 +49,14 @@ and no cross-invocation reuse; use `--no-cache` to disable the memo. Partial
 version-target results are never cached. The output schema and exit codes do
 not change when caching is enabled.
 
+Development builds report `scan_scope.worktree_line_endings` for `--worktree`.
+Repository `core.autocrlf` takes precedence. Otherwise a separate, read-only
+query accepts a literal user `input`, `true` or `false` setting. Git still
+applies repository attributes. A user config with includes, unsupported
+values or an unverifiable file stops this comparison. With no setting,
+the isolated Git defaults apply. System settings and global attributes
+are outside this scope. Committed-only selection does not query user config.
+
 ## Resource boundaries
 
 Recursive discovery stops after 50,000 directory entries or 2,048 selected

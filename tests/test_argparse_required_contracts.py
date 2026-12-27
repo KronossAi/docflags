@@ -105,6 +105,26 @@ demo --account ac
         self.assertNotIn('long-private-value',json.dumps(report));self.assertNotIn('SECRET',json.dumps(report))
         self.assertEqual(source_lint('```bash\ndemo [--account ACCOUNT]\n```',specs,shell_mode='usage',strict_options=True)[0],[])
 
+    def test_terminator_does_not_discharge_parent_or_child_requirements(self):
+        from docflags_discovery import discover, discover_projects, detection_exit
+        self.source.write_text(SOURCE.replace('    return p.parse_args(argv)',
+                                              '    task.add_argument("paths", nargs="*")\n    return p.parse_args(argv)'))
+        for args,code in (('-a ac r -o file --no-feature t -- --invented',0),
+                          ('r -o file --feature t -- --account ac',2),
+                          ('-a ac run --feature task -- --output file',2),
+                          ('-a ac run -o file task -- --feature',2),
+                          ('-a ac run -o file --feature -- task',2),
+                          ('-a ac run --help -- ignored',0),
+                          ('-a ac run --output -- ignored',1)):
+            with self.subTest(args=args):
+                (self.root/'README.md').write_text('~~~sh\ndemo '+args+'\n~~~\n')
+                report=discover(self.root,interpret=True)
+                self.assertEqual(detection_exit(report),code)
+                self.assertEqual(discover_projects(self.root)['exit_code'],code)
+                if code==2:
+                    self.assertEqual(report['interpretation']['findings'],[])
+                    self.assertEqual(report['resolution_plan']['summary']['unresolved_records'],1)
+
     def test_optional_or_indeterminate_subparser_abstains_and_snapshot_rechecked(self):
         self.source.write_text(SOURCE.replace('dest="command", required=True','dest="command", required=False'))
         _,specs=self.generate()

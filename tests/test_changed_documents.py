@@ -1,6 +1,22 @@
 import json, tempfile, subprocess, sys, os, shutil, unittest
+from contextlib import contextmanager
+from docflags_git import changed_documents
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+
+@contextmanager
+def git_user_config(path):
+    # Restoring all of os.environ deletes unrelated empty Git values on Windows.
+    updates={'GIT_CONFIG_GLOBAL':str(path),'GIT_CONFIG_NOSYSTEM':'1'}
+    previous={key:os.environ.get(key) for key in updates}
+    try:
+        os.environ.update(updates)
+        yield
+    finally:
+        for key,value in previous.items():
+            if value is None:os.environ.pop(key,None)
+            else:os.environ[key]=value
+
 @unittest.skipUnless(shutil.which('git'),'Git required')
 class ChangedDocsTests(unittest.TestCase):
     def setUp(self):
@@ -35,6 +51,39 @@ class ChangedDocsTests(unittest.TestCase):
         p=self.audit('--changed-since=--help');self.assertEqual(p.returncode,2);self.assertIn('literal commit',p.stderr)
         self.write('.docflags.json',json.dumps({'schema':'docflags-project/v1','presets':['gh-2.108.0']}));env.update(DOCFLAGS_CONFIG='.docflags.json',DOCFLAGS_PRESET='')
         p=subprocess.run(['bash',str(ROOT/'action.sh')],cwd=self.root,env=env,capture_output=True,text=True);self.assertEqual(p.returncode,1,p.stderr);self.assertIn('file=new.md',p.stdout)
+
+    def test_worktree_crlf_and_attributes_preserve_real_changes(self):
+        config=self.root/'.git'/'user-config'
+        config.write_bytes(b'[core]\n autocrlf = input\n')
+        with git_user_config(config):
+            self.write('.gitattributes','raw.md -text\nnormalized.md text eol=lf\n')
+            files=['automatic.md','raw.md','normalized.md']
+            for name in files:(self.root/name).write_bytes(b'text\r\n')
+            self.commit()
+            for name in files:
+                path=self.root/name
+                stamp=path.stat().st_mtime-60
+                os.utime(path,(stamp,stamp))
+            def selected():
+                paths,scope=changed_documents(self.root,'HEAD',paths=[self.root/x for x in files],worktree=True)
+                return [p.name for p in paths],scope['worktree_line_endings']
+            self.assertEqual(selected(),([], 'user-autocrlf'))
+            (self.root/'raw.md').write_bytes(b'text\n')
+            (self.root/'automatic.md').write_bytes(b'changed\r\n')
+            self.assertEqual(selected(),(['automatic.md','raw.md'],'user-autocrlf'))
+            self.git('config','core.autocrlf','input')
+            config.write_bytes(b'[core]\n autocrlf = false\n')
+            (self.root/'automatic.md').write_bytes(b'text\r\n')
+            self.assertEqual(selected(),(['raw.md'],'repository'))
+
+    def test_user_includes_and_invalid_modes_do_not_enter_git_diff(self):
+        config=self.root/'.git'/'user-config'
+        with git_user_config(config):
+            for value in (b'[include]\n path = not-read\n',b'[core]\n autocrlf = unsupported\n'):
+                config.write_bytes(value)
+                with self.assertRaisesRegex(ValueError,'worktree'):
+                    changed_documents(self.root,'HEAD',worktree=True)
+                self.assertEqual(changed_documents(self.root,'HEAD')[0],[])
     @unittest.skipIf(os.name=='nt','POSIX sentinel executable fixture')
     def test_git_external_diff_and_fsmonitor_not_executed(self):
         self.write('new.md','```bash\ngh pr list --reviewers\n```');self.commit()

@@ -20,6 +20,18 @@ TOOLS={
     'audit_document_targets':'Audit pasted explicit CLI version targets without file access or fallback.',
 }
 
+BUNDLE_PYTHON = ">=3.10"
+
+
+def bundle_project(version):
+    return (
+        '[project]\nname = "docflags-mcp-bundle"\n'
+        f'version = "{version}"\n'
+        'description = "Local read-only DocFlags MCP bundle"\n'
+        f'requires-python = "{BUNDLE_PYTHON}"\n'
+        'dependencies = ["mcp==1.30.0"]\n'
+    )
+
 
 def declared_tools(source):
     """Recover the reviewed literal registration inventory, without executing wheel code."""
@@ -62,11 +74,11 @@ def stage_bundle(wheel,out):
               'repository':{'type':'git','url':'https://github.com/KronossAi/docflags'},
               'homepage':'https://github.com/KronossAi/docflags','license':'MIT',
               'server':{'type':'uv','entry_point':'src/docflags_mcp.py','mcp_config':{'command':'uv','args':['run','--directory','${__dirname}','src/docflags_mcp.py']}},
-              'compatibility':{'platforms':['darwin','linux','win32'],'runtimes':{'python':'>=3.10'}},
+              'compatibility':{'platforms':['darwin','linux','win32'],'runtimes':{'python':BUNDLE_PYTHON}},
               'tools':[{'name':name,'description':TOOLS[name]} for name in registered],
               'keywords':['developer-tools','documentation','cli','lint','migration']}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
-    (out/'pyproject.toml').write_text(f'[project]\nname = "docflags-mcp-bundle"\nversion = "{version}"\ndescription = "Local read-only DocFlags MCP bundle"\nrequires-python = ">=3.10"\ndependencies = ["mcp==1.30.0"]\n',encoding='utf-8')
+    (out/'pyproject.toml').write_text(bundle_project(version),encoding='utf-8',newline='\n')
     (out/'.mcpbignore').write_text('.venv/\n__pycache__/\n*.pyc\nuv.lock\n',encoding='utf-8')
     evidence={'version':version,'wheel':wheel.name,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'modules':{name:hashlib.sha256((src/name).read_bytes()).hexdigest() for name in modules}}
     (out/'bundle-provenance.json').write_text(json.dumps(evidence,indent=2,sort_keys=True)+'\n',encoding='utf-8')

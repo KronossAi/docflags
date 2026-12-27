@@ -47,6 +47,27 @@ def native(argv):
 
 
 class ArgparseContractTests(unittest.TestCase):
+    def test_unknown_before_terminal_action_is_not_proven_rejection(self):
+        from docflags_discovery import discover,detection_exit
+        for args,expected,code in (('--wrong --version',0,2),('run --wrong --help',0,2),
+                                   ('r --wrong -h',0,2),('run -x --help',0,2),
+                                   ('run --help --wrong',0,0),('run --wrong --version',2,1),
+                                   ('run --wrong -- --help',2,1),('run --format bad --help',2,1),
+                                   ('run --format --help',2,1)):
+            with self.subTest(args=args):
+                self.assertEqual(native(args.split()),expected)
+                (self.root/'README.md').write_text('~~~sh\ndemo '+args+'\n~~~')
+                report=discover(self.root,interpret=True)
+                self.assertEqual(detection_exit(report),code)
+                if code==2:
+                    self.assertEqual(report['interpretation']['findings'],[])
+                    if args.startswith('--'):
+                        # Parent dispatch stops before choosing a child parser.
+                        self.assertEqual(report['status_counts'],{'source-subcommand-unresolved':1})
+                    else:
+                        self.assertEqual(report['interpretation']['summary']['parser:early-parser-ambiguity'],1)
+                    self.assertEqual(report['resolution_plan']['summary']['unresolved_records'],1)
+
     def setUp(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);self.root=Path(temp.name)
         (self.root/'setup.cfg').write_text('[options.entry_points]\nconsole_scripts =\n  demo = cli:main\n')
