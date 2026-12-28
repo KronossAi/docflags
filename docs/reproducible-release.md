@@ -2,7 +2,7 @@
 
 See [release operations](release-operations.md) for the read-only candidate workflow, the separate production trigger and recovery.
 
-The release workflow builds twice with the reviewed, pinned build toolchain and a commit-derived `SOURCE_DATE_EPOCH`. Both wheels must be byte-identical. The source distributions are also normalized for tar member order, uid/gid, timestamps, modes and gzip timestamp; their file bytes and executable bits remain intact. The helper accepts only ordinary files and directories under one archive root, rejects unsafe members, and fails if the two normalized distributions differ.
+The release workflow builds twice with the reviewed, pinned build toolchain and a commit-derived `SOURCE_DATE_EPOCH`. Both wheels must be byte-identical. The source distributions are normalized for tar member order, uid/gid, timestamps, modes and gzip timestamp. File contents stay intact. The executable list in `tools/sdist_modes.py` is checked against Git in the test suite. Listed files use mode `0755`, and all other regular files use `0644`. This policy also applies when building from an export without Git. The helper accepts only ordinary files and directories with safe paths under one archive root and fails if the two normalized distributions differ.
 
 From a reviewed checkout with the same build tools installed:
 
@@ -24,7 +24,7 @@ python tools/release_preflight.py --version VERSION --complete \\
   --playground docs/playground-config.json --mcpb DocFlags-VERSION.mcpb --vsix docflags.vsix
 ```
 
-This checks exact artifact identity, metadata consistency, source-package completeness, browser wheel checksum, bundle source/launch/tool integrity and VSIX identity/implementation. Use `--development` with the exact candidate version to check draft metadata and local artifacts. A development preflight reports `registry_metadata_is_draft: true`. The development README and Unreleased changelog markers deliberately prevent production preflight. See the candidate workflow for installed package tests, the VS Code host smoke test and the public verification steps that follow approved publication.
+This checks exact artifact identity, metadata consistency, source-package completeness and regular-file modes, browser wheel checksum, bundle source/launch/tool integrity and VSIX identity/implementation. If you copy the preflight script to another directory for an archive check, keep `sdist_modes.py` alongside it. Use `--development` with the exact candidate version to check draft metadata and local artifacts. A development preflight reports `registry_metadata_is_draft: true`. The development README and Unreleased changelog markers deliberately prevent production preflight. See the candidate workflow for installed package tests, the VS Code host smoke test and the public verification steps that follow approved publication.
 
 ### Presentation synchronization
 

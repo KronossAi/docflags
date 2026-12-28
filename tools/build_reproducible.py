@@ -14,6 +14,11 @@ import tarfile
 import tempfile
 import os
 
+if __package__:
+    from .sdist_modes import file_mode
+else:
+    from sdist_modes import file_mode
+
 
 def digest(path):
     with path.open('rb') as f:
@@ -22,8 +27,8 @@ def digest(path):
     return h.hexdigest()
 
 
-def normalize_sdist(source,target,epoch):
-    """Normalize metadata only; preserve names, file bytes and executable bits."""
+def normalize_sdist(source,target,epoch,*,mode_for=None):
+    """Preserve file bytes and apply an optional project mode policy."""
     if not 0 <= epoch < 2**32:raise ValueError('epoch is outside gzip timestamp range')
     with tarfile.open(source,'r:gz') as old, target.open('xb') as raw:
         members=old.getmembers();names=set();roots=set()
@@ -41,6 +46,8 @@ def normalize_sdist(source,target,epoch):
                     info=tarfile.TarInfo(member.name);info.type=tarfile.DIRTYPE if member.isdir() else tarfile.REGTYPE
                     info.uid=info.gid=0;info.uname=info.gname='';info.mtime=epoch
                     info.mode=0o755 if member.isdir() or member.mode & 0o111 else 0o644
+                    if member.isfile() and mode_for is not None:
+                        info.mode=mode_for(member.name.partition('/')[2])
                     info.size=0 if member.isdir() else member.size
                     if member.isdir():new.addfile(info)
                     else:
@@ -53,7 +60,7 @@ def build_once(root,work,epoch):
     subprocess.run([sys.executable,'-m','build','--no-isolation','--outdir',str(raw)],cwd=root,env=env,check=True)
     wheels=list(raw.glob('*.whl'));sdists=list(raw.glob('*.tar.gz'))
     if len(wheels)!=1 or len(sdists)!=1:raise ValueError('expected exactly one wheel and sdist')
-    normalized=work/sdists[0].name;normalize_sdist(sdists[0],normalized,epoch)
+    normalized=work/sdists[0].name;normalize_sdist(sdists[0],normalized,epoch,mode_for=file_mode)
     return {f.name:f for f in (wheels[0],normalized)}
 
 

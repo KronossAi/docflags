@@ -126,10 +126,15 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
             require(z.read(distinfo+'licenses/LICENSE')==(root/'LICENSE').read_bytes(),'wheel license mismatch')
         results['wheel_sha256']=wheel_hash
     if sdist:
+        if __package__:
+            from .sdist_modes import check_modes
+        else:
+            from sdist_modes import check_modes
         sdist=Path(sdist);require(sdist.name==f'docflags-{version}.tar.gz','sdist filename mismatch')
         with tarfile.open(sdist,'r:gz') as t:
             prefix=f'docflags-{version}/';names=t.getnames();require(len(names)==len(set(names)),'duplicate sdist members');require(all((n==prefix.rstrip('/') or n.startswith(prefix)) and '..' not in PurePosixPath(n).parts and not PurePosixPath(n).is_absolute() for n in names),'unexpected sdist root');require(all(m.isfile() or m.isdir() for m in t.getmembers()),'sdist contains unsupported member types')
             info=BytesParser().parsebytes(t.extractfile(prefix+'PKG-INFO').read());require(info['Name']=='docflags' and info['Version']==version,'sdist metadata mismatch')
+            check_modes(t,prefix)
             for rel in expected_sdist_paths(root):
                 require(prefix+rel in names,f'sdist missing {rel}')
                 require(t.extractfile(prefix+rel).read()==(root/rel).read_bytes(),f'sdist source mismatch: {rel}')
