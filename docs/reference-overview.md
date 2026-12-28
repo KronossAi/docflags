@@ -270,7 +270,7 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 
 ## Complement your existing documentation checks
 
-Markdown style, link validity and shell syntax are not CLI-option compatibility. The [reproducible five-fixture comparison](../examples/linter-comparison/README.md) shows three stale CLI options detected by DocFlags while style, link and syntax checks pass, and separate controls where those other tools catch their own categories. All five outcomes were tested with the public 1.3.0 release; no documented examples were executed.
+The [five-fixture comparison](../examples/linter-comparison/README.md) uses Remark for Markdown style, a local file link check, Bash for grammar and the public DocFlags 1.3.0 release for CLI options. The stale-option fixture passes the first three checks and produces three DocFlags findings. Separate fixtures exercise each of the other checks. The historical results remain available, and the runner never executes the documented commands.
 
 ## Why trust the results?
 

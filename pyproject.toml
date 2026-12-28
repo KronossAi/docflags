@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -21,7 +21,7 @@ Issues = "https://github.com/KronossAi/docflags/issues"
 Documentation = "https://github.com/KronossAi/docflags#readme"
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.29,<2"]
+mcp = ["mcp>=1.30,<2"]
 workflows = ["PyYAML==6.0.3"]
 
 [project.scripts]

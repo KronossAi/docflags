@@ -24,7 +24,7 @@ The CLI, MCP Registry, browser engine and VS Code extension have independent pub
 2. From the automation checkout, point the local dry run to a clean, separate checkout of the exact source SHA. The full suite uses POSIX fixtures and is intended for Linux. Use a fresh output directory outside the source checkout. The command needs Python 3.12, Git, Node 24, npm and the pinned dependencies below.
 
 ```bash
-python -m pip install build==1.6.1 twine==7.0.0 setuptools==80.9.0 wheel==0.45.1 mcp==1.30.0 PyYAML==6.0.3
+python -m pip install build==1.6.1 twine==7.0.0 setuptools==84.1.0 wheel==0.46.2 mcp==1.30.0 PyYAML==6.0.3
 python -m tools.release_candidate --source ../reviewed-source --output ../candidate-output --commit FULL_SHA
 ```
 

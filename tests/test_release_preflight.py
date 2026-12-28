@@ -23,7 +23,8 @@ class ReleasePreflightTests(unittest.TestCase):
         for path in ('tools/release_preflight.py','tools/smoke_agent_skill.sh','skills/docflags/SKILL.md',
                      'plugin.json','.claude-plugin/icon.png','assets/docflags-icon.svg',
                      'mega-linter-plugin-docflags/docflags.megalinter-descriptor.yml',
-                     'examples/linter-comparison/run-comparison.py','tests/vscode-host/run-ci.sh',
+                     'examples/linter-comparison/run-comparison.py','examples/linter-comparison/check-markdown.mjs',
+                     'tests/vscode-host/run-ci.sh',
                      'tests/vscode-host/bin/docflags','tests/vscode-host/workspace/help.txt',
                      'docs/integrations/gitlab/preproduction-job.sh','docs/integrations/gitlab/templates/docflags.yml',
                      '.github/ISSUE_TEMPLATE/pilot.yml','tools/pilot_candidate.py','fixtures/pilot/targets-good.md'):

@@ -158,9 +158,27 @@ Five controlled native argv vectors matched Fish 4.0.9 (official asset digest `2
 
 Opt-in Dockerfile/Containerfile discovery and audit now recognize literal JSON exec arrays without shell interpretation and literal shell RUN only with an explicit supported `SHELL` or a stage-local intended-shell annotation. FROM resets inherited context. Frontend flags are stripped only for known bounded literal forms on the first physical line; dynamic/custom flags, heredoc bodies, nonstandard parser/escape directives, ambiguous continuations and unknown inherited shells are explicit abstentions. Original physical option positions survive continuation and exec JSON; `CMD`/`ENTRYPOINT` are not assumed independent commands. Recursive/config/staged selection distinguishes Dockerfile names from arbitrary data. No daemon, build, image pull or target command executes.
 
-For a fresh comparison, use a trusted Git checkout with the probe sources and Go toolchain. Set `DOCKERFILE_PROBE_SHA256` from an independently approved build record for the exact platform and binary. The replay checks the binary digest and Go module metadata before running it. Historical counts below predate these identity checks.
+**Current Dockerfile probe.** The comparison tool pins [BuildKit v0.35.2](https://github.com/moby/buildkit/releases/tag/v0.35.2) and requires [Go 1.26.8 or newer](https://github.com/moby/buildkit/blob/v0.35.2/go.mod). These requirements apply only to the Go probe. Native comparison results for this pin are pending.
 
-Native evidence: official Go 1.27.5 archive SHA `174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91`; pinned `github.com/moby/buildkit v0.20.2` parser checksum and dependencies in `tools/dockerfile_oracle/go.sum`, module verification succeeded. Five included RUN bodies/argv matched the native parser exactly and three unproven contexts abstained. Reproduce via `cd tools/dockerfile_oracle && go build -mod=readonly -trimpath -o /tmp/docflags-dockerfile-probe .`, then `python tools/replay_dockerfile_oracle.py /tmp/docflags-dockerfile-probe --expected-sha256 "$DOCKERFILE_PROBE_SHA256"`. Actual pinned Black and Typer Dockerfiles have eight RUN instructions but no authoritative inherited shell metadata, hence zero checked, eight explicit ignores. Adding a stage-local sh declaration *to temporary synthetic copies only* yielded three catalog-checked records (2 pip, 1 uv) out of 16 emitted records; original files unchanged and hashes/results retained in `fixtures/benchmark/dockerfile-format-smoke.json`. This is a declared-context sensitivity check, not original real-world coverage.
+Use a trusted Git checkout containing the Go sources and module files. Set `PROBE_PATH` to a new absolute path in a private directory. From the repository root, verify the lock and build with a patched local toolchain. The first run may download modules from the Go proxy.
+
+```sh
+(
+  set -eu
+  cd tools/dockerfile_oracle
+  export GOWORK=off GOTOOLCHAIN=local CGO_ENABLED=0
+  go mod tidy -diff
+  go mod verify
+  go build -mod=readonly -buildvcs=false -trimpath -o "$PROBE_PATH" .
+  go version -m "$PROBE_PATH"
+)
+```
+
+Obtain `DOCKERFILE_PROBE_SHA256` from an independently approved build record for that platform and binary. Only then run `python tools/replay_dockerfile_oracle.py "$PROBE_PATH" --expected-sha256 "$DOCKERFILE_PROBE_SHA256"` from the repository root. The replay checks the digest and Go module metadata before running the probe.
+
+**Historical results for BuildKit v0.20.2.** The earlier run recorded Go 1.27.5 archive SHA-256 `174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91` and successful module verification. Five RUN bodies or argument lists matched and three contexts were unresolved. These counts predate binary identity checks.
+
+The pinned Black and Typer Dockerfiles had eight RUN instructions without authoritative inherited shell metadata. All eight were ignored. Adding a stage-local sh declaration to temporary copies yielded three catalog checks (2 pip, 1 uv) out of 16 records. The original hashes and results remain in `fixtures/benchmark/dockerfile-format-smoke.json`.
 
 
 ### Iteration 3: GitHub Actions workflow run steps

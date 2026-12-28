@@ -64,7 +64,7 @@ def expected_sdist_paths(root):
         'tests':{'.py','.mjs','.cjs','.js','.md','.mdx','.rst','.adoc','.json','.sh','.txt'},
         'tools':{'.py','.sh'},'.github/workflows':{'.yml','.yaml'},'.github/ISSUE_TEMPLATE':{'.yml','.yaml'},'.github/releases':{'.md'},
         'skills':{'.md'},'mega-linter-plugin-docflags':{'.md','.yml','.yaml','.py','.sh'},
-        'examples/linter-comparison':{'.md','.json','.py'},
+        'examples/linter-comparison':{'.md','.json','.py','.mjs'},
     }
     for folder,suffixes in formats.items():
         for path in (root/folder).rglob('*'):

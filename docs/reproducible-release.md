@@ -7,7 +7,7 @@ The release workflow builds twice with the reviewed, pinned build toolchain and 
 From a reviewed checkout with the same build tools installed:
 
 ```bash
-python -m pip install build==1.6.1 twine==7.0.0 setuptools==80.9.0 wheel==0.45.1
+python -m pip install build==1.6.1 twine==7.0.0 setuptools==84.1.0 wheel==0.46.2
 python tools/build_reproducible.py --epoch "$(git show -s --format=%ct HEAD)" --output-dir dist
 python -m twine check --strict dist/*
 ```

@@ -30,13 +30,17 @@ def workflow_rows():
 
 
 class ProbeTests(unittest.TestCase):
+    def probe_module(self, script):
+        folder = "dockerfile_oracle" if script is docker else "workflow_yaml_oracle"
+        module = Path(__file__).resolve().parents[1] / "tools" / folder
+        if not (module/"go.mod").is_file():
+            self.skipTest("Go module unavailable in source export")
+        return module
+
     def invoke(self, script, raw, *, expected=0, change=None, wrong_hash=False):
         source = Path(__file__).resolve()
         sha = hashlib.sha256(source.read_bytes()).hexdigest()
-        folder = "dockerfile_oracle" if script is docker else "workflow_yaml_oracle"
-        module = source.parents[1] / "tools" / folder
-        if not (module/"go.mod").is_file():
-            self.skipTest("Go module unavailable in source export")
+        module = self.probe_module(script)
         lines = (module/"go.mod").read_text().splitlines()
         name = next(s.split()[1] for s in lines if s.startswith("module "))
         dep = next(s.split(" ",1)[1] for s in lines if s.startswith("require ") and s != "require (")
@@ -70,6 +74,18 @@ class ProbeTests(unittest.TestCase):
                            lambda s:s.replace(" v"," v9"), lambda s:s.replace("h1:","h1:invalid"),
                            lambda s:s+"\t=>\tlocal\n",lambda s:s+s):
                 self.invoke(script,"[]",expected=1,change=change)
+
+    def test_dockerfile_dependency_floors(self):
+        # Simulated metadata follows go.mod, so it cannot detect a rollback by itself.
+        module = self.probe_module(docker)
+        lines = (module / "go.mod").read_text(encoding="utf-8").splitlines()
+        for prefix, minimum in (("go ", (1, 26, 8)),
+                                ("require github.com/moby/buildkit v", (0, 35, 2))):
+            with self.subTest(directive=prefix):
+                versions = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+                self.assertEqual(len(versions), 1)
+                self.assertRegex(versions[0], r"^[0-9]+\.[0-9]+\.[0-9]+$")
+                self.assertGreaterEqual(tuple(map(int, versions[0].split("."))), minimum)
 
     def test_dockerfile(self):
         rows = docker_rows()
