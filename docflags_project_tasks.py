@@ -5,6 +5,7 @@ execution. Dynamic task creation and implicit targets are deliberately opaque.
 """
 from collections import defaultdict
 from hashlib import sha256
+import os
 import re
 
 from docflags_io import read_text, workspace_path
@@ -14,6 +15,8 @@ MAX_BYTES = 256 * 1024
 MAX_TASKS = 256
 MAX_EVENTS = 20000
 MAX_DEPTH = 32
+MAX_ROOT_ENTRIES = 30_000
+PACKAGE_FILES = ("package.json",)
 MAKEFILES = ("GNUmakefile", "makefile", "Makefile")
 JUSTFILES = ("justfile", "Justfile", ".justfile")
 TASKFILES = ("Taskfile.yml", "Taskfile.yaml", "taskfile.yml", "taskfile.yaml",
@@ -32,6 +35,21 @@ def _choose(root, names, *, precedence=False):
     found = [n for n in names if (root / n).exists() or (root / n).is_symlink()]
     if not found:
         return None
+    # Case-insensitive lookups can report the same entry for two spellings.
+    # Check directory names, not inode equality: two distinct hard links
+    # still count as two candidates. Preserve the runner's search order.
+    folded = {name.lower() for name in found}
+    if len(folded) < len(found):
+        actual = set()
+        with os.scandir(root) as entries:
+            for index, entry in enumerate(entries):
+                if index >= MAX_ROOT_ENTRIES:
+                    raise ValueError("task directory limit")
+                if entry.name in found:
+                    actual.add(entry.name)
+        if {name.lower() for name in actual} != folded:
+            raise ValueError("unverified task filename")
+        found = [name for name in found if name in actual]
     if len(found) > 1 and not precedence:
         raise ValueError("ambiguous task file")
     return found[0]
@@ -164,7 +182,7 @@ class ProjectTasks:
         self.sources = []
         self.bodies = {}
         for family, files, parser in (
-            ("package-script", ("package.json",), None),
+            ("package-script", PACKAGE_FILES, None),
             ("make-target", MAKEFILES, _make),
             ("just-recipe", JUSTFILES, _just),
             ("taskfile-task", TASKFILES, _taskfile),

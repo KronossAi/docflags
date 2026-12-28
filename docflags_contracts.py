@@ -28,9 +28,15 @@ def argparse_contracts(line, words, specs, *, on_choice_mismatch=None):
         contract=getattr(flags,"argparse_contract",None)
         if contract is None:return _ABSTAIN
         token=words[i]
-        if token=="--" or OPAQUE in token:return _ABSTAIN
+        if token=="--":break
+        if OPAQUE in token:return _ABSTAIN
         name,sep,value=token.partition("=")
         if name not in flags:
+            # Argparse can defer unknown-option errors until after an action
+            # has exited. The unknown spelling still has no acceptance proof.
+            if (re.fullmatch(r"--[A-Za-z0-9][A-Za-z0-9_-]*|-[A-Za-z]",token)
+                    and i+1<len(words) and words[i+1] in contract["early_options"]):
+                return "early-parser-ambiguity",None
             # Never guess abbreviations, combined short options or positionals.
             child=key+(str(token),)
             if not token.startswith("-") and child in specs and getattr(flags,"source_parent",False):
@@ -91,18 +97,24 @@ def argparse_contracts(line, words, specs, *, on_choice_mismatch=None):
     contract=getattr(specs.get(key),"argparse_contract",None)
     if contract is None:return _ABSTAIN
     visited.append((key,contract,seen,scope_token))
+    # A terminator closes option scanning, not the positional contract.
+    # Never use its payload to satisfy requirements or to infer rejection.
+    terminated=i<len(words)
     # Missing requirements are only sound after scanning the whole literal
     # invocation. In particular, a child's --help exits before a parent's
     # required options are checked. Examine inner scopes first, like argparse.
     for scope,current,used,anchor in reversed(visited):
         for requirement in current.get("required_options",()):
             if not used.intersection(requirement["aliases"]):
+                if terminated:return _ABSTAIN
                 return _finding(line,scope,requirement["flag"],"missing-required-option",anchor)
         for group in current.get("exclusive_groups",()):
             if group["required"] and not any(used.intersection(action["aliases"]) for action in group["actions"]):
+                if terminated:return _ABSTAIN
                 return _finding(line,scope,"<one-of>","missing-required-option-group",anchor,
                                 tuple(action["flag"] for action in group["actions"]))
     if contract.get("required_subcommand"):
+        if terminated:return _ABSTAIN
         return _finding(line,key,"<subcommand>","missing-subcommand",scope_token)
     return None,None
 

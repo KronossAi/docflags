@@ -260,7 +260,7 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 
 ## Use DocFlags in development tools
 
-- **MCP**: six bounded, read-only stdio tools for AI assistants, including version comparison, document checking and deprecation review. `uvx --from 'docflags[mcp]' docflags --mcp` starts the published package; pin a reviewed version, or install the current checkout with its `mcp` extra. [MCP setup](../docs/mcp.md). Registry listing enables discovery, not automatic installation. See [DocFlags on Glama](https://glama.ai/mcp/servers/KronossAi/docflags) for the public listing and setup information. Local installation is documented here.
+- **MCP**: eight bounded, read-only stdio tools in 1.6.0, including version comparison, document checking and deprecation review. `uvx --from 'docflags[mcp]' docflags --mcp` starts the published package; pin a reviewed version, or install the current checkout with its `mcp` extra. [MCP setup](../docs/mcp.md). Registry listing enables discovery, not automatic installation. See [DocFlags on Glama](https://glama.ai/mcp/servers/KronossAi/docflags) for the public listing and setup information. Local installation is documented here.
 - **Agent Plugin**: [portable Agent Plugins package](../docs/agent-plugin.md) for Copilot CLI and Codex CLI, with a Claude Code compatibility manifest; instructions only.
 - **Agent Skill**: [portable Agent Skills workflow](../docs/agent-skill.md) for Claude Code and Codex; project-local opt-in, no automatic CLI installation or example execution.
 - **Additional CI adapters**: [Reviewdog and GitLab templates](../docs/integrations/ci.md); local tests done, hosted catalog and remote reporting not yet verified.
@@ -270,7 +270,7 @@ Use `init-catalog` for a simple starter or `import-catalog` for a versioned, SHA
 
 ## Complement your existing documentation checks
 
-Markdown style, link validity and shell syntax are not CLI-option compatibility. The [reproducible five-fixture comparison](../examples/linter-comparison/README.md) shows three stale CLI options detected by DocFlags while style, link and syntax checks pass, and separate controls where those other tools catch their own categories. All five outcomes were tested with the public 1.3.0 release; no documented examples were executed.
+The [five-fixture comparison](../examples/linter-comparison/README.md) uses Remark for Markdown style, a local file link check, Bash for grammar and the public DocFlags 1.3.0 release for CLI options. The stale-option fixture passes the first three checks and produces three DocFlags findings. Separate fixtures exercise each of the other checks. The historical results remain available, and the runner never executes the documented commands.
 
 ## Why trust the results?
 

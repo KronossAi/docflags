@@ -1,4 +1,5 @@
 """Independent project boundaries, conflicting CLI names and version declarations."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -7,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from docflags_discovery import discover, discover_projects
+from docflags_discovery import discover, discover_projects, detection_exit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -101,6 +102,44 @@ def main():
             self.assertTrue(report["partial"])
             self.assertEqual(report["summary"]["documents_read"],1)
             self.assertEqual(report["exit_code"],2)
+
+    def test_marker_ownership_matches_direct_scan_and_source_bytes(self):
+        source='import argparse\np=argparse.ArgumentParser(allow_abbrev=False)\np.add_argument("--{}",action="store_true")\np.parse_args()\n'
+        self.put("tool.py",source.format("outer"))
+        for marker,body in ((".justfile","build:\n"),("Taskfile.dist.yml","version: '3'\ntasks: {}\n"),
+                            ("Taskfile.dist.yaml","version: '3'\ntasks: {}\n"),("PACKAGE.JSON","{}")):
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory(dir=self.root) as work:
+                child=Path(work)
+                (child/marker).write_bytes(body.encode())
+                if marker=="PACKAGE.JSON" and not (child/"package.json").exists():
+                    self.assertEqual(len(discover_projects(self.root)["projects"]),1)
+                    continue
+                script=source.format("inner").encode()
+                (child/"tool.py").write_bytes(script)
+                for flag in ("inner","outer"):
+                    (child/"README.md").write_text(f"~~~sh\npython tool.py --{flag}\n~~~\n")
+                    direct=discover(child,interpret=True)
+                    report=discover_projects(self.root)
+                    self.assertEqual(report["exit_code"],detection_exit(direct))
+                    self.assertEqual(report["summary"]["documents_read"],1)
+                    owner,=[p for p in report["projects"] if p["report"]["summary"].get("records")]
+                    self.assertEqual(owner["project_root"],child.name)
+                    self.assertEqual(owner["markers"],[marker])
+                    definition,=owner["report"]["interpretation"]["definitions"]
+                    self.assertEqual(definition["provenance"]["source"]["sha256"],hashlib.sha256(script).hexdigest())
+
+    def test_unverified_case_alias_stops_before_parent_scan(self):
+        self.put("sub/PACKAGE.JSON","{}")
+        self.put("sub/README.md","~~~sh\npython tool.py --outer\n~~~")
+        lstat=Path.lstat
+        def guarded(path):
+            if path.name=="package.json":raise PermissionError
+            return lstat(path)
+        with patch.object(Path,"lstat",guarded):
+            report=discover_projects(self.root)
+        self.assertTrue(report["partial"])
+        self.assertEqual(report["exit_code"],2)
+        self.assertEqual(report["projects"],[])
 
     def test_opt_in_and_cli_text_json(self):
         self.python_project("a","--alpha")

@@ -3,6 +3,7 @@ from fnmatch import fnmatchcase
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 
 from docflags_documents import selected_document,allowed_hidden_document
@@ -14,7 +15,7 @@ SHA = re.compile(rb'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
 MAX_GIT_OUTPUT=16*1024*1024
 
 
-def _git(root,*args):
+def _git(root,*args,config_query=False):
     # No shell, external diff, text conversion, hooks, fsmonitor or remote
     # commands. Ignore inherited Git environment redirects and global config.
     env={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
@@ -52,6 +53,9 @@ def _git(root,*args):
             if overflow:raise ValueError('Git metadata '+overflow[0]+' exceeds allowed output')
             if reader_errors:raise ValueError(f'Git metadata stream error: {reader_errors[0]}')
             if proc.returncode:
+                if config_query:
+                    if proc.returncode==1 and not output and not error:return None
+                    raise ValueError('Git line-ending policy could not be verified')
                 err=bytes(error[:4096]).decode('utf-8','replace').strip().splitlines()[:1]
                 raise ValueError('Git metadata command failed: '+(err[0] if err else str(proc.returncode)))
             data=bytes(output)
@@ -59,6 +63,40 @@ def _git(root,*args):
         raise ValueError(f'Git metadata unavailable: {e}') from e
     if len(data)>MAX_GIT_OUTPUT:raise ValueError('Git metadata output exceeds 16 MiB')
     return data
+
+
+def _worktree_policy(root):
+    """Keep local precedence. Import only a literal user autocrlf setting."""
+    if _git(root,'config','--get','core.autocrlf',config_query=True) is not None:
+        return (), 'repository'
+    explicit=os.environ.get('GIT_CONFIG_GLOBAL')
+    if explicit in ('',os.devnull):return (), 'isolated'
+    if explicit is not None:
+        paths=[Path(explicit)]
+    else:
+        home=Path.home()
+        xdg=os.environ.get('XDG_CONFIG_HOME')
+        paths=[home/'.gitconfig',(Path(xdg) if xdg else home/'.config')/'git'/'config']
+    for path in paths:
+        if not path.is_absolute() or path.drive.startswith('\\\\'):
+            raise ValueError('worktree requires an absolute local Git configuration path')
+        try:info=path.lstat()
+        except FileNotFoundError:continue
+        if not stat.S_ISREG(info.st_mode) or info.st_size>1024*1024:
+            raise ValueError('worktree requires a bounded regular Git configuration file')
+        # An isolated config reader never loads global hooks, includes,
+        # credential helpers, aliases or filters into the diff process.
+        query=('config','--file',str(path),'--no-includes')
+        includes=_git(root,*query,'--name-only','--get-regexp',r'^include(if\..*)?\.path$',config_query=True)
+        if includes is not None:
+            raise ValueError('worktree cannot verify user Git includes; set repository core.autocrlf explicitly')
+        raw=_git(root,*query,'--get','core.autocrlf',config_query=True)
+        if raw is None:continue
+        mode=raw.removesuffix(b'\n').lower()
+        if mode not in (b'input',b'true',b'false'):
+            raise ValueError('unsupported user core.autocrlf value for worktree comparison')
+        return ('-c','core.autocrlf='+mode.decode('ascii')), 'user-autocrlf'
+    return (), 'isolated'
 
 
 def _object(root,rev):
@@ -82,7 +120,8 @@ def changed_documents(root, base, paths=(), exclusions=(), include_formats=(), *
     # includes modified/staged and untracked nonignored files.
     diff_args=['diff','--name-only','--no-ext-diff','--no-textconv','--no-renames','--ignore-submodules=all','--diff-filter=ACMT','-z',merge]
     if not worktree:diff_args.append(head)
-    raw=_git(root,*diff_args,'--')
+    options,policy=_worktree_policy(root) if worktree else ((),None)
+    raw=_git(root,*options,*diff_args,'--')
     if worktree:raw+=_git(root,'ls-files','--others','--exclude-standard','-z','--')
     names=sorted({os.fsdecode(n) for n in raw.split(b'\0') if n})
     scopes=[workspace_path(root,path) for path in paths] if paths else [root]
@@ -103,5 +142,6 @@ def changed_documents(root, base, paths=(), exclusions=(), include_formats=(), *
             skipped+=1;continue
         selected.append(file)
     return selected,{'mode':'git-changed-files','base':old,'merge_base':merge,'head':head,
+                     **({'worktree_line_endings':policy} if worktree else {}),
                      'include_worktree':worktree,'changed_paths':len(names),'selected_documents':len(selected),'excluded_paths':skipped,
                      'definition':'Scan current checkout versions of selected changed documents; not only changed lines.'}

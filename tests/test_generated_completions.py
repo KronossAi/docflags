@@ -84,6 +84,34 @@ class GeneratedCompletionTests(unittest.TestCase):
     def docs(self,*rows):
         self.put("README.md","```sh\n"+"\n".join(rows)+"\n```\n")
 
+    def test_line_endings_preserve_suggestions_and_original_hashes(self):
+        for fn,slug,filename,source in ((cobra_bash_specs,"tool","tool.bash",BASH),
+                                        (zsh_specs,"toy","_toy",ZSH)):
+            with self.subTest(slug=slug):
+                expected=fn(source,slug)
+                self.assertTrue(expected)
+                self.assertIsNone(fn(source.replace("\n","\r",1),slug))
+                file=self.put("completions/"+filename,"")
+                self.docs(slug+" --invented")
+                hashes=set()
+                for text in (source,source.replace("\n","\r\n"),source.replace("\n","\r\n",3)):
+                    self.assertEqual(fn(text,slug),expected)
+                    payload=text.encode("utf-8")
+                    file.write_bytes(payload)
+                    report=discover(self.root,interpret=True)
+                    self.assertEqual(detection_exit(report),2)
+                    self.assertEqual(report["interpretation"]["findings"],[])
+                    definition,=report["interpretation"]["definitions"]
+                    digest=definition["provenance"]["source"]["sha256"]
+                    self.assertEqual(digest,hashlib.sha256(payload).hexdigest())
+                    hashes.add(digest)
+                self.assertEqual(len(hashes),3)
+
+    def test_crlf_does_not_authorize_dynamic_completion(self):
+        for fn,slug,text in ((cobra_bash_specs,"tool",BASH.replace('flags+=("--verbose")','flags+=("${runtime}")')),
+                             (zsh_specs,"toy",ZSH.replace("_arguments -s -S :", "_arguments ${dynamic}"))):
+            self.assertIsNone(fn(text.replace("\n","\r\n"),slug))
+
     def test_cobra_generated_tree_and_alias(self):
         scopes=cobra_bash_specs(BASH,"tool")
         self.assertEqual(set(scopes),{("tool",),("tool","run"),("tool","r")})

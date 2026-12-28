@@ -17,6 +17,7 @@ from docflags_documents import FORMAT_EXTENSIONS, format_for_path
 from docflags_io import read_text, safe_path_text, workspace_path
 from docflags_onboarding import IGNORED, MARKDOWN, merge_presets
 from docflags_presets import PRESETS, load_preset
+from docflags_project_tasks import JUSTFILES, MAKEFILES, PACKAGE_FILES, TASKFILES
 from docflags_suggest import decode_json, scan as suggest
 
 SCHEMA = "docflags-command-discovery/v1"
@@ -40,10 +41,11 @@ MAX_SAMPLES = 3
 MAX_PROJECTS = 16
 MAX_PROJECT_REPORT_BYTES = 16 * 1024 * 1024
 PROJECT_MARKERS = frozenset((
-    "package.json", "pyproject.toml", "setup.cfg", "Cargo.toml", "go.mod",
+    *PACKAGE_FILES, "pyproject.toml", "setup.cfg", "Cargo.toml", "go.mod",
     "pom.xml", "build.gradle", "build.gradle.kts", ".docflags.json",
-    "Makefile", "makefile", "GNUmakefile", "justfile", "Justfile",
-    "Taskfile.yml", "Taskfile.yaml", "taskfile.yml", "taskfile.yaml"))
+    *MAKEFILES, *JUSTFILES, *TASKFILES))
+MARKER_VARIANTS = {key: tuple(sorted(n for n in PROJECT_MARKERS if n.casefold()==key))
+                   for key in {n.casefold() for n in PROJECT_MARKERS}}
 PROJECT_IGNORED = IGNORED | {"vendor", "target", "obj", "bin", "testdata"}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}\Z")
 # Reject common credential-like literal executable tokens and long opaque
@@ -596,7 +598,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
             for record in command_records(text,specs,shell_mode="structured",
                     document_format=document_kind,scan_plan=plan,prompted_fences=True,with_diagnostics=True,with_prefix_evidence=include_source,
                     target_events=doc_targets.record if doc_targets else None,fence_events=doc_targets.fence_event if doc_targets else None,
-                    with_route_context=bool(doc_targets)):
+                    with_route_context=bool(doc_targets),detector_mode=interpret):
                 line,words,key,reason=record[:4]
                 opaque=not words and include_source and bool(record[4])
                 if opaque:words=record[4]
@@ -604,7 +606,7 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                     counts["record_limit"]=1
                     break
                 counts["records"]+=1
-                if line in output_candidates and key is None:
+                if line in output_candidates and key is None and reason != "abandoned-continuation":
                     # Even a strong presentation shape must not hide an
                     # executable known from any catalog or project source.
                     executable=str(words[0]) if words else ''
@@ -820,10 +822,15 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
                         counts["unlisted_records"]+=1
                         continue
                     rows[group]={"name":name,"status":status,"catalogs":available,"occurrences":0,"locations":[]}
-                    if status in {"source-subcommand-rejected","source-subcommand-missing"}:rows[group]["expected_subcommands"]=python_resolution['children'] if python_resolution is not None else resolver.expected_children(name)
+                    if status in {"source-subcommand-rejected","source-subcommand-missing"}:
+                        from docflags_command_detection import MAX_CHILDREN
+                        children=python_resolution['children'] if python_resolution is not None else resolver.expected_children(name)
+                        rows[group]["expected_subcommands"]=children[:MAX_CHILDREN]
+                        rows[group]["expected_subcommands_truncated"]=len(children)>MAX_CHILDREN
                     elif status=="catalog-subcommand-rejected":rows[group]["expected_subcommands"]=sorted(x for x in KIND_ROOTS if not x.startswith('_'))
                     elif status=="catalog-subcommand-absent-built-in":
                         rows[group]["expected_subcommands"]=list(AZURE_BUILTIN_CHILDREN[name])[:32]
+                        rows[group]["expected_subcommands_truncated"]=len(AZURE_BUILTIN_CHILDREN[name])>32
                         rows[group]["scope_note"]="Absent from verified built-in group; external extensions are not evaluated."
                     elif missing_task is not None:rows[group]["project_task_evidence"]=missing_task
                 row=rows[group];row["occurrences"]+=1
@@ -867,6 +874,25 @@ def discover(root, *, presets=(), exclusions=(), include_source=False, interpret
     return report
 
 
+def _project_marker(path, names):
+    """Verify case aliases in the actual directory without following links."""
+    name=path.name
+    if name in PROJECT_MARKERS or name.endswith(".csproj"):return True
+    variants=MARKER_VARIANTS.get(name.casefold(),())
+    if name.casefold().endswith(".csproj"):
+        variants=(name[:-7]+".csproj",)
+    for candidate in variants:
+        if candidate in names:continue
+        try:
+            target=(path.parent/candidate).lstat()
+        except FileNotFoundError:
+            continue
+        if not os.path.samestat(path.lstat(),target):
+            raise ValueError("ambiguous project marker")
+        return True
+    return False
+
+
 def project_roots(root, exclusions):
     """Enumerate manifest boundaries before resolving any scoped commands."""
     roots={root:[]}
@@ -884,12 +910,13 @@ def project_roots(root, exclusions):
                         return roots,{"traversal-limit"}
                     entries.append(entry)
             markers=[]
+            names={entry.name for entry in entries}
             for entry in sorted(entries,key=lambda e:e.name,reverse=True):
                 path=Path(entry.path)
                 relative=path.relative_to(root).as_posix()
                 try:
                     safe_path_text(relative)
-                    marker=entry.name in PROJECT_MARKERS or entry.name.endswith(".csproj")
+                    marker=_project_marker(path,names)
                     if marker and (entry.is_file(follow_symlinks=False) or entry.is_symlink()):
                         markers.append(entry.name)
                     elif entry.is_dir(follow_symlinks=False) and not excluded(relative,entry.name,exclusions) and not entry.name.startswith(".") and entry.name not in PROJECT_IGNORED:
@@ -1030,7 +1057,7 @@ def main(argv, *, detect=False):
         for row in report["commands"]:
             print(f"{row['occurrences']:>5}  {row['name']}  [{row['status']}]"
                   + (" — "+", ".join(row["catalogs"]) if row["catalogs"] else ""))
-            if detect and row.get("expected_subcommands"):print("       Expected: "+", ".join(row["expected_subcommands"]))
+            if detect and row.get("expected_subcommands"):print("       Expected: "+", ".join(row["expected_subcommands"])+(" (truncated)" if row.get("expected_subcommands_truncated") else ""))
             if detect and row.get("project_task_evidence"):print("       Not in root task inventory; known tasks: "+", ".join(row["project_task_evidence"]["known_tasks"]))
             if detect and row["status"] not in {"source-command-resolved","selected-catalog-prefix","catalog-command-resolved"}:
                 print("       Locations: "+", ".join(f"{loc['file']}:{loc['line']}" for loc in row["locations"]))

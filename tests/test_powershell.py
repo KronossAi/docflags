@@ -8,6 +8,35 @@ from docflags_powershell import tokens
 def fenced(*lines,kind='powershell'):return '```'+kind+'\n'+'\n'.join(lines)+'\n```\n'
 
 class PowerShellLiteralTests(unittest.TestCase):
+    def test_at_suffix_and_comments_preserve_following_commands(self):
+        catalog=load_preset('gh-2.108.0')
+        bad='gh issue list --invented'
+        for value in ('"team@"', "'team@'", "'team''s@'", '"team""s@"'):
+            doc=fenced('gh issue list --limit 3','gh issue list --search '+value,bad)
+            rows,n=source_lint(doc,catalog,shell_mode='structured')
+            self.assertEqual((n,[(x['flag_line'],x['flag']) for x in rows]),(3,[(4,'--invented')]))
+        for prefix in ('<# comment #> ', '<# a #> <# b #> ', '<#\n'+bad+'\n#> '):
+            rows,n=source_lint(fenced(prefix+bad),catalog,shell_mode='structured')
+            self.assertEqual(n,1)
+            self.assertEqual((rows[0]['flag_line'],rows[0]['column']),
+                             (2+prefix.count('\n'),(prefix+bad).splitlines()[-1].index('--invented')+1))
+        for line in ('# comment @"','gh issue list --limit 3 # @"'):
+            rows,_=source_lint(fenced(line,bad),catalog,shell_mode='structured')
+            self.assertEqual([x['flag_line'] for x in rows],[3])
+
+    def test_unclosed_data_is_not_a_clean_detector_exit(self):
+        import tempfile
+        from docflags_discovery import discover,detection_exit
+        with tempfile.TemporaryDirectory() as work:
+            for header in ('Write-Output @"', "$a=@'", '<# comment'):
+                doc=fenced('gh issue list --limit 3',header,'gh issue list --invented')
+                (Path(work)/'README.md').write_text(doc)
+                report=discover(Path(work),presets=['gh-2.108.0'],interpret=True)
+                self.assertEqual(detection_exit(report),2)
+                self.assertEqual(report['ignored_reasons'],{'unclosed-powershell-data':1})
+                self.assertEqual(report['resolution_plan']['groups'][0]['locations'][0]['line'],3)
+                self.assertNotIn('--invented',json.dumps(report))
+
     def test_verified_parser_ast_fixtures(self):
         data=json.loads((Path(__file__).resolve().parents[1]/'fixtures/benchmark/powershell-parser-provenance.json').read_text())
         for case in data['cases']:

@@ -31,8 +31,28 @@ def project_version(path):
     require(m is not None,'missing [project] metadata');v=re.search(r'^version\s*=\s*"([^"]+)"',m.group(1),re.M);require(v is not None,'missing project version');return v.group(1)
 
 
+def check_readme_version(readme, version, *, development):
+    titles = re.findall(r"^> \*\*(?:Version|Release) ([^\s:*]+):?\*\*(?:[ \t]|$)", readme, re.M)
+    pins = re.findall(r"^python -m pip install --only-binary=:all: docflags==([^\s]+)[ \t]*$",
+                      readme, re.M)
+    notice = "This development checkout" in readme
+    if development:
+        require(notice, "development README notice missing")
+        require(len(pins) == 1 and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pins[0]),
+                "development README needs one stable installation pin")
+        installed = tuple(map(int, pins[0].split(".")))
+        candidate = tuple(map(int, version.partition(".dev")[0].split(".")))
+        require(installed <= candidate, "development README installation pin is ahead of the candidate")
+        require(len(titles) <= 1 and all(title in (pins[0], version) for title in titles),
+                "development README release title mismatch")
+    else:
+        require(not notice, "remove development-only README notice")
+        require(titles == [version], f"README release title must identify {version}")
+        require(pins == [version], f"README installation pin must identify {version}")
+
+
 def expected_sdist_paths(root):
-    paths={'MANIFEST.in','pyproject.toml','LICENSE','README.md','README.pypi.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','BENCHMARK.md','action.sh','action.yml','.pre-commit-hooks.yaml','server.json','integrations/vscode/LICENSE','integrations/vscode/.vscodeignore','integrations/vscode/icon.png'}
+    paths={'MANIFEST.in','pyproject.toml','LICENSE','README.md','README.pypi.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','BENCHMARK.md','action.sh','action.yml','.pre-commit-hooks.yaml','server.json','integrations/vscode/LICENSE','integrations/vscode/.vscodeignore','integrations/vscode/icon.png','docs/playground-config.json','docs/playground-deployment.json'}
     paths.update(p.name for p in root.glob('docflags*.py'))
     paths.update(rel for rel in ('plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json',
         '.claude-plugin/icon.png','.agents/plugins/marketplace.json','assets/docflags-icon.svg','assets/docflags-hero.svg','assets/docflags-social-preview.png','glama.json','tests/vscode-host/bin/docflags')
@@ -44,7 +64,7 @@ def expected_sdist_paths(root):
         'tests':{'.py','.mjs','.cjs','.js','.md','.mdx','.rst','.adoc','.json','.sh','.txt'},
         'tools':{'.py','.sh'},'.github/workflows':{'.yml','.yaml'},'.github/ISSUE_TEMPLATE':{'.yml','.yaml'},'.github/releases':{'.md'},
         'skills':{'.md'},'mega-linter-plugin-docflags':{'.md','.yml','.yaml','.py','.sh'},
-        'examples/linter-comparison':{'.md','.json','.py'},
+        'examples/linter-comparison':{'.md','.json','.py','.mjs'},
     }
     for folder,suffixes in formats.items():
         for path in (root/folder).rglob('*'):
@@ -68,12 +88,16 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
     require(any(x.get('name')=='--from' and x.get('value')==f'docflags[mcp]=={rv}' for x in pkg.get('runtimeArguments',[])),'MCP runtime pin mismatch')
     require(any(x.get('value')=='--mcp' for x in pkg.get('packageArguments',[])),'MCP launch argument missing')
     if development:
-        require('## Unreleased' in changelog and 'This development checkout' in readme,'development release notice missing')
+        require(len(re.findall(r'^## Unreleased[ \t]*$', changelog, re.M)) == 1,
+                'development changelog must have one Unreleased section')
         require(re.fullmatch(r'\d+\.\d+\.\d+',rv),'draft registry metadata must use an exact intended release version')
     else:
         require(rv==version,'MCP registry release version mismatch')
-        require(f'## {version}' in changelog,'release changelog heading missing')
-        require('This development checkout' not in readme,'remove development-only README notice')
+        require(len(re.findall(rf'^## {re.escape(version)}[ \t]*$', changelog, re.M)) == 1,
+                'release changelog must have one exact version section')
+        require(not re.search(r'^## Unreleased[ \t]*$', changelog, re.M),
+                'remove Unreleased changelog section for a stable candidate')
+    check_readme_version(readme, version, development=development)
     for rel in ('plugin.json','.claude-plugin/plugin.json'):
         manifest=json.loads((root/rel).read_text(encoding='utf-8'))
         require(manifest['name']=='docflags' and manifest['version']==rv,f'{rel} version mismatch')
@@ -102,10 +126,15 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
             require(z.read(distinfo+'licenses/LICENSE')==(root/'LICENSE').read_bytes(),'wheel license mismatch')
         results['wheel_sha256']=wheel_hash
     if sdist:
+        if __package__:
+            from .sdist_modes import check_modes
+        else:
+            from sdist_modes import check_modes
         sdist=Path(sdist);require(sdist.name==f'docflags-{version}.tar.gz','sdist filename mismatch')
         with tarfile.open(sdist,'r:gz') as t:
             prefix=f'docflags-{version}/';names=t.getnames();require(len(names)==len(set(names)),'duplicate sdist members');require(all((n==prefix.rstrip('/') or n.startswith(prefix)) and '..' not in PurePosixPath(n).parts and not PurePosixPath(n).is_absolute() for n in names),'unexpected sdist root');require(all(m.isfile() or m.isdir() for m in t.getmembers()),'sdist contains unsupported member types')
             info=BytesParser().parsebytes(t.extractfile(prefix+'PKG-INFO').read());require(info['Name']=='docflags' and info['Version']==version,'sdist metadata mismatch')
+            check_modes(t,prefix)
             for rel in expected_sdist_paths(root):
                 require(prefix+rel in names,f'sdist missing {rel}')
                 require(t.extractfile(prefix+rel).read()==(root/rel).read_bytes(),f'sdist source mismatch: {rel}')
@@ -116,16 +145,25 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
         expected=f'./assets/docflags-{version}-py3-none-any.whl';require(config.get('wheel')==expected,'playground must refer to exact same-origin wheel')
         require(sha((p.parent/expected).read_bytes())==wheel_hash,'playground wheel bytes mismatch');results['playground']='verified'
     if mcpb:
+        from tools.build_mcpb import BUNDLE_PYTHON, bundle_project
         require(wheel_hash is not None,'MCPB verification requires wheel')
         with zipfile.ZipFile(mcpb) as z:
+            names = z.namelist()
+            required = {'manifest.json','pyproject.toml','LICENSE','bundle-provenance.json'}|{'src/'+n for n in modules}
+            missing = required - set(names)
+            require(not missing, f"MCPB missing required files: {', '.join(sorted(missing))}")
+            require(len(names) == len(set(names)) and set(names) <= required | {'.mcpbignore'},
+                    'MCPB includes unexpected files')
+            require(z.read('LICENSE') == (root/'LICENSE').read_bytes(), 'MCPB license mismatch')
+            project = z.read('pyproject.toml').decode('utf-8').replace('\r\n', '\n')
+            require(project == bundle_project(version), 'MCPB project metadata mismatch')
             manifest=json.loads(z.read('manifest.json'));evidence=json.loads(z.read('bundle-provenance.json'))
             require(manifest['name']=='docflags' and manifest['version']==version.replace('.dev','-dev.') and manifest['server']['type']=='uv','MCPB manifest mismatch')
+            require(manifest['compatibility']['runtimes']['python'] == BUNDLE_PYTHON, 'MCPB Python compatibility mismatch')
             require(manifest['server']['entry_point']=='src/docflags_mcp.py' and manifest['server']['mcp_config']=={'command':'uv','args':['run','--directory','${__dirname}','src/docflags_mcp.py']},'MCPB launch configuration mismatch')
             require({t['name'] for t in manifest['tools']}=={'lint_markdown','list_presets','lint_markdown_with_presets','compare_cli_versions','lint_document_with_presets','review_deprecated_options','suggest_presets_from_metadata','audit_document_targets'},'MCPB tool inventory mismatch')
             require(evidence['wheel_sha256']==wheel_hash and evidence['version']==version and evidence['modules']==modules,'MCPB wheel provenance mismatch')
             require(all(sha(z.read('src/'+name))==digest for name,digest in modules.items()),'MCPB source bytes mismatch')
-            allowed={'manifest.json','pyproject.toml','LICENSE','bundle-provenance.json','.mcpbignore'}|{'src/'+n for n in modules}
-            require(len(z.namelist())==len(set(z.namelist())) and set(z.namelist())<=allowed,'MCPB includes unexpected files')
         results['mcpb_sha256']=sha(Path(mcpb).read_bytes())
     if vsix:
         expected=json.loads((root/'integrations/vscode/package.json').read_text(encoding='utf-8'))

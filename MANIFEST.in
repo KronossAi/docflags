@@ -1,6 +1,7 @@
 include LICENSE README.md README.pypi.md CHANGELOG.md CONTRIBUTING.md SECURITY.md BENCHMARK.md
 include action.sh action.yml .pre-commit-hooks.yaml server.json
 include integrations/vscode/LICENSE integrations/vscode/.vscodeignore integrations/vscode/icon.png
+include docs/playground-config.json docs/playground-deployment.json
 recursive-include .github/workflows *.yml *.yaml
 recursive-include .github/ISSUE_TEMPLATE *.yml *.yaml
 recursive-include fixtures *.md *.mdx *.rst *.adoc *.asciidoc *.txt *.json
@@ -15,7 +16,7 @@ include plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .
 include assets/docflags-icon.svg assets/docflags-hero.svg assets/docflags-social-preview.png glama.json
 recursive-include skills *.md
 recursive-include mega-linter-plugin-docflags *.md *.yml *.yaml *.py *.sh
-recursive-include examples/linter-comparison *.md *.json *.py
+recursive-include examples/linter-comparison *.md *.json *.py *.mjs
 prune examples/linter-comparison/node_modules
 global-exclude *.pyc *.pyo *.whl *.vsix
 prune docs/assets

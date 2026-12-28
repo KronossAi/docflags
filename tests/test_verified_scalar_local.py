@@ -1,6 +1,7 @@
 """Proof-backed quoted values and closed local getopts source contracts."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -87,7 +88,7 @@ class LocalScriptTests(unittest.TestCase):
     def put(self,name,text):
         p=self.root/name
         p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(text)
+        p.write_bytes(text.encode('utf-8'))
         return p
 
     def test_local_definition_and_rejections(self):
@@ -110,6 +111,8 @@ class LocalScriptTests(unittest.TestCase):
         self.assertFalse((self.root/"NEVER_EXECUTED").exists())
 
     def test_native_authored_shell_contract(self):
+        shell=shutil.which("sh")
+        self.assertIsNotNone(shell, "A POSIX shell is required for the native control")
         p=self.put("run",SCRIPT+"exit 0\n")
         contract=local_getopts(self.root,"./run")
         self.assertIsNotNone(contract)
@@ -118,7 +121,7 @@ class LocalScriptTests(unittest.TestCase):
                (["positional","-z"],0),(["--","-z"],0)]
         for args,expected in cases:
             with self.subTest(args=args):
-                r=subprocess.run(["/bin/sh",str(p),*args],cwd=self.root,capture_output=True,timeout=5)
+                r=subprocess.run([shell,str(p),*args],cwd=self.root,capture_output=True,timeout=5)
                 self.assertEqual(r.returncode,expected)
                 state,flag=check_getopts(["./run",*args],contract["options"])
                 self.assertEqual(bool(flag),bool(expected))
@@ -139,7 +142,7 @@ class LocalScriptTests(unittest.TestCase):
             self.assertIsNone(local_getopts(self.root,"./run"))
         with tempfile.TemporaryDirectory() as external:
             target=Path(external)/"outside"
-            target.write_text(SCRIPT)
+            target.write_bytes(SCRIPT.encode('utf-8'))
             (self.root/"alias").symlink_to(target)
             self.assertIsNone(local_getopts(self.root,"./alias"))
 

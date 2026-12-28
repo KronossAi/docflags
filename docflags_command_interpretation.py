@@ -8,6 +8,7 @@ from collections import Counter
 from docflags import ContractWords,compile_scan,route_record,source_lint
 from docflags_presets import PRESETS
 from docflags_shell import OPAQUE
+from docflags_command_detection import subcommand_list
 
 MAX_DEFINITIONS=256
 MAX_OPTIONS=8192
@@ -74,7 +75,7 @@ class CommandInterpreter:
         if row is None:
             refs=list(PRESETS[owner]['sources'].get(name,()))[:MAX_REFERENCES]
             # Selected parent scopes may only have a partial command inventory.
-            children=sorted({p[len(key)] for p in specs if p[:len(key)]==key and len(p)>len(key)})[:32]
+            children=sorted({p[len(key)] for p in specs if p[:len(key)]==key and len(p)>len(key)})
             family,version=owner.rsplit('-',1)
             provenance={'kind':'exact-versioned-catalog','preset':owner,'family':family,'version':'1.35.0' if owner=='kubectl-1.35' else version,'source_urls':refs}
         else:
@@ -96,8 +97,9 @@ class CommandInterpreter:
             if flag in contract.get('early_options',[]):option['terminates_parser']=True
             options.append(option);self.option_count+=1
         self.definitions[identity]={'command':name,'provenance':provenance,'known_option_spellings':len(flags),'options':options,
-            'options_truncated':len(options)<len(flags),'known_subcommands':children,'required_subcommand':True if contract.get('required_subcommand') is True else None,
-            'subcommands_complete':row is not None, 'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
+            'options_truncated':len(options)<len(flags),**subcommand_list(children,closed=row is not None),
+            'required_subcommand':True if contract.get('required_subcommand') is True else None,
+            'scope_kind':'parent' if (row is not None and row.get('is_parent') is True) or children else 'leaf-or-unobserved-children',
             'positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
 
     def consume_document_target(self,resolved,line,location):
@@ -138,8 +140,8 @@ class CommandInterpreter:
                     self.option_count+=1
                 self.definitions[identity]={'command':name,'provenance':provenance[target],
                     'known_option_spellings':len(flags),'options':options,'options_truncated':len(options)<len(flags),
-                    'known_subcommands':sorted({k[len(target)] for k in specs if k[:len(target)]==target and len(k)>len(target)})[:32],
-                    'subcommands_complete':False,'scope_kind':'cross-reference-evidence-only' if cross else 'completion-suggestions-only' if completion else 'help-snapshot-only',
+                    **subcommand_list(sorted({k[len(target)] for k in specs if k[:len(target)]==target and len(k)>len(target)})),
+                    'scope_kind':'cross-reference-evidence-only' if cross else 'completion-suggestions-only' if completion else 'help-snapshot-only',
                     'argument_contract':'positive-evidence-only','positional_semantics':'not-inferred','runtime_behavior':'not-validated'}
         if opaque:
             self.counts['arguments-opaque']+=1

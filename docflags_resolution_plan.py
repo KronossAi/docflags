@@ -54,6 +54,8 @@ ACTIONS = {
         "Identify the exact subcommand and option routing before checking its arguments."),
     "template-or-prompt": (["documentation-intent","literal-executable-example"],
         "Distinguish executable examples from usage templates or terminal output, and supply a literal example if checking is intended."),
+    "incomplete-command": (["complete-logical-command"],
+        "Complete the continuation, here-string or block comment in the same code block."),
     "shell-dialect-unverified": (["shell-dialect","shell-version"],
         "Identify the actual shell dialect and its version or builtin contract."),
     "positional-payload-boundary": (["payload-boundary","downstream-parser-contract"],
@@ -119,6 +121,8 @@ PARSER_REASONS = {
 }
 PRESENTATION = {"introduced-config-output-candidate","completion-output-candidate","table-output-candidate","version-output-candidate"}
 IGNORED = {
+    "abandoned-continuation":"incomplete-command",
+    "unclosed-powershell-data":"incomplete-command",
     "workflow-parser-unavailable":"workflow-parser-unavailable",
     "unresolved-expansion":"opaque-arguments",
     "unsupported-glob-or-tilde-marker":"opaque-arguments",

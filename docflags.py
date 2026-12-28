@@ -110,7 +110,7 @@ def parse_help(text, help_format="auto"):
     return FlagSpecs(flags,booleans=booleans)
 
 
-def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, target_events=None, fence_events=None):
+def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=False, with_language=False, with_literals=False, scope_events=None, target_events=None, fence_events=None, detector_mode=False):
     from docflags_shell import may_open_multiline_data, literal_heredoc, continues as bash_continues, leading_literal_names
 
     fence, active, console, pending, first = "", False, False, [], 0
@@ -129,6 +129,14 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
     def excluded(reason):
         if scope_events is not None:
             scope_events[reason] += 1
+    def abandoned():
+        excluded("unclosed-powershell-data" if ps_end else "abandoned-continuations")
+        if detector_mode:
+            # Preserve the physical start, never route or expose a partial argv.
+            record = (first, None, []) if with_origins else (first, None)
+            if with_literals:record=(*record,frozenset())
+            label = "unclosed-powershell-data" if ps_end else kind
+            yield (*record,label) if with_language else record
     origins, pending_size = [], 0
     for lineno, line in enumerate(text.splitlines(), 1):
         original = line
@@ -138,7 +146,8 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             line = line[prefix.end():]
         if quote_depth==MAX_CONTAINER_DEPTH and QUOTE_PREFIX.match(line):
             if fence:
-                if pending:excluded("abandoned-continuations")
+                if pending or ps_end:yield from abandoned()
+                ps_end=None
                 active=False;pending=[];origins=[];pending_size=0
                 inactive_reason="suppressed-shell-lines"
             continue
@@ -149,7 +158,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
                 line = line[QUOTE_PREFIX.match(line).end():]
         if fence and (quote_depth < fence_depth or (fence_list_indent and line.strip() and len(line)-len(line.lstrip(" "))<fence_list_indent)):
             # Leaving a blockquote or list item also ends its fence.
-            if pending:excluded("abandoned-continuations")
+            if pending or ps_end:yield from abandoned()
             if fence_events is not None:fence_events("close",lineno,"")
             fence, pending = "", []
             origins,pending_size = [],0
@@ -209,7 +218,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         m = FENCE.match(line)
         if fence:
             if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
-                if pending:excluded("abandoned-continuations")
+                if pending or ps_end:yield from abandoned()
                 if fence_events is not None:fence_events("close",lineno,"")
                 fence, pending = "", []
                 origins,pending_size = [],0
@@ -247,9 +256,14 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             continue
         if powershell and ps_end is not None:
             if line.strip():excluded("multiline-data-lines")
-            if (ps_end=="#>" and "#>" in line) or (ps_end!="#>" and line.rstrip()==ps_end):
+            if ps_end=="#>" and "#>" in line:
+                offset=line.index("#>")+2
                 ps_end=None
-            continue
+                if not line[offset:].strip():continue
+                line=" "*offset+line[offset:]
+            else:
+                if ps_end!="#>" and line.rstrip()==ps_end:ps_end=None
+                continue
         if heredoc is not None:
             if line.strip():excluded("multiline-data-lines")
             delimiter, strip_tabs = heredoc
@@ -287,6 +301,14 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
             inactive_reason="suppressed-shell-lines"
             excluded("logical-limit-events")
             continue
+        if detector_mode and not pending:
+            # Only standalone layout is inert. A blank prompt, a continuation
+            # body or an unsupported parse can still require evidence.
+            if not prompt:
+                continue
+            if (kind in SHELL or powershell) and prompt.startswith("#") and "\0" not in prompt:
+                if not powershell or not prompt.lower().startswith("#requires"):
+                    continue
         if kind in ALT_SHELL_LANGUAGES:
             from docflags_alt_shells import comment,multiline_boundary
             if comment(cmd,kind):
@@ -300,18 +322,20 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         if powershell:
             if pending and console and (continuation:=re.match(r"^ *>>[ \t]+",cmd)):
                 base_col+=continuation.end();cmd=cmd[continuation.end():]
-            from docflags_powershell import HERE_HEADER,may_open_multiline_data as ps_multiline,continues as ps_continues
+            from docflags_powershell import here_terminator,leading_comments,may_open_multiline_data as ps_multiline,continues as ps_continues
             if not pending and cmd.lstrip().startswith('<#'):
-                excluded('multiline-data-lines')
-                if '#>' not in cmd:ps_end='#>'
-                continue
-            if match:=HERE_HEADER.search(cmd):
-                excluded('multiline-data-lines')
-                ps_end=match.group(1)+'@';pending=[];origins=[];pending_size=0;continue
-            if with_origins:origins.append((pending_size,lineno,base_col))
-            if cmd.endswith("`") and ps_continues(''.join([*pending,cmd])):
-                pending.append(cmd+'\n');pending_size+=len(cmd)+1;continue
+                cmd=leading_comments(cmd)
+                if cmd is None or not cmd.strip():
+                    excluded('multiline-data-lines')
+                    if cmd is None:ps_end='#>'
+                    continue
             logical=''.join([*pending,cmd])
+            if terminator:=here_terminator(logical):
+                excluded('multiline-data-lines')
+                ps_end=terminator;pending=[];origins=[];pending_size=0;continue
+            if with_origins:origins.append((pending_size,lineno,base_col))
+            if cmd.endswith("`") and ps_continues(logical):
+                pending.append(cmd+'\n');pending_size+=len(cmd)+1;continue
             record=(first,logical,origins) if with_origins else (first,logical)
             if with_literals:record=(*record,frozenset())
             yield (*record,kind) if with_language else record
@@ -350,7 +374,7 @@ def shell_lines(text, *, structured=False, prompted_fences=False, with_origins=F
         pending = []
         origins,pending_size=[],0
 
-    if pending:excluded("abandoned-continuations")
+    if pending or ps_end:yield from abandoned()
 
 def tokenize(line, *, reasons=None):
     # Skip expansions and shell control syntax rather than guessing their meaning.
@@ -507,7 +531,7 @@ def route_for_language(tokens,plan,language,*,structured=True):
     return tokens,key
 
 
-def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None, with_prefix_evidence=False, with_route_context=False):
+def command_records(text, specs, *, shell_mode="conservative", document_format="markdown", prompted_fences=False, quoted_variables=False, scan_plan=None, with_diagnostics=False, scope_events=None, target_events=None, fence_events=None, with_prefix_evidence=False, with_route_context=False, detector_mode=False):
     """Yield (line, words, catalog key); empty words mark unsupported input.
 
     Audit callers may request a fourth field with a bounded reason code.
@@ -543,8 +567,16 @@ def command_records(text, specs, *, shell_mode="conservative", document_format="
         return (*row,route_context or {}) if with_route_context else row
 
     home_path_roots={key[0] for key,owner in plan.owners.items() if owner in {"coreutils-9.7","kustomize-5.4.2"}} if structured else ()
-    for record in document_shell_lines(text, document_format, structured or usage, shell_lines, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
+    reader = shell_lines
+    if detector_mode:
+        from functools import partial
+        reader = partial(shell_lines, detector_mode=True)
+    for record in document_shell_lines(text, document_format, structured or usage, reader, prompted_fences, structured or usage, with_language=True, with_literals=structured, scope_events=scope_events, aws_rst_examples=plan.aws_rst_examples, target_events=target_events, fence_events=fence_events):
         lineno, line = record[:2]
+        if line is None:
+            reason="unclosed-powershell-data" if record[-1]=="unclosed-powershell-data" else "abandoned-continuation"
+            yield describe(lineno, [], None, reason)
+            continue
         if usage:
             from docflags_shell import usage_words
             # This mode is dedicated to explicitly labelled shell templates,
@@ -927,7 +959,9 @@ def source_lint(text, specs, *, shell_mode="conservative", records=None, strict_
                 # tokens are part of the command inside the container.
                 status = "positional-payload-boundary"
                 break
-        if contract_partial and status=="scanned-to-parser-end":status="contract-abstained"
+        if contract_partial and (status=="scanned-to-parser-end" or
+                (status=="explicit-end-of-options" and hasattr(flags,"argparse_contract"))):
+            status="contract-abstained"
         if on_check_status is not None:
             on_check_status(lineno, status)
         if on_check_record is not None:
@@ -1131,7 +1165,7 @@ def main(argv=None):
             return value.replace(":", "%3A").replace(",", "%2C") if prop else value
 
         for i in findings:
-            location = escape(i["file"], prop=True)
+            location = escape(Path(i["file"]).as_posix(), prop=True)
             message = finding_message(i)
             pos = f"line={i.get('flag_line',i['line'])}"
             if i.get("column") is not None:pos += f",col={i['column']}"

@@ -19,6 +19,14 @@ ALIAS = re.compile(r'aliashash\["([^"\\]+)"\]="([^"\\]+)"\Z')
 ALIAS_IF = re.compile(r'if \[\[ -z "\$\{BASH_VERSION(?::-)?\}" \|\| "\$\{BASH_VERSINFO\[0\](?::-)?\}" -gt 3 \]\]; then\Z')
 
 
+def _table_text(text):
+    """Decode CRLF in suggestion tables only. Keep source bytes for provenance."""
+    if "\r" not in text:
+        return text
+    normalized = text.replace("\r\n", "\n")
+    return None if "\r" in normalized else normalized
+
+
 def cobra_header(text,slug):
     return bool(re.match(r"^# bash completion for "+re.escape(slug)+r" +-\*- shell-script -\*-\s*\n",text))
 
@@ -66,7 +74,8 @@ def cobra_table(body,identifier):
 
 def cobra_bash_specs(text,slug):
     from docflags_discovery import safe_name
-    if not safe_name(slug) or not cobra_header(text,slug):return None
+    text=_table_text(text)
+    if text is None or not safe_name(slug) or not cobra_header(text,slug):return None
     # V1 has a literal dispatcher binding. V2 delegates to __complete and
     # has no generated command table; never try to run it.
     if not re.search(r"^\s*complete -o default(?: -o nospace)? -F __start_"+re.escape(slug)+r" "+re.escape(slug)+r"\s*$",text,re.M):
@@ -144,7 +153,8 @@ def zsh_option(spec):
 
 def zsh_specs(text,slug):
     from docflags_discovery import safe_name
-    if not safe_name(slug) or not re.match(r"^#compdef "+re.escape(slug)+r"\s*\n",text):return None
+    text=_table_text(text)
+    if text is None or not safe_name(slug) or not re.match(r"^#compdef "+re.escape(slug)+r"\s*\n",text):return None
     # Root-only generated Clap-style function. Nested state-based forms
     # have multiple _arguments calls; abstain rather than conflate scopes.
     fn=re.compile(r"^_"+re.escape(slug)+r"\(\)\s*\{\n(.*?)^\}\s*$",re.M|re.S)

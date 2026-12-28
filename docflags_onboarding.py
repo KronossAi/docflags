@@ -43,7 +43,7 @@ def init_catalog(argv, parse_help):
                 parse_help(read_text(source, MAX_HELP_BYTES))
             except ValueError as exc:
                 raise ValueError(f"{source}: {exc}") from exc
-            entries[command] = os.path.relpath(source, output.parent)
+            entries[command] = Path(os.path.relpath(source, output.parent)).as_posix()
         with output.open("x", encoding="utf-8") as file:
             file.write(json.dumps(entries, indent=2, sort_keys=True) + "\n")
     except (OSError, ValueError, RuntimeError) as err:

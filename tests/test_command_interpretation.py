@@ -51,6 +51,27 @@ class CommandInterpretationTests(unittest.TestCase):
         opts={f['spelling']:f for f in defs['demo run']['options']};self.assertEqual(opts['--mode']['literal_choices'],['fast','slow']);self.assertTrue(opts['--mode']['required']);self.assertEqual(opts['--count']['value_type'],'int')
         self.assertEqual(defs['demo']['known_subcommands'],['r','run']);self.assertTrue(defs['demo']['required_subcommand'])
         self.assertNotIn('invalid',json.dumps([f['flag'] for f in d['findings']]));self.assertNotIn('nope',json.dumps(d))
+
+    def test_subcommand_list_bounds_do_not_limit_resolution(self):
+        for count in (31,32,33,40):
+            names=[f"task{i:02}" for i in range(count)]
+            script='import argparse\np=argparse.ArgumentParser()\ns=p.add_subparsers(required=True)\n'
+            script+=''.join(f's.add_parser("{x}")\n' for x in names)+'p.parse_args()\n'
+            self.put('tool.py',script)
+            self.put('cli.py','import argparse\ndef main():\n'+''.join('    '+x+'\n' for x in script.splitlines()[1:]))
+            for command in ('demo','python tool.py'):
+                with self.subTest(count=count,command=command):
+                    self.docs(command+' --help',command+' '+names[-1],command+' invented')
+                    report=discover(self.root,interpret=True)
+                    parent,=[d for d in report['interpretation']['definitions'] if d['known_subcommands']]
+                    self.assertEqual(parent['known_subcommands'],names[:32])
+                    self.assertEqual(parent['subcommands_complete'],count<=32)
+                    self.assertTrue(parent['subcommand_graph_complete'])
+                    self.assertEqual(parent['subcommands_truncated'],count>32)
+                    rejected,=[r for r in report['commands'] if r['status']=='source-subcommand-rejected']
+                    self.assertEqual(rejected['expected_subcommands'],names[:32])
+                    self.assertEqual(rejected['expected_subcommands_truncated'],count>32)
+                    self.assertTrue(any(r['name'].endswith(' '+names[-1]) for r in report['commands']))
     def test_opaque_unresolved_and_exact_catalog(self):
         self.docs('curl --location https://example.invalid','curl --locatioon https://example.invalid','curl --output=PRIVATE_VALUE','curl --output "$PRIVATE_VARIABLE"','demo run --mode $MODE','custom-tool --unknown','./scripts/missing --foo')
         r=discover(self.root,presets=['curl-8.14.1'],interpret=True);d=r['interpretation'];self.assertEqual(d['summary']['argument-check-attempted'],3);self.assertEqual(d['summary']['arguments-opaque'],2);self.assertEqual(d['summary']['definition-unresolved'],2)

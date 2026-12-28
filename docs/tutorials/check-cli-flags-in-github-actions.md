@@ -26,7 +26,7 @@ printf '%s\n' '# Install' '' '```bash' 'helm install sample ./chart' '```' > REA
 docflags --preset helm-3.17.3 --require-match --format json README.md
 ~~~~
 
-Expected: exit **0**, `matched_examples: 1`, `findings: []`. This is a deliberately selected example, not a newly reported upstream defect. In our [reproducible comparison](../../examples/linter-comparison), Markdown style, local link and Bash grammar checks passed all three stale-option examples, while DocFlags detected all three. Keep those complementary checks: DocFlags does a different job.
+Expected: exit **0**, `matched_examples: 1`, `findings: []`. This is a deliberately selected example. In the [five-fixture comparison](../../examples/linter-comparison), Remark, the local file link check and Bash accept the fixture with three stale CLI options. The public DocFlags 1.3.0 release flags all three. The comparison also includes a separate failure case for each of the other checks.
 
 ### Windows PowerShell (no activation required)
 

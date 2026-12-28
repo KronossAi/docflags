@@ -5,12 +5,18 @@ No example commands are executed. bash -n only parses extracted fences.
 import json, os, re, subprocess, sys
 from pathlib import Path
 
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
 root = Path(__file__).parent.resolve()
 files = ['stale.md','corrected.md','broken-style.md','broken-link.md','broken-shell.md']
 docflags = os.environ.get('DOCFLAGS', 'docflags')
 checks = {
-    'markdownlint': [str(root/'node_modules/.bin/markdownlint'), '--config', 'markdownlint.json'],
-    'markdown-link-check': [str(root/'node_modules/.bin/markdown-link-check')],
+    'remark-lint': ['node', 'check-markdown.mjs', 'style'],
+    'local-links': ['node', 'check-markdown.mjs', 'links'],
     'docflags': [docflags, '--preset', 'kubectl-1.35','--preset','gh-2.108.0',
                  '--preset','helm-3.17.3','--shell-mode','structured','--format','json','--require-match'],
 }
@@ -28,7 +34,7 @@ for filename in files:
         proc = subprocess.run(['bash','--noprofile','--norc','-n'], input=block, text=True, capture_output=True, timeout=10, env=shell_env, cwd=root)
         results_for_shell.append({'status':proc.returncode,'stdout':proc.stdout,'stderr':proc.stderr})
     output['bash -n'] = results_for_shell
-    assert blocks, filename
+    require(blocks, f'{filename}: expected at least one Bash fence')
     results[filename] = output
 print(json.dumps(results,indent=2))
 
@@ -41,11 +47,17 @@ expected = {
 }
 for name, (md_status, link_status, df_status, bash_status, matched, findings) in expected.items():
     r = results[name]
-    assert (r['markdownlint']['status'], r['markdown-link-check']['status'],r['docflags']['status'],[i['status'] for i in r['bash -n']]) == (md_status,link_status,df_status,bash_status), name
+    actual = (r['remark-lint']['status'], r['local-links']['status'],
+              r['docflags']['status'], [i['status'] for i in r['bash -n']])
+    expected_status = (md_status, link_status, df_status, bash_status)
+    require(actual == expected_status, f'{name}: expected exit statuses {expected_status}, got {actual}')
     if matched is not None:
         data=json.loads(r['docflags']['stdout'])
-        assert data['matched_examples']==matched and len(data['findings'])==findings,name
+        require(data['matched_examples'] == matched and len(data['findings']) == findings,
+                f'{name}: expected {matched} matched examples and {findings} findings')
     else:
-        assert 'no supported example matched the catalog' in r['docflags']['stderr'],name
-assert {f['flag'] for f in json.loads(results['stale.md']['docflags']['stdout'])['findings']} == {'--generator','--reviewer','--name'}
+        require('no supported example matched the catalog' in r['docflags']['stderr'],
+                f'{name}: expected an unmatched-example diagnostic')
+flags = {f['flag'] for f in json.loads(results['stale.md']['docflags']['stdout'])['findings']}
+require(flags == {'--generator', '--reviewer', '--name'}, 'stale.md: unexpected flags in DocFlags findings')
 print('All 5 expected outcomes verified.',file=sys.stderr)

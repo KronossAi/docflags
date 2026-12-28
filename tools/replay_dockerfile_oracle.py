@@ -3,15 +3,13 @@
 Supply the pinned parser probe built from tools/dockerfile_oracle, not a Docker
 engine. It only parses fixture text and never pulls images or executes RUN.
 """
-import argparse
-import json
 from pathlib import Path
-import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from docflags_dockerfile import records,exec_tokens
+from tools.verified_probe import replay, require
 
 FIXTURE='''FROM alpine
 RUN gh pr list --unverified
@@ -30,18 +28,43 @@ RUN gh pr list --reset
 RUN gh pr list --declared
 '''
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('parser_probe',type=Path);args=p.parse_args()
-    native=json.loads(subprocess.check_output([str(args.parser_probe.resolve(strict=True))],input=FIXTURE,text=True,timeout=10))
-    runs={r['start']:r for r in native if r['instruction']=='RUN'}
-    checked=skipped=0
-    for line,body,origins,lang in records(FIXTURE):
-        n=runs.pop(line)
-        if lang=='dockerfile-exec':
-            assert n['json'] and n['args']==exec_tokens(body);checked+=1
-        elif lang.startswith('dockerfile-'):skipped+=1
-        else:assert not n['json'] and n['args']==[body];checked+=1
-    assert not runs and checked==5 and skipped==3
-    print(json.dumps({'native_parser':'moby/buildkit v0.20.2','literal_RUN_matches':checked,'explicit_abstentions':skipped}))
 
-if __name__=='__main__':main()
+def compare(native):
+    runs = {}
+    limit = len(FIXTURE.splitlines())
+    for row in native:
+        start, end = row.get("start"), row.get("end")
+        require(type(start) is int and type(end) is int and 1 <= start <= end <= limit,
+                "invalid Dockerfile line numbers")
+        require(type(row.get("instruction")) is str and type(row.get("json")) is bool,
+                "invalid Dockerfile instruction")
+        for field in ("args", "flags"):
+            value = row.get(field)
+            if field == "flags" and value is None:
+                continue
+            require(type(value) is list and all(type(x) is str for x in value), f"invalid {field}")
+        if row["instruction"].upper() == "RUN":
+            require(start not in runs, f"duplicate RUN at line {start}")
+            runs[start] = row
+    checked = skipped = 0
+    for line, body, origins, lang in records(FIXTURE):
+        require(line in runs, f"missing RUN at line {line}")
+        row = runs.pop(line)
+        if lang == "dockerfile-exec":
+            require(row["json"] and row["args"] == exec_tokens(body), f"exec mismatch at line {line}")
+        elif lang.startswith("dockerfile-"):
+            skipped += 1
+            continue
+        else:
+            require(not row["json"] and row["args"] == [body], f"shell mismatch at line {line}")
+        checked += 1
+    require(not runs and (checked, skipped) == (5, 3), "unexpected RUN inventory")
+    return {"literal_RUN_matches": checked, "explicit_abstentions": skipped}
+
+
+def main():
+    return replay(ROOT / "tools/dockerfile_oracle", "github.com/moby/buildkit", FIXTURE, compare)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

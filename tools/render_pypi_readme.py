@@ -14,8 +14,9 @@ LINK = re.compile(r"(!?\[[^\]\n]+\]\()([^\s)]+)(\))")
 BADGE_OUTER = re.compile(r"(\)\]\()([^\s)]+)(\))")
 
 
-def render(root=ROOT):
-    source = (root / "README.md").read_text(encoding="utf-8")
+def render(root=ROOT, *, source=None):
+    if source is None:
+        source = (root / "README.md").read_text(encoding="utf-8")
     def replace(match):
         prefix, url, suffix = match.groups()
         if url.startswith(("https://", "http://", "mailto:", "#")):
@@ -43,7 +44,7 @@ def main():
         if not output.is_file() or output.read_text(encoding="utf-8") != text:
             parser.error("README.pypi.md is stale; regenerate it")
     else:
-        output.write_text(text, encoding="utf-8")
+        output.write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

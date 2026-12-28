@@ -40,6 +40,26 @@ class OnboardingTests(unittest.TestCase):
         self.assertEqual(b.returncode, 1, b.stderr)
         self.assertEqual(json.loads(b.stdout)["findings"][0]["suggestion"], "--parents=false")
 
+    def test_native_paths_round_trip_through_catalog_and_github(self):
+        help_file = Path("help files") / "gh.txt"
+        catalog = Path("docs") / "config" / "options.json"
+        document = Path("docs") / "config" / "use,100%.md"
+        self.write(help_file, "FLAGS\n  --parents    Include parents\n")
+        self.write(document, "~~~bash\ngh ruleset view --no-parents\n~~~")
+        created = self.cli("init-catalog", "--output", str(catalog),
+                           "--entry", "gh ruleset view", str(help_file))
+        self.assertEqual(created.returncode, 0, created.stderr)
+        self.assertEqual(json.loads((self.root / catalog).read_text()),
+                         {"gh ruleset view": "../../help files/gh.txt"})
+        for spelling in sorted({str(document), document.as_posix()}):
+            with self.subTest(path=spelling):
+                result = self.cli("--catalog", str(catalog), "--format", "github", spelling)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("::error file=docs/config/use%2C100%25.md,line=2::", result.stdout)
+        result = self.cli("--catalog", str(catalog), "--format", "json", str(document))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["findings"][0]["file"], str(document))
+
     def test_import_refuses_duplicates_bad_help_and_overwrite(self):
         self.write("invalid.txt", "not a help snapshot")
         self.write("help.txt", "FLAGS\n  --all    All items\n")

@@ -33,7 +33,7 @@ class NodeParseArgsTests(unittest.TestCase):
     def put(self,name,source):
         p=self.root/name
         p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(source,encoding='utf-8')
+        p.write_bytes(source.encode('utf-8'))
         return p
 
     def scan(self,*commands):

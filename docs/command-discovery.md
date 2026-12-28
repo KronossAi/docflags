@@ -47,6 +47,33 @@ The detector can resolve the reviewed kind catalog and identify the unsupported 
 
 The exit status is 1 for proven findings, 2 for incomplete, unresolved or no supported records, and 0 for completed supported checks with no findings. Exit 0 is not runtime verification. For routine CI against explicit documented versions, use [audit-targets](project-config.md#document-version-evidence) or a pinned version-specific audit. For saved help and local source definitions see [custom catalog methods](adaptable-catalogs.md).
 
+### Incomplete examples (development)
+
+With the `curl-8.14.1` preset, this example checks the first command and leaves the second unresolved.
+
+```sh
+curl --location https://example.invalid
+curl --output \
+```
+
+In `detect-commands` and `discover --interpret`, a recognized shell continuation abandoned at a block boundary or end of input contributes one `ignored_reasons.abandoned-continuation` record. The `incomplete-command` resolution group points to the first physical line. The detector never checks the fragment's flags or joins it to the next block. This includes PowerShell backtick continuations. Only `detect-commands` applies the exit policy above.
+
+Standalone blank lines and ordinary shell comments do not consume the interpreted record budget or invalidate the current directory assumption. A previous `cd` still prevents local lockfile binding. Empty prompts, PowerShell `#Requires` directives and assignments can require further evidence. A file containing only comments and whitespace cannot produce a successful check on its own. Use a console block with explicit prompts for transcripts.
+
+### Argparse boundaries (development)
+
+The detector stops reading options at `--`. An unverified required option
+or exclusive group at that boundary leaves the command unresolved. A
+simple unknown option immediately followed by a verified help or version
+action in the same scope yields `early-parser-ambiguity` and exit 2 when
+there is no proven finding. Argparse may exit before reporting the unknown
+spelling. This does not validate that spelling. Earlier proven value errors
+still take precedence. An action after `--` is never used to excuse an error.
+
+### Subcommand lists (development)
+
+For source-backed definitions, `subcommand_graph_complete` describes the verified graph. The JSON list `known_subcommands` displays at most 32 names. When that limit hides names, `subcommands_truncated` is true and `subcommands_complete` is false. Matching still uses the full verified graph. The corresponding suggestions use `expected_subcommands_truncated`. A shortened display list alone does not change the command verdict.
+
 ## Scope and trust
 
 The detector cannot infer arbitrary dynamic commands, plugins, shell expansions, runtime-generated parser trees or the meaning of arbitrary positional arguments. It records unresolved evidence so maintainers can supply trusted source or an exact catalog. Treat all repository text as untrusted input. Never run examples to make an ambiguous static report look complete.

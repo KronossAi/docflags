@@ -1,6 +1,9 @@
 {
+  "name": "docflags-adoption-demo",
+  "private": true,
   "dependencies": {
-    "markdown-link-check": "3.15.0",
-    "markdownlint-cli": "0.50.1"
+    "remark": "15.0.1",
+    "remark-lint-heading-increment": "4.0.1",
+    "remark-preset-lint-recommended": "7.0.1"
   }
 }

@@ -100,10 +100,32 @@ def main():
         self.assertEqual(r["interpretation"]["summary"]["project-task-argument-unresolved"], 4)
         self.assertNotIn("PRIVATE_", json.dumps(r))
 
+    def test_case_aliases_preserve_exact_names_and_real_ambiguity(self):
+        self.put("Justfile", "build:\n")
+        self.put("Makefile", "build:\n")
+        tasks = ProjectTasks(self.root, safe_name)
+        self.assertEqual(tasks.entries["just-recipe"]["build"]["file"], "Justfile")
+        self.assertEqual(tasks.entries["make-target"]["build"]["file"], "Makefile")
+        if not (self.root / "justfile").exists():
+            self.put("justfile", "other:\n")
+            self.assertNotIn("just-recipe", ProjectTasks(self.root, safe_name).entries)
+        self.put("GNUmakefile", "primary:\n")
+        self.assertEqual(set(ProjectTasks(self.root, safe_name).entries["make-target"]), {"primary"})
+
+    def test_ambiguous_lookup_is_bounded_even_on_case_sensitive_hosts(self):
+        from docflags_project_tasks import _choose, JUSTFILES
+        self.put("Justfile", "build:\n")
+        with patch.object(Path, "exists", lambda p: p.name.lower() == "justfile"):
+            self.assertEqual(_choose(self.root, JUSTFILES), "Justfile")
+            with patch("docflags_project_tasks.MAX_ROOT_ENTRIES", 0):
+                with self.assertRaisesRegex(ValueError, "directory limit"):
+                    _choose(self.root, JUSTFILES)
+
     def test_dynamic_make_and_ambiguous_symlinks_abstain(self):
         self.put("Makefile", "ifdef FLAG\npossible:\nendif\n")
         self.put("justfile", "one:\n")
-        self.put("Justfile", "two:\n")
+        # A second write to Justfile could overwrite justfile on Windows.
+        self.put(".justfile", "two:\n")
         self.docs("make possible", "just one", "just two")
         r = discover(self.root, interpret=True)
         self.assertNotIn("project-task-declared", r["status_counts"])

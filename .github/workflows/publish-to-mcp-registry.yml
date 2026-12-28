@@ -1,4 +1,4 @@
-name: Publish DocFlags MCP Registry metadata
+name: Validate DocFlags MCP Registry metadata
 
 on:
   workflow_dispatch:
@@ -6,10 +6,6 @@ on:
       tag:
         description: "Existing reviewed release tag (vX.Y.Z), already available on PyPI"
         required: true
-      publish:
-        description: "Publish after validation (otherwise dry run)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -19,12 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish-metadata:
+  validate-metadata:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     env:
       RELEASE_TAG: ${{ inputs.tag }}
       MCP_PUBLISHER_VERSION: v1.8.41
@@ -63,9 +56,3 @@ jobs:
           echo "$MCP_PUBLISHER_SHA256  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
           "$RUNNER_TEMP/mcp-publisher" validate server.json
-      - name: Publish to the official registry using GitHub OIDC
-        if: inputs.publish
-        run: |
-          "$RUNNER_TEMP/mcp-publisher" login github-oidc --registry=https://registry.modelcontextprotocol.io
-          "$RUNNER_TEMP/mcp-publisher" publish server.json
-          "$RUNNER_TEMP/mcp-publisher" logout

@@ -58,7 +58,7 @@ class HelpDiscoveryTests(unittest.TestCase):
 
     def test_native_help_and_nested_scope(self):
         help_text = self.native_help("novel-tool run")
-        self.put("docs/help/novel-tool-run.txt", help_text)
+        path = self.put("docs/help/novel-tool-run.txt", help_text)
         self.docs("novel-tool run --target PRIVATE --verbose",
                   "novel-tool run --hidden PRIVATE", "novel-tool other --verbose")
         result = discover(self.root, interpret=True)
@@ -72,7 +72,7 @@ class HelpDiscoveryTests(unittest.TestCase):
         definition = details["definitions"][0]
         self.assertEqual(definition["command"], "novel-tool run")
         self.assertIsNone(definition["provenance"]["declared_version"])
-        self.assertEqual(definition["provenance"]["source"]["sha256"],hashlib.sha256(help_text.encode()).hexdigest())
+        self.assertEqual(definition["provenance"]["source"]["sha256"],hashlib.sha256(path.read_bytes()).hexdigest())
         self.assertNotIn("PRIVATE", json.dumps(result))
 
     def test_man_and_different_command_title(self):
