@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.10+ and a separately installed DocFlags 1.6.0 CLI (1.4.0 supports earlier checks). Local filesystem access and terminal required; core checks need no network or credentials.
 metadata:
   author: KronossAi
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Review documented CLI options
@@ -55,7 +55,7 @@ authorization.
    the CLI; the text tool does not silently suppress findings.
 
    When needed, inspect a specific preset using `docflags --list-presets --preset-name NAME --format json` and optionally `--command-prefix "aws s3"`.
-   If no compatible engine is installed, stop and explain the prerequisite. For all features, use `docflags==1.6.0` once available on PyPI; offer the documented
+   If no compatible engine is installed, stop and explain the prerequisite. Use `docflags==1.6.1` once available on PyPI. Offer the documented
    manual installation into an isolated environment, without installing it
    automatically.
 3. For a known version, run a scoped audit from the authorized workspace root.
@@ -92,4 +92,4 @@ authorization.
    or complete migration.
 
 Use the version-pinned release documentation for additional flags and report
-formats: https://github.com/KronossAi/docflags/tree/v1.6.0/docs. If the tag is not available yet, consult the reviewed checkout documentation.
+formats: https://github.com/KronossAi/docflags/tree/v1.6.1/docs. If the tag is not available yet, consult the reviewed checkout documentation.

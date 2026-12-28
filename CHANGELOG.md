@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.1
 
 - Report early-parser ambiguity for a simple unknown option immediately before a verified Argparse help or version action.
 
@@ -18,6 +18,10 @@
 - Keep standalone blank lines and shell comments out of interpreted command counts. They no longer invalidate an otherwise supported local lockfile context.
 - Recognize CRLF in generated Cobra Bash v1 and Zsh suggestion tables while preserving the original file hashes.
 - Count a single Justfile or Taskfile once on case-insensitive filesystems and retain the actual Makefile spelling in provenance.
+
+- Raise the optional MCP minimum to 1.30 and update the Python build tools and the dependencies of the local Markdown comparison and Dockerfile probe.
+- Normalize executable permissions in source distributions and verify archived modes, MCP bundle contents and release artifact hashes before promotion.
+- Verify public package downloads in the release report and recheck all core destinations before staging an upload.
 
 ## 1.6.0
 

@@ -1,6 +1,6 @@
 {
   "name": "docflags",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Catch stale CLI flags in documentation using exact versioned catalogs. Requires a local DocFlags CLI; never executes examples.",
   "author": {
     "name": "KronossAi",

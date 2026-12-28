@@ -8,7 +8,7 @@
       "name": "docflags",
       "source": "./",
       "description": "Check documented CLI flags against exact versions; review drift and coverage without executing examples.",
-      "version": "1.6.0"
+      "version": "1.6.1"
     }
   ],
   "description": "A local marketplace for the DocFlags documentation review skill."
