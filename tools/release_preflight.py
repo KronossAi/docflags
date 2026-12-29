@@ -142,6 +142,10 @@ def preflight(root,version,*,development=False,wheel=None,sdist=None,playground=
     if playground:
         require(wheel_hash is not None,'playground verification requires wheel');p=Path(playground);config=json.loads(p.read_text(encoding='utf-8'))
         require(config.get('schema')==1 and config.get('version')==version and config.get('sha256')==wheel_hash,'playground config engine mismatch')
+        marker=p.with_name('playground-deployment.json')
+        require(marker.is_file(),'playground deployment marker missing')
+        require(json.loads(marker.read_text(encoding='utf-8'))=={'version':version,'sha256':wheel_hash},
+                'playground deployment marker mismatch')
         expected=f'./assets/docflags-{version}-py3-none-any.whl';require(config.get('wheel')==expected,'playground must refer to exact same-origin wheel')
         require(sha((p.parent/expected).read_bytes())==wheel_hash,'playground wheel bytes mismatch');results['playground']='verified'
     if mcpb:

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -74,6 +75,38 @@ class ReleasePreflightTests(unittest.TestCase):
                 preflight(ROOT,__version__,development=DEVELOPMENT,wheel=wheel)
             (root/'docs/assets').mkdir(parents=True);(root/'docs/assets/example.md').write_text('generated');(root/'docs/guide.md').write_text('source')
             self.assertIn('docs/guide.md',expected_sdist_paths(root));self.assertNotIn('docs/assets/example.md',expected_sdist_paths(root))
+
+    def test_playground_marker_and_served_wheel_must_match_the_reviewed_wheel(self):
+        with tempfile.TemporaryDirectory() as work:
+            preview=Path(work)
+            wheel=preview/f'docflags-{__version__}-py3-none-any.whl'
+            dist=f'docflags-{__version__}.dist-info/'
+            with zipfile.ZipFile(wheel,'w') as archive:
+                for module in ROOT.glob('docflags*.py'):
+                    archive.write(module,module.name)
+                archive.writestr(dist+'METADATA',f'Name: docflags\nVersion: {__version__}\n\nmcp-name: io.github.KronossAi/docflags\n')
+                archive.write(ROOT/'LICENSE',dist+'licenses/LICENSE')
+                for name in ('WHEEL','entry_points.txt','top_level.txt','RECORD'):
+                    archive.writestr(dist+name,b'')
+            identity={'version':__version__,'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()}
+            asset=preview/'assets'/wheel.name;asset.parent.mkdir();shutil.copyfile(wheel,asset)
+            config=preview/'playground-config.json';marker=preview/'playground-deployment.json'
+            config.write_text(json.dumps({'schema':1,'wheel':'./assets/'+wheel.name,**identity}))
+            kwargs={'development':DEVELOPMENT,'wheel':wheel,'playground':config}
+            marker.write_text(json.dumps(identity))
+            self.assertEqual(preflight(ROOT,__version__,**kwargs)['playground'],'verified')
+            for change in ({'version':'0.0.0'},{'sha256':'0'*64}):
+                with self.subTest(change=change):
+                    marker.write_text(json.dumps({**identity,**change}))
+                    with self.assertRaisesRegex(ValueError,'playground deployment marker mismatch'):
+                        preflight(ROOT,__version__,**kwargs)
+            marker.unlink()
+            with self.assertRaisesRegex(ValueError,'playground deployment marker missing'):
+                preflight(ROOT,__version__,**kwargs)
+            marker.write_text(json.dumps(identity))
+            asset.write_bytes(b'wrong wheel')
+            with self.assertRaisesRegex(ValueError,'playground wheel bytes mismatch'):
+                preflight(ROOT,__version__,**kwargs)
 
     def test_packed_mcpb_requires_unmodified_project_license_and_source(self):
         with tempfile.TemporaryDirectory() as work:
