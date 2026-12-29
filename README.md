@@ -1,7 +1,5 @@
 # DocFlags
 
-**This development checkout** contains unreleased changes.
-
 ![DocFlags: catch CLI documentation drift without executing examples](assets/docflags-hero.svg)
 
 **Discover, understand and verify documented CLI commands before users copy them.**
@@ -14,7 +12,7 @@ A README can look perfect and still contain an invented subcommand or removed op
 
 The Python core runs locally, with no runtime dependencies, credentials or example execution.
 
-> **Version 1.6.0:** automatic command detection and source-backed interpretation, expanded cross-platform coverage, and version-aware temporary tools. Check the release and PyPI badges for availability; the browser, editor and registry update independently.
+> **Release 1.6.1** · [Changelog](CHANGELOG.md). Check the version on each distribution channel.
 
 ## See the problem in seconds
 
@@ -32,13 +30,13 @@ Helm 3 expects the release name as a positional argument ([upstream source](http
 Python 3.10+; use an activated virtual environment. From a repository containing Helm 3.17.3 examples:
 
 ```bash
-python -m pip install --only-binary=:all: docflags==1.6.0
+python -m pip install --only-binary=:all: docflags==1.6.1
 python -m docflags --preset helm-3.17.3 --shell-mode structured --require-match README.md
 ```
 
 Choose the exact CLI version your documentation targets using `python -m docflags --list-presets`. Built-in presets do not require the target CLI to be installed. Exit code 2 means no supported example matched or another input/configuration problem, not a pass.
 
-Check the [exact release on PyPI](https://pypi.org/project/docflags/1.6.0/). The browser engine and editor extension have independent release versions.
+Check the [exact release on PyPI](https://pypi.org/project/docflags/1.6.1/). The browser engine and editor extension have independent release versions.
 
 ## Discover commands across a repository
 
@@ -89,7 +87,7 @@ docflags check --format markdown
 After a repository checkout, select the reviewed GitHub Action release (resolve its immutable commit SHA before pinning in production):
 
 ```yaml
-- uses: KronossAi/docflags@v1.6.0
+- uses: KronossAi/docflags@v1.6.1
   with:
     config: .docflags.json
     report-format: sarif
