@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from hashlib import sha256
 from http.client import IncompleteRead
 from io import BytesIO, StringIO
@@ -95,9 +95,10 @@ class ReleaseAutomationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "existing GitHub Release"):
             github_state(TAG, "# DocFlags 2.0.0\n\nNotes\n", release)
 
-    def test_prepare_uses_reviewed_changelog_and_is_idempotent(self):
+    @contextmanager
+    def metadata_fixture(self):
         with tempfile.TemporaryDirectory() as name:
-            root = Path(name)
+            root = Path(name) / "checkout"
             files = {
                 "pyproject.toml": '[project]\nversion = "2.0.0"\n',
                 "docflags.py": '__version__ = "2.0.0"\n',
@@ -108,6 +109,9 @@ class ReleaseAutomationTests(unittest.TestCase):
                 "README.pypi.md": "",
                 "docs/reference-overview.md": "python -m pip install --only-binary=:all: docflags==1.6.0\n",
                 "docs/mcp.md": "uvx --from 'docflags[mcp]==1.6.0' docflags --mcp\n",
+                "docs/agent-skill.md": "Install the DocFlags 1.6.0 CLI once available on PyPI "
+                                       "(or a separately reviewed local 1.6.0 wheel)\n"
+                                       "python -m pip install docflags==1.6.0\nFeatures require 1.6.0.\n",
                 "docs/presentation-platforms.md": "# Distribution\n\nHistorical copy.\n",
                 "integrations/vscode/package.json": '{"version":"0.5.0"}',
                 "server.json": '{"version":"1.6.0","packages":[{"identifier":"docflags","registryType":"pypi",'
@@ -122,7 +126,13 @@ class ReleaseAutomationTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(value, encoding="utf-8")
             (root / ".github/releases").mkdir(parents=True)
+            yield root
+
+    def test_prepare_uses_reviewed_changelog_and_is_idempotent(self):
+        with self.metadata_fixture() as root:
+            guides = {p: p.read_bytes() for p in (root / "docs").iterdir()}
             prepare(root)
+            self.assertEqual(guides, {p: p.read_bytes() for p in (root / "docs").iterdir()})
             self.assertIn("## 2.0.0", (root / "CHANGELOG.md").read_text())
             self.assertIn("## 1.6.0", (root / "CHANGELOG.md").read_text())
             self.assertIn("Reviewed feature.", (root / ".github/releases/v2.0.0.md").read_text())
@@ -131,6 +141,38 @@ class ReleaseAutomationTests(unittest.TestCase):
             before = {p: digest(p) for p in root.rglob("*") if p.is_file()}
             prepare(root)
             self.assertEqual(before, {p: digest(p) for p in root.rglob("*") if p.is_file()})
+
+    def test_release_guides_are_explicit_and_repeatable_outside_checkout(self):
+        with self.metadata_fixture() as root:
+            out = root.parent / "guides"
+            original = {p.name: p.read_bytes() for p in (root / "docs").iterdir()}
+            prepare(root, release_docs_dir=out)
+            staged = {p.name: p.read_bytes() for p in out.iterdir()}
+            self.assertEqual(set(staged), set(original))
+            self.assertIn(b"docflags==2.0.0", staged["reference-overview.md"])
+            self.assertIn(b"docflags[mcp]==2.0.0", staged["mcp.md"])
+            self.assertIn(b"VS Code 0.5.0", staged["presentation-platforms.md"])
+            self.assertIn(b"docflags==2.0.0", staged["agent-skill.md"])
+            self.assertIn(b"Features require 1.6.0.", staged["agent-skill.md"])
+            prepare(root, release_docs_dir=out)
+            self.assertEqual(staged, {p.name: p.read_bytes() for p in out.iterdir()})
+            self.assertEqual(original, {p.name: p.read_bytes() for p in (root / "docs").iterdir()})
+
+    def test_release_guides_refuse_collisions_and_invalid_metadata_before_writing(self):
+        with self.metadata_fixture() as root:
+            out = root.parent / "guides"
+            out.mkdir()
+            (out / "agent-skill.md").write_bytes(b"reviewed text")
+            before = {p: digest(p) for p in root.parent.rglob("*") if p.is_file()}
+            with self.assertRaisesRegex(ValueError, "outside the checkout"):
+                prepare(root, release_docs_dir=root / "docs" / "draft")
+            with self.assertRaisesRegex(ValueError, "refusing to overwrite"):
+                prepare(root, release_docs_dir=out)
+            self.assertEqual(before, {p: digest(p) for p in root.parent.rglob("*") if p.is_file()})
+            (root / "docflags.py").write_text('__version__ = "1.6.0"\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "matching stable"):
+                prepare(root, release_docs_dir=root.parent / "invalid")
+            self.assertFalse((root.parent / "invalid").exists())
 
 
 class ReleaseReconciliationTests(unittest.TestCase):

@@ -13,11 +13,30 @@ from tools.render_pypi_readme import render
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(root):
+def export_guides(root, directory, guides):
+    directory = directory.resolve()
+    require(not directory.is_relative_to(root.resolve()), "release guides must be outside the checkout")
+    pending = {}
+    for name, text in guides.items():
+        path = directory / name
+        data = text.encode("utf-8")
+        if path.exists() or path.is_symlink():
+            require(not path.is_symlink() and path.is_file() and path.read_bytes() == data,
+                    f"refusing to overwrite release guide {name}")
+        else:
+            pending[path] = data
+    directory.mkdir(parents=True, exist_ok=True)
+    for path, data in pending.items():
+        with path.open("xb") as output:
+            output.write(data)
+
+
+def prepare(root, *, release_docs_dir=None):
     version = project_version(root / "pyproject.toml")
     require(re.fullmatch(VERSION, version) and version_literal(root / "docflags.py") == version,
             "Development must provide matching stable project and engine versions first")
     changes = {}
+    guides = {}
 
     def read(name):
         return (root / name).read_text(encoding="utf-8")
@@ -72,7 +91,9 @@ def prepare(root):
                            "See the changelog for release scope and check each distribution for its actual version.",
                            after, flags=re.M)
         require("This development checkout" not in after, f"review the development notice in {name}")
-        if after != before:
+        if name != "README.md":
+            guides[Path(name).name] = after
+        elif after != before:
             changes[name] = after
 
     def registry(value):
@@ -121,14 +142,30 @@ def prepare(root):
         title, gap, body = before.partition("\n\n")
         require(bool(gap), "missing presentation heading")
         after = title + gap + block + gap + body
-    if before != after:
-        changes[presentation] = after
+    guides[Path(presentation).name] = re.sub(
+        rf"^All copy is in English, with explicit version boundaries\. DocFlags ({VERSION}) "
+        rf"is prepared for release with ([\d,]+ catalogs and [\d,]+ versioned command-prefix entries)\. "
+        rf"Version {VERSION} remains installable\. Do not claim \1 is available until the channel is verified\.$",
+        r"The \1 listing and announcement copy below is retained for reference. It describes \2. "
+        "Check the actual version on each channel before adapting the copy for a later release.",
+        after, flags=re.M)
 
     readme = changes.get("README.md", read("README.md"))
     check_readme_version(readme, version, development=False)
     generated = render(root, source=readme)
     if read("README.pypi.md") != generated:
         changes["README.pypi.md"] = generated
+    if release_docs_dir is not None:
+        agent, count = re.subn(
+            rf"Install the DocFlags {VERSION} CLI once available on PyPI \(or a separately reviewed local {VERSION} wheel\)",
+            f"Install the DocFlags {version} CLI once available on PyPI (or a separately reviewed local {version} wheel)",
+            read("docs/agent-skill.md"))
+        require(count == 1, "review the agent guide installation instructions")
+        guides["agent-skill.md"], count = re.subn(
+            rf"(python -m pip install docflags==){VERSION}$", lambda match: match[1] + version, agent, flags=re.M)
+        require(count == 1, "review the agent guide installation pin")
+        export_guides(root, release_docs_dir, guides)
+        print(f"Prepared {len(guides)} release guides in {release_docs_dir}")
     for name, value in changes.items():
         (root / name).write_text(value, encoding="utf-8", newline="\n")
     print(f"Prepared {version}: {', '.join(changes) or 'metadata already synchronized'}")
@@ -136,8 +173,10 @@ def prepare(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parser.add_argument("--release-docs-dir", type=Path,
+                        help="stage four release guides outside the checkout, leaving docs/ unchanged")
+    args = parser.parse_args()
     try:
-        prepare(ROOT)
+        prepare(ROOT, release_docs_dir=args.release_docs_dir)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Release metadata: {error}\n")
