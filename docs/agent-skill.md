@@ -10,11 +10,11 @@ CLI or grant access to additional files or tools.
 
 ## Project-local setup
 
-1. Install the DocFlags 1.6.1 CLI once available on PyPI (or a separately reviewed local 1.6.1 wheel) into a Python virtual environment
+1. Install the DocFlags 1.6.0 CLI once available on PyPI (or a separately reviewed local 1.6.0 wheel) into a Python virtual environment
    (Python 3.10+), if not already installed:
 
    ```sh
-   python -m pip install docflags==1.6.1
+   python -m pip install docflags==1.6.0
    docflags --version
    ```
 

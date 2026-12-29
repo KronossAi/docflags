@@ -1,9 +1,5 @@
 # DocFlags distribution presentation
 
-<!-- release-candidate:start -->
-Reviewed source targets DocFlags 1.6.1, the MCP manifest 1.6.1 and VS Code 0.5.0. See the [changelog](../CHANGELOG.md) for scope. Confirm the public version separately for every channel.
-<!-- release-candidate:end -->
-
 Prepared copy for a coordinated update; this document does not announce a release or submit any external listing.
 
 ## Brand
@@ -29,7 +25,7 @@ Prepared copy for a coordinated update; this document does not announce a releas
 
 ## Platform-specific listing copy
 
-The 1.6.0 listing and announcement copy below is retained for reference. It describes 43 catalogs and 11,633 versioned command-prefix entries. Check the actual version on each channel before adapting the copy for a later release.
+All copy is in English, with explicit version boundaries. DocFlags 1.6.0 is prepared for release with 43 catalogs and 11,633 versioned command-prefix entries. Version 1.5.0 remains installable. Do not claim 1.6.0 is available until the channel is verified.
 
 | Channel | Presentation and next step |
 | --- | --- |
